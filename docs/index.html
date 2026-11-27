@@ -1,100 +1,753 @@
----
-layout: default
-title: dSociety
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>dSociety — Rehumanising Systems in the Age of Inorganic Intelligence</title>
+<meta name="description" content="dSociety: how Self-Sovereign Identity, cryptography, blockchain and AI can shift control back toward individuals and communities.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fffaf3;--surface:#ffffff;--line:#efe2d0;--line2:#dccdb8;
+  --ink:#1d1528;--text:#3d3447;--muted:#6c6274;
+  --s1:#f0c870;--s2:#e8732a;--s3:#c04068;--s4:#6858b0;--s5:#4a90b8;--s6:#8ab0c8;
+  --i1:#8a5d00;--i2:#b84d0c;--i3:#a82e56;--i4:#5646a0;--i5:#2c6a8e;--i6:#3f6c86;
+  --hub0:#e6dfe8;--hub1:#9a90a2;--grey:#c4bcc7;
+  --prism:linear-gradient(90deg,var(--s1),var(--s2),var(--s3),var(--s4),var(--s5),var(--s6));
+  --warm:linear-gradient(90deg,#c9540f,#b0325a 55%,#5646a0);
+  --btn:linear-gradient(135deg,#c4500e,#b0325a);
+  --glow:rgba(240,200,112,.40);
+  --shadow:0 14px 40px rgba(232,115,42,.09),0 2px 8px rgba(104,88,176,.06);
+  --hex:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  --serif:'Fraunces','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  --tech:'Orbitron','Poppins',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --nav-h:64px;--gut:clamp(18px,5vw,64px);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#15111f;--surface:#1f1930;--line:#30283f;--line2:#463b5a;
+  --ink:#fff8ee;--text:#e2dbe8;--muted:#b3a8bd;
+  --i1:#f0c870;--i2:#ffa868;--i3:#f590ae;--i4:#b9aef2;--i5:#8ccbea;--i6:#aecfe0;
+  --hub0:#4a4058;--hub1:#8f859b;--grey:#5f566b;
+  --warm:linear-gradient(90deg,#ffa868,#f590ae 55%,#b9aef2);
+  --glow:rgba(240,200,112,.16);
+  --shadow:0 14px 40px rgba(0,0,0,.35);
+}}
+.c1{--c:var(--s1);--ci:var(--i1);--on:#1d1528}
+.c2{--c:var(--s2);--ci:var(--i2);--on:#1d1528}
+.c3{--c:var(--s3);--ci:var(--i3);--on:#fff}
+.c4{--c:var(--s4);--ci:var(--i4);--on:#fff}
+.c5{--c:var(--s5);--ci:var(--i5);--on:#1d1528}
+.c6{--c:var(--s6);--ci:var(--i6);--on:#1d1528}
 
-<body style="padding-right:30px;">
-	<div class="d-none d-md-block w-md-75"
-		style="color: #f7921c; margin-left: 40px; padding-top:6%; font-size: 4rem; font-family: system-ui !important; max-width: 800px; line-height:1.1;">
-		We have an opportunity to decentralise & rehumanise our society.
-	</div>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+a{color:var(--i2)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px}
+.skip:focus{left:8px}
+.grad{background:var(--warm);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 
-	<div class="d-md-none d-sm-block d-xs-block"
-		style="color: #f7921c; margin-left: 40px; padding-top: 8%;font-size: 2.4rem; padding-right: 20px; color:#ff943d;  line-height:1.1;">
-		We have an opportunity to decentralise & rehumanise our society.
-	</div>
+/* ── Nav ── */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--nav-h);display:flex;align-items:center;gap:18px;padding:0 var(--gut);transition:background .3s,box-shadow .3s}
+.top.scrolled{background:var(--bg);background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;margin-right:auto}
+.brand svg{width:30px;height:30px;transition:filter .6s,transform .6s}
+.brand span{font-family:var(--tech);font-weight:800;font-size:16px;letter-spacing:1px;color:var(--ink)}
+.top.complete .brand svg{filter:drop-shadow(0 0 9px rgba(232,115,42,.75));transform:rotate(60deg)}
+.prog{display:flex;align-items:center}
+.prog-label{font-family:var(--tech);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:12px;white-space:nowrap}
+.pc{width:24px;height:44px;display:grid;place-items:center}
+.pc i{display:block;width:17px;aspect-ratio:.866;-webkit-clip-path:var(--hex);clip-path:var(--hex);background:var(--line2);transition:background .4s,transform .4s}
+.pc:nth-of-type(odd) i{translate:0 -6px}.pc:nth-of-type(even) i{translate:0 6px}
+.pc.done i{background:var(--c)}.pc.now i{transform:scale(1.35)}
+.nav-cta{background:var(--btn);color:#fff;padding:9px 20px;border-radius:999px;font-family:var(--tech);font-size:11px;font-weight:700;letter-spacing:.5px;text-decoration:none;white-space:nowrap}
+@media (max-width:900px){.prog-label{display:none}}
+@media (max-width:720px){.nav-cta{display:none}}
+@media (max-width:350px){.brand span{display:none}}
 
-	<div class="mb-md-6 mb-4" style="margin-left: 40px; margin-top: 40px;">
-		<div style="margin-top:4px; font-family: system-ui !important; margin-left:5px;">
-			<a style="font-family: system-ui !important; font-size: 1.4rem;"
-				href="https://www.manning.com/books/self-sovereign-identity" target="_blank">The first step is
-				Self-Sovereign Identity <i class="fe fe-book-open"></i></a>
-		</div>
+/* ── Hero ── */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:calc(var(--nav-h) + 20px) var(--gut) 0;overflow:hidden;
+  background:linear-gradient(to top,var(--bg),transparent 130px),radial-gradient(760px 560px at 76% 42%,var(--glow),transparent 70%),radial-gradient(620px 480px at 104% 80%,rgba(104,88,176,.14),transparent 70%),radial-gradient(560px 420px at -6% 90%,rgba(74,144,184,.12),transparent 70%)}
+.hero-in{flex:1;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);align-items:center;gap:clamp(16px,3vw,44px);max-width:1240px;width:100%;margin:0 auto}
+.eyebrow{font-family:var(--tech);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ci,var(--i2))}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(42px,6.1vw,84px);line-height:1.02;letter-spacing:-.022em;color:var(--ink);margin:18px 0 22px}
+h1 i{display:block;font-weight:400;font-size:.46em;letter-spacing:0;color:var(--muted);margin:.5em 0 .28em}
+h1 .machine{display:block;font-family:var(--tech);font-weight:800;font-size:clamp(19px,.4em,34px);line-height:1.25;letter-spacing:.06em;text-transform:uppercase}
+.lede{font-size:clamp(16px,1.45vw,19px);line-height:1.75;color:var(--text);max-width:54ch}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 30px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line2);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn.primary{background:var(--btn);color:#fff;border-color:transparent;box-shadow:0 10px 26px rgba(196,80,14,.28)}
+.hero-note{margin-top:22px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.hero-bloom .bloom{width:124%;margin-left:-7%}
+.index{max-width:1240px;width:100%;margin:clamp(18px,3.5vh,40px) auto 0;border-top:1px solid var(--line)}
+.index ol{list-style:none;display:grid;grid-template-columns:repeat(6,1fr)}
+.index a{display:flex;align-items:center;gap:11px;padding:16px 10px 20px;margin-top:-1px;border-top:3px solid transparent;text-decoration:none;transition:background .25s,border-color .25s}
+.index a:hover,.index a.hot{border-top-color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.ix-hex{flex:none;width:20px;aspect-ratio:.866;-webkit-clip-path:var(--hex);clip-path:var(--hex);background:var(--c)}
+.ix-n{display:block;font-family:var(--tech);font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--ci);line-height:1.4}
+.ix-t{display:block;font-weight:600;font-size:14px;color:var(--ink);line-height:1.3}
+@media (max-width:900px){
+  .hero{background:linear-gradient(to top,var(--bg),transparent 130px),radial-gradient(120% 460px at 50% 250px,var(--glow),transparent 72%),radial-gradient(90% 420px at 110% 72%,rgba(104,88,176,.12),transparent 70%)}
+  .hero-in{grid-template-columns:1fr;gap:0}
+  .hero-bloom{order:-1;margin:0 calc(var(--gut) * -1) -3%}
+  .hero-bloom .bloom{width:112%;margin-left:-6%}
+  .index ol{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:520px){.index ol{grid-template-columns:repeat(2,1fr)}.btn{padding:13px 22px}}
 
-		<div class="mt-md-4 mt-2" style="font-family: PT Mono, monospace; margin-left:5px;">
-			<a style="font-family: system-ui !important; font-size: 1.4rem;" href="/learn">Learn about the tech (SSI,
-				Cryptography, Blockchain & AI)</a>
-		</div>
-		<div class="d-none mt-md-4 mt-2" style="font-family: PT Mono, monospace; margin-left:5px;">
-			<a style="font-family: system-ui !important; font-size: 1.4rem;" href="/least-harmful">An index of projects
-				<i class="fe fe-arrow-right"></i></a>
-		</div>
-		<div class="mt-md-4 mt-2" style="font-family: PT Mono, monospace; margin-left:5px;">
-			<a style="font-family: system-ui !important; font-size: 1.4rem;" href="/util">Util</a>
-		</div>
-	
-	</div>
+/* ── Bloom ── */
+.bloom{display:block;height:auto;overflow:visible}
+.bloom .cell{opacity:calc(var(--o) + (1 - var(--o)) * var(--b,0));transform:scale(calc(1 + .09 * var(--b,0)));transform-box:fill-box;transform-origin:center;transition:opacity .4s ease,transform .4s ease}
+.bloom .core{transform-box:fill-box;transform-origin:center}
+.bloom text{font-family:var(--tech);font-weight:800;font-size:12px;text-anchor:middle;pointer-events:none}
+.bloom a:hover .cell,.bloom a:focus-visible .cell{--b:1}
+.bloom a:focus-visible{outline:none}
+.bloom a:focus-visible .cell{stroke:var(--ink);stroke-width:2.5}
+.bloom .halo{fill:none;stroke:#fff;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+html.js .bloom:not(.go) .cell,html.js .bloom:not(.go) .core,html.js .bloom:not(.go) text{opacity:0}
+.bloom.go .cell{animation:cell-in .8s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:var(--d)}
+.bloom.go .core{animation:core-in 1s cubic-bezier(.2,1.25,.3,1) backwards}
+.bloom.go text{animation:fade-in .6s .55s backwards}
+.bloom.go .ring{animation:breathe 10s ease-in-out infinite}
+.bloom.go .r2{animation-delay:-2s}.bloom.go .r3{animation-delay:-4s}.bloom.go .r4{animation-delay:-6s}.bloom.go .r5{animation-delay:-8s}
+.bloom.go .halo{animation:halo 3.6s ease-out 1.2s infinite}
+@keyframes cell-in{from{opacity:0;transform:scale(.2)}}
+@keyframes core-in{from{opacity:0;transform:scale(.2) rotate(-120deg)}}
+@keyframes fade-in{from{opacity:0}}
+@keyframes breathe{50%{transform:scale(1.03)}}
+@keyframes halo{0%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(7.5)}}
+.bloom[data-hot] .cell{opacity:calc(var(--o) * .3)}
+.bloom[data-hot="1"] .cell[data-s="1"],.bloom[data-hot="2"] .cell[data-s="2"],.bloom[data-hot="3"] .cell[data-s="3"],
+.bloom[data-hot="4"] .cell[data-s="4"],.bloom[data-hot="5"] .cell[data-s="5"],.bloom[data-hot="6"] .cell[data-s="6"]{opacity:calc(var(--o) * .45 + .55)}
 
-	<div class="pt-4" style="margin-left: 26px; margin-bottom:10px;">
-		<div class="alert alert-light shadow-lg w-md-75" style="max-width: 700px;">
+/* ── Seams ── */
+.seam{height:36px;opacity:.75;background:linear-gradient(90deg,transparent,var(--a) 16%,var(--b) 84%,transparent);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='36'%3E%3Cpath d='M10.0 0.8 L18.0 5.4 L18.0 14.6 L10.0 19.2 L2.0 14.6 L2.0 5.4Z'/%3E%3Cpath fill-opacity='.4' d='M0.0 16.8 L8.0 21.4 L8.0 30.6 L0.0 35.2 L-8.0 30.6 L-8.0 21.4ZM20.0 16.8 L28.0 21.4 L28.0 30.6 L20.0 35.2 L12.0 30.6 L12.0 21.4Z'/%3E%3C/svg%3E") center top / 20px 36px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='36'%3E%3Cpath d='M10.0 0.8 L18.0 5.4 L18.0 14.6 L10.0 19.2 L2.0 14.6 L2.0 5.4Z'/%3E%3Cpath fill-opacity='.4' d='M0.0 16.8 L8.0 21.4 L8.0 30.6 L0.0 35.2 L-8.0 30.6 L-8.0 21.4ZM20.0 16.8 L28.0 21.4 L28.0 30.6 L20.0 35.2 L12.0 30.6 L12.0 21.4Z'/%3E%3C/svg%3E") center top / 20px 36px repeat-x}
+.seam.all{background:linear-gradient(90deg,transparent,var(--s1) 12%,var(--s2),var(--s3),var(--s4),var(--s5),var(--s6) 88%,transparent)}
 
-			<div class="row pr-3">
-				<div class="col-12 col-md-5">
-					<img src="/images/2152.cover-1.0.1.png" class="img-fluid img-responsive rounded">
-				</div>
-				<div class="col-12 col-md-7">
-					<div class="mt-4 mt-md-1 text-secondary" style="font-family: system-ui !important;">
-						An exploration of the ideas and technologies that have the potential to shift control back
-						toward us, as part of a less-harmful society.
-					</div>
-					<div class="mt-2 pr-md-4 text-secondary" style="font-family: system-ui !important;">
-						It is NOT about the sovereign citizen movement, which I believe will not create a least-harmful
-						society.
-					</div>
-					<div class="fw-bold text-secondary"
-						style="margin-top:18px; font-family: system-ui !important; font-style: italic;">
-						With Love, Turlia
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
+/* ── Chapters ── */
+.chapter{position:relative;padding:clamp(72px,9.5vw,128px) var(--gut);overflow:hidden;overflow:clip;
+  background:radial-gradient(72% 440px at 100% 0,color-mix(in srgb,var(--c) 15%,transparent),transparent 72%)}
+.wrap{position:relative;max-width:1080px;margin:0 auto}
+.fan{position:absolute;top:0;right:0;width:clamp(210px,36vw,480px);height:auto;pointer-events:none}
+.ch-head{display:flex;gap:clamp(14px,2vw,22px);align-items:flex-start;margin-bottom:26px}
+.ch-cell{flex:none;width:clamp(52px,6vw,72px);aspect-ratio:.866;-webkit-clip-path:var(--hex);clip-path:var(--hex);background:var(--c);color:var(--on);display:grid;place-items:center;font-family:var(--tech);font-weight:800;font-size:clamp(14px,1.6vw,18px)}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(31px,4.3vw,54px);line-height:1.08;letter-spacing:-.018em;color:var(--ink);margin-top:6px;text-wrap:balance}
+.lede2{font-size:clamp(16px,1.45vw,18px);max-width:62ch}
+.kicker{font-family:var(--tech);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:44px 0 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,30px);box-shadow:var(--shadow)}
+ul.hl{list-style:none}
+ul.hl li{position:relative;padding-left:24px;margin:8px 0;font-size:15px}
+ul.hl li::before{content:'';position:absolute;left:0;top:.45em;width:12px;aspect-ratio:.866;-webkit-clip-path:var(--hex);clip-path:var(--hex);background:var(--c)}
+.quad{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.quad li{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 18px 20px;font-size:14.5px;line-height:1.5;font-weight:500;color:var(--ink);box-shadow:var(--shadow)}
+.quad li::before{content:'';display:block;width:16px;aspect-ratio:.866;-webkit-clip-path:var(--hex);clip-path:var(--hex);background:var(--c);margin-bottom:12px}
+@media (max-width:860px){.quad{grid-template-columns:repeat(2,1fr)}}
+.pull{position:relative;margin-top:44px;padding-left:clamp(20px,3vw,34px);font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(22px,2.7vw,34px);line-height:1.3;color:var(--ink);max-width:28ch;text-wrap:balance}
+.pull::before{content:'';position:absolute;left:0;top:.2em;bottom:.2em;width:4px;border-radius:4px;background:linear-gradient(180deg,var(--s1),var(--s2),var(--s3),var(--s4))}
+.glyph{display:block;width:100%;height:auto}
 
-	<div class="pt-4" style="margin-left: 46px; margin-bottom:40px;">
-		<div class="row">
-			<div class="col-12">
-				<a href="https://selfdriven.foundation" target="_blank"
-					class="text-decoration-none">
-					<img style="width: 120px !important"
-						src="/images/selfdriven-2-logo-words-orange-transparent-header.png"
-						class="img-responsive mx-auto mb-2 w-50 w-md-25">
-				</a>
-			</div>
-			<div class="col-12 small">
-				<a href="https://selfdriven.foundation" target="_blank" class="text-secondary">Supported by the selfdriven Foundation</a>
-			</div>
-			<div class="col-12 small text-muted"><em>Help Communities Self-Actuate</em></div>
-			
-		</div>
+/* 01 flow */
+.flow{list-style:none;display:flex;align-items:flex-start;justify-content:flex-start;gap:clamp(10px,3vw,40px);margin-top:10px}
+.flow li{flex:0 1 190px;text-align:center;position:relative;font-family:var(--mono);font-size:13px;line-height:1.5;color:var(--ink)}
+.flow .glyph{width:clamp(84px,12vw,124px);margin:0 auto 10px}
+.flow li + li::before{content:'→';position:absolute;left:calc(clamp(10px,3vw,40px) * -.5);top:clamp(42px,6vw,62px);transform:translate(-50%,-50%);font-family:var(--tech);font-size:18px;color:var(--ci)}
+@media (max-width:560px){
+  .flow{flex-direction:column;align-items:center;gap:34px}
+  .flow li{flex:none}
+  .flow li + li::before{content:'↓';left:50%;top:-18px}
+}
 
-		<div class="row mt-4">
-			<div class="col-12 small">
-				<a href="https://postern.network" target="_blank"
-					class="text-secondary">Supporting the postern.network initiative</a>
-			</div>
-		</div>
+/* 02 from → to */
+.ft{margin-top:30px;max-width:820px}
+.ft-head,.ft-rows li{display:grid;grid-template-columns:1fr 34px 1fr;align-items:center;gap:8px}
+.ft-head{margin-bottom:8px}
+.ft-head figure{display:flex;flex-direction:column;align-items:center;gap:6px}
+.ft-head .glyph{width:clamp(92px,14vw,132px)}
+.ft-head .to .glyph{width:clamp(124px,19vw,178px)}
+.ft-head{align-items:end}
+.ft-head figcaption{font-family:var(--tech);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.ft-head .to figcaption{color:var(--ci)}
+.ft-head > span,.ft-rows i{text-align:center;font-family:var(--tech);font-style:normal;font-weight:700;color:var(--ci)}
+.ft-rows{list-style:none}
+.ft-rows li{padding:13px 0;border-top:1px dashed var(--line2);text-align:center;font-size:clamp(13.5px,1.5vw,16px);line-height:1.35}
+.ft-rows span{color:var(--muted)}
+.ft-rows b{color:var(--ink);font-weight:600}
+.note{margin-top:28px;max-width:62ch;font-size:15px;color:var(--muted)}
 
-		<div class="row mt-4">
-			<div class="col-12 small">
-				<a href="https://creativecommons.org/share-your-work/public-domain/cc0/" target="_blank"
-					class="text-secondary">Shared as CC0 (Public-Domain)</a>
-			</div>
-		</div>
-		
-	</div>
+/* 03 stack */
+.stack-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start;margin-top:40px}
+.rh-wrap{position:sticky;top:96px;text-align:center}
+.rhombus{--w:clamp(120px,13vw,146px);--h:calc(var(--w) / .866);--g:6px;position:relative;width:calc(var(--w) * 2 + var(--g));height:calc(var(--h) * 2.5 + var(--g) * 2);margin:0 auto}
+.hx{position:absolute;width:var(--w);height:var(--h);-webkit-clip-path:var(--hex);clip-path:var(--hex);background:var(--c);color:var(--on);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;gap:1px;transition:opacity .35s,transform .35s}
+.hx small{font-family:var(--tech);font-size:10px;font-weight:700;letter-spacing:.12em;opacity:.85}
+.hx b{font-weight:700;font-size:15px;line-height:1.2}
+.hx em{font-style:normal;font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.hx.p4{left:calc(var(--w) / 2 + var(--g) / 2);top:0}
+.hx.p2{left:0;top:calc(var(--h) * .75 + var(--g))}
+.hx.p3{left:calc(var(--w) + var(--g));top:calc(var(--h) * .75 + var(--g))}
+.hx.p1{left:calc(var(--w) / 2 + var(--g) / 2);top:calc(var(--h) * 1.5 + var(--g) * 2)}
+.hx:hover,.hx.hot{transform:scale(1.045)}
+.rhombus.has-hot .hx:not(.hot){opacity:.35}
+.rh-cap{max-width:28ch;margin-inline:auto;margin-top:16px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted)}
+.layers{display:grid;gap:22px}
+.layer{position:relative;overflow:hidden;scroll-margin-top:96px}
+.layer::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.layer header{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.mini{flex:none;width:42px;aspect-ratio:.866;-webkit-clip-path:var(--hex);clip-path:var(--hex);background:var(--c);color:var(--on);display:grid;place-items:center;font-family:var(--tech);font-size:11px;font-weight:800}
+.role,.layer .role{font-family:var(--tech);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ci)}
+h3{font-size:20px;font-weight:700;color:var(--ink);line-height:1.25}
+.layer p{font-size:15px}
+.shiftline{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line2);font-family:var(--mono);font-size:13px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.shiftline .from{color:var(--muted)}.shiftline .arr{color:var(--ci);font-weight:700}.shiftline .to{color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tag{font-size:12.5px;font-weight:500;padding:5px 12px;border-radius:999px;border:1px solid var(--line2);color:var(--ink)}
+.eq{margin-top:34px;display:grid;gap:14px}
+.eq-row{display:grid;grid-template-columns:minmax(0,13.5em) 1fr;align-items:center;gap:10px 22px;padding:18px clamp(18px,3vw,28px);border-radius:20px;border:1px dashed var(--line2)}
+.eq-row.lit{border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow)}
+.eq-l{font-family:var(--tech);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.eq-f{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-family:var(--mono);font-size:clamp(13px,1.5vw,16px);color:var(--muted)}
+.tk{padding:6px 14px;border-radius:999px;background:var(--hub0);color:var(--ink);font-weight:500}
+.eq-row.lit .tk{background:var(--c);color:var(--on)}
+.eq-f b{font-family:var(--serif);font-weight:600;font-size:clamp(19px,2.3vw,27px);letter-spacing:-.01em;color:var(--muted)}
+@media (max-width:900px){
+  .stack-grid{grid-template-columns:1fr}
+  .rh-wrap{position:static}
+  .eq-row{grid-template-columns:1fr}
+}
+
+/* 04 shift */
+.shift{width:100%;border-collapse:separate;border-spacing:0 10px;margin-top:26px}
+.shift thead th{font-family:var(--tech);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 20px 2px;font-weight:700}
+.shift tbody th,.shift tbody td{background:var(--surface);padding:16px 20px;border:solid var(--line);border-width:1px 0;text-align:left;font-size:15px;line-height:1.4}
+.shift tbody th{border-left-width:1px;border-radius:16px 0 0 16px;font-weight:700;color:var(--ink);white-space:nowrap}
+.shift tbody th::before{content:'';display:inline-block;vertical-align:-2px;width:13px;aspect-ratio:.866;-webkit-clip-path:var(--hex);clip-path:var(--hex);background:var(--c);margin-right:12px}
+.shift tbody td:last-child{border-right-width:1px;border-radius:0 16px 16px 0;font-weight:600;color:var(--ink)}
+.shift td.old{color:var(--muted)}
+.shift tbody tr:nth-child(1){--c:var(--s1)}.shift tbody tr:nth-child(2){--c:var(--s2)}.shift tbody tr:nth-child(3){--c:var(--s3)}.shift tbody tr:nth-child(4){--c:var(--s4)}.shift tbody tr:nth-child(5){--c:var(--s5)}
+@media (max-width:640px){
+  .shift,.shift tbody,.shift tr,.shift th,.shift td{display:block}
+  .shift thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .shift tbody tr{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px 16px;margin-bottom:10px}
+  .shift tbody th,.shift tbody td{background:none;border:0;border-radius:0;padding:0}
+  .shift td::before{content:attr(data-l);display:block;font-family:var(--tech);font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+}
+.actuate{margin-top:clamp(56px,7vw,88px);text-align:center}
+.act-big{font-family:var(--serif);font-size:clamp(32px,5.6vw,70px);line-height:1.08;letter-spacing:-.02em;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.05em .32em;margin-top:10px}
+.act-big .was{color:var(--muted);font-style:italic;font-weight:400}
+.act-big .arr{font-family:var(--tech);font-size:.45em;color:var(--ci)}
+.act-big .now{font-weight:600}
+.act-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:30px auto 0;text-align:left}
+.act-two .card{padding:20px 22px}
+.act-two h4{font-family:var(--tech);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.act-two p{font-size:17px;font-weight:500;color:var(--ink);line-height:1.45}
+.act-two .lit{border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
+.act-two .lit h4{color:var(--ci)}
+.cells3{display:flex;justify-content:center;gap:6px;margin:34px auto 0;padding-bottom:calc(clamp(98px,20vw,132px) * .28)}
+.cells3 span{width:clamp(98px,20vw,132px);aspect-ratio:.866;-webkit-clip-path:var(--hex);clip-path:var(--hex);background:var(--c);color:var(--on);display:grid;place-items:center;text-align:center;font-family:var(--tech);font-weight:800;font-size:clamp(9px,1.7vw,12px);letter-spacing:.08em;text-transform:uppercase;line-height:1.35;padding:0 10px}
+.cells3 span:nth-child(2){transform:translateY(28%)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink)}
+.chip::before{content:'';width:10px;aspect-ratio:.866;-webkit-clip-path:var(--hex);clip-path:var(--hex);background:var(--c)}
+@media (max-width:560px){.act-two{grid-template-columns:1fr}}
+
+/* 05 direction */
+.impl{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.impl .glyph{width:72px;margin-bottom:14px}
+.impl h4{font-size:18px;font-weight:700;color:var(--ink);margin-bottom:6px}
+@media (max-width:860px){.impl{grid-template-columns:1fr}}
+
+/* 06 tensions */
+.open{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.open li{border:1px dashed var(--line2);border-radius:20px;padding:22px 20px}
+.open-hex{width:38px;color:var(--ci);margin-bottom:12px;display:block}
+.open h4{font-size:16px;font-weight:700;color:var(--ink);line-height:1.3;margin-bottom:6px}
+.open p{font-size:13.5px;line-height:1.6;color:var(--muted)}
+@media (max-width:900px){.open{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.open{grid-template-columns:1fr}}
+.needs{text-align:center;margin-top:clamp(48px,6vw,72px)}
+.needs .kicker{margin-top:0}
+
+/* ── Finale ── */
+.finale{position:relative;padding:clamp(80px,11vw,140px) var(--gut) clamp(64px,8vw,100px);text-align:center;overflow:hidden;
+  background:radial-gradient(640px 520px at 50% 62%,var(--glow),transparent 70%),radial-gradient(520px 420px at 6% 30%,rgba(232,115,42,.10),transparent 70%),radial-gradient(520px 420px at 94% 36%,rgba(104,88,176,.13),transparent 70%)}
+.finale h2{max-width:17ch;margin-inline:auto}
+.finale .quote{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.4vw,28px);line-height:1.4;color:var(--ink);max-width:30ch;margin:14px auto 0;text-wrap:balance}
+.finale .lead-in{font-family:var(--tech);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:38px}
+.finale .insight{font-size:clamp(16px,1.6vw,19px);font-weight:500;color:var(--ink);max-width:40ch;margin:10px auto 0}
+.fin-bloom{width:min(600px,116%);margin:10px 0 -2%;position:relative;left:50%;transform:translateX(-50%)}
+.fin-bloom .bloom{width:100%}
+.last{font-family:var(--serif);font-weight:600;font-size:clamp(28px,4.2vw,52px);line-height:1.12;letter-spacing:-.018em;color:var(--ink);max-width:19ch;margin:8px auto 34px;text-wrap:balance}
+.last em{font-style:italic}
+
+/* ── Listen ── */
+.btn svg{width:17px;height:17px}
+.listen{position:relative;padding:clamp(64px,8vw,104px) var(--gut);border-top:1px solid var(--line);
+  background:radial-gradient(60% 380px at 0 0,color-mix(in srgb,var(--s2) 9%,transparent),transparent 72%),radial-gradient(60% 380px at 100% 100%,color-mix(in srgb,var(--s4) 10%,transparent),transparent 72%)}
+.listen .lede2{margin-top:12px}
+.eps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:34px}
+.ep{display:flex;flex-direction:column}
+.ep header{display:flex;gap:14px;align-items:flex-start;margin-bottom:auto}
+.ep .mini{width:46px}
+.ep .mini svg{width:20px;height:20px}
+.ep h3{font-family:var(--serif);font-weight:600;font-size:clamp(20px,2vw,24px);line-height:1.2;letter-spacing:-.01em;margin-top:5px;text-wrap:balance}
+.ep audio{display:block;width:100%;height:42px;margin-top:24px}
+.ep-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13px;font-weight:600}
+.ep-links a{display:inline-flex;align-items:center;gap:7px;color:var(--ci,var(--i2));text-decoration:none}
+.ep-links a:hover{text-decoration:underline}
+.ep-links svg{width:15px;height:15px;flex:none}
+.ep-err{display:none;margin-top:24px;font-size:13px;line-height:1.5;color:var(--muted)}
+.ep.err .ep-err{display:block}
+.ep.err audio{display:none}
+.listen-more{margin-top:26px;font-size:14px}
+@media (max-width:980px){.eps{grid-template-columns:1fr}}
+
+/* ── Appendix + footer ── */
+.appendix{padding:clamp(48px,6vw,72px) var(--gut);text-align:center;border-top:1px solid var(--line)}
+.appendix .chips{max-width:860px;margin:18px auto 0}
+.appendix .chip:nth-child(6n+1){--c:var(--s1)}.appendix .chip:nth-child(6n+2){--c:var(--s2)}.appendix .chip:nth-child(6n+3){--c:var(--s3)}
+.appendix .chip:nth-child(6n+4){--c:var(--s4)}.appendix .chip:nth-child(6n+5){--c:var(--s5)}.appendix .chip:nth-child(6n){--c:var(--s6)}
+footer{text-align:center;padding:44px var(--gut) 56px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.f-brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--tech);font-weight:800;font-size:16px;letter-spacing:1px;color:var(--ink);margin-bottom:4px}
+.f-brand svg{width:24px;height:24px}
+.f-tag{font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;margin-bottom:16px}
+.f-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin:16px 0}
+.f-links a{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.f-links a:hover{color:var(--i2)}
+
+/* ── Motion ── */
+html.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+html.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  html.js .reveal{opacity:1;transform:none;transition:none}
+  .bloom .cell,.bloom .core,.bloom text,.bloom .ring,.bloom .halo{animation:none!important;transition:none}
+  html.js .bloom:not(.go) .cell{opacity:var(--o)}
+  html.js .bloom:not(.go) .core,html.js .bloom:not(.go) text{opacity:1}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#problem">Skip to content</a>
+
+<nav class="top" id="nav" aria-label="Primary">
+  <a class="brand" href="#top" aria-label="dSociety, back to top"><svg viewBox="-52 -52 104 104" aria-hidden="true"><polygon points="0,0 -43.3,-25.0 -0.0,-50.0" fill="#f0c870"/><polygon points="0,0 -0.0,-50.0 43.3,-25.0" fill="#e8732a"/><polygon points="0,0 43.3,-25.0 43.3,25.0" fill="#c04068"/><polygon points="0,0 43.3,25.0 0.0,50.0" fill="#6858b0"/><polygon points="0,0 0.0,50.0 -43.3,25.0" fill="#4a90b8"/><polygon points="0,0 -43.3,25.0 -43.3,-25.0" fill="#8ab0c8"/><circle r="6.0" fill="#fff"/></svg><span>dSOCIETY</span></a>
+  <div class="prog"><span class="prog-label" aria-hidden="true"></span><a class="pc c1" href="#problem" data-t="01 · The Problem" aria-label="01 The Problem"><i></i></a><a class="pc c2" href="#premise" data-t="02 · The Premise" aria-label="02 The Premise"><i></i></a><a class="pc c3" href="#stack" data-t="03 · The Stack" aria-label="03 The Stack"><i></i></a><a class="pc c4" href="#shift" data-t="04 · The Shift" aria-label="04 The Shift"><i></i></a><a class="pc c5" href="#direction" data-t="05 · The Direction" aria-label="05 The Direction"><i></i></a><a class="pc c6" href="#risks" data-t="06 · The Tensions" aria-label="06 The Tensions"><i></i></a></div>
+  <a class="nav-cta" href="https://dsociety.io">dsociety.io ↗</a>
+</nav>
+
+<main>
+<section class="hero" id="top">
+  <div class="hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow">The next society · built on abundance</p>
+      <h1>Rehumanising Systems <i>in the age of</i> <span class="machine grad">Inorganic Intelligence</span></h1>
+      <p class="lede">An exploration of how decentralised technologies — Self-Sovereign Identity, cryptography, blockchain, and AI — can shift control back toward individuals and communities as part of a less-harmful society.</p>
+      <div class="actions">
+        <a class="btn primary" href="#stack">Explore the Stack ↓</a>
+        <a class="btn" href="#premise">Read the Premise</a>
+        <a class="btn" href="#listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>Listen</a>
+      </div>
+      <p class="hero-note">Decentralise · Rehumanise</p>
+    </div>
+    <div class="hero-bloom"><svg class="bloom hero-b" viewBox="-287 -259 573 518" role="img" aria-label="A honeycomb of cells radiating from the dSociety mark. The six inner cells link to the six chapters."><g class="ring r5"><polygon class="cell" data-s="1" data-x="-130" data-y="-225" style="--o:0.13;--d:650ms" fill="#f0c870" points="-129.9,-251.4 -107.0,-238.2 -107.0,-211.8 -129.9,-198.6 -152.8,-211.8 -152.8,-238.2"/><polygon class="cell" data-s="1" data-x="-78" data-y="-225" style="--o:0.13;--d:656ms" fill="#efb963" points="-77.9,-251.4 -55.1,-238.2 -55.1,-211.8 -77.9,-198.6 -100.8,-211.8 -100.8,-238.2"/><polygon class="cell" data-s="1" data-x="-26" data-y="-225" style="--o:0.13;--d:664ms" fill="#eda755" points="-26.0,-251.4 -3.1,-238.2 -3.1,-211.8 -26.0,-198.6 -48.8,-211.8 -48.8,-238.2"/><polygon class="cell" data-s="2" data-x="26" data-y="-225" style="--o:0.13;--d:672ms" fill="#eb9445" points="26.0,-251.4 48.8,-238.2 48.8,-211.8 26.0,-198.6 3.1,-211.8 3.1,-238.2"/><polygon class="cell" data-s="2" data-x="78" data-y="-225" style="--o:0.13;--d:680ms" fill="#e98237" points="77.9,-251.4 100.8,-238.2 100.8,-211.8 77.9,-198.6 55.1,-211.8 55.1,-238.2"/><polygon class="cell" data-s="2" data-x="130" data-y="-225" style="--o:0.13;--d:686ms" fill="#e8732a" points="129.9,-251.4 152.8,-238.2 152.8,-211.8 129.9,-198.6 107.0,-211.8 107.0,-238.2"/><polygon class="cell" data-s="2" data-x="156" data-y="-180" style="--o:0.13;--d:693ms" fill="#e16a35" points="155.9,-206.4 178.7,-193.2 178.7,-166.8 155.9,-153.6 133.0,-166.8 133.0,-193.2"/><polygon class="cell" data-s="2" data-x="182" data-y="-135" style="--o:0.13;--d:700ms" fill="#d85f42" points="181.9,-161.4 204.7,-148.2 204.7,-121.8 181.9,-108.6 159.0,-121.8 159.0,-148.2"/><polygon class="cell" data-s="3" data-x="208" data-y="-90" style="--o:0.13;--d:709ms" fill="#d05450" points="207.8,-116.4 230.7,-103.2 230.7,-76.8 207.8,-63.6 185.0,-76.8 185.0,-103.2"/><polygon class="cell" data-s="3" data-x="234" data-y="-45" style="--o:0.13;--d:716ms" fill="#c7495d" points="233.8,-71.4 256.7,-58.2 256.7,-31.8 233.8,-18.6 211.0,-31.8 211.0,-58.2"/><polygon class="cell" data-s="3" data-x="260" data-y="0" style="--o:0.13;--d:723ms" fill="#c04068" points="259.8,-26.4 282.7,-13.2 282.7,13.2 259.8,26.4 236.9,13.2 236.9,-13.2"/><polygon class="cell" data-s="3" data-x="234" data-y="45" style="--o:0.13;--d:729ms" fill="#b04475" points="233.8,18.6 256.7,31.8 256.7,58.2 233.8,71.4 211.0,58.2 211.0,31.8"/><polygon class="cell" data-s="3" data-x="208" data-y="90" style="--o:0.13;--d:737ms" fill="#9e4984" points="207.8,63.6 230.7,76.8 230.7,103.2 207.8,116.4 185.0,103.2 185.0,76.8"/><polygon class="cell" data-s="4" data-x="182" data-y="135" style="--o:0.13;--d:745ms" fill="#8a4f94" points="181.9,108.6 204.7,121.8 204.7,148.2 181.9,161.4 159.0,148.2 159.0,121.8"/><polygon class="cell" data-s="4" data-x="156" data-y="180" style="--o:0.13;--d:753ms" fill="#7854a3" points="155.9,153.6 178.7,166.8 178.7,193.2 155.9,206.4 133.0,193.2 133.0,166.8"/><polygon class="cell" data-s="4" data-x="130" data-y="225" style="--o:0.13;--d:760ms" fill="#6858b0" points="129.9,198.6 152.8,211.8 152.8,238.2 129.9,251.4 107.0,238.2 107.0,211.8"/><polygon class="cell" data-s="4" data-x="78" data-y="225" style="--o:0.13;--d:766ms" fill="#6362b1" points="77.9,198.6 100.8,211.8 100.8,238.2 77.9,251.4 55.1,238.2 55.1,211.8"/><polygon class="cell" data-s="4" data-x="26" data-y="225" style="--o:0.13;--d:774ms" fill="#5c6eb3" points="26.0,198.6 48.8,211.8 48.8,238.2 26.0,251.4 3.1,238.2 3.1,211.8"/><polygon class="cell" data-s="5" data-x="-26" data-y="225" style="--o:0.13;--d:782ms" fill="#567ab5" points="-26.0,198.6 -3.1,211.8 -3.1,238.2 -26.0,251.4 -48.8,238.2 -48.8,211.8"/><polygon class="cell" data-s="5" data-x="-78" data-y="225" style="--o:0.13;--d:790ms" fill="#4f86b7" points="-77.9,198.6 -55.1,211.8 -55.1,238.2 -77.9,251.4 -100.8,238.2 -100.8,211.8"/><polygon class="cell" data-s="5" data-x="-130" data-y="225" style="--o:0.13;--d:796ms" fill="#4a90b8" points="-129.9,198.6 -107.0,211.8 -107.0,238.2 -129.9,251.4 -152.8,238.2 -152.8,211.8"/><polygon class="cell" data-s="5" data-x="-156" data-y="180" style="--o:0.13;--d:803ms" fill="#5696bb" points="-155.9,153.6 -133.0,166.8 -133.0,193.2 -155.9,206.4 -178.7,193.2 -178.7,166.8"/><polygon class="cell" data-s="5" data-x="-182" data-y="135" style="--o:0.13;--d:810ms" fill="#639cbe" points="-181.9,108.6 -159.0,121.8 -159.0,148.2 -181.9,161.4 -204.7,148.2 -204.7,121.8"/><polygon class="cell" data-s="6" data-x="-208" data-y="90" style="--o:0.13;--d:819ms" fill="#71a4c2" points="-207.8,63.6 -185.0,76.8 -185.0,103.2 -207.8,116.4 -230.7,103.2 -230.7,76.8"/><polygon class="cell" data-s="6" data-x="-234" data-y="45" style="--o:0.13;--d:826ms" fill="#7eaac5" points="-233.8,18.6 -211.0,31.8 -211.0,58.2 -233.8,71.4 -256.7,58.2 -256.7,31.8"/><polygon class="cell" data-s="6" data-x="-260" data-y="0" style="--o:0.13;--d:833ms" fill="#8ab0c8" points="-259.8,-26.4 -236.9,-13.2 -236.9,13.2 -259.8,26.4 -282.7,13.2 -282.7,-13.2"/><polygon class="cell" data-s="6" data-x="-234" data-y="-45" style="--o:0.13;--d:839ms" fill="#adbfc1" points="-233.8,-71.4 -211.0,-58.2 -211.0,-31.8 -233.8,-18.6 -256.7,-31.8 -256.7,-58.2"/><polygon class="cell" data-s="6" data-x="-208" data-y="-90" style="--o:0.13;--d:847ms" fill="#d5cfb8" points="-207.8,-116.4 -185.0,-103.2 -185.0,-76.8 -207.8,-63.6 -230.7,-76.8 -230.7,-103.2"/><polygon class="cell" data-s="1" data-x="-182" data-y="-135" style="--o:0.13;--d:855ms" fill="#ebd4a5" points="-181.9,-161.4 -159.0,-148.2 -159.0,-121.8 -181.9,-108.6 -204.7,-121.8 -204.7,-148.2"/><polygon class="cell" data-s="1" data-x="-156" data-y="-180" style="--o:0.13;--d:863ms" fill="#eece89" points="-155.9,-206.4 -133.0,-193.2 -133.0,-166.8 -155.9,-153.6 -178.7,-166.8 -178.7,-193.2"/></g><g class="ring r4"><polygon class="cell" data-s="1" data-x="-104" data-y="-180" style="--o:0.27;--d:520ms" fill="#f0c870" points="-103.9,-206.4 -81.1,-193.2 -81.1,-166.8 -103.9,-153.6 -126.8,-166.8 -126.8,-193.2"/><polygon class="cell" data-s="1" data-x="-52" data-y="-180" style="--o:0.27;--d:528ms" fill="#eeb460" points="-52.0,-206.4 -29.1,-193.2 -29.1,-166.8 -52.0,-153.6 -74.8,-166.8 -74.8,-193.2"/><polygon class="cell" data-s="2" data-x="0" data-y="-180" style="--o:0.27;--d:538ms" fill="#ec9e4d" points="0.0,-206.4 22.9,-193.2 22.9,-166.8 0.0,-153.6 -22.9,-166.8 -22.9,-193.2"/><polygon class="cell" data-s="2" data-x="52" data-y="-180" style="--o:0.27;--d:548ms" fill="#ea873a" points="52.0,-206.4 74.8,-193.2 74.8,-166.8 52.0,-153.6 29.1,-166.8 29.1,-193.2"/><polygon class="cell" data-s="2" data-x="104" data-y="-180" style="--o:0.27;--d:556ms" fill="#e8732a" points="103.9,-206.4 126.8,-193.2 126.8,-166.8 103.9,-153.6 81.1,-166.8 81.1,-193.2"/><polygon class="cell" data-s="2" data-x="130" data-y="-135" style="--o:0.27;--d:565ms" fill="#df6738" points="129.9,-161.4 152.8,-148.2 152.8,-121.8 129.9,-108.6 107.0,-121.8 107.0,-148.2"/><polygon class="cell" data-s="3" data-x="156" data-y="-90" style="--o:0.27;--d:575ms" fill="#d45a49" points="155.9,-116.4 178.7,-103.2 178.7,-76.8 155.9,-63.6 133.0,-76.8 133.0,-103.2"/><polygon class="cell" data-s="3" data-x="182" data-y="-45" style="--o:0.27;--d:584ms" fill="#c94c5a" points="181.9,-71.4 204.7,-58.2 204.7,-31.8 181.9,-18.6 159.0,-31.8 159.0,-58.2"/><polygon class="cell" data-s="3" data-x="208" data-y="0" style="--o:0.27;--d:593ms" fill="#c04068" points="207.8,-26.4 230.7,-13.2 230.7,13.2 207.8,26.4 185.0,13.2 185.0,-13.2"/><polygon class="cell" data-s="3" data-x="182" data-y="45" style="--o:0.27;--d:601ms" fill="#ac4679" points="181.9,18.6 204.7,31.8 204.7,58.2 181.9,71.4 159.0,58.2 159.0,31.8"/><polygon class="cell" data-s="4" data-x="156" data-y="90" style="--o:0.27;--d:611ms" fill="#944c8c" points="155.9,63.6 178.7,76.8 178.7,103.2 155.9,116.4 133.0,103.2 133.0,76.8"/><polygon class="cell" data-s="4" data-x="130" data-y="135" style="--o:0.27;--d:621ms" fill="#7c529f" points="129.9,108.6 152.8,121.8 152.8,148.2 129.9,161.4 107.0,148.2 107.0,121.8"/><polygon class="cell" data-s="4" data-x="104" data-y="180" style="--o:0.27;--d:630ms" fill="#6858b0" points="103.9,153.6 126.8,166.8 126.8,193.2 103.9,206.4 81.1,193.2 81.1,166.8"/><polygon class="cell" data-s="4" data-x="52" data-y="180" style="--o:0.27;--d:638ms" fill="#6165b2" points="52.0,153.6 74.8,166.8 74.8,193.2 52.0,206.4 29.1,193.2 29.1,166.8"/><polygon class="cell" data-s="5" data-x="0" data-y="180" style="--o:0.27;--d:648ms" fill="#5974b4" points="0.0,153.6 22.9,166.8 22.9,193.2 0.0,206.4 -22.9,193.2 -22.9,166.8"/><polygon class="cell" data-s="5" data-x="-52" data-y="180" style="--o:0.27;--d:658ms" fill="#5183b6" points="-52.0,153.6 -29.1,166.8 -29.1,193.2 -52.0,206.4 -74.8,193.2 -74.8,166.8"/><polygon class="cell" data-s="5" data-x="-104" data-y="180" style="--o:0.27;--d:666ms" fill="#4a90b8" points="-103.9,153.6 -81.1,166.8 -81.1,193.2 -103.9,206.4 -126.8,193.2 -126.8,166.8"/><polygon class="cell" data-s="5" data-x="-130" data-y="135" style="--o:0.27;--d:675ms" fill="#5997bc" points="-129.9,108.6 -107.0,121.8 -107.0,148.2 -129.9,161.4 -152.8,148.2 -152.8,121.8"/><polygon class="cell" data-s="6" data-x="-156" data-y="90" style="--o:0.27;--d:685ms" fill="#6aa0c0" points="-155.9,63.6 -133.0,76.8 -133.0,103.2 -155.9,116.4 -178.7,103.2 -178.7,76.8"/><polygon class="cell" data-s="6" data-x="-182" data-y="45" style="--o:0.27;--d:694ms" fill="#7ba9c4" points="-181.9,18.6 -159.0,31.8 -159.0,58.2 -181.9,71.4 -204.7,58.2 -204.7,31.8"/><polygon class="cell" data-s="6" data-x="-208" data-y="0" style="--o:0.27;--d:703ms" fill="#8ab0c8" points="-207.8,-26.4 -185.0,-13.2 -185.0,13.2 -207.8,26.4 -230.7,13.2 -230.7,-13.2"/><polygon class="cell" data-s="6" data-x="-182" data-y="-45" style="--o:0.27;--d:711ms" fill="#b6c3bf" points="-181.9,-71.4 -159.0,-58.2 -159.0,-31.8 -181.9,-18.6 -204.7,-31.8 -204.7,-58.2"/><polygon class="cell" data-s="1" data-x="-156" data-y="-90" style="--o:0.27;--d:721ms" fill="#ead8b4" points="-155.9,-116.4 -133.0,-103.2 -133.0,-76.8 -155.9,-63.6 -178.7,-76.8 -178.7,-103.2"/><polygon class="cell" data-s="1" data-x="-130" data-y="-135" style="--o:0.27;--d:731ms" fill="#edcf90" points="-129.9,-161.4 -107.0,-148.2 -107.0,-121.8 -129.9,-108.6 -152.8,-121.8 -152.8,-148.2"/></g><g class="ring r3"><polygon class="cell" data-s="1" data-x="-78" data-y="-135" style="--o:0.48;--d:390ms" fill="#f0c870" points="-77.9,-161.4 -55.1,-148.2 -55.1,-121.8 -77.9,-108.6 -100.8,-121.8 -100.8,-148.2"/><polygon class="cell" data-s="1" data-x="-26" data-y="-135" style="--o:0.48;--d:401ms" fill="#edad5a" points="-26.0,-161.4 -3.1,-148.2 -3.1,-121.8 -26.0,-108.6 -48.8,-121.8 -48.8,-148.2"/><polygon class="cell" data-s="2" data-x="26" data-y="-135" style="--o:0.48;--d:414ms" fill="#eb8e40" points="26.0,-161.4 48.8,-148.2 48.8,-121.8 26.0,-108.6 3.1,-121.8 3.1,-148.2"/><polygon class="cell" data-s="2" data-x="78" data-y="-135" style="--o:0.48;--d:426ms" fill="#e8732a" points="77.9,-161.4 100.8,-148.2 100.8,-121.8 77.9,-108.6 55.1,-121.8 55.1,-148.2"/><polygon class="cell" data-s="2" data-x="104" data-y="-90" style="--o:0.48;--d:438ms" fill="#db633e" points="103.9,-116.4 126.8,-103.2 126.8,-76.8 103.9,-63.6 81.1,-76.8 81.1,-103.2"/><polygon class="cell" data-s="3" data-x="130" data-y="-45" style="--o:0.48;--d:451ms" fill="#cd5054" points="129.9,-71.4 152.8,-58.2 152.8,-31.8 129.9,-18.6 107.0,-31.8 107.0,-58.2"/><polygon class="cell" data-s="3" data-x="156" data-y="0" style="--o:0.48;--d:463ms" fill="#c04068" points="155.9,-26.4 178.7,-13.2 178.7,13.2 155.9,26.4 133.0,13.2 133.0,-13.2"/><polygon class="cell" data-s="3" data-x="130" data-y="45" style="--o:0.48;--d:475ms" fill="#a4487f" points="129.9,18.6 152.8,31.8 152.8,58.2 129.9,71.4 107.0,58.2 107.0,31.8"/><polygon class="cell" data-s="4" data-x="104" data-y="90" style="--o:0.48;--d:488ms" fill="#845099" points="103.9,63.6 126.8,76.8 126.8,103.2 103.9,116.4 81.1,103.2 81.1,76.8"/><polygon class="cell" data-s="4" data-x="78" data-y="135" style="--o:0.48;--d:500ms" fill="#6858b0" points="77.9,108.6 100.8,121.8 100.8,148.2 77.9,161.4 55.1,148.2 55.1,121.8"/><polygon class="cell" data-s="4" data-x="26" data-y="135" style="--o:0.48;--d:511ms" fill="#5e6ab3" points="26.0,108.6 48.8,121.8 48.8,148.2 26.0,161.4 3.1,148.2 3.1,121.8"/><polygon class="cell" data-s="5" data-x="-26" data-y="135" style="--o:0.48;--d:524ms" fill="#547eb5" points="-26.0,108.6 -3.1,121.8 -3.1,148.2 -26.0,161.4 -48.8,148.2 -48.8,121.8"/><polygon class="cell" data-s="5" data-x="-78" data-y="135" style="--o:0.48;--d:536ms" fill="#4a90b8" points="-77.9,108.6 -55.1,121.8 -55.1,148.2 -77.9,161.4 -100.8,148.2 -100.8,121.8"/><polygon class="cell" data-s="5" data-x="-104" data-y="90" style="--o:0.48;--d:548ms" fill="#5e9abd" points="-103.9,63.6 -81.1,76.8 -81.1,103.2 -103.9,116.4 -126.8,103.2 -126.8,76.8"/><polygon class="cell" data-s="6" data-x="-130" data-y="45" style="--o:0.48;--d:561ms" fill="#76a6c3" points="-129.9,18.6 -107.0,31.8 -107.0,58.2 -129.9,71.4 -152.8,58.2 -152.8,31.8"/><polygon class="cell" data-s="6" data-x="-156" data-y="0" style="--o:0.48;--d:573ms" fill="#8ab0c8" points="-155.9,-26.4 -133.0,-13.2 -133.0,13.2 -155.9,26.4 -178.7,13.2 -178.7,-13.2"/><polygon class="cell" data-s="6" data-x="-130" data-y="-45" style="--o:0.48;--d:585ms" fill="#c7c9bb" points="-129.9,-71.4 -107.0,-58.2 -107.0,-31.8 -129.9,-18.6 -152.8,-31.8 -152.8,-58.2"/><polygon class="cell" data-s="1" data-x="-104" data-y="-90" style="--o:0.48;--d:598ms" fill="#ecd29b" points="-103.9,-116.4 -81.1,-103.2 -81.1,-76.8 -103.9,-63.6 -126.8,-76.8 -126.8,-103.2"/></g><g class="ring r2"><polygon class="cell" data-s="1" data-x="-52" data-y="-90" style="--o:0.74;--d:260ms" fill="#f0c870" points="-52.0,-116.4 -29.1,-103.2 -29.1,-76.8 -52.0,-63.6 -74.8,-76.8 -74.8,-103.2"/><polygon class="cell" data-s="2" data-x="0" data-y="-90" style="--o:0.74;--d:278ms" fill="#ec9e4d" points="0.0,-116.4 22.9,-103.2 22.9,-76.8 0.0,-63.6 -22.9,-76.8 -22.9,-103.2"/><polygon class="cell" data-s="2" data-x="52" data-y="-90" style="--o:0.74;--d:296ms" fill="#e8732a" points="52.0,-116.4 74.8,-103.2 74.8,-76.8 52.0,-63.6 29.1,-76.8 29.1,-103.2"/><polygon class="cell" data-s="3" data-x="78" data-y="-45" style="--o:0.74;--d:315ms" fill="#d45a49" points="77.9,-71.4 100.8,-58.2 100.8,-31.8 77.9,-18.6 55.1,-31.8 55.1,-58.2"/><polygon class="cell" data-s="3" data-x="104" data-y="0" style="--o:0.74;--d:333ms" fill="#c04068" points="103.9,-26.4 126.8,-13.2 126.8,13.2 103.9,26.4 81.1,13.2 81.1,-13.2"/><polygon class="cell" data-s="4" data-x="78" data-y="45" style="--o:0.74;--d:351ms" fill="#944c8c" points="77.9,18.6 100.8,31.8 100.8,58.2 77.9,71.4 55.1,58.2 55.1,31.8"/><polygon class="cell" data-s="4" data-x="52" data-y="90" style="--o:0.74;--d:370ms" fill="#6858b0" points="52.0,63.6 74.8,76.8 74.8,103.2 52.0,116.4 29.1,103.2 29.1,76.8"/><polygon class="cell" data-s="5" data-x="0" data-y="90" style="--o:0.74;--d:388ms" fill="#5974b4" points="0.0,63.6 22.9,76.8 22.9,103.2 0.0,116.4 -22.9,103.2 -22.9,76.8"/><polygon class="cell" data-s="5" data-x="-52" data-y="90" style="--o:0.74;--d:406ms" fill="#4a90b8" points="-52.0,63.6 -29.1,76.8 -29.1,103.2 -52.0,116.4 -74.8,103.2 -74.8,76.8"/><polygon class="cell" data-s="6" data-x="-78" data-y="45" style="--o:0.74;--d:425ms" fill="#6aa0c0" points="-77.9,18.6 -55.1,31.8 -55.1,58.2 -77.9,71.4 -100.8,58.2 -100.8,31.8"/><polygon class="cell" data-s="6" data-x="-104" data-y="0" style="--o:0.74;--d:443ms" fill="#8ab0c8" points="-103.9,-26.4 -81.1,-13.2 -81.1,13.2 -103.9,26.4 -126.8,13.2 -126.8,-13.2"/><polygon class="cell" data-s="1" data-x="-78" data-y="-45" style="--o:0.74;--d:461ms" fill="#ead8b4" points="-77.9,-71.4 -55.1,-58.2 -55.1,-31.8 -77.9,-18.6 -100.8,-31.8 -100.8,-58.2"/></g><g class="ring r1"><a href="#problem" aria-label="01 The Problem"><polygon class="cell" data-s="1" data-x="-26" data-y="-45" style="--o:0.96;--d:130ms" fill="#f0c870" points="-26.0,-71.4 -3.1,-58.2 -3.1,-31.8 -26.0,-18.6 -48.8,-31.8 -48.8,-58.2"/><text x="-26.0" y="-45.0" dy=".36em" fill="#1d1528">01</text></a><a href="#premise" aria-label="02 The Premise"><polygon class="cell" data-s="2" data-x="26" data-y="-45" style="--o:0.96;--d:166ms" fill="#e8732a" points="26.0,-71.4 48.8,-58.2 48.8,-31.8 26.0,-18.6 3.1,-31.8 3.1,-58.2"/><text x="26.0" y="-45.0" dy=".36em" fill="#1d1528">02</text></a><a href="#stack" aria-label="03 The Stack"><polygon class="cell" data-s="3" data-x="52" data-y="0" style="--o:0.96;--d:203ms" fill="#c04068" points="52.0,-26.4 74.8,-13.2 74.8,13.2 52.0,26.4 29.1,13.2 29.1,-13.2"/><text x="52.0" y="0.0" dy=".36em" fill="#fff">03</text></a><a href="#shift" aria-label="04 The Shift"><polygon class="cell" data-s="4" data-x="26" data-y="45" style="--o:0.96;--d:240ms" fill="#6858b0" points="26.0,18.6 48.8,31.8 48.8,58.2 26.0,71.4 3.1,58.2 3.1,31.8"/><text x="26.0" y="45.0" dy=".36em" fill="#fff">04</text></a><a href="#direction" aria-label="05 The Direction"><polygon class="cell" data-s="5" data-x="-26" data-y="45" style="--o:0.96;--d:276ms" fill="#4a90b8" points="-26.0,18.6 -3.1,31.8 -3.1,58.2 -26.0,71.4 -48.8,58.2 -48.8,31.8"/><text x="-26.0" y="45.0" dy=".36em" fill="#1d1528">05</text></a><a href="#risks" aria-label="06 The Tensions"><polygon class="cell" data-s="6" data-x="-52" data-y="0" style="--o:0.96;--d:313ms" fill="#8ab0c8" points="-52.0,-26.4 -29.1,-13.2 -29.1,13.2 -52.0,26.4 -74.8,13.2 -74.8,-13.2"/><text x="-52.0" y="0.0" dy=".36em" fill="#1d1528">06</text></a></g><a href="#centre" aria-label="Conclusion: the centre"><g class="core"><polygon points="0,0 -24.2,-14.0 -0.0,-27.9" fill="#f0c870"/><polygon points="0,0 -0.0,-27.9 24.2,-14.0" fill="#e8732a"/><polygon points="0,0 24.2,-14.0 24.2,14.0" fill="#c04068"/><polygon points="0,0 24.2,14.0 0.0,27.9" fill="#6858b0"/><polygon points="0,0 0.0,27.9 -24.2,13.9" fill="#4a90b8"/><polygon points="0,0 -24.2,13.9 -24.2,-13.9" fill="#8ab0c8"/><circle r="4.2" fill="#fff"/></g></a></svg></div>
+  </div>
+  <nav class="index" aria-label="Chapters"><ol><li><a class="c1" href="#problem" data-s="1"><span class="ix-hex"></span><span><span class="ix-n">01</span><span class="ix-t">The Problem</span></span></a></li><li><a class="c2" href="#premise" data-s="2"><span class="ix-hex"></span><span><span class="ix-n">02</span><span class="ix-t">The Premise</span></span></a></li><li><a class="c3" href="#stack" data-s="3"><span class="ix-hex"></span><span><span class="ix-n">03</span><span class="ix-t">The Stack</span></span></a></li><li><a class="c4" href="#shift" data-s="4"><span class="ix-hex"></span><span><span class="ix-n">04</span><span class="ix-t">The Shift</span></span></a></li><li><a class="c5" href="#direction" data-s="5"><span class="ix-hex"></span><span><span class="ix-n">05</span><span class="ix-t">The Direction</span></span></a></li><li><a class="c6" href="#risks" data-s="6"><span class="ix-hex"></span><span><span class="ix-n">06</span><span class="ix-t">The Tensions</span></span></a></li></ol></nav>
+</section>
+
+<div class="seam all" aria-hidden="true"></div>
+
+<!-- 01 -->
+<section class="chapter c1" id="problem">
+  <svg class="fan" viewBox="-338 0 338 296" aria-hidden="true" focusable="false"><polygon fill="#cdccba" opacity="0.03" points="-311.8,-26.4 -288.9,-13.2 -288.9,13.2 -311.8,26.4 -334.6,13.2 -334.6,-13.2"/><polygon fill="#e6d6b5" opacity="0.03" points="-285.8,18.6 -262.9,31.8 -262.9,58.2 -285.8,71.4 -308.7,58.2 -308.7,31.8"/><polygon fill="#ecd4a3" opacity="0.03" points="-259.8,63.6 -236.9,76.8 -236.9,103.2 -259.8,116.4 -282.7,103.2 -282.7,76.8"/><polygon fill="#edcf8d" opacity="0.03" points="-233.8,108.6 -211.0,121.8 -211.0,148.2 -233.8,161.4 -256.7,148.2 -256.7,121.8"/><polygon fill="#efca78" opacity="0.03" points="-207.8,153.6 -185.0,166.8 -185.0,193.2 -207.8,206.4 -230.7,193.2 -230.7,166.8"/><polygon fill="#efc16a" opacity="0.03" points="-181.9,198.6 -159.0,211.8 -159.0,238.2 -181.9,251.4 -204.7,238.2 -204.7,211.8"/><polygon fill="#eeb661" opacity="0.03" points="-155.9,243.6 -133.0,256.8 -133.0,283.2 -155.9,296.4 -178.7,283.2 -178.7,256.8"/><polygon fill="#cdccba" opacity="0.10" points="-259.8,-26.4 -236.9,-13.2 -236.9,13.2 -259.8,26.4 -282.7,13.2 -282.7,-13.2"/><polygon fill="#ead8b3" opacity="0.10" points="-233.8,18.6 -211.0,31.8 -211.0,58.2 -233.8,71.4 -256.7,58.2 -256.7,31.8"/><polygon fill="#ecd29a" opacity="0.10" points="-207.8,63.6 -185.0,76.8 -185.0,103.2 -207.8,116.4 -230.7,103.2 -230.7,76.8"/><polygon fill="#efcc81" opacity="0.10" points="-181.9,108.6 -159.0,121.8 -159.0,148.2 -181.9,161.4 -204.7,148.2 -204.7,121.8"/><polygon fill="#f0c36c" opacity="0.10" points="-155.9,153.6 -133.0,166.8 -133.0,193.2 -155.9,206.4 -178.7,193.2 -178.7,166.8"/><polygon fill="#eeb661" opacity="0.10" points="-129.9,198.6 -107.0,211.8 -107.0,238.2 -129.9,251.4 -152.8,238.2 -152.8,211.8"/><polygon fill="#edab58" opacity="0.03" points="-103.9,243.6 -81.1,256.8 -81.1,283.2 -103.9,296.4 -126.8,283.2 -126.8,256.8"/><polygon fill="#cdccba" opacity="0.19" points="-207.8,-26.4 -185.0,-13.2 -185.0,13.2 -207.8,26.4 -230.7,13.2 -230.7,-13.2"/><polygon fill="#ebd6ad" opacity="0.19" points="-181.9,18.6 -159.0,31.8 -159.0,58.2 -181.9,71.4 -204.7,58.2 -204.7,31.8"/><polygon fill="#edcf8d" opacity="0.19" points="-155.9,63.6 -133.0,76.8 -133.0,103.2 -155.9,116.4 -178.7,103.2 -178.7,76.8"/><polygon fill="#f0c76f" opacity="0.19" points="-129.9,108.6 -107.0,121.8 -107.0,148.2 -129.9,161.4 -152.8,148.2 -152.8,121.8"/><polygon fill="#eeb661" opacity="0.19" points="-103.9,153.6 -81.1,166.8 -81.1,193.2 -103.9,206.4 -126.8,193.2 -126.8,166.8"/><polygon fill="#eda856" opacity="0.10" points="-77.9,198.6 -55.1,211.8 -55.1,238.2 -77.9,251.4 -100.8,238.2 -100.8,211.8"/><polygon fill="#ec9e4e" opacity="0.03" points="-52.0,243.6 -29.1,256.8 -29.1,283.2 -52.0,296.4 -74.8,283.2 -74.8,256.8"/><polygon fill="#cdccba" opacity="0.28" points="-155.9,-26.4 -133.0,-13.2 -133.0,13.2 -155.9,26.4 -178.7,13.2 -178.7,-13.2"/><polygon fill="#ecd4a3" opacity="0.28" points="-129.9,18.6 -107.0,31.8 -107.0,58.2 -129.9,71.4 -152.8,58.2 -152.8,31.8"/><polygon fill="#efca78" opacity="0.28" points="-103.9,63.6 -81.1,76.8 -81.1,103.2 -103.9,116.4 -126.8,103.2 -126.8,76.8"/><polygon fill="#eeb661" opacity="0.28" points="-77.9,108.6 -55.1,121.8 -55.1,148.2 -77.9,161.4 -100.8,148.2 -100.8,121.8"/><polygon fill="#eda553" opacity="0.19" points="-52.0,153.6 -29.1,166.8 -29.1,193.2 -52.0,206.4 -74.8,193.2 -74.8,166.8"/><polygon fill="#ec9949" opacity="0.10" points="-26.0,198.6 -3.1,211.8 -3.1,238.2 -26.0,251.4 -48.8,238.2 -48.8,211.8"/><polygon fill="#eb9142" opacity="0.03" points="0.0,243.6 22.9,256.8 22.9,283.2 0.0,296.4 -22.9,283.2 -22.9,256.8"/><polygon fill="#cdccba" opacity="0.38" points="-103.9,-26.4 -81.1,-13.2 -81.1,13.2 -103.9,26.4 -126.8,13.2 -126.8,-13.2"/><polygon fill="#edcf8d" opacity="0.38" points="-77.9,18.6 -55.1,31.8 -55.1,58.2 -77.9,71.4 -100.8,58.2 -100.8,31.8"/><polygon fill="#eeb661" opacity="0.38" points="-52.0,63.6 -29.1,76.8 -29.1,103.2 -52.0,116.4 -74.8,103.2 -74.8,76.8"/><polygon fill="#ec9e4e" opacity="0.28" points="-26.0,108.6 -3.1,121.8 -3.1,148.2 -26.0,161.4 -48.8,148.2 -48.8,121.8"/><polygon fill="#eb9142" opacity="0.19" points="0.0,153.6 22.9,166.8 22.9,193.2 0.0,206.4 -22.9,193.2 -22.9,166.8"/><polygon fill="#eb9142" opacity="0.10" points="26.0,198.6 48.8,211.8 48.8,238.2 26.0,251.4 3.1,238.2 3.1,211.8"/><polygon fill="#cdccba" opacity="0.49" points="-52.0,-26.4 -29.1,-13.2 -29.1,13.2 -52.0,26.4 -74.8,13.2 -74.8,-13.2"/><polygon fill="#eeb661" opacity="0.49" points="-26.0,18.6 -3.1,31.8 -3.1,58.2 -26.0,71.4 -48.8,58.2 -48.8,31.8"/><polygon fill="#eb9142" opacity="0.38" points="0.0,63.6 22.9,76.8 22.9,103.2 0.0,116.4 -22.9,103.2 -22.9,76.8"/><polygon fill="#eb9142" opacity="0.28" points="26.0,108.6 48.8,121.8 48.8,148.2 26.0,161.4 3.1,148.2 3.1,121.8"/><polygon fill="#f0c870" opacity="0.60" points="0.0,-26.4 22.9,-13.2 22.9,13.2 0.0,26.4 -22.9,13.2 -22.9,-13.2"/><polygon fill="#eb9142" opacity="0.49" points="26.0,18.6 48.8,31.8 48.8,58.2 26.0,71.4 3.1,58.2 3.1,31.8"/></svg>
+  <div class="wrap">
+    <header class="ch-head reveal">
+      <span class="ch-cell" aria-hidden="true">01</span>
+      <div><p class="eyebrow">The Problem</p><h2>Centralised Society Drift</h2></div>
+    </header>
+    <p class="lede2 reveal">Modern society is a highly cooperative structure built on shared norms, institutions, and relationships. However, over time:</p>
+    <ul class="quad reveal">
+      <li>Control has aggregated into institutions</li>
+      <li>Identity has become externally owned</li>
+      <li>Individuals have become “accounts” in systems</li>
+      <li>Participation is mediated through platforms rather than agency</li>
+    </ul>
+    <p class="kicker reveal">This creates a structural imbalance</p>
+    <ol class="flow reveal">
+      <li><svg class="glyph" viewBox="-42 -42 84 84" aria-hidden="true"><polygon fill="#c04068" opacity="1.00" points="24.5,-13.0 35.8,-6.5 35.8,6.5 24.5,13.0 13.3,6.5 13.3,-6.5"/><polygon fill="#6858b0" opacity="1.00" points="12.3,8.2 23.5,14.7 23.5,27.7 12.3,34.2 1.0,27.7 1.0,14.7"/><polygon fill="#4a90b8" opacity="1.00" points="-12.3,8.2 -1.0,14.7 -1.0,27.7 -12.3,34.2 -23.5,27.7 -23.5,14.7"/><polygon fill="#8ab0c8" opacity="1.00" points="-24.5,-13.0 -13.3,-6.5 -13.3,6.5 -24.5,13.0 -35.8,6.5 -35.8,-6.5"/><polygon fill="#f0c870" opacity="1.00" points="-12.3,-34.2 -1.0,-27.7 -1.0,-14.7 -12.3,-8.2 -23.5,-14.7 -23.5,-27.7"/><polygon fill="#e8732a" opacity="1.00" points="12.3,-34.2 23.5,-27.7 23.5,-14.7 12.3,-8.2 1.0,-14.7 1.0,-27.7"/><polygon style="fill:var(--hub0)" points="0.0,-13.0 11.3,-6.5 11.3,6.5 0.0,13.0 -11.3,6.5 -11.3,-6.5"/></svg>Humans generate value</li>
+      <li><svg class="glyph" viewBox="-42 -42 84 84" aria-hidden="true"><polygon style="fill:color-mix(in srgb,#c04068 55%,var(--grey))" opacity="0.82" points="28.9,-9.0 36.7,-4.5 36.7,4.5 28.9,9.0 21.1,4.5 21.1,-4.5"/><polygon style="fill:color-mix(in srgb,#6858b0 55%,var(--grey))" opacity="0.82" points="14.5,16.0 22.3,20.5 22.3,29.5 14.5,34.0 6.7,29.5 6.7,20.5"/><polygon style="fill:color-mix(in srgb,#4a90b8 55%,var(--grey))" opacity="0.82" points="-14.5,16.0 -6.7,20.5 -6.7,29.5 -14.5,34.0 -22.3,29.5 -22.3,20.5"/><polygon style="fill:color-mix(in srgb,#8ab0c8 55%,var(--grey))" opacity="0.82" points="-28.9,-9.0 -21.1,-4.5 -21.1,4.5 -28.9,9.0 -36.7,4.5 -36.7,-4.5"/><polygon style="fill:color-mix(in srgb,#f0c870 55%,var(--grey))" opacity="0.82" points="-14.5,-34.0 -6.7,-29.5 -6.7,-20.5 -14.5,-16.0 -22.3,-20.5 -22.3,-29.5"/><polygon style="fill:color-mix(in srgb,#e8732a 55%,var(--grey))" opacity="0.82" points="14.5,-34.0 22.3,-29.5 22.3,-20.5 14.5,-16.0 6.7,-20.5 6.7,-29.5"/><polygon style="fill:var(--hub1)" points="0.0,-21.5 18.6,-10.7 18.6,10.7 0.0,21.5 -18.6,10.7 -18.6,-10.8"/></svg>Systems capture value</li>
+      <li><svg class="glyph" viewBox="-42 -42 84 84" aria-hidden="true"><polygon style="fill:color-mix(in srgb,#c04068 10%,var(--grey))" opacity="0.65" points="33.3,-5.0 37.6,-2.5 37.6,2.5 33.3,5.0 29.0,2.5 29.0,-2.5"/><polygon style="fill:color-mix(in srgb,#6858b0 10%,var(--grey))" opacity="0.65" points="16.7,23.8 21.0,26.3 21.0,31.3 16.7,33.8 12.3,31.3 12.3,26.3"/><polygon style="fill:color-mix(in srgb,#4a90b8 10%,var(--grey))" opacity="0.65" points="-16.7,23.8 -12.3,26.3 -12.3,31.3 -16.7,33.8 -21.0,31.3 -21.0,26.3"/><polygon style="fill:color-mix(in srgb,#8ab0c8 10%,var(--grey))" opacity="0.65" points="-33.3,-5.0 -29.0,-2.5 -29.0,2.5 -33.3,5.0 -37.6,2.5 -37.6,-2.5"/><polygon style="fill:color-mix(in srgb,#f0c870 10%,var(--grey))" opacity="0.65" points="-16.7,-33.8 -12.3,-31.3 -12.3,-26.3 -16.7,-23.8 -21.0,-26.3 -21.0,-31.3"/><polygon style="fill:color-mix(in srgb,#e8732a 10%,var(--grey))" opacity="0.65" points="16.7,-33.8 21.0,-31.3 21.0,-26.3 16.7,-23.8 12.3,-26.3 12.3,-31.3"/><polygon style="fill:var(--ink)" points="0.0,-30.0 26.0,-15.0 26.0,15.0 0.0,30.0 -26.0,15.0 -26.0,-15.0"/></svg>Institutions control access</li>
+    </ol>
+    <blockquote class="pull reveal">The result is a loss of human agency, where individuals operate within systems they neither understand nor control.</blockquote>
+  </div>
+</section>
+
+<div class="seam" style="--a:var(--s1);--b:var(--s2)" aria-hidden="true"></div>
+
+<!-- 02 -->
+<section class="chapter c2" id="premise">
+  <svg class="fan" viewBox="-338 0 338 296" aria-hidden="true" focusable="false"><polygon fill="#edaa58" opacity="0.03" points="-311.8,-26.4 -288.9,-13.2 -288.9,13.2 -311.8,26.4 -334.6,13.2 -334.6,-13.2"/><polygon fill="#ec9f4e" opacity="0.03" points="-285.8,18.6 -262.9,31.8 -262.9,58.2 -285.8,71.4 -308.7,58.2 -308.7,31.8"/><polygon fill="#eb9344" opacity="0.03" points="-259.8,63.6 -236.9,76.8 -236.9,103.2 -259.8,116.4 -282.7,103.2 -282.7,76.8"/><polygon fill="#ea8539" opacity="0.03" points="-233.8,108.6 -211.0,121.8 -211.0,148.2 -233.8,161.4 -256.7,148.2 -256.7,121.8"/><polygon fill="#e8782e" opacity="0.03" points="-207.8,153.6 -185.0,166.8 -185.0,193.2 -207.8,206.4 -230.7,193.2 -230.7,166.8"/><polygon fill="#e56f2f" opacity="0.03" points="-181.9,198.6 -159.0,211.8 -159.0,238.2 -181.9,251.4 -204.7,238.2 -204.7,211.8"/><polygon fill="#df6837" opacity="0.03" points="-155.9,243.6 -133.0,256.8 -133.0,283.2 -155.9,296.4 -178.7,283.2 -178.7,256.8"/><polygon fill="#edaa58" opacity="0.10" points="-259.8,-26.4 -236.9,-13.2 -236.9,13.2 -259.8,26.4 -282.7,13.2 -282.7,-13.2"/><polygon fill="#ec9d4c" opacity="0.10" points="-233.8,18.6 -211.0,31.8 -211.0,58.2 -233.8,71.4 -256.7,58.2 -256.7,31.8"/><polygon fill="#ea8e40" opacity="0.10" points="-207.8,63.6 -185.0,76.8 -185.0,103.2 -207.8,116.4 -230.7,103.2 -230.7,76.8"/><polygon fill="#e97d33" opacity="0.10" points="-181.9,108.6 -159.0,121.8 -159.0,148.2 -181.9,161.4 -204.7,148.2 -204.7,121.8"/><polygon fill="#e6702e" opacity="0.10" points="-155.9,153.6 -133.0,166.8 -133.0,193.2 -155.9,206.4 -178.7,193.2 -178.7,166.8"/><polygon fill="#df6837" opacity="0.10" points="-129.9,198.6 -107.0,211.8 -107.0,238.2 -129.9,251.4 -152.8,238.2 -152.8,211.8"/><polygon fill="#da613f" opacity="0.03" points="-103.9,243.6 -81.1,256.8 -81.1,283.2 -103.9,296.4 -126.8,283.2 -126.8,256.8"/><polygon fill="#edaa58" opacity="0.19" points="-207.8,-26.4 -185.0,-13.2 -185.0,13.2 -207.8,26.4 -230.7,13.2 -230.7,-13.2"/><polygon fill="#ec9949" opacity="0.19" points="-181.9,18.6 -159.0,31.8 -159.0,58.2 -181.9,71.4 -204.7,58.2 -204.7,31.8"/><polygon fill="#ea8539" opacity="0.19" points="-155.9,63.6 -133.0,76.8 -133.0,103.2 -155.9,116.4 -178.7,103.2 -178.7,76.8"/><polygon fill="#e7722b" opacity="0.19" points="-129.9,108.6 -107.0,121.8 -107.0,148.2 -129.9,161.4 -152.8,148.2 -152.8,121.8"/><polygon fill="#df6837" opacity="0.19" points="-103.9,153.6 -81.1,166.8 -81.1,193.2 -103.9,206.4 -126.8,193.2 -126.8,166.8"/><polygon fill="#d96041" opacity="0.10" points="-77.9,198.6 -55.1,211.8 -55.1,238.2 -77.9,251.4 -100.8,238.2 -100.8,211.8"/><polygon fill="#d45a49" opacity="0.03" points="-52.0,243.6 -29.1,256.8 -29.1,283.2 -52.0,296.4 -74.8,283.2 -74.8,256.8"/><polygon fill="#edaa58" opacity="0.28" points="-155.9,-26.4 -133.0,-13.2 -133.0,13.2 -155.9,26.4 -178.7,13.2 -178.7,-13.2"/><polygon fill="#eb9344" opacity="0.28" points="-129.9,18.6 -107.0,31.8 -107.0,58.2 -129.9,71.4 -152.8,58.2 -152.8,31.8"/><polygon fill="#e8782e" opacity="0.28" points="-103.9,63.6 -81.1,76.8 -81.1,103.2 -103.9,116.4 -126.8,103.2 -126.8,76.8"/><polygon fill="#df6837" opacity="0.28" points="-77.9,108.6 -55.1,121.8 -55.1,148.2 -77.9,161.4 -100.8,148.2 -100.8,121.8"/><polygon fill="#d75e44" opacity="0.19" points="-52.0,153.6 -29.1,166.8 -29.1,193.2 -52.0,206.4 -74.8,193.2 -74.8,166.8"/><polygon fill="#d2574c" opacity="0.10" points="-26.0,198.6 -3.1,211.8 -3.1,238.2 -26.0,251.4 -48.8,238.2 -48.8,211.8"/><polygon fill="#ce5252" opacity="0.03" points="0.0,243.6 22.9,256.8 22.9,283.2 0.0,296.4 -22.9,283.2 -22.9,256.8"/><polygon fill="#edaa58" opacity="0.38" points="-103.9,-26.4 -81.1,-13.2 -81.1,13.2 -103.9,26.4 -126.8,13.2 -126.8,-13.2"/><polygon fill="#ea8539" opacity="0.38" points="-77.9,18.6 -55.1,31.8 -55.1,58.2 -77.9,71.4 -100.8,58.2 -100.8,31.8"/><polygon fill="#df6837" opacity="0.38" points="-52.0,63.6 -29.1,76.8 -29.1,103.2 -52.0,116.4 -74.8,103.2 -74.8,76.8"/><polygon fill="#d45a49" opacity="0.28" points="-26.0,108.6 -3.1,121.8 -3.1,148.2 -26.0,161.4 -48.8,148.2 -48.8,121.8"/><polygon fill="#ce5252" opacity="0.19" points="0.0,153.6 22.9,166.8 22.9,193.2 0.0,206.4 -22.9,193.2 -22.9,166.8"/><polygon fill="#ce5252" opacity="0.10" points="26.0,198.6 48.8,211.8 48.8,238.2 26.0,251.4 3.1,238.2 3.1,211.8"/><polygon fill="#edaa58" opacity="0.49" points="-52.0,-26.4 -29.1,-13.2 -29.1,13.2 -52.0,26.4 -74.8,13.2 -74.8,-13.2"/><polygon fill="#df6837" opacity="0.49" points="-26.0,18.6 -3.1,31.8 -3.1,58.2 -26.0,71.4 -48.8,58.2 -48.8,31.8"/><polygon fill="#ce5252" opacity="0.38" points="0.0,63.6 22.9,76.8 22.9,103.2 0.0,116.4 -22.9,103.2 -22.9,76.8"/><polygon fill="#ce5252" opacity="0.28" points="26.0,108.6 48.8,121.8 48.8,148.2 26.0,161.4 3.1,148.2 3.1,121.8"/><polygon fill="#e8732a" opacity="0.60" points="0.0,-26.4 22.9,-13.2 22.9,13.2 0.0,26.4 -22.9,13.2 -22.9,-13.2"/><polygon fill="#ce5252" opacity="0.49" points="26.0,18.6 48.8,31.8 48.8,58.2 26.0,71.4 3.1,58.2 3.1,31.8"/></svg>
+  <div class="wrap">
+    <header class="ch-head reveal">
+      <span class="ch-cell" aria-hidden="true">02</span>
+      <div><p class="eyebrow">The Premise</p><h2>We can decentralise and rehumanise society.</h2></div>
+    </header>
+    <p class="lede2 reveal">dSociety starts from a simple but powerful idea. It is not about dismantling society, but redesigning it:</p>
+    <div class="ft card reveal">
+      <div class="ft-head">
+        <figure><svg class="glyph" viewBox="-42 -42 84 84" aria-hidden="true"><line x1="0" y1="0" x2="33.3" y2="0.0" style="stroke:var(--grey)" stroke-width="1.4"/><line x1="0" y1="0" x2="16.7" y2="28.8" style="stroke:var(--grey)" stroke-width="1.4"/><line x1="0" y1="0" x2="-16.7" y2="28.8" style="stroke:var(--grey)" stroke-width="1.4"/><line x1="0" y1="0" x2="-33.3" y2="0.0" style="stroke:var(--grey)" stroke-width="1.4"/><line x1="0" y1="0" x2="-16.7" y2="-28.8" style="stroke:var(--grey)" stroke-width="1.4"/><line x1="0" y1="0" x2="16.7" y2="-28.8" style="stroke:var(--grey)" stroke-width="1.4"/><polygon style="fill:color-mix(in srgb,#c04068 10%,var(--grey))" opacity="0.65" points="33.3,-5.0 37.6,-2.5 37.6,2.5 33.3,5.0 29.0,2.5 29.0,-2.5"/><polygon style="fill:color-mix(in srgb,#6858b0 10%,var(--grey))" opacity="0.65" points="16.7,23.8 21.0,26.3 21.0,31.3 16.7,33.8 12.3,31.3 12.3,26.3"/><polygon style="fill:color-mix(in srgb,#4a90b8 10%,var(--grey))" opacity="0.65" points="-16.7,23.8 -12.3,26.3 -12.3,31.3 -16.7,33.8 -21.0,31.3 -21.0,26.3"/><polygon style="fill:color-mix(in srgb,#8ab0c8 10%,var(--grey))" opacity="0.65" points="-33.3,-5.0 -29.0,-2.5 -29.0,2.5 -33.3,5.0 -37.6,2.5 -37.6,-2.5"/><polygon style="fill:color-mix(in srgb,#f0c870 10%,var(--grey))" opacity="0.65" points="-16.7,-33.8 -12.3,-31.3 -12.3,-26.3 -16.7,-23.8 -21.0,-26.3 -21.0,-31.3"/><polygon style="fill:color-mix(in srgb,#e8732a 10%,var(--grey))" opacity="0.65" points="16.7,-33.8 21.0,-31.3 21.0,-26.3 16.7,-23.8 12.3,-26.3 12.3,-31.3"/><polygon style="fill:var(--ink)" points="0.0,-30.0 26.0,-15.0 26.0,15.0 0.0,30.0 -26.0,15.0 -26.0,-15.0"/></svg><figcaption>From</figcaption></figure>
+        <span aria-hidden="true">→</span>
+        <figure class="to"><svg class="glyph" viewBox="-140 -124 280 248" aria-hidden="true"><polygon fill="#8ab0c8" opacity="0.5" points="-103.9,-26.4 -81.1,-13.2 -81.1,13.2 -103.9,26.4 -126.8,13.2 -126.8,-13.2"/><polygon fill="#6aa0c0" opacity="0.5" points="-77.9,18.6 -55.1,31.8 -55.1,58.2 -77.9,71.4 -100.8,58.2 -100.8,31.8"/><polygon fill="#4a90b8" opacity="0.5" points="-52.0,63.6 -29.1,76.8 -29.1,103.2 -52.0,116.4 -74.8,103.2 -74.8,76.8"/><polygon fill="#ead8b4" opacity="0.5" points="-77.9,-71.4 -55.1,-58.2 -55.1,-31.8 -77.9,-18.6 -100.8,-31.8 -100.8,-58.2"/><polygon fill="#8ab0c8" opacity="0.95" points="-52.0,-26.4 -29.1,-13.2 -29.1,13.2 -52.0,26.4 -74.8,13.2 -74.8,-13.2"/><polygon fill="#4a90b8" opacity="0.95" points="-26.0,18.6 -3.1,31.8 -3.1,58.2 -26.0,71.4 -48.8,58.2 -48.8,31.8"/><polygon fill="#5974b4" opacity="0.5" points="0.0,63.6 22.9,76.8 22.9,103.2 0.0,116.4 -22.9,103.2 -22.9,76.8"/><polygon fill="#f0c870" opacity="0.5" points="-52.0,-116.4 -29.1,-103.2 -29.1,-76.8 -52.0,-63.6 -74.8,-76.8 -74.8,-103.2"/><polygon fill="#f0c870" opacity="0.95" points="-26.0,-71.4 -3.1,-58.2 -3.1,-31.8 -26.0,-18.6 -48.8,-31.8 -48.8,-58.2"/><polygon fill="#6858b0" opacity="0.95" points="26.0,18.6 48.8,31.8 48.8,58.2 26.0,71.4 3.1,58.2 3.1,31.8"/><polygon fill="#6858b0" opacity="0.5" points="52.0,63.6 74.8,76.8 74.8,103.2 52.0,116.4 29.1,103.2 29.1,76.8"/><polygon fill="#ec9e4d" opacity="0.5" points="0.0,-116.4 22.9,-103.2 22.9,-76.8 0.0,-63.6 -22.9,-76.8 -22.9,-103.2"/><polygon fill="#e8732a" opacity="0.95" points="26.0,-71.4 48.8,-58.2 48.8,-31.8 26.0,-18.6 3.1,-31.8 3.1,-58.2"/><polygon fill="#c04068" opacity="0.95" points="52.0,-26.4 74.8,-13.2 74.8,13.2 52.0,26.4 29.1,13.2 29.1,-13.2"/><polygon fill="#944c8c" opacity="0.5" points="77.9,18.6 100.8,31.8 100.8,58.2 77.9,71.4 55.1,58.2 55.1,31.8"/><polygon fill="#e8732a" opacity="0.5" points="52.0,-116.4 74.8,-103.2 74.8,-76.8 52.0,-63.6 29.1,-76.8 29.1,-103.2"/><polygon fill="#d45a49" opacity="0.5" points="77.9,-71.4 100.8,-58.2 100.8,-31.8 77.9,-18.6 55.1,-31.8 55.1,-58.2"/><polygon fill="#c04068" opacity="0.5" points="103.9,-26.4 126.8,-13.2 126.8,13.2 103.9,26.4 81.1,13.2 81.1,-13.2"/><polygon points="0,0 -24.2,-14.0 -0.0,-27.9" fill="#f0c870"/><polygon points="0,0 -0.0,-27.9 24.2,-14.0" fill="#e8732a"/><polygon points="0,0 24.2,-14.0 24.2,14.0" fill="#c04068"/><polygon points="0,0 24.2,14.0 0.0,27.9" fill="#6858b0"/><polygon points="0,0 0.0,27.9 -24.2,13.9" fill="#4a90b8"/><polygon points="0,0 -24.2,13.9 -24.2,-13.9" fill="#8ab0c8"/><circle r="4.5" fill="#fff"/></svg><figcaption>To</figcaption></figure>
+      </div>
+      <ul class="ft-rows">
+        <li><span>centralised</span><i aria-hidden="true">→</i><b>distributed</b></li>
+        <li><span>institution-owned identity</span><i aria-hidden="true">→</i><b>self-owned identity</b></li>
+        <li><span>opaque systems</span><i aria-hidden="true">→</i><b>verifiable systems</b></li>
+        <li><span>passive participation</span><i aria-hidden="true">→</i><b>active agency</b></li>
+      </ul>
+    </div>
+    <p class="note reveal">Critically, dSociety explicitly distances itself from ideological extremism (e.g. sovereign citizen movements), instead focusing on practical, constructive redesign.</p>
+  </div>
+</section>
+
+<div class="seam" style="--a:var(--s2);--b:var(--s3)" aria-hidden="true"></div>
+
+<!-- 03 -->
+<section class="chapter c3" id="stack">
+  <svg class="fan" viewBox="-338 0 338 296" aria-hidden="true" focusable="false"><polygon fill="#da6140" opacity="0.03" points="-311.8,-26.4 -288.9,-13.2 -288.9,13.2 -311.8,26.4 -334.6,13.2 -334.6,-13.2"/><polygon fill="#d55b48" opacity="0.03" points="-285.8,18.6 -262.9,31.8 -262.9,58.2 -285.8,71.4 -308.7,58.2 -308.7,31.8"/><polygon fill="#cf5351" opacity="0.03" points="-259.8,63.6 -236.9,76.8 -236.9,103.2 -259.8,116.4 -282.7,103.2 -282.7,76.8"/><polygon fill="#c94b5b" opacity="0.03" points="-233.8,108.6 -211.0,121.8 -211.0,148.2 -233.8,161.4 -256.7,148.2 -256.7,121.8"/><polygon fill="#c24364" opacity="0.03" points="-207.8,153.6 -185.0,166.8 -185.0,193.2 -207.8,206.4 -230.7,193.2 -230.7,166.8"/><polygon fill="#b8426e" opacity="0.03" points="-181.9,198.6 -159.0,211.8 -159.0,238.2 -181.9,251.4 -204.7,238.2 -204.7,211.8"/><polygon fill="#ad4578" opacity="0.03" points="-155.9,243.6 -133.0,256.8 -133.0,283.2 -155.9,296.4 -178.7,283.2 -178.7,256.8"/><polygon fill="#da6140" opacity="0.10" points="-259.8,-26.4 -236.9,-13.2 -236.9,13.2 -259.8,26.4 -282.7,13.2 -282.7,-13.2"/><polygon fill="#d45949" opacity="0.10" points="-233.8,18.6 -211.0,31.8 -211.0,58.2 -233.8,71.4 -256.7,58.2 -256.7,31.8"/><polygon fill="#cc5055" opacity="0.10" points="-207.8,63.6 -185.0,76.8 -185.0,103.2 -207.8,116.4 -230.7,103.2 -230.7,76.8"/><polygon fill="#c54660" opacity="0.10" points="-181.9,108.6 -159.0,121.8 -159.0,148.2 -181.9,161.4 -204.7,148.2 -204.7,121.8"/><polygon fill="#bb416c" opacity="0.10" points="-155.9,153.6 -133.0,166.8 -133.0,193.2 -155.9,206.4 -178.7,193.2 -178.7,166.8"/><polygon fill="#ad4578" opacity="0.10" points="-129.9,198.6 -107.0,211.8 -107.0,238.2 -129.9,251.4 -152.8,238.2 -152.8,211.8"/><polygon fill="#a24881" opacity="0.03" points="-103.9,243.6 -81.1,256.8 -81.1,283.2 -103.9,296.4 -126.8,283.2 -126.8,256.8"/><polygon fill="#da6140" opacity="0.19" points="-207.8,-26.4 -185.0,-13.2 -185.0,13.2 -207.8,26.4 -230.7,13.2 -230.7,-13.2"/><polygon fill="#d2574c" opacity="0.19" points="-181.9,18.6 -159.0,31.8 -159.0,58.2 -181.9,71.4 -204.7,58.2 -204.7,31.8"/><polygon fill="#c94b5b" opacity="0.19" points="-155.9,63.6 -133.0,76.8 -133.0,103.2 -155.9,116.4 -178.7,103.2 -178.7,76.8"/><polygon fill="#bf4069" opacity="0.19" points="-129.9,108.6 -107.0,121.8 -107.0,148.2 -129.9,161.4 -152.8,148.2 -152.8,121.8"/><polygon fill="#ad4578" opacity="0.19" points="-103.9,153.6 -81.1,166.8 -81.1,193.2 -103.9,206.4 -126.8,193.2 -126.8,166.8"/><polygon fill="#9f4983" opacity="0.10" points="-77.9,198.6 -55.1,211.8 -55.1,238.2 -77.9,251.4 -100.8,238.2 -100.8,211.8"/><polygon fill="#954c8b" opacity="0.03" points="-52.0,243.6 -29.1,256.8 -29.1,283.2 -52.0,296.4 -74.8,283.2 -74.8,256.8"/><polygon fill="#da6140" opacity="0.28" points="-155.9,-26.4 -133.0,-13.2 -133.0,13.2 -155.9,26.4 -178.7,13.2 -178.7,-13.2"/><polygon fill="#cf5351" opacity="0.28" points="-129.9,18.6 -107.0,31.8 -107.0,58.2 -129.9,71.4 -152.8,58.2 -152.8,31.8"/><polygon fill="#c24364" opacity="0.28" points="-103.9,63.6 -81.1,76.8 -81.1,103.2 -103.9,116.4 -126.8,103.2 -126.8,76.8"/><polygon fill="#ad4578" opacity="0.28" points="-77.9,108.6 -55.1,121.8 -55.1,148.2 -77.9,161.4 -100.8,148.2 -100.8,121.8"/><polygon fill="#9b4a86" opacity="0.19" points="-52.0,153.6 -29.1,166.8 -29.1,193.2 -52.0,206.4 -74.8,193.2 -74.8,166.8"/><polygon fill="#8f4d90" opacity="0.10" points="-26.0,198.6 -3.1,211.8 -3.1,238.2 -26.0,251.4 -48.8,238.2 -48.8,211.8"/><polygon fill="#875097" opacity="0.03" points="0.0,243.6 22.9,256.8 22.9,283.2 0.0,296.4 -22.9,283.2 -22.9,256.8"/><polygon fill="#da6140" opacity="0.38" points="-103.9,-26.4 -81.1,-13.2 -81.1,13.2 -103.9,26.4 -126.8,13.2 -126.8,-13.2"/><polygon fill="#c94b5b" opacity="0.38" points="-77.9,18.6 -55.1,31.8 -55.1,58.2 -77.9,71.4 -100.8,58.2 -100.8,31.8"/><polygon fill="#ad4578" opacity="0.38" points="-52.0,63.6 -29.1,76.8 -29.1,103.2 -52.0,116.4 -74.8,103.2 -74.8,76.8"/><polygon fill="#954c8b" opacity="0.28" points="-26.0,108.6 -3.1,121.8 -3.1,148.2 -26.0,161.4 -48.8,148.2 -48.8,121.8"/><polygon fill="#875097" opacity="0.19" points="0.0,153.6 22.9,166.8 22.9,193.2 0.0,206.4 -22.9,193.2 -22.9,166.8"/><polygon fill="#875097" opacity="0.10" points="26.0,198.6 48.8,211.8 48.8,238.2 26.0,251.4 3.1,238.2 3.1,211.8"/><polygon fill="#da6140" opacity="0.49" points="-52.0,-26.4 -29.1,-13.2 -29.1,13.2 -52.0,26.4 -74.8,13.2 -74.8,-13.2"/><polygon fill="#ad4578" opacity="0.49" points="-26.0,18.6 -3.1,31.8 -3.1,58.2 -26.0,71.4 -48.8,58.2 -48.8,31.8"/><polygon fill="#875097" opacity="0.38" points="0.0,63.6 22.9,76.8 22.9,103.2 0.0,116.4 -22.9,103.2 -22.9,76.8"/><polygon fill="#875097" opacity="0.28" points="26.0,108.6 48.8,121.8 48.8,148.2 26.0,161.4 3.1,148.2 3.1,121.8"/><polygon fill="#c04068" opacity="0.60" points="0.0,-26.4 22.9,-13.2 22.9,13.2 0.0,26.4 -22.9,13.2 -22.9,-13.2"/><polygon fill="#875097" opacity="0.49" points="26.0,18.6 48.8,31.8 48.8,58.2 26.0,71.4 3.1,58.2 3.1,31.8"/></svg>
+  <div class="wrap">
+    <header class="ch-head reveal">
+      <span class="ch-cell" aria-hidden="true">03</span>
+      <div><p class="eyebrow">The Stack</p><h2>The Stack of Rehumanisation</h2></div>
+    </header>
+    <p class="lede2 reveal">dSociety identifies a technology stack that enables this shift.</p>
+    <div class="stack-grid">
+      <div class="rh-wrap reveal">
+        <div class="rhombus" id="rhombus">
+          <a class="hx p4 c4" href="#l-ai"><small>04</small><b>AI</b><em>Amplification</em></a>
+          <a class="hx p2 c2" href="#l-crypto"><small>02</small><b>Cryptography</b><em>Trust</em></a>
+          <a class="hx p3 c3" href="#l-chain"><small>03</small><b>Blockchain</b><em>Coordination</em></a>
+          <a class="hx p1 c1" href="#l-ssi"><small>01</small><b>SSI</b><em>Foundation</em></a>
+        </div>
+        <p class="rh-cap">Foundation at the base, amplification at the top.</p>
+      </div>
+      <div class="layers">
+        <article class="layer card c1 reveal" id="l-ssi">
+          <header><span class="mini" aria-hidden="true">01</span><div><p class="role">The Foundation</p><h3>Self-Sovereign Identity (SSI)</h3></div></header>
+          <p>Identity is the root layer.</p>
+          <ul class="hl">
+            <li>Individuals control their identifiers and credentials</li>
+            <li>Trust is derived from cryptographic proofs, not institutions</li>
+            <li>Relationships become peer-verifiable, not platform-mediated</li>
+          </ul>
+          <p class="shiftline"><span class="from">“Who the system says you are”</span><span class="arr">→</span><span class="to">“What you can prove about yourself”</span></p>
+        </article>
+        <article class="layer card c2 reveal" id="l-crypto">
+          <header><span class="mini" aria-hidden="true">02</span><div><p class="role">The Trust Layer</p><h3>Cryptography</h3></div></header>
+          <p>Cryptography enables:</p>
+          <ul class="hl">
+            <li>Verifiable claims (signatures, proofs)</li>
+            <li>Data integrity (hashing, Merkle structures)</li>
+            <li>Privacy-preserving disclosure</li>
+          </ul>
+          <p class="shiftline"><span class="from">Institutional authority</span><span class="arr">→</span><span class="to">Mathematical certainty</span></p>
+        </article>
+        <article class="layer card c3 reveal" id="l-chain">
+          <header><span class="mini" aria-hidden="true">03</span><div><p class="role">The Coordination Layer</p><h3>Blockchain</h3></div></header>
+          <p>Blockchain (e.g. Cardano) provides:</p>
+          <ul class="hl">
+            <li>Shared state without central authority</li>
+            <li>Immutable records of agreements</li>
+            <li>Economic coordination mechanisms</li>
+          </ul>
+          <p style="margin-top:14px">This allows:</p>
+          <div class="tags"><span class="tag">Decentralised governance</span><span class="tag">Transparent resource allocation</span><span class="tag">Programmable trust systems</span></div>
+        </article>
+        <article class="layer card c4 reveal" id="l-ai">
+          <header><span class="mini" aria-hidden="true">04</span><div><p class="role">The Amplification Layer</p><h3>AI</h3></div></header>
+          <p>AI introduces a new dynamic:</p>
+          <ul class="hl">
+            <li>Intelligence becomes abundant</li>
+            <li>Decision-making can be augmented or automated</li>
+            <li>Systems can adapt in real-time</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+    <div class="eq reveal">
+      <div class="eq-row">
+        <p class="eq-l">Without decentralisation</p>
+        <p class="eq-f"><span class="tk">AI</span>+<span class="tk">centralisation</span>=<b>amplified control</b></p>
+      </div>
+      <div class="eq-row lit">
+        <p class="eq-l">With dSociety principles</p>
+        <p class="eq-f"><span class="tk c4">AI</span>+<span class="tk c1">SSI</span>+<span class="tk c2">decentralisation</span>=<b class="grad">amplified human agency</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="seam" style="--a:var(--s3);--b:var(--s4)" aria-hidden="true"></div>
+
+<!-- 04 -->
+<section class="chapter c4" id="shift">
+  <svg class="fan" viewBox="-338 0 338 296" aria-hidden="true" focusable="false"><polygon fill="#a14881" opacity="0.03" points="-311.8,-26.4 -288.9,-13.2 -288.9,13.2 -311.8,26.4 -334.6,13.2 -334.6,-13.2"/><polygon fill="#964c8b" opacity="0.03" points="-285.8,18.6 -262.9,31.8 -262.9,58.2 -285.8,71.4 -308.7,58.2 -308.7,31.8"/><polygon fill="#894f95" opacity="0.03" points="-259.8,63.6 -236.9,76.8 -236.9,103.2 -259.8,116.4 -282.7,103.2 -282.7,76.8"/><polygon fill="#7b53a0" opacity="0.03" points="-233.8,108.6 -211.0,121.8 -211.0,148.2 -233.8,161.4 -256.7,148.2 -256.7,121.8"/><polygon fill="#6d57ac" opacity="0.03" points="-207.8,153.6 -185.0,166.8 -185.0,193.2 -207.8,206.4 -230.7,193.2 -230.7,166.8"/><polygon fill="#655db1" opacity="0.03" points="-181.9,198.6 -159.0,211.8 -159.0,238.2 -181.9,251.4 -204.7,238.2 -204.7,211.8"/><polygon fill="#6264b2" opacity="0.03" points="-155.9,243.6 -133.0,256.8 -133.0,283.2 -155.9,296.4 -178.7,283.2 -178.7,256.8"/><polygon fill="#a14881" opacity="0.10" points="-259.8,-26.4 -236.9,-13.2 -236.9,13.2 -259.8,26.4 -282.7,13.2 -282.7,-13.2"/><polygon fill="#934c8d" opacity="0.10" points="-233.8,18.6 -211.0,31.8 -211.0,58.2 -233.8,71.4 -256.7,58.2 -256.7,31.8"/><polygon fill="#83519a" opacity="0.10" points="-207.8,63.6 -185.0,76.8 -185.0,103.2 -207.8,116.4 -230.7,103.2 -230.7,76.8"/><polygon fill="#7355a7" opacity="0.10" points="-181.9,108.6 -159.0,121.8 -159.0,148.2 -181.9,161.4 -204.7,148.2 -204.7,121.8"/><polygon fill="#665bb0" opacity="0.10" points="-155.9,153.6 -133.0,166.8 -133.0,193.2 -155.9,206.4 -178.7,193.2 -178.7,166.8"/><polygon fill="#6264b2" opacity="0.10" points="-129.9,198.6 -107.0,211.8 -107.0,238.2 -129.9,251.4 -152.8,238.2 -152.8,211.8"/><polygon fill="#5e6bb3" opacity="0.03" points="-103.9,243.6 -81.1,256.8 -81.1,283.2 -103.9,296.4 -126.8,283.2 -126.8,256.8"/><polygon fill="#a14881" opacity="0.19" points="-207.8,-26.4 -185.0,-13.2 -185.0,13.2 -207.8,26.4 -230.7,13.2 -230.7,-13.2"/><polygon fill="#904d90" opacity="0.19" points="-181.9,18.6 -159.0,31.8 -159.0,58.2 -181.9,71.4 -204.7,58.2 -204.7,31.8"/><polygon fill="#7b53a0" opacity="0.19" points="-155.9,63.6 -133.0,76.8 -133.0,103.2 -155.9,116.4 -178.7,103.2 -178.7,76.8"/><polygon fill="#6859b0" opacity="0.19" points="-129.9,108.6 -107.0,121.8 -107.0,148.2 -129.9,161.4 -152.8,148.2 -152.8,121.8"/><polygon fill="#6264b2" opacity="0.19" points="-103.9,153.6 -81.1,166.8 -81.1,193.2 -103.9,206.4 -126.8,193.2 -126.8,166.8"/><polygon fill="#5d6db3" opacity="0.10" points="-77.9,198.6 -55.1,211.8 -55.1,238.2 -77.9,251.4 -100.8,238.2 -100.8,211.8"/><polygon fill="#5974b4" opacity="0.03" points="-52.0,243.6 -29.1,256.8 -29.1,283.2 -52.0,296.4 -74.8,283.2 -74.8,256.8"/><polygon fill="#a14881" opacity="0.28" points="-155.9,-26.4 -133.0,-13.2 -133.0,13.2 -155.9,26.4 -178.7,13.2 -178.7,-13.2"/><polygon fill="#894f95" opacity="0.28" points="-129.9,18.6 -107.0,31.8 -107.0,58.2 -129.9,71.4 -152.8,58.2 -152.8,31.8"/><polygon fill="#6d57ac" opacity="0.28" points="-103.9,63.6 -81.1,76.8 -81.1,103.2 -103.9,116.4 -126.8,103.2 -126.8,76.8"/><polygon fill="#6264b2" opacity="0.28" points="-77.9,108.6 -55.1,121.8 -55.1,148.2 -77.9,161.4 -100.8,148.2 -100.8,121.8"/><polygon fill="#5b6fb3" opacity="0.19" points="-52.0,153.6 -29.1,166.8 -29.1,193.2 -52.0,206.4 -74.8,193.2 -74.8,166.8"/><polygon fill="#5777b4" opacity="0.10" points="-26.0,198.6 -3.1,211.8 -3.1,238.2 -26.0,251.4 -48.8,238.2 -48.8,211.8"/><polygon fill="#547cb5" opacity="0.03" points="0.0,243.6 22.9,256.8 22.9,283.2 0.0,296.4 -22.9,283.2 -22.9,256.8"/><polygon fill="#a14881" opacity="0.38" points="-103.9,-26.4 -81.1,-13.2 -81.1,13.2 -103.9,26.4 -126.8,13.2 -126.8,-13.2"/><polygon fill="#7b53a0" opacity="0.38" points="-77.9,18.6 -55.1,31.8 -55.1,58.2 -77.9,71.4 -100.8,58.2 -100.8,31.8"/><polygon fill="#6264b2" opacity="0.38" points="-52.0,63.6 -29.1,76.8 -29.1,103.2 -52.0,116.4 -74.8,103.2 -74.8,76.8"/><polygon fill="#5974b4" opacity="0.28" points="-26.0,108.6 -3.1,121.8 -3.1,148.2 -26.0,161.4 -48.8,148.2 -48.8,121.8"/><polygon fill="#547cb5" opacity="0.19" points="0.0,153.6 22.9,166.8 22.9,193.2 0.0,206.4 -22.9,193.2 -22.9,166.8"/><polygon fill="#547cb5" opacity="0.10" points="26.0,198.6 48.8,211.8 48.8,238.2 26.0,251.4 3.1,238.2 3.1,211.8"/><polygon fill="#a14881" opacity="0.49" points="-52.0,-26.4 -29.1,-13.2 -29.1,13.2 -52.0,26.4 -74.8,13.2 -74.8,-13.2"/><polygon fill="#6264b2" opacity="0.49" points="-26.0,18.6 -3.1,31.8 -3.1,58.2 -26.0,71.4 -48.8,58.2 -48.8,31.8"/><polygon fill="#547cb5" opacity="0.38" points="0.0,63.6 22.9,76.8 22.9,103.2 0.0,116.4 -22.9,103.2 -22.9,76.8"/><polygon fill="#547cb5" opacity="0.28" points="26.0,108.6 48.8,121.8 48.8,148.2 26.0,161.4 3.1,148.2 3.1,121.8"/><polygon fill="#6858b0" opacity="0.60" points="0.0,-26.4 22.9,-13.2 22.9,13.2 0.0,26.4 -22.9,13.2 -22.9,-13.2"/><polygon fill="#547cb5" opacity="0.49" points="26.0,18.6 48.8,31.8 48.8,58.2 26.0,71.4 3.1,58.2 3.1,31.8"/></svg>
+  <div class="wrap">
+    <header class="ch-head reveal">
+      <span class="ch-cell" aria-hidden="true">04</span>
+      <div><p class="eyebrow">The Shift</p><h2>From Society to dSociety</h2></div>
+    </header>
+    <p class="lede2 reveal">A key transition from permissioned participation to self-actuation — where individuals can act, prove, and coordinate directly.</p>
+    <table class="shift reveal">
+      <thead><tr><th scope="col">Layer</th><th scope="col">Traditional society</th><th scope="col">dSociety</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Identity</th><td class="old" data-l="Traditional society">Issued by institutions</td><td data-l="dSociety">Owned by individuals</td></tr>
+        <tr><th scope="row">Trust</th><td class="old" data-l="Traditional society">Authority-based</td><td data-l="dSociety">Cryptographic</td></tr>
+        <tr><th scope="row">Coordination</th><td class="old" data-l="Traditional society">Centralised systems</td><td data-l="dSociety">Distributed networks</td></tr>
+        <tr><th scope="row">Intelligence</th><td class="old" data-l="Traditional society">Scarce, human-bound</td><td data-l="dSociety">Abundant, AI-augmented</td></tr>
+        <tr><th scope="row">Participation</th><td class="old" data-l="Traditional society">Permissioned</td><td data-l="dSociety">Self-actuated</td></tr>
+      </tbody>
+    </table>
+    <div class="actuate">
+      <p class="eyebrow reveal">The key transition</p>
+      <p class="act-big reveal"><span class="was">Participation</span><span class="arr" aria-hidden="true">→</span><span class="now grad">Self-Actuation</span></p>
+      <div class="act-two reveal">
+        <div class="card"><h4>In traditional systems</h4><p>You are allowed to participate.</p></div>
+        <div class="card lit"><h4>In dSociety</h4><p>You can act, prove, and coordinate directly.</p></div>
+      </div>
+      <div class="cells3 reveal" aria-hidden="true"><span class="c2">Act</span><span class="c3">Prove</span><span class="c4">Coordinate</span></div>
+      <p class="kicker reveal">This aligns closely with</p>
+      <div class="chips reveal"><span class="chip">Decentralised identity</span><span class="chip">Verifiable credentials</span><span class="chip">Peer-to-peer trust graphs</span><span class="chip">Community-driven governance</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="seam" style="--a:var(--s4);--b:var(--s5)" aria-hidden="true"></div>
+
+<!-- 05 -->
+<section class="chapter c5" id="direction">
+  <svg class="fan" viewBox="-338 0 338 296" aria-hidden="true" focusable="false"><polygon fill="#5e6cb3" opacity="0.03" points="-311.8,-26.4 -288.9,-13.2 -288.9,13.2 -311.8,26.4 -334.6,13.2 -334.6,-13.2"/><polygon fill="#5a73b4" opacity="0.03" points="-285.8,18.6 -262.9,31.8 -262.9,58.2 -285.8,71.4 -308.7,58.2 -308.7,31.8"/><polygon fill="#557bb5" opacity="0.03" points="-259.8,63.6 -236.9,76.8 -236.9,103.2 -259.8,116.4 -282.7,103.2 -282.7,76.8"/><polygon fill="#5084b6" opacity="0.03" points="-233.8,108.6 -211.0,121.8 -211.0,148.2 -233.8,161.4 -256.7,148.2 -256.7,121.8"/><polygon fill="#4c8db8" opacity="0.03" points="-207.8,153.6 -185.0,166.8 -185.0,193.2 -207.8,206.4 -230.7,193.2 -230.7,166.8"/><polygon fill="#5093b9" opacity="0.03" points="-181.9,198.6 -159.0,211.8 -159.0,238.2 -181.9,251.4 -204.7,238.2 -204.7,211.8"/><polygon fill="#5897bb" opacity="0.03" points="-155.9,243.6 -133.0,256.8 -133.0,283.2 -155.9,296.4 -178.7,283.2 -178.7,256.8"/><polygon fill="#5e6cb3" opacity="0.10" points="-259.8,-26.4 -236.9,-13.2 -236.9,13.2 -259.8,26.4 -282.7,13.2 -282.7,-13.2"/><polygon fill="#5974b4" opacity="0.10" points="-233.8,18.6 -211.0,31.8 -211.0,58.2 -233.8,71.4 -256.7,58.2 -256.7,31.8"/><polygon fill="#537fb6" opacity="0.10" points="-207.8,63.6 -185.0,76.8 -185.0,103.2 -207.8,116.4 -230.7,103.2 -230.7,76.8"/><polygon fill="#4e89b7" opacity="0.10" points="-181.9,108.6 -159.0,121.8 -159.0,148.2 -181.9,161.4 -204.7,148.2 -204.7,121.8"/><polygon fill="#4e92b9" opacity="0.10" points="-155.9,153.6 -133.0,166.8 -133.0,193.2 -155.9,206.4 -178.7,193.2 -178.7,166.8"/><polygon fill="#5897bb" opacity="0.10" points="-129.9,198.6 -107.0,211.8 -107.0,238.2 -129.9,251.4 -152.8,238.2 -152.8,211.8"/><polygon fill="#609bbe" opacity="0.03" points="-103.9,243.6 -81.1,256.8 -81.1,283.2 -103.9,296.4 -126.8,283.2 -126.8,256.8"/><polygon fill="#5e6cb3" opacity="0.19" points="-207.8,-26.4 -185.0,-13.2 -185.0,13.2 -207.8,26.4 -230.7,13.2 -230.7,-13.2"/><polygon fill="#5777b4" opacity="0.19" points="-181.9,18.6 -159.0,31.8 -159.0,58.2 -181.9,71.4 -204.7,58.2 -204.7,31.8"/><polygon fill="#5084b6" opacity="0.19" points="-155.9,63.6 -133.0,76.8 -133.0,103.2 -155.9,116.4 -178.7,103.2 -178.7,76.8"/><polygon fill="#4b91b8" opacity="0.19" points="-129.9,108.6 -107.0,121.8 -107.0,148.2 -129.9,161.4 -152.8,148.2 -152.8,121.8"/><polygon fill="#5897bb" opacity="0.19" points="-103.9,153.6 -81.1,166.8 -81.1,193.2 -103.9,206.4 -126.8,193.2 -126.8,166.8"/><polygon fill="#629cbe" opacity="0.10" points="-77.9,198.6 -55.1,211.8 -55.1,238.2 -77.9,251.4 -100.8,238.2 -100.8,211.8"/><polygon fill="#6aa0c0" opacity="0.03" points="-52.0,243.6 -29.1,256.8 -29.1,283.2 -52.0,296.4 -74.8,283.2 -74.8,256.8"/><polygon fill="#5e6cb3" opacity="0.28" points="-155.9,-26.4 -133.0,-13.2 -133.0,13.2 -155.9,26.4 -178.7,13.2 -178.7,-13.2"/><polygon fill="#557bb5" opacity="0.28" points="-129.9,18.6 -107.0,31.8 -107.0,58.2 -129.9,71.4 -152.8,58.2 -152.8,31.8"/><polygon fill="#4c8db8" opacity="0.28" points="-103.9,63.6 -81.1,76.8 -81.1,103.2 -103.9,116.4 -126.8,103.2 -126.8,76.8"/><polygon fill="#5897bb" opacity="0.28" points="-77.9,108.6 -55.1,121.8 -55.1,148.2 -77.9,161.4 -100.8,148.2 -100.8,121.8"/><polygon fill="#659dbf" opacity="0.19" points="-52.0,153.6 -29.1,166.8 -29.1,193.2 -52.0,206.4 -74.8,193.2 -74.8,166.8"/><polygon fill="#6ea2c1" opacity="0.10" points="-26.0,198.6 -3.1,211.8 -3.1,238.2 -26.0,251.4 -48.8,238.2 -48.8,211.8"/><polygon fill="#74a5c2" opacity="0.03" points="0.0,243.6 22.9,256.8 22.9,283.2 0.0,296.4 -22.9,283.2 -22.9,256.8"/><polygon fill="#5e6cb3" opacity="0.38" points="-103.9,-26.4 -81.1,-13.2 -81.1,13.2 -103.9,26.4 -126.8,13.2 -126.8,-13.2"/><polygon fill="#5084b6" opacity="0.38" points="-77.9,18.6 -55.1,31.8 -55.1,58.2 -77.9,71.4 -100.8,58.2 -100.8,31.8"/><polygon fill="#5897bb" opacity="0.38" points="-52.0,63.6 -29.1,76.8 -29.1,103.2 -52.0,116.4 -74.8,103.2 -74.8,76.8"/><polygon fill="#6aa0c0" opacity="0.28" points="-26.0,108.6 -3.1,121.8 -3.1,148.2 -26.0,161.4 -48.8,148.2 -48.8,121.8"/><polygon fill="#74a5c2" opacity="0.19" points="0.0,153.6 22.9,166.8 22.9,193.2 0.0,206.4 -22.9,193.2 -22.9,166.8"/><polygon fill="#74a5c2" opacity="0.10" points="26.0,198.6 48.8,211.8 48.8,238.2 26.0,251.4 3.1,238.2 3.1,211.8"/><polygon fill="#5e6cb3" opacity="0.49" points="-52.0,-26.4 -29.1,-13.2 -29.1,13.2 -52.0,26.4 -74.8,13.2 -74.8,-13.2"/><polygon fill="#5897bb" opacity="0.49" points="-26.0,18.6 -3.1,31.8 -3.1,58.2 -26.0,71.4 -48.8,58.2 -48.8,31.8"/><polygon fill="#74a5c2" opacity="0.38" points="0.0,63.6 22.9,76.8 22.9,103.2 0.0,116.4 -22.9,103.2 -22.9,76.8"/><polygon fill="#74a5c2" opacity="0.28" points="26.0,108.6 48.8,121.8 48.8,148.2 26.0,161.4 3.1,148.2 3.1,121.8"/><polygon fill="#4a90b8" opacity="0.60" points="0.0,-26.4 22.9,-13.2 22.9,13.2 0.0,26.4 -22.9,13.2 -22.9,-13.2"/><polygon fill="#74a5c2" opacity="0.49" points="26.0,18.6 48.8,31.8 48.8,58.2 26.0,71.4 3.1,58.2 3.1,31.8"/></svg>
+  <div class="wrap">
+    <header class="ch-head reveal">
+      <span class="ch-cell" aria-hidden="true">05</span>
+      <div><p class="eyebrow">The Ethical Direction</p><h2>Least Harmful Systems</h2></div>
+    </header>
+    <p class="lede2 reveal">dSociety is not utopian — it is directional. Its aim:</p>
+    <blockquote class="pull reveal" style="margin-top:22px">Build systems that are less harmful, not perfect.</blockquote>
+    <p class="kicker reveal">This includes</p>
+    <ul class="quad reveal" style="margin-top:0">
+      <li>Minimising coercion</li>
+      <li>Reducing dependency on central authorities</li>
+      <li>Increasing transparency</li>
+      <li>Preserving human dignity in automated systems</li>
+    </ul>
+    <p class="kicker reveal" id="implications" style="margin-top:clamp(52px,6vw,76px)">Implications</p>
+    <div class="impl">
+      <div class="card reveal"><svg class="glyph" viewBox="-42 -42 84 84" aria-hidden="true"><polygon fill="#4a90b8" points="0.0,-26.0 22.5,-13.0 22.5,13.0 0.0,26.0 -22.5,13.0 -22.5,-13.0"/><circle r="5" fill="#fff"/></svg><h4>For individuals</h4>
+        <ul class="hl"><li>Identity becomes portable and owned</li><li>Work shifts from employment → contribution</li><li>Trust becomes demonstrable</li></ul></div>
+      <div class="card reveal"><svg class="glyph" viewBox="-42 -42 84 84" aria-hidden="true"><polygon fill="#c04068" opacity="1.00" points="24.5,-13.0 35.8,-6.5 35.8,6.5 24.5,13.0 13.3,6.5 13.3,-6.5"/><polygon fill="#6858b0" opacity="1.00" points="12.3,8.2 23.5,14.7 23.5,27.7 12.3,34.2 1.0,27.7 1.0,14.7"/><polygon fill="#4a90b8" opacity="1.00" points="-12.3,8.2 -1.0,14.7 -1.0,27.7 -12.3,34.2 -23.5,27.7 -23.5,14.7"/><polygon fill="#8ab0c8" opacity="1.00" points="-24.5,-13.0 -13.3,-6.5 -13.3,6.5 -24.5,13.0 -35.8,6.5 -35.8,-6.5"/><polygon fill="#f0c870" opacity="1.00" points="-12.3,-34.2 -1.0,-27.7 -1.0,-14.7 -12.3,-8.2 -23.5,-14.7 -23.5,-27.7"/><polygon fill="#e8732a" opacity="1.00" points="12.3,-34.2 23.5,-27.7 23.5,-14.7 12.3,-8.2 1.0,-14.7 1.0,-27.7"/><polygon style="fill:var(--hub0)" points="0.0,-13.0 11.3,-6.5 11.3,6.5 0.0,13.0 -11.3,6.5 -11.3,-6.5"/></svg><h4>For communities</h4>
+        <ul class="hl"><li>Communities can self-coordinate without platforms</li><li>Governance becomes programmable and participatory</li><li>Value can circulate locally</li></ul></div>
+      <div class="card reveal"><svg class="glyph" viewBox="-42 -42 84 84" aria-hidden="true"><polygon fill="#4a90b8" points="27.0,-11.0 36.5,-5.5 36.5,5.5 27.0,11.0 17.5,5.5 17.5,-5.5"/><polygon fill="#5796bb" points="13.5,12.4 23.0,17.9 23.0,28.9 13.5,34.4 4.0,28.9 4.0,17.9"/><polygon fill="#649dbe" points="-13.5,12.4 -4.0,17.9 -4.0,28.9 -13.5,34.4 -23.0,28.9 -23.0,17.9"/><polygon fill="#70a3c2" points="-27.0,-11.0 -17.5,-5.5 -17.5,5.5 -27.0,11.0 -36.5,5.5 -36.5,-5.5"/><polygon fill="#7daac5" points="-13.5,-34.4 -4.0,-28.9 -4.0,-17.9 -13.5,-12.4 -23.0,-17.9 -23.0,-28.9"/><polygon fill="#8ab0c8" points="13.5,-34.4 23.0,-28.9 23.0,-17.9 13.5,-12.4 4.0,-17.9 4.0,-28.9"/><polygon fill="none" style="stroke:var(--line2)" stroke-width="1.5" stroke-dasharray="3 3" points="0.0,-13.0 11.3,-6.5 11.3,6.5 0.0,13.0 -11.3,6.5 -11.3,-6.5"/><circle r="5.5" fill="#e8732a"/><circle r="2.6" fill="#fff"/></svg><h4>For institutions</h4>
+        <ul class="hl"><li>Must evolve from controllers → service providers</li><li>Lose monopoly on identity and trust</li><li>Gain new roles in verification and support</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<div class="seam" style="--a:var(--s5);--b:var(--s6)" aria-hidden="true"></div>
+
+<!-- 06 -->
+<section class="chapter c6" id="risks">
+  <svg class="fan" viewBox="-338 0 338 296" aria-hidden="true" focusable="false"><polygon fill="#609bbe" opacity="0.03" points="-311.8,-26.4 -288.9,-13.2 -288.9,13.2 -311.8,26.4 -334.6,13.2 -334.6,-13.2"/><polygon fill="#699fc0" opacity="0.03" points="-285.8,18.6 -262.9,31.8 -262.9,58.2 -285.8,71.4 -308.7,58.2 -308.7,31.8"/><polygon fill="#72a4c2" opacity="0.03" points="-259.8,63.6 -236.9,76.8 -236.9,103.2 -259.8,116.4 -282.7,103.2 -282.7,76.8"/><polygon fill="#7ca9c5" opacity="0.03" points="-233.8,108.6 -211.0,121.8 -211.0,148.2 -233.8,161.4 -256.7,148.2 -256.7,121.8"/><polygon fill="#86aec7" opacity="0.03" points="-207.8,153.6 -185.0,166.8 -185.0,193.2 -207.8,206.4 -230.7,193.2 -230.7,166.8"/><polygon fill="#9bb7c5" opacity="0.03" points="-181.9,198.6 -159.0,211.8 -159.0,238.2 -181.9,251.4 -204.7,238.2 -204.7,211.8"/><polygon fill="#b4c1bf" opacity="0.03" points="-155.9,243.6 -133.0,256.8 -133.0,283.2 -155.9,296.4 -178.7,283.2 -178.7,256.8"/><polygon fill="#609bbe" opacity="0.10" points="-259.8,-26.4 -236.9,-13.2 -236.9,13.2 -259.8,26.4 -282.7,13.2 -282.7,-13.2"/><polygon fill="#6aa0c0" opacity="0.10" points="-233.8,18.6 -211.0,31.8 -211.0,58.2 -233.8,71.4 -256.7,58.2 -256.7,31.8"/><polygon fill="#76a6c3" opacity="0.10" points="-207.8,63.6 -185.0,76.8 -185.0,103.2 -207.8,116.4 -230.7,103.2 -230.7,76.8"/><polygon fill="#82acc6" opacity="0.10" points="-181.9,108.6 -159.0,121.8 -159.0,148.2 -181.9,161.4 -204.7,148.2 -204.7,121.8"/><polygon fill="#95b5c6" opacity="0.10" points="-155.9,153.6 -133.0,166.8 -133.0,193.2 -155.9,206.4 -178.7,193.2 -178.7,166.8"/><polygon fill="#b4c1bf" opacity="0.10" points="-129.9,198.6 -107.0,211.8 -107.0,238.2 -129.9,251.4 -152.8,238.2 -152.8,211.8"/><polygon fill="#ccccba" opacity="0.03" points="-103.9,243.6 -81.1,256.8 -81.1,283.2 -103.9,296.4 -126.8,283.2 -126.8,256.8"/><polygon fill="#609bbe" opacity="0.19" points="-207.8,-26.4 -185.0,-13.2 -185.0,13.2 -207.8,26.4 -230.7,13.2 -230.7,-13.2"/><polygon fill="#6da2c1" opacity="0.19" points="-181.9,18.6 -159.0,31.8 -159.0,58.2 -181.9,71.4 -204.7,58.2 -204.7,31.8"/><polygon fill="#7ca9c5" opacity="0.19" points="-155.9,63.6 -133.0,76.8 -133.0,103.2 -155.9,116.4 -178.7,103.2 -178.7,76.8"/><polygon fill="#8db1c7" opacity="0.19" points="-129.9,108.6 -107.0,121.8 -107.0,148.2 -129.9,161.4 -152.8,148.2 -152.8,121.8"/><polygon fill="#b4c1bf" opacity="0.19" points="-103.9,153.6 -81.1,166.8 -81.1,193.2 -103.9,206.4 -126.8,193.2 -126.8,166.8"/><polygon fill="#d2ceb9" opacity="0.10" points="-77.9,198.6 -55.1,211.8 -55.1,238.2 -77.9,251.4 -100.8,238.2 -100.8,211.8"/><polygon fill="#e9d7b4" opacity="0.03" points="-52.0,243.6 -29.1,256.8 -29.1,283.2 -52.0,296.4 -74.8,283.2 -74.8,256.8"/><polygon fill="#609bbe" opacity="0.28" points="-155.9,-26.4 -133.0,-13.2 -133.0,13.2 -155.9,26.4 -178.7,13.2 -178.7,-13.2"/><polygon fill="#72a4c2" opacity="0.28" points="-129.9,18.6 -107.0,31.8 -107.0,58.2 -129.9,71.4 -152.8,58.2 -152.8,31.8"/><polygon fill="#86aec7" opacity="0.28" points="-103.9,63.6 -81.1,76.8 -81.1,103.2 -103.9,116.4 -126.8,103.2 -126.8,76.8"/><polygon fill="#b4c1bf" opacity="0.28" points="-77.9,108.6 -55.1,121.8 -55.1,148.2 -77.9,161.4 -100.8,148.2 -100.8,121.8"/><polygon fill="#dad1b7" opacity="0.19" points="-52.0,153.6 -29.1,166.8 -29.1,193.2 -52.0,206.4 -74.8,193.2 -74.8,166.8"/><polygon fill="#ebd6ad" opacity="0.10" points="-26.0,198.6 -3.1,211.8 -3.1,238.2 -26.0,251.4 -48.8,238.2 -48.8,211.8"/><polygon fill="#ecd3a0" opacity="0.03" points="0.0,243.6 22.9,256.8 22.9,283.2 0.0,296.4 -22.9,283.2 -22.9,256.8"/><polygon fill="#609bbe" opacity="0.38" points="-103.9,-26.4 -81.1,-13.2 -81.1,13.2 -103.9,26.4 -126.8,13.2 -126.8,-13.2"/><polygon fill="#7ca9c5" opacity="0.38" points="-77.9,18.6 -55.1,31.8 -55.1,58.2 -77.9,71.4 -100.8,58.2 -100.8,31.8"/><polygon fill="#b4c1bf" opacity="0.38" points="-52.0,63.6 -29.1,76.8 -29.1,103.2 -52.0,116.4 -74.8,103.2 -74.8,76.8"/><polygon fill="#e9d7b4" opacity="0.28" points="-26.0,108.6 -3.1,121.8 -3.1,148.2 -26.0,161.4 -48.8,148.2 -48.8,121.8"/><polygon fill="#ecd3a0" opacity="0.19" points="0.0,153.6 22.9,166.8 22.9,193.2 0.0,206.4 -22.9,193.2 -22.9,166.8"/><polygon fill="#ecd3a0" opacity="0.10" points="26.0,198.6 48.8,211.8 48.8,238.2 26.0,251.4 3.1,238.2 3.1,211.8"/><polygon fill="#609bbe" opacity="0.49" points="-52.0,-26.4 -29.1,-13.2 -29.1,13.2 -52.0,26.4 -74.8,13.2 -74.8,-13.2"/><polygon fill="#b4c1bf" opacity="0.49" points="-26.0,18.6 -3.1,31.8 -3.1,58.2 -26.0,71.4 -48.8,58.2 -48.8,31.8"/><polygon fill="#ecd3a0" opacity="0.38" points="0.0,63.6 22.9,76.8 22.9,103.2 0.0,116.4 -22.9,103.2 -22.9,76.8"/><polygon fill="#ecd3a0" opacity="0.28" points="26.0,108.6 48.8,121.8 48.8,148.2 26.0,161.4 3.1,148.2 3.1,121.8"/><polygon fill="#8ab0c8" opacity="0.60" points="0.0,-26.4 22.9,-13.2 22.9,13.2 0.0,26.4 -22.9,13.2 -22.9,-13.2"/><polygon fill="#ecd3a0" opacity="0.49" points="26.0,18.6 48.8,31.8 48.8,58.2 26.0,71.4 3.1,58.2 3.1,31.8"/></svg>
+  <div class="wrap">
+    <header class="ch-head reveal">
+      <span class="ch-cell" aria-hidden="true">06</span>
+      <div><p class="eyebrow">Risks &amp; Tensions</p><h2>The Transition Is Not Trivial</h2></div>
+    </header>
+    <p class="lede2 reveal">dSociety also introduces challenges. These are the open cells:</p>
+    <ul class="open">
+      <li class="reveal"><svg class="open-hex" viewBox="-24 -26 48 52" aria-hidden="true"><polygon fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round" points="0.0,-22.0 19.1,-11.0 19.1,11.0 0.0,22.0 -19.1,11.0 -19.1,-11.0"/></svg><h4>Key management</h4><p>Self-sovereign identity means self-managed keys. Loss of keys means loss of identity.</p></li>
+      <li class="reveal"><svg class="open-hex" viewBox="-24 -26 48 52" aria-hidden="true"><polygon fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round" points="0.0,-22.0 19.1,-11.0 19.1,11.0 0.0,22.0 -19.1,11.0 -19.1,-11.0"/></svg><h4>Usability barriers</h4><p>Complex cryptographic systems must become invisible to everyday users.</p></li>
+      <li class="reveal"><svg class="open-hex" viewBox="-24 -26 48 52" aria-hidden="true"><polygon fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round" points="0.0,-22.0 19.1,-11.0 19.1,11.0 0.0,22.0 -19.1,11.0 -19.1,-11.0"/></svg><h4>Governance fragmentation</h4><p>Without shared coordination, decentralisation can fragment into ungovernable silos.</p></li>
+      <li class="reveal"><svg class="open-hex" viewBox="-24 -26 48 52" aria-hidden="true"><polygon fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round" points="0.0,-22.0 19.1,-11.0 19.1,11.0 0.0,22.0 -19.1,11.0 -19.1,-11.0"/></svg><h4>AI misuse</h4><p>Abundant intelligence in decentralised environments creates new vectors for manipulation.</p></li>
+    </ul>
+    <div class="needs">
+      <p class="kicker reveal">The transition requires</p>
+      <div class="cells3 reveal" style="margin-top:0"><span class="c6">New interfaces</span><span class="c1">New norms</span><span class="c2">New literacy</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="seam all" aria-hidden="true"></div>
+
+<!-- Centre -->
+<section class="finale" id="centre">
+  <p class="eyebrow reveal">Conclusion · The Centre</p>
+  <h2 class="reveal">dSociety is not a product — it is a direction.</h2>
+  <p class="lead-in reveal">It reframes the future of society as</p>
+  <p class="quote reveal">A system where individuals are not components of institutions, but nodes in a network of self-sovereign, verifiable, intelligent agents.</p>
+  <p class="lead-in reveal">The core insight</p>
+  <p class="insight reveal">If identity, trust, and coordination are decentralised, society itself becomes reconfigurable.</p>
+  <div class="fin-bloom"><svg class="bloom fin-b" viewBox="-235 -214 469 428" role="img" aria-label="The honeycomb again, with the centre cell lit."><g class="ring r4"><polygon class="cell" data-s="1" data-x="-104" data-y="-180" style="--o:0.27;--d:520ms" fill="#f0c870" points="-103.9,-206.4 -81.1,-193.2 -81.1,-166.8 -103.9,-153.6 -126.8,-166.8 -126.8,-193.2"/><polygon class="cell" data-s="1" data-x="-52" data-y="-180" style="--o:0.27;--d:528ms" fill="#eeb460" points="-52.0,-206.4 -29.1,-193.2 -29.1,-166.8 -52.0,-153.6 -74.8,-166.8 -74.8,-193.2"/><polygon class="cell" data-s="2" data-x="0" data-y="-180" style="--o:0.27;--d:538ms" fill="#ec9e4d" points="0.0,-206.4 22.9,-193.2 22.9,-166.8 0.0,-153.6 -22.9,-166.8 -22.9,-193.2"/><polygon class="cell" data-s="2" data-x="52" data-y="-180" style="--o:0.27;--d:548ms" fill="#ea873a" points="52.0,-206.4 74.8,-193.2 74.8,-166.8 52.0,-153.6 29.1,-166.8 29.1,-193.2"/><polygon class="cell" data-s="2" data-x="104" data-y="-180" style="--o:0.27;--d:556ms" fill="#e8732a" points="103.9,-206.4 126.8,-193.2 126.8,-166.8 103.9,-153.6 81.1,-166.8 81.1,-193.2"/><polygon class="cell" data-s="2" data-x="130" data-y="-135" style="--o:0.27;--d:565ms" fill="#df6738" points="129.9,-161.4 152.8,-148.2 152.8,-121.8 129.9,-108.6 107.0,-121.8 107.0,-148.2"/><polygon class="cell" data-s="3" data-x="156" data-y="-90" style="--o:0.27;--d:575ms" fill="#d45a49" points="155.9,-116.4 178.7,-103.2 178.7,-76.8 155.9,-63.6 133.0,-76.8 133.0,-103.2"/><polygon class="cell" data-s="3" data-x="182" data-y="-45" style="--o:0.27;--d:584ms" fill="#c94c5a" points="181.9,-71.4 204.7,-58.2 204.7,-31.8 181.9,-18.6 159.0,-31.8 159.0,-58.2"/><polygon class="cell" data-s="3" data-x="208" data-y="0" style="--o:0.27;--d:593ms" fill="#c04068" points="207.8,-26.4 230.7,-13.2 230.7,13.2 207.8,26.4 185.0,13.2 185.0,-13.2"/><polygon class="cell" data-s="3" data-x="182" data-y="45" style="--o:0.27;--d:601ms" fill="#ac4679" points="181.9,18.6 204.7,31.8 204.7,58.2 181.9,71.4 159.0,58.2 159.0,31.8"/><polygon class="cell" data-s="4" data-x="156" data-y="90" style="--o:0.27;--d:611ms" fill="#944c8c" points="155.9,63.6 178.7,76.8 178.7,103.2 155.9,116.4 133.0,103.2 133.0,76.8"/><polygon class="cell" data-s="4" data-x="130" data-y="135" style="--o:0.27;--d:621ms" fill="#7c529f" points="129.9,108.6 152.8,121.8 152.8,148.2 129.9,161.4 107.0,148.2 107.0,121.8"/><polygon class="cell" data-s="4" data-x="104" data-y="180" style="--o:0.27;--d:630ms" fill="#6858b0" points="103.9,153.6 126.8,166.8 126.8,193.2 103.9,206.4 81.1,193.2 81.1,166.8"/><polygon class="cell" data-s="4" data-x="52" data-y="180" style="--o:0.27;--d:638ms" fill="#6165b2" points="52.0,153.6 74.8,166.8 74.8,193.2 52.0,206.4 29.1,193.2 29.1,166.8"/><polygon class="cell" data-s="5" data-x="0" data-y="180" style="--o:0.27;--d:648ms" fill="#5974b4" points="0.0,153.6 22.9,166.8 22.9,193.2 0.0,206.4 -22.9,193.2 -22.9,166.8"/><polygon class="cell" data-s="5" data-x="-52" data-y="180" style="--o:0.27;--d:658ms" fill="#5183b6" points="-52.0,153.6 -29.1,166.8 -29.1,193.2 -52.0,206.4 -74.8,193.2 -74.8,166.8"/><polygon class="cell" data-s="5" data-x="-104" data-y="180" style="--o:0.27;--d:666ms" fill="#4a90b8" points="-103.9,153.6 -81.1,166.8 -81.1,193.2 -103.9,206.4 -126.8,193.2 -126.8,166.8"/><polygon class="cell" data-s="5" data-x="-130" data-y="135" style="--o:0.27;--d:675ms" fill="#5997bc" points="-129.9,108.6 -107.0,121.8 -107.0,148.2 -129.9,161.4 -152.8,148.2 -152.8,121.8"/><polygon class="cell" data-s="6" data-x="-156" data-y="90" style="--o:0.27;--d:685ms" fill="#6aa0c0" points="-155.9,63.6 -133.0,76.8 -133.0,103.2 -155.9,116.4 -178.7,103.2 -178.7,76.8"/><polygon class="cell" data-s="6" data-x="-182" data-y="45" style="--o:0.27;--d:694ms" fill="#7ba9c4" points="-181.9,18.6 -159.0,31.8 -159.0,58.2 -181.9,71.4 -204.7,58.2 -204.7,31.8"/><polygon class="cell" data-s="6" data-x="-208" data-y="0" style="--o:0.27;--d:703ms" fill="#8ab0c8" points="-207.8,-26.4 -185.0,-13.2 -185.0,13.2 -207.8,26.4 -230.7,13.2 -230.7,-13.2"/><polygon class="cell" data-s="6" data-x="-182" data-y="-45" style="--o:0.27;--d:711ms" fill="#b6c3bf" points="-181.9,-71.4 -159.0,-58.2 -159.0,-31.8 -181.9,-18.6 -204.7,-31.8 -204.7,-58.2"/><polygon class="cell" data-s="1" data-x="-156" data-y="-90" style="--o:0.27;--d:721ms" fill="#ead8b4" points="-155.9,-116.4 -133.0,-103.2 -133.0,-76.8 -155.9,-63.6 -178.7,-76.8 -178.7,-103.2"/><polygon class="cell" data-s="1" data-x="-130" data-y="-135" style="--o:0.27;--d:731ms" fill="#edcf90" points="-129.9,-161.4 -107.0,-148.2 -107.0,-121.8 -129.9,-108.6 -152.8,-121.8 -152.8,-148.2"/></g><g class="ring r3"><polygon class="cell" data-s="1" data-x="-78" data-y="-135" style="--o:0.48;--d:390ms" fill="#f0c870" points="-77.9,-161.4 -55.1,-148.2 -55.1,-121.8 -77.9,-108.6 -100.8,-121.8 -100.8,-148.2"/><polygon class="cell" data-s="1" data-x="-26" data-y="-135" style="--o:0.48;--d:401ms" fill="#edad5a" points="-26.0,-161.4 -3.1,-148.2 -3.1,-121.8 -26.0,-108.6 -48.8,-121.8 -48.8,-148.2"/><polygon class="cell" data-s="2" data-x="26" data-y="-135" style="--o:0.48;--d:414ms" fill="#eb8e40" points="26.0,-161.4 48.8,-148.2 48.8,-121.8 26.0,-108.6 3.1,-121.8 3.1,-148.2"/><polygon class="cell" data-s="2" data-x="78" data-y="-135" style="--o:0.48;--d:426ms" fill="#e8732a" points="77.9,-161.4 100.8,-148.2 100.8,-121.8 77.9,-108.6 55.1,-121.8 55.1,-148.2"/><polygon class="cell" data-s="2" data-x="104" data-y="-90" style="--o:0.48;--d:438ms" fill="#db633e" points="103.9,-116.4 126.8,-103.2 126.8,-76.8 103.9,-63.6 81.1,-76.8 81.1,-103.2"/><polygon class="cell" data-s="3" data-x="130" data-y="-45" style="--o:0.48;--d:451ms" fill="#cd5054" points="129.9,-71.4 152.8,-58.2 152.8,-31.8 129.9,-18.6 107.0,-31.8 107.0,-58.2"/><polygon class="cell" data-s="3" data-x="156" data-y="0" style="--o:0.48;--d:463ms" fill="#c04068" points="155.9,-26.4 178.7,-13.2 178.7,13.2 155.9,26.4 133.0,13.2 133.0,-13.2"/><polygon class="cell" data-s="3" data-x="130" data-y="45" style="--o:0.48;--d:475ms" fill="#a4487f" points="129.9,18.6 152.8,31.8 152.8,58.2 129.9,71.4 107.0,58.2 107.0,31.8"/><polygon class="cell" data-s="4" data-x="104" data-y="90" style="--o:0.48;--d:488ms" fill="#845099" points="103.9,63.6 126.8,76.8 126.8,103.2 103.9,116.4 81.1,103.2 81.1,76.8"/><polygon class="cell" data-s="4" data-x="78" data-y="135" style="--o:0.48;--d:500ms" fill="#6858b0" points="77.9,108.6 100.8,121.8 100.8,148.2 77.9,161.4 55.1,148.2 55.1,121.8"/><polygon class="cell" data-s="4" data-x="26" data-y="135" style="--o:0.48;--d:511ms" fill="#5e6ab3" points="26.0,108.6 48.8,121.8 48.8,148.2 26.0,161.4 3.1,148.2 3.1,121.8"/><polygon class="cell" data-s="5" data-x="-26" data-y="135" style="--o:0.48;--d:524ms" fill="#547eb5" points="-26.0,108.6 -3.1,121.8 -3.1,148.2 -26.0,161.4 -48.8,148.2 -48.8,121.8"/><polygon class="cell" data-s="5" data-x="-78" data-y="135" style="--o:0.48;--d:536ms" fill="#4a90b8" points="-77.9,108.6 -55.1,121.8 -55.1,148.2 -77.9,161.4 -100.8,148.2 -100.8,121.8"/><polygon class="cell" data-s="5" data-x="-104" data-y="90" style="--o:0.48;--d:548ms" fill="#5e9abd" points="-103.9,63.6 -81.1,76.8 -81.1,103.2 -103.9,116.4 -126.8,103.2 -126.8,76.8"/><polygon class="cell" data-s="6" data-x="-130" data-y="45" style="--o:0.48;--d:561ms" fill="#76a6c3" points="-129.9,18.6 -107.0,31.8 -107.0,58.2 -129.9,71.4 -152.8,58.2 -152.8,31.8"/><polygon class="cell" data-s="6" data-x="-156" data-y="0" style="--o:0.48;--d:573ms" fill="#8ab0c8" points="-155.9,-26.4 -133.0,-13.2 -133.0,13.2 -155.9,26.4 -178.7,13.2 -178.7,-13.2"/><polygon class="cell" data-s="6" data-x="-130" data-y="-45" style="--o:0.48;--d:585ms" fill="#c7c9bb" points="-129.9,-71.4 -107.0,-58.2 -107.0,-31.8 -129.9,-18.6 -152.8,-31.8 -152.8,-58.2"/><polygon class="cell" data-s="1" data-x="-104" data-y="-90" style="--o:0.48;--d:598ms" fill="#ecd29b" points="-103.9,-116.4 -81.1,-103.2 -81.1,-76.8 -103.9,-63.6 -126.8,-76.8 -126.8,-103.2"/></g><g class="ring r2"><polygon class="cell" data-s="1" data-x="-52" data-y="-90" style="--o:0.74;--d:260ms" fill="#f0c870" points="-52.0,-116.4 -29.1,-103.2 -29.1,-76.8 -52.0,-63.6 -74.8,-76.8 -74.8,-103.2"/><polygon class="cell" data-s="2" data-x="0" data-y="-90" style="--o:0.74;--d:278ms" fill="#ec9e4d" points="0.0,-116.4 22.9,-103.2 22.9,-76.8 0.0,-63.6 -22.9,-76.8 -22.9,-103.2"/><polygon class="cell" data-s="2" data-x="52" data-y="-90" style="--o:0.74;--d:296ms" fill="#e8732a" points="52.0,-116.4 74.8,-103.2 74.8,-76.8 52.0,-63.6 29.1,-76.8 29.1,-103.2"/><polygon class="cell" data-s="3" data-x="78" data-y="-45" style="--o:0.74;--d:315ms" fill="#d45a49" points="77.9,-71.4 100.8,-58.2 100.8,-31.8 77.9,-18.6 55.1,-31.8 55.1,-58.2"/><polygon class="cell" data-s="3" data-x="104" data-y="0" style="--o:0.74;--d:333ms" fill="#c04068" points="103.9,-26.4 126.8,-13.2 126.8,13.2 103.9,26.4 81.1,13.2 81.1,-13.2"/><polygon class="cell" data-s="4" data-x="78" data-y="45" style="--o:0.74;--d:351ms" fill="#944c8c" points="77.9,18.6 100.8,31.8 100.8,58.2 77.9,71.4 55.1,58.2 55.1,31.8"/><polygon class="cell" data-s="4" data-x="52" data-y="90" style="--o:0.74;--d:370ms" fill="#6858b0" points="52.0,63.6 74.8,76.8 74.8,103.2 52.0,116.4 29.1,103.2 29.1,76.8"/><polygon class="cell" data-s="5" data-x="0" data-y="90" style="--o:0.74;--d:388ms" fill="#5974b4" points="0.0,63.6 22.9,76.8 22.9,103.2 0.0,116.4 -22.9,103.2 -22.9,76.8"/><polygon class="cell" data-s="5" data-x="-52" data-y="90" style="--o:0.74;--d:406ms" fill="#4a90b8" points="-52.0,63.6 -29.1,76.8 -29.1,103.2 -52.0,116.4 -74.8,103.2 -74.8,76.8"/><polygon class="cell" data-s="6" data-x="-78" data-y="45" style="--o:0.74;--d:425ms" fill="#6aa0c0" points="-77.9,18.6 -55.1,31.8 -55.1,58.2 -77.9,71.4 -100.8,58.2 -100.8,31.8"/><polygon class="cell" data-s="6" data-x="-104" data-y="0" style="--o:0.74;--d:443ms" fill="#8ab0c8" points="-103.9,-26.4 -81.1,-13.2 -81.1,13.2 -103.9,26.4 -126.8,13.2 -126.8,-13.2"/><polygon class="cell" data-s="1" data-x="-78" data-y="-45" style="--o:0.74;--d:461ms" fill="#ead8b4" points="-77.9,-71.4 -55.1,-58.2 -55.1,-31.8 -77.9,-18.6 -100.8,-31.8 -100.8,-58.2"/></g><g class="ring r1"><polygon class="cell" data-s="1" data-x="-26" data-y="-45" style="--o:0.96;--d:130ms" fill="#f0c870" points="-26.0,-71.4 -3.1,-58.2 -3.1,-31.8 -26.0,-18.6 -48.8,-31.8 -48.8,-58.2"/><polygon class="cell" data-s="2" data-x="26" data-y="-45" style="--o:0.96;--d:166ms" fill="#e8732a" points="26.0,-71.4 48.8,-58.2 48.8,-31.8 26.0,-18.6 3.1,-31.8 3.1,-58.2"/><polygon class="cell" data-s="3" data-x="52" data-y="0" style="--o:0.96;--d:203ms" fill="#c04068" points="52.0,-26.4 74.8,-13.2 74.8,13.2 52.0,26.4 29.1,13.2 29.1,-13.2"/><polygon class="cell" data-s="4" data-x="26" data-y="45" style="--o:0.96;--d:240ms" fill="#6858b0" points="26.0,18.6 48.8,31.8 48.8,58.2 26.0,71.4 3.1,58.2 3.1,31.8"/><polygon class="cell" data-s="5" data-x="-26" data-y="45" style="--o:0.96;--d:276ms" fill="#4a90b8" points="-26.0,18.6 -3.1,31.8 -3.1,58.2 -26.0,71.4 -48.8,58.2 -48.8,31.8"/><polygon class="cell" data-s="6" data-x="-52" data-y="0" style="--o:0.96;--d:313ms" fill="#8ab0c8" points="-52.0,-26.4 -29.1,-13.2 -29.1,13.2 -52.0,26.4 -74.8,13.2 -74.8,-13.2"/></g><circle class="halo" r="14" vector-effect="non-scaling-stroke"/><g class="core"><polygon points="0,0 -24.2,-14.0 -0.0,-27.9" fill="#f0c870"/><polygon points="0,0 -0.0,-27.9 24.2,-14.0" fill="#e8732a"/><polygon points="0,0 24.2,-14.0 24.2,14.0" fill="#c04068"/><polygon points="0,0 24.2,14.0 0.0,27.9" fill="#6858b0"/><polygon points="0,0 0.0,27.9 -24.2,13.9" fill="#4a90b8"/><polygon points="0,0 -24.2,13.9 -24.2,-13.9" fill="#8ab0c8"/><circle r="5.0" fill="#fff"/></g></svg></div>
+  <p class="last reveal">Humanity is not replaced by systems — <em class="grad">it is <span style="white-space:nowrap">re-centred</span> within them.</em></p>
+  <a class="btn primary reveal" href="https://dsociety.io">Visit dsociety.io ↗</a>
+</section>
+</main>
+
+<section class="listen" id="listen" aria-labelledby="listen-h">
+  <div class="wrap">
+    <p class="eyebrow reveal">Podcasts · Audio</p>
+    <h2 class="reveal" id="listen-h">Listen</h2>
+    <p class="lede2 reveal">Three audio episodes from the dSociety repository. Only the track details load until you press play.</p>
+    <div class="eps">
+      <article class="ep card c2 reveal">
+        <header><span class="mini" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg></span><div><p class="role">Podcast · 23 min</p><h3>Rehumanizing Systems With Cryptographic Trust</h3></div></header>
+        <audio controls preload="metadata" src="https://raw.githubusercontent.com/selfdriven-octo/dsociety/main/resources/podcasts/Rehumanizing_Systems_With_Cryptographic_Trust.m4a" aria-label="Rehumanizing Systems With Cryptographic Trust"></audio>
+        <p class="ep-err">The audio can’t be streamed in this view. Use the file link instead.</p>
+        <p class="ep-links"><a href="https://raw.githubusercontent.com/selfdriven-octo/dsociety/main/resources/podcasts/Rehumanizing_Systems_With_Cryptographic_Trust.m4a" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download .m4a · 17 MB</a></p>
+      </article>
+      <article class="ep card c4 reveal">
+        <header><span class="mini" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg></span><div><p class="role">Podcast · 20 min</p><h3>Analog Kill Switches for Autonomous Systems</h3></div></header>
+        <audio controls preload="metadata" src="https://raw.githubusercontent.com/selfdriven-octo/dsociety/main/resources/podcasts/Analog_kill_switches_for_autonomous_systems.m4a" aria-label="Analog Kill Switches for Autonomous Systems"></audio>
+        <p class="ep-err">The audio can’t be streamed in this view. Use the file link instead.</p>
+        <p class="ep-links"><a href="https://raw.githubusercontent.com/selfdriven-octo/dsociety/main/resources/podcasts/Analog_kill_switches_for_autonomous_systems.m4a" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download .m4a · 39 MB</a></p>
+      </article>
+      <article class="ep card c5 reveal">
+        <header><span class="mini" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg></span><div><p class="role">Podcast · 23 min</p><h3>Sovereign Resilience Against Persistent Autonomous Pressure</h3></div></header>
+        <audio controls preload="metadata" src="https://raw.githubusercontent.com/selfdriven-octo/dsociety/main/resources/podcasts/Sovereign_Resilience_Against_Persistent_Autonomous_Pressure.m4a" aria-label="Sovereign Resilience Against Persistent Autonomous Pressure"></audio>
+        <p class="ep-err">The audio can’t be streamed in this view. Use the file link instead.</p>
+        <p class="ep-links"><a href="https://raw.githubusercontent.com/selfdriven-octo/dsociety/main/resources/podcasts/Sovereign_Resilience_Against_Persistent_Autonomous_Pressure.m4a" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download .m4a · 45 MB</a></p>
+      </article>
+    </div>
+    <p class="ep-links listen-more reveal"><a href="https://github.com/selfdriven-octo/dsociety/tree/main/resources/podcasts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>All podcast files on GitHub</a></p>
+  </div>
+</section>
+
+<section class="appendix" aria-labelledby="kc">
+  <p class="eyebrow" id="kc">Appendix · Key Concepts</p>
+  <div class="chips">
+    <span class="chip">Self-Sovereign Identity (SSI)</span><span class="chip">Verifiable Credentials</span><span class="chip">Cryptographic Trust</span><span class="chip">Distributed Ledgers</span><span class="chip">AI-Augmented Decision Systems</span><span class="chip">Community Self-Actuation</span><span class="chip">KERI / ACDC</span><span class="chip">Rehumanisation</span>
+  </div>
+</section>
+
+<footer>
+  <div class="f-brand"><svg viewBox="-52 -52 104 104" aria-hidden="true"><polygon points="0,0 -43.3,-25.0 -0.0,-50.0" fill="#f0c870"/><polygon points="0,0 -0.0,-50.0 43.3,-25.0" fill="#e8732a"/><polygon points="0,0 43.3,-25.0 43.3,25.0" fill="#c04068"/><polygon points="0,0 43.3,25.0 0.0,50.0" fill="#6858b0"/><polygon points="0,0 0.0,50.0 -43.3,25.0" fill="#4a90b8"/><polygon points="0,0 -43.3,25.0 -43.3,-25.0" fill="#8ab0c8"/><circle r="6.0" fill="#fff"/></svg>dSOCIETY</div>
+  <p class="f-tag">Decentralise · Rehumanise</p>
+  <p>Supported by the <a href="https://selfdriven.foundation">selfdriven Foundation</a> — Help Communities Self-Actuate</p>
+  <p>With Love, Turlia</p>
+  <div class="f-links">
+    <a href="https://dsociety.io">dsociety.io</a>
+    <a href="https://dsociety.io/learn">Learn</a>
+    <a href="#listen">Podcasts</a>
+    <a href="https://www.manning.com/books/self-sovereign-identity">SSI Book</a>
+    <a href="https://selfdriven.foundation">selfdriven Foundation</a>
+  </div>
+  <p>Shared as <a href="https://creativecommons.org/share-your-work/public-domain/cc0/">CC0 (Public Domain)</a></p>
+</footer>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nav=$('#nav'), chapters=$$('.chapter'), pcs=$$('.pc'), label=$('.prog-label'), fin=$('#centre');
+
+  // nav: the six cells fill as each chapter is reached
+  var ticking=false;
+  function onScroll(){
+    ticking=false;
+    var vh=innerHeight, cur=-1;
+    nav.classList.toggle('scrolled', scrollY>24);
+    chapters.forEach(function(c,i){ if(c.getBoundingClientRect().top < vh*.55) cur=i; });
+    var end=fin.getBoundingClientRect().top < vh*.55;
+    pcs.forEach(function(p,i){ p.classList.toggle('done', i<=cur); p.classList.toggle('now', i===cur && !end); });
+    nav.classList.toggle('complete', end);
+    label.textContent = end ? 'The Centre' : (cur>=0 ? pcs[cur].getAttribute('data-t') : '');
+  }
+  addEventListener('scroll', function(){ if(!ticking){ ticking=true; requestAnimationFrame(onScroll); } }, {passive:true});
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  // reveals
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); e.target.classList.add('go'); io.unobserve(e.target); } }); }, {threshold:.12, rootMargin:'0px 0px -6% 0px'});
+    $$('.reveal').forEach(function(el){ io.observe(el); });
+    var fb=$('.fin-b'); if(fb) io.observe(fb);
+  } else {
+    $$('.reveal').forEach(function(el){ el.classList.add('in'); });
+    $$('.bloom').forEach(function(el){ el.classList.add('go'); });
+  }
+
+  // hero bloom: opens on load, cells warm up near the pointer, sectors pair with the chapter index
+  var hero=$('.hero-b');
+  if(hero){
+    requestAnimationFrame(function(){ hero.classList.add('go'); });
+    var ix=$$('.index a');
+    var hot=function(s){
+      if(s) hero.setAttribute('data-hot', s); else hero.removeAttribute('data-hot');
+      ix.forEach(function(a){ a.classList.toggle('hot', a.getAttribute('data-s')===s); });
+    };
+    ix.forEach(function(a){
+      var s=a.getAttribute('data-s');
+      a.addEventListener('mouseenter', function(){ hot(s); });
+      a.addEventListener('mouseleave', function(){ hot(null); });
+      a.addEventListener('focus', function(){ hot(s); });
+      a.addEventListener('blur', function(){ hot(null); });
+    });
+    if(matchMedia('(hover: hover)').matches && !reduced){
+      var cells=$$('.cell', hero).map(function(el){ return {el:el, x:+el.getAttribute('data-x'), y:+el.getAttribute('data-y'), s:el.getAttribute('data-s'), b:0}; });
+      var pt=null, raf=0;
+      var apply=function(){
+        raf=0;
+        var near=null, best=1e9;
+        cells.forEach(function(c){
+          var b=0;
+          if(pt){ var d=Math.hypot(c.x-pt.x, c.y-pt.y); b=Math.max(0, 1-d/125); if(d<best){ best=d; near=c; } }
+          if(b!==c.b){ c.b=b; c.el.style.setProperty('--b', b.toFixed(3)); }
+        });
+        var s = (pt && near && best<60) ? near.s : null;
+        ix.forEach(function(a){ a.classList.toggle('hot', a.getAttribute('data-s')===s); });
+      };
+      hero.addEventListener('pointermove', function(e){
+        var m=hero.getScreenCTM(); if(!m) return;
+        var p=new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+        pt={x:p.x, y:p.y}; if(!raf) raf=requestAnimationFrame(apply);
+      });
+      hero.addEventListener('pointerleave', function(){ pt=null; if(!raf) raf=requestAnimationFrame(apply); });
+    }
+  }
+
+  // podcasts: one plays at a time; if a file can't be streamed, point to the file link instead
+  var auds=$$('.ep audio');
+  auds.forEach(function(a){
+    var fail=function(){ var ep=a.closest('.ep'); if(ep) ep.classList.add('err'); };
+    a.addEventListener('error', fail);
+    if(a.error) fail();
+    a.addEventListener('play', function(){ auds.forEach(function(o){ if(o!==a) o.pause(); }); });
+  });
+
+  // stack: the cell for the layer being read lights up
+  var rh=$('#rhombus');
+  if(rh && 'IntersectionObserver' in window){
+    var hx={}; $$('.hx', rh).forEach(function(a){ hx[a.getAttribute('href').slice(1)]=a; });
+    var set=function(id){
+      rh.classList.toggle('has-hot', !!id);
+      Object.keys(hx).forEach(function(k){ hx[k].classList.toggle('hot', k===id); });
+    };
+    var wide=matchMedia('(min-width: 901px)'), active=null;
+    var lo=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting) active=e.target.id; else if(active===e.target.id) active=null; });
+      set(wide.matches ? active : null);
+    }, {rootMargin:'-42% 0px -42% 0px'});
+    $$('.layer').forEach(function(l){ lo.observe(l); });
+  }
+})();
+</script>
 </body>
-
-<!--
-    Create DIDs for use within society and to work with other Cardano projects.
-    Turlia = "Streptopelia turtur" (Dove)
--->
+</html>

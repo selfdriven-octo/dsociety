@@ -2,14 +2,24 @@
 layout: learn
 title: dSociety Learn github
 permalink: /learn/github/
+sector: c2
 ---
 
-<!doctype html>
-<meta charset="utf-8" />
-<title>Repo BLAKE2 Hash</title>
+<section class="lp-hero">
+    <p class="crumb"><a href="/">dSociety</a><span aria-hidden="true">/</span><a href="/learn/">Learn</a><span aria-hidden="true">/</span><a href="/learn/cryptography/">Cryptography</a></p>
+    <div class="lp-title">
+        <span class="ch-cell" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></svg></span>
+        <h1><small>Repo BLAKE2 Hash</small>Repository Hash</h1>
+    </div>
+    <p class="lede">Hash every file in a GitHub repository at a commit into a single BLAKE2b-256 digest.</p>
+</section>
 
-<button id="go">Hash cardano-in-oceania.github.io@main</button>
-<pre id="out">Ready…</pre>
+<section class="lab">
+    <div class="lab-row">
+        <button id="go" type="button" class="btn-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></svg>Hash cardano-in-oceania.github.io@main</button>
+    </div>
+    <pre id="out" class="console" aria-live="polite">Ready…</pre>
+</section>
 
 <script type="module">
   import { blake2b } from "https://esm.sh/@noble/hashes@1.4.0/blake2b";

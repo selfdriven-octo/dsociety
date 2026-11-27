@@ -2,6 +2,7 @@
 layout: learn
 title: dSociety Util
 permalink: /util/
+sector: c6
 ---
 
 <!--
@@ -10,7 +11,7 @@ permalink: /util/
     # Util
         - Random Text
         - Random Reference Number
-    
+
     Thank you,
     Turlia.
 
@@ -27,40 +28,34 @@ permalink: /util/
 	https://entityos.cloud
 -->
 
-    <div class="pt-6">
-        <a class="lift"
-            style="padding-left: 4px; font-family:system-ui !important; color:#ff943d !important; font-size:1.6rem; text-align:left;"
-            href="/">
-            dSociety</a> <span class="text-muted-80" style="font-size:1.6rem; font-family:system-ui !important;font-weight: 100;">
-        </a>
+<section class="lp-hero">
+    <p class="crumb"><a href="/">dSociety</a><span aria-hidden="true">/</span><a href="/learn/">Learn</a></p>
+    <div class="lp-title">
+        <span class="ch-cell" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+        <h1>Util</h1>
+    </div>
+    <p class="lede">Generate random text, or a reference number.</p>
+</section>
+
+<section class="lab">
+    <div class="field">
+        <label for="util-length">Length</label>
+        <input id="util-length" class="form-control entityos-text" inputmode="numeric" data-scope="dsociety-util-generate-random-text"
+            data-context="length">
     </div>
 
-    <div class="pt-0" style="color:#ff943d; font-size:4rem; line-height:1;">
-       Util
+    <div class="form-check form-switch">
+        <input type="checkbox" class="entityos-check form-check-input" data-scope="dsociety-util-generate-random-text"
+            data-context="reference" data-id="1" id="utilGenerateTextReferenceNumber">
+        <label class="form-check-label" for="utilGenerateTextReferenceNumber">Reference Number</label>
     </div>
 
-	<div style="background-color:rgba(0,0,0,0.7); border-radius: 6px; padding:16px;" class="w-100 w-md-50 mt-6 mb-4">
-		<h4 class="fw-bold mb-3 mt-1">Length</h4>
-		<div class="mb-1">
-			<input class="form-control entityos-text border border-info" data-scope="dsociety-util-generate-random-text"
-				data-context="length">
-		</div>
-		
-		<div class="form-check form-switch mt-3">
-			<h4 class="fw-bold mb-0"><input type="checkbox" class="entityos-check form-check-input" data-scope="dsociety-util-generate-random-text"
-				data-context="reference" data-id="1" id="utilGenerateTextReferenceNumber">
-			<label class="form-check-label" for="utilGenerateTextReferenceNumber">Reference Number</label>
-		</div>
-
-	</div>
-
-	<div class="mt-2"> 
-		<button type="button" class="btn btn-sm btn-outline-primary text-light entityos-click mb-2"
-			data-controller="dsociety-util-generate-random-text" style="width: 300px;">
-			Generate Random Text
-		</button>
-	</div>
-
-    <div id="util-view">
+    <div class="lab-row" style="margin-top:24px">
+        <button type="button" class="btn-go entityos-click"
+            data-controller="dsociety-util-generate-random-text">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-7.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg>Generate Random Text
+        </button>
     </div>
 
+    <div class="views"><div id="util-view"></div></div>
+</section>

@@ -2,6 +2,7 @@
 layout: learn
 title: dSociety Learn SSI
 permalink: /learn/ssi/
+sector: c1
 ---
 
 <!--
@@ -10,7 +11,7 @@ permalink: /learn/ssi/
     # Create DID
         - Download Private Key
         - Document did-document.json with DID & Public Key
-    
+
     Thank you,
     Turlia.
 
@@ -33,134 +34,81 @@ permalink: /learn/ssi/
 	https://entityos.cloud
 -->
 
-    <div class="pt-6">
-        <a class="lift"
-            style="padding-left: 4px; font-family:system-ui !important; color:#ff943d !important; font-size:1.6rem; text-align:left;"
-            href="/">
-            dSociety</a> <span class="text-muted-80" style="font-size:1.6rem; font-family:system-ui !important;font-weight: 100;">|</span> <a class="lift"
-            style="font-family:system-ui !important; color:#ff943d !important; font-size:1.6rem; text-align:left;"
-            href="/learn">
-            Learn
-        </a>
+<section class="lp-hero">
+    <p class="crumb"><a href="/">dSociety</a><span aria-hidden="true">/</span><a href="/learn/">Learn</a></p>
+    <div class="lp-title">
+        <span class="ch-cell" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg></span>
+        <h1><small>01 · The Foundation</small>Self-Sovereign Identity <span class="paren">(SSI)</span></h1>
     </div>
+    <p class="lede">Create a decentralised identifier (DID) from keys generated in your browser, step by step.</p>
+</section>
 
-    <div class="pt-0" style="color:#ff943d; font-size:4rem; line-height:1;">
-        Self-Sovereign Identity (SSI)
-    </div>
-
-    <div class="pt-6">
-        <button id="learn-ssi-create-did" type="button" class="btn btn-outline-primary entityos-click"
-            data-controller="learn-ssi-create-did" style="width:200px;">
-            Create DID
+<section class="lab">
+    <p class="step">Choose a curve, then create</p>
+    <div class="lab-row">
+        <div class="opts" role="radiogroup" aria-label="Curve">
+            <label class="opt"><input type="radio" class="entityos-check" checked="checked" id="learn-ssi-create-did-curve-secp256k1" name="learn-ssi-create-did-curve" value="secp256k1" data-id="secp256k1" data-scope="learn-ssi-create-did" data-context="curve"><span>secp256k1</span></label>
+            <label class="opt"><input type="radio" class="entityos-check" id="learn-ssi-create-did-curve-ed25519" name="learn-ssi-create-did-curve" value="ed25519" data-id="ed25519" data-scope="learn-ssi-create-did" data-context="curve"><span>Ed25519</span></label>
+        </div>
+        <button id="learn-ssi-create-did" type="button" class="btn-go entityos-click" data-controller="learn-ssi-create-did">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg>Create DID
         </button>
     </div>
 
-	<div class="form-group mt-3 mb-0" style="margin-left: 20px;">
-		<div class="radio-inline radio-lg text-secondary">
-			<input type="radio" class="entityos-check" checked="checked" id="learn-ssi-create-did-curve-secp256k1" name="learn-ssi-create-did-curve" value="secp256k1" data-id="secp256k1" data-scope="learn-ssi-create-did" data-context="curve">
-			secp256k1
-		</div>
-		<div class="radio-inline radio-lg text-secondary">
-			<input type="radio" class="entityos-check" id="learn-ssi-create-did-curve-ed25519" name="learn-ssi-create-did-curve" value="ed25519" data-id="ed25519" data-scope="learn-ssi-create-did" data-context="curve">
-			Ed25519
-		</div>
-		
-	</div>
-
-    <div id="learn-ssi-view">
+    <div class="views">
+        <div id="learn-ssi-view"></div>
+        <div id="learn-view" style="width:100%;"></div>
     </div>
+</section>
 
-    <div id="learn-view" class="pt-4" style="width:100%;">
-    </div>
-
-    <div class="pt-6" style="width:100%;">
-        <a data-toggle="collapse" href="#learn-ssi-info-tech-view" class="btn btn-outline-primary text-dark"
-            style="width:200px;">
-            The Curves <i class="fe fe-chevron-down"></i>
-        </a>
-        <div class="collapse mt-4" id="learn-ssi-info-tech-view">
-            <ul class="d-none nav nav-pills justify-content-center" role="tablist">
-                <li class="nav-item">
-                    <a class="nav-link active" id="learn-ssi-info-tech-curves" data-toggle="tab" href="#stack"
-                        role="tab" aria-controls="stack" aria-selected="false">Curves</a>
-                </li>
-            </ul>
-            <div class="tab-content">
-                <div class="tab-pane fade show active" id="learn-ssi-info-tech-curves" role="tabpanel"
-                    aria-labelledby="learn-ssi-info-tech-curves">
-                    <div style="background-color:rgba(0,0,0,0.7); border-radius: 6px; padding:20px; color:#e8d5cf;"
-                        class="w-md-75 mt-6 px-8 pt-6">
-                        <h3 class="d-none fw-bold" style="color:#ff943d;">The Curves</h3>
-                        <div>
-                            Decentralized Identifiers (DIDs) are a new type of identifier that enable verifiable,
-                            decentralized digital identity. They are an important part of decentralized networks,
-                            including blockchain, and help to ensure that each participant has a unique, verifiable
-                            identity.
-                        </div>
-                        <div class="mt-2">
-                            The cryptographic algorithms used for DIDs often rely on elliptic curve cryptography, which
-                            offers good security with relatively small keys, making it well suited to the constrained
-                            environments where DIDs are often used.
-                        </div>
-                        <div class="mt-2">
-                            Common curve algorithms for DIDs include...
-                        </div>
-                        <div class="mt-2">
-                            <h4 class="fw-bold  mb-0 mt-3" style="color:#ff943d;">secp256k1</h4>
-                            This elliptic curve is used by Bitcoin, Ethereum, and many other blockchain
-                            systems. It's considered secure and efficient, and there's a large amount of existing
-                            tooling and infrastructure for systems that use secp256k1.
-                        </div>
-                        <div class="mt-2">
-                            <h4 class="fw-bold  mb-0 mt-3" style="color:#ff943d;">secp256r1 (also known as
-                                P-256)</h4>
-                            This is another common elliptic curve, often used in
-                            traditional web systems. It's part of the NIST suite of curves, and while it's somewhat
-                            controversial due to its association with the NSA, it's nonetheless widely used and
-                            well-supported.
-                        </div>
-                        <div class="mt-2">
-                            <h4 class="fw-bold  mb-0 mt-3" style="color:#ff943d;">Ed25519</h4>
-                            This is a specific elliptic curve signature scheme using a variant of Schnorr's
-                            signature and Twisted Edwards curves. It offers high security and performance, and it's
-                            widely used in blockchain systems like Bitcoin, Ethereum, and others.
-                        </div>
-                        <div class="mt-2">
-                            <h4 class="fw-bold  mb-0 mt-3" style="color:#ff943d;">Curve25519</h4>
-                            This is a state-of-the-art Diffie-Hellman function suitable for a wide variety
-                            of applications. It's designed for high performance and high security. Ed25519 is actually
-                            derived from Curve25519.
-                        </div>
-                        <div class="mt-2">
-                            <h4 class="fw-bold  mb-0 mt-3" style="color:#ff943d;">BLS12-381</h4>
-                            This is a pairing-friendly elliptic curve designed for use in cryptographic
-                            systems that require pairings. It's used in some advanced systems like Zcash's zk-SNARKs.
-                        </div>
-                    </div>
-                    <div class="mt-6 mb-8 px-8">
-                        <a href="https://cardano.build/#ssi" target="_blank" style="font-size: 1rem;"
-                            class="pl-4">
-                            More SSI Dev Resources @ cardano.build <i class="fe fe-external-link"></i>
-                        </a>
-                    </div>
-                </div>
+<a data-toggle="collapse" href="#learn-ssi-info-tech-view" class="about-toggle" role="button" aria-expanded="false" aria-controls="learn-ssi-info-tech-view">
+    The Curves <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+</a>
+<div class="collapse" id="learn-ssi-info-tech-view">
+    <div class="info">
+        <p>Decentralized Identifiers (DIDs) are a new type of identifier that enable verifiable, decentralized digital identity. They are an important part of decentralized networks, including blockchain, and help to ensure that each participant has a unique, verifiable identity.</p>
+        <p>The cryptographic algorithms used for DIDs often rely on elliptic curve cryptography, which offers good security with relatively small keys, making it well suited to the constrained environments where DIDs are often used.</p>
+        <p>Common curve algorithms for DIDs include...</p>
+        <dl class="curves">
+            <div>
+                <dt>secp256k1</dt>
+                <dd>This elliptic curve is used by Bitcoin, Ethereum, and many other blockchain systems. It's considered secure and efficient, and there's a large amount of existing tooling and infrastructure for systems that use secp256k1.</dd>
             </div>
-        </div>
+            <div>
+                <dt>secp256r1 (also known as P-256)</dt>
+                <dd>This is another common elliptic curve, often used in traditional web systems. It's part of the NIST suite of curves, and while it's somewhat controversial due to its association with the NSA, it's nonetheless widely used and well-supported.</dd>
+            </div>
+            <div>
+                <dt>Ed25519</dt>
+                <dd>This is a specific elliptic curve signature scheme using a variant of Schnorr's signature and Twisted Edwards curves. It offers high security and performance, and it's widely used in blockchain systems like Bitcoin, Ethereum, and others.</dd>
+            </div>
+            <div>
+                <dt>Curve25519</dt>
+                <dd>This is a state-of-the-art Diffie-Hellman function suitable for a wide variety of applications. It's designed for high performance and high security. Ed25519 is actually derived from Curve25519.</dd>
+            </div>
+            <div>
+                <dt>BLS12-381</dt>
+                <dd>This is a pairing-friendly elliptic curve designed for use in cryptographic systems that require pairings. It's used in some advanced systems like Zcash's zk-SNARKs.</dd>
+            </div>
+        </dl>
+        <a class="more" href="https://cardano.build/#ssi" target="_blank" rel="noopener">More SSI Dev Resources @ cardano.build <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
     </div>
+</div>
 
-    <div class="pt-6 text-secondary w-md-75">
-        <div class="text-danger fw-bold"><i class="fe fe-alert-triangle text-danger"></i> The functionality on this page is for learning only.</div>
-        <div>In a real application you would not generate and display the private keys in the browser without careful security considerations.</div>
-    </div>
+<div class="note">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+    <p><strong>The functionality on this page is for learning only.</strong>In a real application you would not generate and display the private keys in the browser without careful security considerations.</p>
+</div>
 
-	<div class="text-muted-80 mt-4 mb-6 text-leftr">
-		<a class="btn btn-dark btn-pill shadow lift p-1" href="https://skillzeb.io/template-explorer/resources-dsociety-learn-ssi" target="_blank">
-			<img src="/images/skillzeb-kit-horizontal.png" class="text-secondary me-1" style="max-height: 1.4rem !important;"><i class="fe fe-external-link me-1"></i>
-		</a>
-	</div>
+<div class="foot-row">
+    <a class="kit" href="https://skillzeb.io/template-explorer/resources-dsociety-learn-ssi" target="_blank" rel="noopener" aria-label="Template on skillzeb">
+        <img src="/images/skillzeb-kit-horizontal.png" alt="skillzeb kit"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+    </a>
+    <a class="next c1" href="/learn/ssi/keri">
+        <span class="mini" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg></span>
+        <span><small>Next</small><b>KERI</b></span>
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+</div>
 
-    <div class="mt-md-6 mt-4" style="margin-left:5px; color:#867d7a;">
-        <a style="font-size: 1rem;" href="/learn/ssi/keri">KERI</a> <i class="fe fe-arrow-right"></i>
-    </div>
-
-    <script type="module" src="/js/dsociety.entityos.learn.ssi-2.0.7.js"></script>
+<script type="module" src="/js/dsociety.entityos.learn.ssi-2.0.7.js"></script>

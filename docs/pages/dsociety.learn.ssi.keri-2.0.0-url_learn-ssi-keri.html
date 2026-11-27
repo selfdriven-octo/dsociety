@@ -2,6 +2,7 @@
 layout: learn
 title: dSociety Learn SSI KERI
 permalink: /learn/ssi/keri
+sector: c1
 ---
 
 <!--
@@ -31,7 +32,7 @@ permalink: /learn/ssi/keri
     # Create AID
         - Download Private Key
         - Public Key
-    
+
     Thank you,
     Turlia.
 
@@ -41,170 +42,121 @@ permalink: /learn/ssi/keri
 
 -->
 
-    <div class="pt-6">
-        <a class="lift"
-            style="padding-left: 4px; font-family:system-ui !important; color:#ff943d !important; font-size:1.6rem; text-align:left;"
-            href="/">
-            dSociety</a> <span class="text-muted-80" style="font-size:1.6rem; font-family:system-ui !important;font-weight: 100;">|</span> <a class="lift"
-            style="font-family:system-ui !important; color:#ff943d !important; font-size:1.6rem; text-align:left;"
-            href="/learn">
-            Learn
-        </a>
+<section class="lp-hero">
+    <p class="crumb"><a href="/">dSociety</a><span aria-hidden="true">/</span><a href="/learn/">Learn</a><span aria-hidden="true">/</span><a href="/learn/ssi/">SSI</a></p>
+    <div class="lp-title">
+        <span class="ch-cell" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg></span>
+        <h1><small>Self-Sovereign Identity (SSI)</small>Key Event Receipt Infrastructure <span class="paren">(KERI)</span></h1>
     </div>
+    <p class="lede">Create an Autonomic Identifier (AID) — an identity you generate yourself and prove control over with your keys — then work through its key events.</p>
+</section>
 
-    <div class="pt-0" style="color:#ff943d; font-size:3rem; line-height:1;">
-        Key Event Receipt Infrastructure (KERI)
-    </div>
-
-    <div class="pt-2 text-secondary" style="font-size:1.6rem;">
-        Self-Sovereign Identity (SSI)  
-    </div>
-
-    <div class="pt-6">
-        <button id="learn-ssi-create-did" type="button" class="btn btn-outline-primary entityos-click"
-            data-controller="learn-ssi-keri-create-aid" style="width:300px;">
-            Create Autonomic ID (AID)
+<section class="lab">
+    <p class="step">Curve</p>
+    <div class="lab-row">
+        <div class="opts" role="radiogroup" aria-label="Curve">
+            <label class="opt"><input type="radio" class="entityos-check" checked="checked" id="learn-ssi-keri-create-aid-curve-ed25519" name="learn-ssi-keri-create-aid-curve" value="ed25519" data-id="ed25519" data-scope="learn-ssi-keri-create-aid" data-context="curve"><span>Ed25519</span></label>
+        </div>
+        <button id="learn-ssi-create-did" type="button" class="btn-go entityos-click" data-controller="learn-ssi-keri-create-aid">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>Create Autonomic ID (AID)
         </button>
     </div>
 
-	<div class="form-group mt-3 mb-0" style="margin-left: 20px;">
-		<div class="radio-inline radio-lg text-secondary">
-			<input type="radio" class="entityos-check" checked="checked" id="learn-ssi-keri-create-aid-curve-ed25519" name="learn-ssi-keri-create-aid-curve" value="ed25519" data-id="ed25519" data-scope="learn-ssi-keri-create-aid" data-context="curve">
-			Ed25519
-		</div>
-	</div>
-
-    <div id="learn-ssi-keri-view">
+    <div class="views">
+        <div id="learn-ssi-keri-view"></div>
+        <div id="learn-view" style="width:100%;"></div>
     </div>
+</section>
 
-    <div id="learn-view" class="pt-4" style="width:100%;">
-    </div>
-
-    <div class="pt-6" style="width:100%;">
-        <a data-toggle="collapse" href="#learn-ssi-keri-info-tech-view" class="btn btn-outline-primary text-dark"
-            style="width:200px;">
-            About KERI <i class="fe fe-chevron-down"></i>
-        </a>
-        <div class="collapse mt-6" id="learn-ssi-keri-info-tech-view">
-            <ul class="nav nav-pills " role="tablist">
-                <li class="nav-item">
-                    <a class="nav-link active" id="learn-ssi-keri-info-tech-view-aid" data-toggle="tab" href="#keri-aid"
-                        role="tab" aria-controls="keri-aid" aria-selected="false">AID</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" id="learn-ssi-keri-info-tech-view-acdc" data-toggle="tab" href="#keri-acdc"
-                        role="tab" aria-controls="keri-acdc" aria-selected="false">ACDC</a>
-                </li>
-            </ul>
-            <div class="tab-content">
-                <div class="tab-pane fade show active" id="keri-aid" role="tabpanel"
-                    aria-labelledby="keri-aid">
-                    <div style="background-color:rgba(0,0,0,0.7); border-radius: 6px; padding:20px; color:#e8d5cf;"
-                        class="w-md-75 mt-6 px-8 pt-6">
-                        <h3 class="d-none fw-bold" style="color:#ff943d;">About AIDs</h3>
-                        <div>
-                            <div>A KERI AID is a self-certifying identifier used in KERI (Key Event Receipt Infrastructure).</div>
-                            <ul>
-                                <li>AID stands for Autonomic Identifier</li>
-                                <li>It's basically the root identity for an entity (person, organisation, device, agent) in KERI</li>
-                                <li>It's not “an account” on some registry — it's an identifier you can generate yourself and prove control over cryptographically</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <div>AID is an identifier derived from cryptographic material, typically:</div>
-                            <ul>
-                                <li>a public key (or multiple keys)</li>
-                                <li>plus rules about how key rotation / thresholds work</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <div>AID is an identifier derived from cryptographic material, typically:</div>
-                            <ul>
-                                <li>a public key (or multiple keys)</li>d
-                                <li>plus rules about how key rotation / thresholds work</li>
-                            </ul>
-                            <div>So the identifier is bound to the keys, and the control of the identifier is proven by signing key events.</div>
-                        </div>
-                        <div class="mt-3">
-                            <div>KERI AIDs are designed to solve classic SSI problems:</div>
-                            <ul>
-                                <li>no central registry required</li>
-                                <li>key rotation without losing identity (huge)</li>
-                                <li>portable identity (move across systems)</li>
-                                <li>witnessing / multi-party validation without needing a blockchain</li>
-                                <li>supports strong governance semantics like:
-                                    <ul>
-                                        <li>multi-sig thresholds</li>
-                                        <li>delegation</li>
-                                        <li>key compromise recovery patterns</li>
-                                    </ul>
-                            </ul>
-                        </div>
-                        <div class="mt-2">
-                            The cryptographic algorithms used for AIDs often rely on elliptic curve cryptography, which
-                            offers good security with relatively small keys, making it well suited to the constrained
-                            environments where AIDs are often used.
-                        </div>
-                        <div class="mt-2">
-                           Curve algorithm for AIDs...
-                        </div>
-                        <div class="mt-2">
-                            <h4 class="fw-bold  mb-0 mt-3" style="color:#ff943d;">Ed25519</h4>
-                            This is a specific elliptic curve signature scheme using a variant of Schnorr's
-                            signature and Twisted Edwards curves. It offers high security and performance, and it's
-                            widely used in blockchain systems like Bitcoin, Ethereum, and others.
-                        </div>
+<a data-toggle="collapse" href="#learn-ssi-keri-info-tech-view" class="about-toggle" role="button" aria-expanded="false" aria-controls="learn-ssi-keri-info-tech-view">
+    About KERI <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+</a>
+<div class="collapse" id="learn-ssi-keri-info-tech-view">
+    <div class="info">
+        <ul class="nav nav-pills" role="tablist">
+            <li class="nav-item">
+                <a class="nav-link active" id="learn-ssi-keri-info-tech-view-aid" data-toggle="tab" href="#keri-aid"
+                    role="tab" aria-controls="keri-aid" aria-selected="true">AID</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="learn-ssi-keri-info-tech-view-acdc" data-toggle="tab" href="#keri-acdc"
+                    role="tab" aria-controls="keri-acdc" aria-selected="false">ACDC</a>
+            </li>
+        </ul>
+        <div class="tab-content">
+            <div class="tab-pane fade show active" id="keri-aid" role="tabpanel" aria-labelledby="learn-ssi-keri-info-tech-view-aid">
+                <p>A KERI AID is a self-certifying identifier used in KERI (Key Event Receipt Infrastructure).</p>
+                <ul class="hl">
+                    <li>AID stands for Autonomic Identifier</li>
+                    <li>It's basically the root identity for an entity (person, organisation, device, agent) in KERI</li>
+                    <li>It's not “an account” on some registry — it's an identifier you can generate yourself and prove control over cryptographically</li>
+                </ul>
+                <p>AID is an identifier derived from cryptographic material, typically:</p>
+                <ul class="hl">
+                    <li>a public key (or multiple keys)</li>
+                    <li>plus rules about how key rotation / thresholds work</li>
+                </ul>
+                <p>So the identifier is bound to the keys, and the control of the identifier is proven by signing key events.</p>
+                <p>KERI AIDs are designed to solve classic SSI problems:</p>
+                <ul class="hl">
+                    <li>no central registry required</li>
+                    <li>key rotation without losing identity (huge)</li>
+                    <li>portable identity (move across systems)</li>
+                    <li>witnessing / multi-party validation without needing a blockchain</li>
+                    <li>supports strong governance semantics like:
+                        <ul class="hl">
+                            <li>multi-sig thresholds</li>
+                            <li>delegation</li>
+                            <li>key compromise recovery patterns</li>
+                        </ul>
+                    </li>
+                </ul>
+                <p>The cryptographic algorithms used for AIDs often rely on elliptic curve cryptography, which offers good security with relatively small keys, making it well suited to the constrained environments where AIDs are often used.</p>
+                <p>Curve algorithm for AIDs...</p>
+                <dl class="curves">
+                    <div>
+                        <dt>Ed25519</dt>
+                        <dd>This is a specific elliptic curve signature scheme using a variant of Schnorr's signature and Twisted Edwards curves. It offers high security and performance, and it's widely used in blockchain systems like Bitcoin, Ethereum, and others.</dd>
                     </div>
-                </div>
-                <div class="tab-pane fade show" id="keri-acdc" role="tabpanel"
-                    aria-labelledby="keri-acdc">
-                    <div style="background-color:rgba(0,0,0,0.7); border-radius: 6px; padding:20px; color:#e8d5cf;"
-                        class="w-md-75 mt-6 px-8 pt-6">
-                        <h3 class="d-none fw-bold" style="color:#ff943d;">About ACDCs</h3>
-                        <div>
-                            <div>Authentic Chained Data Containers (ACDC) are a credential format / security model that can secure credentials and build chains of authenticity/authority.</div>
-                            <ul>
-                                <li>W3C VC is the conceptual model.</li>
-                                <li>ACDC is an implementation that makes provenance + chaining extremely natural.</li>
-                                <li>The vLEI ecosystem explicitly uses ACDC built on KERI.</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <div>Components</div>
-                            <ul>
-                                <li>Credential = ACDC</li>
-                                <li>Issuer = AID</li>
-                                <li>Chains of Authority = ACDC graph / DAG</li>
-                                <li>Verification uses KEL(s), witnesses, receipts</li>
-                            </ul>
-                        </div>
-                       
-                    </div>
-                </div>
-                <div class="tab-pane fade show" id="keri-other" role="tabpanel"
-                    aria-labelledby="keri-other">
-                    <div style="background-color:rgba(0,0,0,0.7); border-radius: 6px; padding:20px; color:#e8d5cf;"
-                        class="w-md-75 mt-6 px-8 pt-6">
-                        <h3 class="d-none fw-bold" style="color:#ff943d;">CESR</h3>
-                        <div>
-                            <div>CESR stands for Composable Event Streaming Representation.</div>
-                        </div>
-                    </div>
-                </div>
+                </dl>
+            </div>
+            <div class="tab-pane fade" id="keri-acdc" role="tabpanel" aria-labelledby="learn-ssi-keri-info-tech-view-acdc">
+                <p>Authentic Chained Data Containers (ACDC) are a credential format / security model that can secure credentials and build chains of authenticity/authority.</p>
+                <ul class="hl">
+                    <li>W3C VC is the conceptual model.</li>
+                    <li>ACDC is an implementation that makes provenance + chaining extremely natural.</li>
+                    <li>The vLEI ecosystem explicitly uses ACDC built on KERI.</li>
+                </ul>
+                <p>Components</p>
+                <ul class="hl">
+                    <li>Credential = ACDC</li>
+                    <li>Issuer = AID</li>
+                    <li>Chains of Authority = ACDC graph / DAG</li>
+                    <li>Verification uses KEL(s), witnesses, receipts</li>
+                </ul>
+            </div>
+            <div class="tab-pane fade" id="keri-other" role="tabpanel" aria-label="CESR">
+                <p>CESR stands for Composable Event Streaming Representation.</p>
             </div>
         </div>
     </div>
+</div>
 
-    <div class="pt-6 text-secondary w-md-75">
-        <div class="text-danger fw-bold"><i class="fe fe-alert-triangle text-danger"></i> The functionality on this page is for learning only.</div>
-        <div>In a real application you would not generate and display the private keys in the browser without careful security considerations.</div>
-    </div>
+<div class="note">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+    <p><strong>The functionality on this page is for learning only.</strong>In a real application you would not generate and display the private keys in the browser without careful security considerations.</p>
+</div>
 
-	<div class="text-muted-80 mt-4 mb-6 text-leftr">
-		<a class="btn btn-dark btn-pill shadow lift p-1" href="https://skillzeb.io/template-explorer/resources-dsociety-learn-ssi" target="_blank">
-			<img src="/images/skillzeb-kit-horizontal.png" class="text-secondary me-1" style="max-height: 1.4rem !important;"><i class="fe fe-external-link me-1"></i>
-		</a>
-	</div>
+<div class="foot-row">
+    <a class="kit" href="https://skillzeb.io/template-explorer/resources-dsociety-learn-ssi" target="_blank" rel="noopener" aria-label="Template on skillzeb">
+        <img src="/images/skillzeb-kit-horizontal.png" alt="skillzeb kit"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+    </a>
+    <a class="next c1" href="/learn/ssi/">
+        <span class="mini" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg></span>
+        <span><small>Back to</small><b>Self-Sovereign Identity</b></span>
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+</div>
 
-    <script type="module" src="/js/dsociety.entityos.learn.ssi.keri-2.0.0.js"></script>
-    <script src="/js/dsociety.util-1.0.1.js"></script>
+<script type="module" src="/js/dsociety.entityos.learn.ssi.keri-2.0.0.js"></script>
+<script src="/js/dsociety.util-1.0.1.js"></script>

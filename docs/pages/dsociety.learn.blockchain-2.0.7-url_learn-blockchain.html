@@ -40,6 +40,11 @@ sector: c3
         - Show details: a panel under the Wallet card (#learn-details-log) that the script fills with what it logs.
         - Show details & About Midnight open and close with a small plain JS handler (data-learn-toggle);
           Bootstrap's collapse opened About Midnight but never closed it.
+
+    2.0.7:
+        - Midnight script 1.1.0: /js/dsociety.entityos.learn.blockchain.midnight-1.1.0.js
+          Connect Wallet now shows what is in the wallet: NIGHT, other unshielded tokens, shielded tokens,
+          DUST and its cap, the unshielded, shielded and DUST addresses, and recent transactions.
 -->
 
 <section class="lp-hero">
@@ -121,7 +126,7 @@ sector: c3
 </section>
 
 <section class="lab mt-4">
-    <p class="step">Optional · connect a Midnight wallet (read only)</p>
+    <p class="step">Optional · connect a Midnight wallet and see what is in it (read only)</p>
     <div class="lab-row">
         <div class="opts" role="radiogroup" aria-label="Network">
             <label class="opt"><input type="radio" class="entityos-check" checked="checked"
@@ -185,7 +190,7 @@ sector: c3
 </div>
 
 <script type="module" src="/js/dsociety.entityos.learn.blockchain.cardano-2.0.5.js"></script>
-<script type="module" src="/js/dsociety.entityos.learn.blockchain.midnight-1.0.0.js"></script>
+<script type="module" src="/js/dsociety.entityos.learn.blockchain.midnight-1.1.0.js"></script>
 
 <script>
     // Open a tab from the address, e.g. /learn/blockchain/#midnight, and keep the address in step.

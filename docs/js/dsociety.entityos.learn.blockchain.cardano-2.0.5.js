@@ -31,6 +31,8 @@ const eos = new EntityOS();
 // - Fixed: token names from the chain were put into the page as HTML; all values are now escaped.
 // - Fixed: duplicate id="learn-connect" on buttons, unclosed markup, "There no wallets".
 // - Fixed: Send ADA never ran - entityOS skipped it because it was an async function (see the end of this file).
+// - Show details: everything logged to the console is also shown on the page (needs the page's #learn-details-log;
+//   the page opens and closes the panel).
 // - Wallets are found by polling window.cardano (any CIP-30 wallet), not by a fixed 2 second wait.
 // - The wallet is enabled once and reused; errors (e.g. you decline the connection) are shown on the page.
 
@@ -272,9 +274,132 @@ function showLearnView(html)
 	$('#learn-view').html(html);
 }
 
+// SHOW DETAILS
+// Everything logged to the console is also added to the "Show details" panel on the page (#learn-details-log),
+// so you can follow what the page and the wallet send each other without opening the browser's dev tools.
+
+const details = [];
+var detailsInitLength = 0;
+
+// Turn a value into text for the panel. Byte strings (Uint8Array) are shown as hex, e.g. h'abcd'.
+function formatDetail(value)
+{
+	if (value === undefined) { return 'undefined' }
+	if (_.isString(value)) { return value }
+
+	try
+	{
+		return JSON.stringify(value, function (key, item)
+		{
+			if (ArrayBuffer.isView(item)) { return 'h\'' + bytesToHex(item) + '\'' }
+			if (typeof item == 'function') { return '[function]' }
+			if (typeof item == 'bigint') { return item.toString() }
+			return item;
+		}, 2);
+	}
+	catch (error)
+	{
+		return String(value);
+	}
+}
+
+// A console.table as text, with long values shortened.
+function formatTable(rows)
+{
+	if (_.isEmpty(rows)) { return '(none)' }
+
+	var columns = _.uniq(_.flatMap(rows, _.keys));
+
+	var table = _.map(rows, function (row)
+	{
+		return _.map(columns, function (column)
+		{
+			var text = (row[column] === undefined ? '' : formatDetail(row[column]));
+			return (text.length > 24 ? text.substr(0, 12) + '…' + text.substr(-8) : text);
+		});
+	});
+
+	var widths = _.map(columns, function (column, index)
+	{
+		return _.max(_.concat(column.length, _.map(table, function (cells) { return cells[index].length })));
+	});
+
+	function line(cells)
+	{
+		return _.map(cells, function (text, index) { return _.padEnd(text, widths[index]) }).join('  ');
+	}
+
+	return _.concat(line(columns), _.map(table, line)).join('\n');
+}
+
+function addDetail(text, type)
+{
+	details.push({ text: text, type: type });
+	renderDetails();
+}
+
+function renderDetails()
+{
+	$('#learn-details-log').html(_.map(details, function (detail, index)
+	{
+		var text = _.escape(detail.text);
+
+		if (detail.type == 'heading')
+		{
+			return (index == 0 ? '' : '\n') + '<span style="color:var(--d2, #ffa868); font-weight:600;">' + text + '</span>';
+		}
+
+		if (detail.type == 'error')
+		{
+			return '<span style="color:#ff8a8a;">' + text + '</span>';
+		}
+
+		return text;
+	}).join('\n'));
+}
+
+// Use these instead of console.log / console.table - they do both.
+function log()
+{
+	var items = Array.from(arguments);
+	console.log.apply(console, items);
+	addDetail(_.map(items, formatDetail).join(' '));
+}
+
+function logHeading(text)
+{
+	console.log('## ' + text);
+	addDetail('## ' + text, 'heading');
+}
+
+function logTable(rows)
+{
+	console.table(rows);
+	addDetail(formatTable(rows));
+}
+
+// The functions a wallet API object offers (they can be on the object or its prototype).
+function apiFunctionNames(api)
+{
+	var names = [];
+
+	for (var key in api) { if (typeof api[key] == 'function') { names.push(key) } }
+
+	if (names.length == 0 && api != undefined)
+	{
+		names = _.filter(Object.getOwnPropertyNames(Object.getPrototypeOf(api)), function (name)
+		{
+			return name != 'constructor' && typeof api[name] == 'function';
+		});
+	}
+
+	return names;
+}
+
 function showError(selector, title, error)
 {
 	console.log(error);
+	addDetail(title + ' ' + walletErrorText(error), 'error');
 
 	$(selector).html(
 		'<div class="mt-4 text-danger" style="font-size:1rem;"><strong>' + _.escape(title) + '</strong><br>' +
@@ -367,7 +492,7 @@ const steps =
 		name: 'learn-init',
 		code: function ()
 		{
-			console.log('## dSociety Learn Blockchain · Cardano 2.0.5\n\n');
+			logHeading('dSociety Learn Blockchain · Cardano 2.0.5');
 			eos.invoke('learn-init-cardano');
 		}
 	},
@@ -378,7 +503,7 @@ const steps =
 			// [1] Look for wallets in window.cardano - each wallet extension adds itself there.
 			// https://www.cardanocube.com/collections/wallets for full list.
 
-			console.log('## Browser wallets:')
+			logHeading('Browser wallets:');
 
 			var wallets = await waitForWallets(3000);
 
@@ -399,8 +524,10 @@ const steps =
 			});
 
 			console.log(window.cardano);
-			console.table(_.map(wallets, function (wallet) { return _.pick(wallet, ['name', 'caption', 'apiVersion']) }));
-			console.log('\n');
+			addDetail('window.cardano: ' + (_.keys(window.cardano || {}).join(', ') || '(empty)'));
+			logTable(_.map(wallets, function (wallet) { return _.pick(wallet, ['name', 'caption', 'apiVersion']) }));
+
+			detailsInitLength = details.length;
 
 			// [3] Show wallets to user or ask them to install one.
 
@@ -459,7 +586,9 @@ const steps =
 		{
 			eos.invoke('util-view-popover-hide');
 
-			console.log('## Store Wallet Name:')
+			details.splice(detailsInitLength); // start the details again from here for each connection
+
+			logHeading('Store Wallet Name:');
 
 			// [4] Get wallet name based on user selection.
 
@@ -469,8 +598,7 @@ const steps =
 
 			eos.set({ scope: 'learn', context: 'wallet-name', value: walletName });
 
-			console.log(walletName);
-			console.log('\n');
+			log(walletName);
 
 			var wallets = eos.get({ scope: 'learn', context: 'wallets' });
 			var _wallet = _.clone(_.find(wallets, function (wallet) { return wallet.name == walletName })) || { name: walletName, caption: walletName };
@@ -501,7 +629,7 @@ const steps =
 		name: 'learn-wallet-assets',
 		code: async function (param)
 		{
-			console.log('## Get & Show Wallet Assets:')
+			logHeading('Get & Show Wallet Assets:');
 
 			var _wallet = eos.get({ scope: 'learn', context: '_wallet' });
 
@@ -511,13 +639,14 @@ const steps =
 
 				var wallet = await getWalletAPI(_wallet.name);
 				console.log(wallet);
+				addDetail('Wallet API (CIP-30) functions: ' + apiFunctionNames(wallet).join(', '));
 
 				// [8] Run the getBalance function
 				// It returns data in the Concise Binary Object Representation "CBOR" Hex format.
 				// So if you look at it, it won't make sense, which is why we use entityos._util.hex.CBORtoArray to convert it!
 
 				var balanceAsCBORHex = await wallet.getBalance();
-				console.log('CBOR(Hex): ' + balanceAsCBORHex);
+				log('CBOR(Hex): ' + balanceAsCBORHex);
 
 				var balance = decodeCBOR(balanceAsCBORHex);
 
@@ -530,17 +659,25 @@ const steps =
 				var lovelace = (_.isArray(balance) ? balance[0] : balance);
 				var otherAssets = (_.isArray(balance) ? balance[1] : undefined);
 
-				console.log('- which decodes to:');
-				console.log(toNumber(lovelace) + ' Lovelace / ' + formatADA(lovelace) + ' ADA\n\n');
+				log('- which decodes to:');
+				log(toNumber(lovelace) + ' Lovelace / ' + formatADA(lovelace) + ' ADA');
 
 				// [10] Go through each of the other assets and decode their policy ids & names.
 
 				var tokens = parseMultiAsset(otherAssets);
 
-				console.log('Other Digital Assets In The Wallet:');
-				console.log(otherAssets);
-				console.log('- which decodes to:');
-				console.table(tokens);
+				log('Other Digital Assets In The Wallet:');
+
+				if (otherAssets == undefined)
+				{
+					log('(none)');
+				}
+				else
+				{
+					log(otherAssets);
+					log('- which decodes to:');
+					logTable(tokens);
+				}
 
 				_wallet.balance = { lovelace: toNumber(lovelace), tokens: tokens };
 
@@ -565,7 +702,7 @@ const steps =
 		name: 'learn-wallet-transactions',
 		code: async function (param)
 		{
-			console.log('## Get & Show Wallet UTxOs (Unspent Transaction Outputs):')
+			logHeading('Get & Show Wallet UTxOs (Unspent Transaction Outputs):');
 
 			var _wallet = eos.get({ scope: 'learn', context: '_wallet' });
 
@@ -577,7 +714,7 @@ const steps =
 				// A new or empty wallet returns an empty array (some wallets return null) - so check before decoding.
 
 				var utxosAsCBORHex = await wallet.getUtxos();
-				console.log(utxosAsCBORHex);
+				log(utxosAsCBORHex);
 
 				var _utxosAsCBORHex = _.filter(_.isArray(utxosAsCBORHex) ? utxosAsCBORHex : [], function (utxoHex)
 				{
@@ -590,8 +727,8 @@ const steps =
 
 				_wallet.utxos = _.map(_utxosAsCBORHex, parseUtxo);
 
-				console.log('- which decodes to:');
-				console.table(_.map(_wallet.utxos, function (utxo)
+				log('- which decodes to:');
+				logTable(_.map(_wallet.utxos, function (utxo)
 				{
 					return { tx: utxo.id, index: utxo.index, lovelace: utxo.lovelace, tokens: utxo.tokens.length }
 				}));
@@ -609,7 +746,7 @@ const steps =
 		name: 'learn-wallet-network',
 		code: async function (param)
 		{
-			console.log('## Get & Show Wallet Network:')
+			logHeading('Get & Show Wallet Network:');
 
 			var _wallet = eos.get({ scope: 'learn', context: '_wallet' });
 
@@ -620,7 +757,7 @@ const steps =
 				// [13] 1 = mainnet, 0 = a test network (Preprod or Preview)
 
 				_wallet.networkID = await wallet.getNetworkId();
-				console.log('NetworkID: ' + _wallet.networkID + ' (' + networkCaption(_wallet.networkID) + ')');
+				log('NetworkID: ' + _wallet.networkID + ' (' + networkCaption(_wallet.networkID) + ')');
 			}
 			catch (error)
 			{
@@ -635,7 +772,7 @@ const steps =
 		name: 'learn-wallet-addresses',
 		code: async function (param)
 		{
-			console.log('## Get & Show Wallet Addresses:')
+			logHeading('Get & Show Wallet Addresses:');
 
 			var _wallet = eos.get({ scope: 'learn', context: '_wallet' });
 
@@ -664,12 +801,12 @@ const steps =
 				_wallet.stakeAddress = _.get(_.first(_wallet.addresses.reward), 'address');
 				_wallet.changeAddress = _wallet.addresses.change.address;
 
-				console.log('Used Addresses:');
-				console.log(_wallet.addresses.used);
-				console.log('Reward Addresses:');
-				console.log(_wallet.addresses.reward);
-				console.log('Change Address:');
-				console.log(_wallet.addresses.change);
+				log('Used Addresses:');
+				log(_wallet.addresses.used);
+				log('Reward Addresses:');
+				log(_wallet.addresses.reward);
+				log('Change Address:');
+				log(_wallet.addresses.change);
 			}
 			catch (error)
 			{
@@ -849,7 +986,6 @@ const steps =
 		code: function (param)
 		{
 			var policy = _.get(param.dataContext, 'policy');
-			console.log(policy);
 			$('#learn-wallet-sign-data-text').val(policy);
 			eos.invoke('learn-wallet-sign-data',
 			{
@@ -880,7 +1016,8 @@ const steps =
 				return;
 			}
 
-			console.log('Data to Sign: ' + dataToSign);
+			logHeading('Sign Data:');
+			log('Data to Sign: ' + dataToSign);
 
 			try
 			{
@@ -889,12 +1026,12 @@ const steps =
 				// [15] Sign with the stake (reward) address key, or the change address if there isn't one.
 
 				var signingAddress = _.first(await wallet.getRewardAddresses()) || await wallet.getChangeAddress();
-				console.log(signingAddress);
+				log('Signing address: ' + signingAddress + ' (' + addressToBech32(signingAddress) + ')');
 
 				// The data to sign is passed as hex (of its UTF-8 bytes).
 
 				var dataToSignAsHex = entityos._util.hex.to(dataToSign);
-				console.log('Data To Sign (Hex): ' + dataToSignAsHex);
+				log('Data To Sign (Hex): ' + dataToSignAsHex);
 
 				var signedData = await wallet.signData(signingAddress, dataToSignAsHex);
 
@@ -903,10 +1040,10 @@ const steps =
 				signedData.data = dataToSign;
 				signedData.dataAsHex = dataToSignAsHex;
 
-				console.log('Signed Data with Associated Key:');
-				console.log(signedData);
-				console.log('Repo with example NodeJS code to verify the sign data:');
-				console.log('https://github.com/ibcom-lab/entityos-learn-blockchain/blob/main/learn-verify-signed-data.js');
+				log('Signed Data with Associated Key:');
+				log(signedData);
+				log('Repo with example NodeJS code to verify the sign data:');
+				log('https://github.com/ibcom-lab/entityos-learn-blockchain/blob/main/learn-verify-signed-data.js');
 
 				eos.set(
 				{
@@ -931,7 +1068,7 @@ const steps =
 			// inputs = outputs + fee - nothing is created or lost.
 			// https://developers.cardano.org/docs/get-started/cardano-serialization-lib/create-react-app#transactions
 
-			console.log('## Build & Sign a Transaction (sending ADA to yourself)');
+			logHeading('Build & Sign a Transaction (sending ADA to yourself):');
 
 			var view = '#learn-wallet-send-data-view';
 			var _wallet = eos.get({ scope: 'learn', context: '_wallet' });
@@ -940,7 +1077,7 @@ const steps =
 			{
 				var wallet = await getWalletAPI(_wallet.name);
 				var protocolParams = eos.invoke('learn-util-protocol-parameters');
-				console.log(protocolParams);
+				log('Protocol parameters:', protocolParams);
 
 				// [16] Get the current UTxOs - they may have changed since we connected.
 
@@ -964,13 +1101,14 @@ const steps =
 
 				if (input == undefined)
 				{
+					log('No UTxO with only ADA of at least ' + formatADA(sendAmount + minChange + maxFee) + ' ADA.');
 					$(view).html('<div class="mt-2 text-secondary">You need a UTxO with only ADA in it of at least ' +
 						formatADA(sendAmount + minChange + maxFee) + ' ADA to try this.</div>');
 					return;
 				}
 
-				console.log('Input:');
-				console.log(input);
+				log('Input:');
+				log(input);
 
 				// [18] Send to yourself - your own change address (hex bytes from getChangeAddress).
 
@@ -1035,24 +1173,24 @@ const steps =
 				// The transaction id is the blake2b-256 hash of the body.
 				var txId = (typeof window.blake2bHex == 'function' ? blake2bHex(hexToBytes(tx.bodyHex), null, 32) : undefined);
 
-				console.log('Unsigned Transaction (CBOR Hex):');
-				console.log(tx.txHex);
-				console.log('- which decodes to:');
-				console.log(decodeCBOR(tx.txHex));
-				console.log('Fee: ' + tx.fee + ' lovelace, Change: ' + tx.change + ' lovelace, Tx id: ' + txId);
+				log('Unsigned Transaction (CBOR Hex):');
+				log(tx.txHex);
+				log('- which decodes to:');
+				log(decodeCBOR(tx.txHex));
+				log('Fee: ' + tx.fee + ' lovelace, Change: ' + tx.change + ' lovelace, Tx id: ' + txId);
 
 				// [20] Ask the wallet to sign. It shows the transaction and asks you to approve it.
 				// It returns the witnesses (signatures), not the whole transaction.
 
 				var witnessSetHex = await wallet.signTx(tx.txHex, true);
-				console.log('Witness Set (CBOR Hex):');
-				console.log(witnessSetHex);
+				log('Witness Set (CBOR Hex):');
+				log(witnessSetHex);
 
 				// [21] Put the signatures into the transaction - this is what would be submitted.
 
 				var signedTxHex = cbor.array([tx.bodyHex, witnessSetHex, cbor.true, cbor.null]);
-				console.log('Signed Transaction (CBOR Hex):');
-				console.log(signedTxHex);
+				log('Signed Transaction (CBOR Hex):');
+				log(signedTxHex);
 
 				// [22] Not done here on purpose, so nothing moves:
 				// const txHash = await wallet.submitTx(signedTxHex);

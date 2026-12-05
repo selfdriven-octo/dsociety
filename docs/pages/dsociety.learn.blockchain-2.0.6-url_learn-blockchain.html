@@ -37,6 +37,9 @@ sector: c3
           Fixes the crash with an empty wallet, the blank wallet popover, and the address & Send ADA steps
           (no typhonjs needed). See the notes at the top of the script.
         - Connect button: removed the old popover data attributes (the script sets the popover options).
+        - Show details: a panel under the Wallet card (#learn-details-log) that the script fills with what it logs.
+        - Show details & About Midnight open and close with a small plain JS handler (data-learn-toggle);
+          Bootstrap's collapse opened About Midnight but never closed it.
 -->
 
 <section class="lp-hero">
@@ -73,10 +76,17 @@ sector: c3
     </div>
 </section>
 
+<a href="#learn-details-view" id="learn-details-toggle" class="about-toggle" role="button" data-learn-toggle aria-expanded="false" aria-controls="learn-details-view">
+    <span data-label-closed="Show details" data-label-open="Hide details">Show details</span> <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+</a>
+<div id="learn-details-view" hidden>
+    <pre class="console" id="learn-details-log" style="max-height:520px; overflow:auto;"></pre>
+</div>
+
 <div id="learn-info-view">
     <div class="info">
         <p class="eyebrow">Under the hood</p>
-        <p>To see the code &amp; dev console logs, right click, click <em>Inspect</em> &amp; click the <em>Sources</em> or <em>Console</em> tab.</p>
+        <p><em>Show details</em> lists what the page asks the wallet and what comes back, as the code logs it. To see the code itself, right click, click <em>Inspect</em> &amp; click the <em>Sources</em> or <em>Console</em> tab.</p>
         <ul class="hl">
             <li>Cardano development tools &amp; resources indexed @ <a href="https://cardano.build" target="_blank" rel="noopener">Cardano.build</a></li>
             <li>Wallet index @ <a href="https://cardanowallets.io" target="_blank" rel="noopener">CardanoWallets.io</a></li>
@@ -128,10 +138,10 @@ sector: c3
     <div class="views"><div id="learn-blockchain-midnight-wallet-view"></div></div>
 </section>
 
-<a data-toggle="collapse" href="#learn-blockchain-midnight-info-view" class="about-toggle" role="button" aria-expanded="false" aria-controls="learn-blockchain-midnight-info-view">
+<a href="#learn-blockchain-midnight-info-view" class="about-toggle" role="button" data-learn-toggle aria-expanded="false" aria-controls="learn-blockchain-midnight-info-view">
     About Midnight <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
 </a>
-<div class="collapse" id="learn-blockchain-midnight-info-view">
+<div id="learn-blockchain-midnight-info-view" hidden>
     <div class="info">
         <p>Midnight is a privacy-focused blockchain and Cardano's first partner chain. Its mainnet launched on 30 March 2026, starting with a federated set of node operators.</p>
         <p>Each contract has two kinds of state: public state on the ledger, which anyone can read, and private state on each user's own device. A zero-knowledge proof shows that an update follows the contract's rules without revealing the private inputs.</p>
@@ -194,6 +204,29 @@ sector: c3
             {
                 tab.click();
             }
+        });
+
+        // Show / hide panels (Show details, About Midnight). Plain JS, as the page loads two Bootstrap
+        // versions and their collapse code opens a panel but never closes it.
+        document.querySelectorAll('[data-learn-toggle]').forEach(function (toggle)
+        {
+            toggle.addEventListener('click', function (event)
+            {
+                event.preventDefault();
+
+                var panel = document.getElementById(toggle.getAttribute('aria-controls'));
+                var open = panel.hidden;
+
+                panel.hidden = !open;
+                toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+
+                var label = toggle.querySelector('[data-label-open]');
+
+                if (label != null)
+                {
+                    label.textContent = label.getAttribute(open ? 'data-label-open' : 'data-label-closed');
+                }
+            });
         });
     });
 </script>

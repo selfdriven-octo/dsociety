@@ -31,6 +31,12 @@ sector: c3
           (a Schnorr proof here; a zk-SNARK on Midnight). Optional wallet connect via the DApp Connector API v4.
           Script: /js/dsociety.entityos.learn.blockchain.midnight-1.0.0.js
         - Open a tab from the address: /learn/blockchain/#cardano or #midnight
+
+    2.0.6:
+        - Cardano script 2.0.5: /js/dsociety.entityos.learn.blockchain.cardano-2.0.5.js
+          Fixes the crash with an empty wallet, the blank wallet popover, and the address & Send ADA steps
+          (no typhonjs needed). See the notes at the top of the script.
+        - Connect button: removed the old popover data attributes (the script sets the popover options).
 -->
 
 <section class="lp-hero">
@@ -59,15 +65,11 @@ sector: c3
 <section class="lab">
     <p class="step">Wallet</p>
     <div class="lab-row">
-        <button id="learn-connect" type="button" class="btn-go disabled" data-container="body"
-            data-toggle="popover" data-placement="bottom">
-            Connect
-        </button>
+        <button id="learn-connect" type="button" class="btn-go disabled">Connect</button>
     </div>
 
     <div id="learn-view">
-        <div class="mt-4 text-secondary" style="font-size: 1rem;">
-            Initialising...</div>
+        <div class="mt-4 text-secondary" style="font-size: 1rem;">Looking for wallets...</div>
     </div>
 </section>
 
@@ -172,7 +174,7 @@ sector: c3
 </div>
 </div>
 
-<script type="module" src="/js/dsociety.entityos.learn.blockchain.cardano-2.0.4.js"></script>
+<script type="module" src="/js/dsociety.entityos.learn.blockchain.cardano-2.0.5.js"></script>
 <script type="module" src="/js/dsociety.entityos.learn.blockchain.midnight-1.0.0.js"></script>
 
 <script>

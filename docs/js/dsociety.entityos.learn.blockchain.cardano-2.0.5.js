@@ -449,8 +449,7 @@ const steps =
 				});
 
 				showLearnView(
-					'<div class="mt-4" style="font-size:1.1rem;"><div class="fw-bold text-secondary">Please connect to a Cardano wallet to continue.</div>' +
-					'<div class="mt-2 text-secondary">Thank you, Turlia.</div></div>');
+					'<div class="mt-4" style="font-size:1.1rem;"><div class="fw-bold text-secondary">Please connect to a Cardano wallet to continue.</div></div>');
 			}
 		}
 	},

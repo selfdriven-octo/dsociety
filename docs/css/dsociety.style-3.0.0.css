@@ -280,3 +280,30 @@ body.lp-body{position:relative;isolation:isolate}
   .foot-row{flex-direction:column;align-items:flex-start}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ── Ed25519 explainer (cryptography page): visuals inside the dark step panels ── */
+.ed-row{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:flex-start}
+.ed-viz{flex:1 1 280px;max-width:430px;min-width:0}
+.ed-viz svg{display:block;width:100%;height:auto;border-radius:16px;background:rgba(255,255,255,.04)}
+.ed-text{flex:1 1 300px;min-width:0}
+@media (min-width:900px){.ed-viz{position:sticky;top:84px}}
+.ed-text > :first-child{margin-top:0!important}
+.ed-caption{margin-top:10px;font-size:12.5px;line-height:1.5;color:#c9bdd3}
+.ed-handle{cursor:grab;touch-action:none;outline:none}
+.ed-handle:active{cursor:grabbing}
+.ed-handle:focus-visible .ed-ring{stroke:#fff;stroke-width:2.5}
+.lp-body .ed-handle:focus-visible{outline:none}
+.ed-range{display:flex;align-items:center;gap:14px;margin:2px 0 6px}
+.ed-range input{flex:1 1 auto;min-width:0;height:32px;accent-color:var(--cd);cursor:pointer}
+.ed-range output{flex:none;min-width:5.2em;text-align:right;font-family:var(--mono);font-size:13px;color:#fff}
+.lp svg.ed-bytes{display:block;width:100%;max-width:440px;height:auto;margin:5px 0 7px}
+.ed-compare{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:6px 18px;align-items:baseline;max-width:780px}
+.ed-compare-head{font-family:var(--tech);font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#c9bdd3}
+@media (max-width:640px){
+	.ed-compare{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:2px 14px}
+	.ed-compare > :nth-child(3n+1){grid-column:1/-1;margin-top:9px;color:#e8d5cf}
+	.ed-compare > .ed-compare-head:first-child{display:none}
+}
+.lp [style*="rgba(0,0,0,0.7)"] sup,.info sup{font-size:.72em}
+.lp [style*="rgba(0,0,0,0.7)"] .text-success{color:#6fd3a0!important}
+.lp [style*="rgba(0,0,0,0.7)"] .text-danger{color:#ff8f8f!important}

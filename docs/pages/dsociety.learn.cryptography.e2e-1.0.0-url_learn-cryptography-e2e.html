@@ -1,0 +1,200 @@
+---
+layout: learn
+title: dSociety Learn Cryptography End-to-End Encryption
+permalink: /learn/cryptography/e2e
+sector: c2
+---
+
+<!--
+    A learn-by-example of end-to-end encryption: key exchange, then encrypted messages
+
+    Ed25519 signs (identity). X25519 agrees a secret (key exchange). HKDF turns the secret into keys.
+    AES-GCM encrypts and authenticates each message. Ed25519 does not do key exchange: X25519 does,
+    on the same curve (Curve25519) in its Montgomery form.
+
+    1.0.0:
+        - Step 1: Alice and Bob get Ed25519 identity keys (non-extractable Web Crypto keys), with fingerprints.
+        - Step 2: each makes a new X25519 key pair; Bob signs label | "bob" | A | B, Alice signs label | "alice" | A | B,
+          and each checks the other's signature with the identity key from step 1.
+        - Step 3: X25519(a, B) = X25519(b, A). The small copy of the curve from the Ed25519 tab
+          (p = 293, 37 multiples of G = (116, 118)) shows a·(b·G) = b·(a·G) with two sliders.
+          A public key of 32 zero bytes (a low-order point) is tried and refused.
+        - Step 4: HKDF-SHA256 written out with HMAC (Extract, then Expand per direction), salt = SHA-256(A ‖ B),
+          checked against Web Crypto's own HKDF and against Bob's copy. The X25519 private keys are then deleted.
+        - Step 5: AES-GCM messages. Wire = header (sender, 8-byte counter) ‖ ciphertext ‖ tag, header as additional data,
+          nonce = nonce base ⊕ counter (as in TLS 1.3). Eve can change a byte, change the counter or replay.
+        - Step 6: Eve in the middle, with and without step 2's signatures. Unsigned, she reads and changes a message.
+
+        Everything runs on the browser's Web Crypto. Ed25519 and X25519 need Chrome or Edge 137+, Firefox 130+ or Safari 17+.
+
+    Thank you,
+    Turlia.
+
+    We have an opportunity
+    to decentralise
+    & rehumanise our society
+
+-->
+
+<section class="lp-hero">
+    <p class="crumb"><a href="/">dSociety</a><span aria-hidden="true">/</span><a href="/learn/">Learn</a><span aria-hidden="true">/</span><a href="/learn/cryptography/">Cryptography</a></p>
+    <div class="lp-title">
+        <span class="ch-cell" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg></span>
+        <h1><small>Cryptography</small>End-to-End Encryption <span class="paren">(E2EE)</span></h1>
+    </div>
+    <p class="lede">Give Alice and Bob identity keys, watch them agree on a secret in the open with X25519, turn it into keys with HKDF, then send AES-GCM messages that Eve can neither read nor change, until the signatures are taken away.</p>
+</section>
+
+<section class="lab">
+    <p class="step">Message cipher</p>
+    <div class="lab-row">
+        <div class="opts" role="radiogroup" aria-label="Message cipher">
+            <label class="opt"><input type="radio" class="entityos-check" checked="checked" id="learn-cryptography-e2e-cipher-256" name="learn-cryptography-e2e-cipher" value="256" data-id="256" data-scope="learn-cryptography-e2e" data-context="cipher"><span>AES-256-GCM</span></label>
+            <label class="opt"><input type="radio" class="entityos-check" id="learn-cryptography-e2e-cipher-128" name="learn-cryptography-e2e-cipher" value="128" data-id="128" data-scope="learn-cryptography-e2e" data-context="cipher"><span>AES-128-GCM</span></label>
+        </div>
+        <button id="learn-cryptography-e2e-people" type="button" class="btn-go entityos-click" data-controller="learn-cryptography-e2e-people">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Create Alice &amp; Bob
+        </button>
+    </div>
+
+    <div class="views">
+        <div id="learn-cryptography-e2e-view"></div>
+        <div id="learn-view" style="width:100%;"></div>
+    </div>
+</section>
+
+<a data-toggle="collapse" href="#learn-cryptography-e2e-info-view" class="about-toggle" role="button" aria-expanded="false" aria-controls="learn-cryptography-e2e-info-view">
+    About End-to-End Encryption <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+</a>
+<div class="collapse" id="learn-cryptography-e2e-info-view">
+    <div class="info">
+        <ul class="nav nav-pills" role="tablist">
+            <li class="nav-item">
+                <a class="nav-link active" id="learn-cryptography-e2e-info-view-how" data-toggle="tab" href="#e2e-how"
+                    role="tab" aria-controls="e2e-how" aria-selected="true">How It Works</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="learn-cryptography-e2e-info-view-use" data-toggle="tab" href="#e2e-use"
+                    role="tab" aria-controls="e2e-use" aria-selected="false">In Use</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="learn-cryptography-e2e-info-view-quantum" data-toggle="tab" href="#e2e-quantum"
+                    role="tab" aria-controls="e2e-quantum" aria-selected="false">Quantum</a>
+            </li>
+        </ul>
+        <div class="tab-content">
+            <div class="tab-pane fade show active" id="e2e-how" role="tabpanel" aria-labelledby="learn-cryptography-e2e-info-view-how">
+                <p>End-to-end encryption means only the two ends hold the keys. The servers and networks in between carry the messages, but cannot read them or change them unnoticed. It takes four parts, each a step on this page.</p>
+                <dl class="curves">
+                    <div>
+                        <dt>Ed25519: identity</dt>
+                        <dd>A signing key each person keeps for a long time, and that the other side already trusts. It proves who is at the other end. RFC 8032 (2017).</dd>
+                    </div>
+                    <div>
+                        <dt>X25519: key exchange</dt>
+                        <dd>Diffie–Hellman on Curve25519: each side combines its own private key with the other's public key, and both get the same 32 bytes. RFC 7748 (2016).</dd>
+                    </div>
+                    <div>
+                        <dt>HKDF: key derivation</dt>
+                        <dd>Turns that shared secret into as many independent keys as needed, tied to this handshake. RFC 5869 (2010).</dd>
+                    </div>
+                    <div>
+                        <dt>AES-GCM: messages</dt>
+                        <dd>Encrypts each message and adds a 16-byte tag that shows any change. The <a href="/learn/cryptography/aes">AES page</a> goes inside it.</dd>
+                    </div>
+                </dl>
+                <p class="mt-3">Ed25519 and X25519...</p>
+                <ul class="hl">
+                    <li>Both use Curve25519, published by Daniel J. Bernstein in 2006. Ed25519 uses its twisted Edwards form, which suits signatures. X25519 uses its Montgomery form and only one coordinate, which suits key exchange</li>
+                    <li>An Ed25519 key can be converted into an X25519 key (libsodium has functions for it), but a separate key for each job is the safer design</li>
+                    <li>Key exchange by Diffie–Hellman was published by Whitfield Diffie and Martin Hellman in 1976, in “New Directions in Cryptography”</li>
+                </ul>
+                <a class="more" href="https://www.rfc-editor.org/rfc/rfc7748" target="_blank" rel="noopener">RFC 7748 (X25519) @ IETF <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+            </div>
+            <div class="tab-pane fade" id="e2e-use" role="tabpanel" aria-labelledby="learn-cryptography-e2e-info-view-use">
+                <p>Most encrypted connections follow this page's pattern: a new key exchange for each session, proved by a long-term key, then HKDF and an authenticated cipher.</p>
+                <dl class="curves">
+                    <div>
+                        <dt>TLS 1.3</dt>
+                        <dd>The server signs the handshake with its certificate key, the exchange is usually X25519 or its post-quantum hybrid, HKDF builds the keys, and each record's nonce is a derived IV XORed with the record number: steps 2 to 5. RFC 8446 (2018).</dd>
+                    </div>
+                    <div>
+                        <dt>Noise</dt>
+                        <dd>Proves identity without signatures, by mixing Diffie–Hellman results with long-term keys into the key schedule. WireGuard uses the Noise_IKpsk2 pattern.</dd>
+                    </div>
+                    <div>
+                        <dt>Signal</dt>
+                        <dd>X3DH, and PQXDH since 2023, starts a conversation. The Double Ratchet then makes a new key for every message and a new Diffie–Hellman with each reply. SPQR (October 2025) adds a post-quantum ratchet alongside.</dd>
+                    </div>
+                    <div>
+                        <dt>MLS</dt>
+                        <dd>The same ideas for groups, with a tree of keys so a large group can change keys efficiently. RFC 9420 (July 2023).</dd>
+                    </div>
+                    <div>
+                        <dt>DIDComm v2</dt>
+                        <dd>Messages between SSI agents are encrypted to the recipient's X25519 key with ECDH-ES, or with ECDH-1PU to also show who sent them.</dd>
+                    </div>
+                    <div>
+                        <dt>KERI</dt>
+                        <dd>Answers step 1's question, which Ed25519 key is Alice's now, with a key event log that also covers rotating to a new key. See the <a href="/learn/ssi/keri">KERI page</a>.</dd>
+                    </div>
+                </dl>
+                <p class="mt-3">Two properties to look for...</p>
+                <ul class="hl">
+                    <li>Forward secrecy: stealing today's long-term keys does not open yesterday's messages, because the keys that made them are gone (step 4)</li>
+                    <li>Post-compromise security: after a break-in, new key exchanges lock the attacker out again. Signal's ratchet and MLS provide it; a single handshake, as on this page, does not</li>
+                </ul>
+                <a class="more" href="https://signal.org/docs/specifications/doubleratchet/" target="_blank" rel="noopener">The Double Ratchet @ Signal <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+            </div>
+            <div class="tab-pane fade" id="e2e-quantum" role="tabpanel" aria-labelledby="learn-cryptography-e2e-info-view-quantum">
+                <p>A large quantum computer running Shor's algorithm would break X25519 and Ed25519, along with RSA. None exists yet, but key exchange cannot wait for one.</p>
+                <ul class="hl">
+                    <li>Harvest now, decrypt later: anyone recording today's handshakes (A and B in step 2) could work out the secret once such a machine exists. Forward secrecy does not help against that</li>
+                    <li>Signatures only need to hold while the handshake is happening, so a future quantum computer cannot go back and fake a past one. That is why key exchange is moving first</li>
+                </ul>
+                <dl class="curves">
+                    <div>
+                        <dt>X25519MLKEM768</dt>
+                        <dd>Runs X25519 and ML-KEM-768 (FIPS 203) together and uses both secrets, so an attacker has to break both. RFC 10024 (August 2026). On by default in Chrome and Edge 131+, Firefox 132+ and Safari 26.</dd>
+                    </div>
+                    <div>
+                        <dt>ML-KEM</dt>
+                        <dd>A key encapsulation mechanism built on lattices: one side encrypts a random secret to the other's public key. The <a href="/learn/cryptography/#matrix">Matrix tab</a> shows the maths underneath.</dd>
+                    </div>
+                    <div>
+                        <dt>Messaging</dt>
+                        <dd>Signal's PQXDH (2023) and SPQR (2025), and Apple's iMessage PQ3 (2024), add a lattice KEM next to their Diffie–Hellman.</dd>
+                    </div>
+                </dl>
+                <p class="mt-3">Where things stand, December 2026...</p>
+                <ul class="hl">
+                    <li>Cloudflare reported that over 60% of the traffic reaching it supported post-quantum key exchange by February 2026, up from under 3% at the start of 2024</li>
+                    <li>In March 2026 Google estimated that 256-bit elliptic-curve keys could be broken in minutes by a superconducting machine with fewer than 500,000 physical qubits, about 20 times fewer than earlier estimates</li>
+                    <li>On 2 December 2026 the NSA, CISA and the White House's ONCD said AI companies had disclosed discoveries affecting some cryptography in use. They judged these not an immediate and widespread threat, and urged a faster move to post-quantum cryptography</li>
+                </ul>
+                <a class="more" href="https://www.rfc-editor.org/rfc/rfc10024" target="_blank" rel="noopener">RFC 10024 (hybrid key exchange) @ IETF <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="note">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+    <p><strong>The functionality on this page is for learning only.</strong>In a real application, use a reviewed protocol such as TLS 1.3, Noise, Signal or MLS rather than one of your own, keep keys non-extractable or in hardware, and never show them.</p>
+</div>
+
+<div class="foot-row">
+    <a class="next c2" href="/learn/cryptography/aes">
+        <span class="mini" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg></span>
+        <span><small>Back to</small><b>AES</b></span>
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+    <a class="next c2" href="/learn/cryptography/">
+        <span class="mini" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+        <span><small>Back to</small><b>Cryptography</b></span>
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+</div>
+
+<script type="module" src="/js/dsociety.entityos.learn.cryptography.e2e-1.0.0.js"></script>
+<script src="/js/dsociety.util-1.0.1.js"></script>

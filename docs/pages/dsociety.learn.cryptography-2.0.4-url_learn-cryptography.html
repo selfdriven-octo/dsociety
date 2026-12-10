@@ -1,0 +1,387 @@
+---
+layout: learn
+title: dSociety Learn Cryptography
+permalink: /learn/cryptography/
+sector: c2
+---
+
+<!--
+    A learn-by-example of SSI DID
+
+    # Create DID
+        - Download Private Key
+        - Document did-document.json with DID & Public Key
+
+    Thank you,
+    Turlia.
+
+    We have an opportunity
+    to descentralise
+    & rehumanise our society
+
+    --
+
+    Great reference: DID authorisation (proofing ownership)
+    https://www.w3.org/Security/201812-Auth-ID/04_-_Day_1_-_Understanding_DID_Auth.pdf
+
+    Use https://github.com/digitalbazaar/ed25519-verification-key-2020/tree/main/lib to generate keys
+
+    W3C DID Specs: Methods:
+    https://github.com/w3c/did-spec-registries/tree/main/methods
+
+	Key Management Services:
+	https://docs.aws.amazon.com/kms/latest/developerguide/programming-top.html
+	https://entityos.cloud
+
+	TODO:
+		- Notes on:
+			SHA-256: Standard and widely used (Bitcoin, Ethereum).
+			SHA3-256: More modern and secure.
+			BLAKE3: Faster and ideal for performance-sensitive applications.
+
+	2.0.2:
+		- Lean tab: testing vs checking every input vs a Lean 4 proof (modular addition mod q = 3329).
+		  The Lean code was checked with Lean v4.37.0-rc2 at https://live.lean-lang.org
+		- Matrix tab: Learning With Errors (LWE), b = A·s + e (mod q) - the maths under ML-KEM (FIPS 203).
+		- Open a tab from the address: /learn/cryptography/#lean, #matrix, #merkletree, #pgp
+
+	2.0.3:
+		- Ed25519 tab: a visual explainer. Drag two points on an Edwards curve and watch them add,
+		  then make keys, sign and verify on a small copy of Ed25519
+		  (the same equation and constants, mod p = 293: 296 points = 8 x 37, base point y = 4/5),
+		  then use the real Ed25519 (elliptic.js).
+		  Choose "Reused r" to see a secret key recovered from two signatures.
+		- Open the tab from the address: /learn/cryptography/#ed25519
+
+	2.0.3 (link):
+		- Foot row links to the AES page, /learn/cryptography/aes
+
+	2.0.4:
+		- Foot row also links to the end-to-end encryption page, /learn/cryptography/e2e
+		  (Ed25519 identities, X25519 key exchange, HKDF, AES-GCM messages, Eve in the middle)
+-->
+
+<section class="lp-hero">
+    <p class="crumb"><a href="/">dSociety</a><span aria-hidden="true">/</span><a href="/learn/">Learn</a></p>
+    <div class="lp-title">
+        <span class="ch-cell" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+        <h1><small>02 · The Trust Layer</small>Cryptography</h1>
+    </div>
+    <p class="lede">Generate PGP key pairs, see how Ed25519 signs on its curve, build a Merkle tree with proofs you can check, prove code correct with Lean, and encrypt with lattice matrices.</p>
+</section>
+
+<ul class="nav nav-pills" id="myTab" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="pgp-tab" data-bs-toggle="tab" data-bs-target="#pgp" type="button"
+            role="tab" aria-controls="pgp" aria-selected="true">PGP</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="ed25519-tab" data-bs-toggle="tab" data-bs-target="#ed25519" type="button"
+            role="tab" aria-controls="ed25519" aria-selected="false">Ed25519</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="merkletree-tab" data-bs-toggle="tab" data-bs-target="#merkletree" type="button"
+            role="tab" aria-controls="merkletree" aria-selected="false">Merkle Tree</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="lean-tab" data-bs-toggle="tab" data-bs-target="#lean" type="button"
+            role="tab" aria-controls="lean" aria-selected="false">Lean</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="matrix-tab" data-bs-toggle="tab" data-bs-target="#matrix" type="button"
+            role="tab" aria-controls="matrix" aria-selected="false">Matrix</button>
+    </li>
+</ul>
+
+<div class="tab-content" id="tabContent">
+    <div class="tab-pane fade show active" id="pgp" role="tabpanel" aria-labelledby="pgp-tab">
+        <section class="lab">
+            <p class="step">Choose a key type, then create</p>
+            <div class="lab-row">
+                <div class="opts" role="radiogroup" aria-label="Key type">
+                    <label class="opt"><input type="radio" class="entityos-check" checked="checked"
+                        id="learn-cryptography-create-pgp-curve-secp256r1" name="learn-cryptography-create-pgp-curve"
+                        value="secp256r1" data-id="secp256k1" data-scope="learn-cryptography-create-pgp"
+                        data-context="curve"><span>Secp256r1</span></label>
+                    <label class="opt"><input type="radio" class="entityos-check" id="learn-cryptography-create-pgp-curve-rsa"
+                        name="learn-cryptography-create-pgp-curve" value="rsa" data-id="rsa"
+                        data-scope="learn-cryptography-create-pgp" data-context="curve"><span>RSA</span></label>
+                </div>
+                <button id="learn-cryptography-create-pgp" type="button" class="btn-go entityos-click"
+                    data-controller="learn-cryptography-create-pgp">
+                    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>Create PGP Keys
+                </button>
+            </div>
+            <div class="views"><div id="learn-cryptography-pgp-view"></div></div>
+        </section>
+    </div>
+    <div class="tab-pane fade" id="ed25519" role="tabpanel" aria-labelledby="ed25519-tab">
+        <section class="lab">
+            <p class="step">Choose a signer, then explore</p>
+            <div class="lab-row">
+                <div class="opts" role="radiogroup" aria-label="Signer">
+                    <label class="opt"><input type="radio" class="entityos-check" checked="checked"
+                        id="learn-cryptography-ed25519-signer-ed25519"
+                        name="learn-cryptography-ed25519-signer" value="ed25519" data-id="ed25519"
+                        data-scope="learn-cryptography-ed25519" data-context="signer"><span>Ed25519</span></label>
+                    <label class="opt"><input type="radio" class="entityos-check"
+                        id="learn-cryptography-ed25519-signer-reuse"
+                        name="learn-cryptography-ed25519-signer" value="reuse" data-id="reuse"
+                        data-scope="learn-cryptography-ed25519" data-context="signer"><span>Reused r</span></label>
+                </div>
+                <button type="button" class="btn-go entityos-click"
+                    data-controller="learn-cryptography-ed25519-explore">
+                    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><path d="M5 17A12 12 0 0 1 17 5"/></svg>Draw the Curve
+                </button>
+            </div>
+            <div class="views"><div id="learn-cryptography-ed25519-view"></div></div>
+        </section>
+
+        <a data-toggle="collapse" href="#learn-cryptography-ed25519-info-view" class="about-toggle" role="button" aria-expanded="false" aria-controls="learn-cryptography-ed25519-info-view">
+            About Ed25519 <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </a>
+        <div class="collapse" id="learn-cryptography-ed25519-info-view">
+            <div class="info">
+                <p>Ed25519 is a digital signature scheme: EdDSA on the curve edwards25519, with SHA-512. A secret key signs a message; anyone with the public key can check the signature. Keys are 32 bytes and signatures are 64 bytes.</p>
+                <p>It was published in 2011 by Daniel J. Bernstein, Niels Duif, Tanja Lange, Peter Schwabe and Bo-Yin Yang, and standardised in RFC 8032 (2017) and FIPS 186-5 (2023).</p>
+                <p>The words used on this page...</p>
+                <dl class="curves">
+                    <div>
+                        <dt>Edwards curve</dt>
+                        <dd>x² + y² = 1 + d·x²·y². When d is not a square, one adding rule covers every pair of points. There are no special cases to get wrong, or to leak timing.</dd>
+                    </div>
+                    <div>
+                        <dt>Twisted</dt>
+                        <dd>Ed25519 puts −1 in front of x²: −x² + y² = 1 + d·x²·y². The same family of curve, with faster arithmetic.</dd>
+                    </div>
+                    <div>
+                        <dt>25519</dt>
+                        <dd>The field: whole numbers mod the prime 2<sup>255</sup> − 19.</dd>
+                    </div>
+                    <div>
+                        <dt>a·B</dt>
+                        <dd>Scalar multiplication: B added to itself a times, done with about 255 doublings and additions. Quick to compute, not feasible to reverse.</dd>
+                    </div>
+                    <div>
+                        <dt>Cofactor 8</dt>
+                        <dd>The curve has 8 × ℓ points. Signatures use the group of ℓ points. Ed25519 makes every secret scalar a multiple of 8 (clamping), so the 8 small-order points cannot leak anything about it.</dd>
+                    </div>
+                    <div>
+                        <dt>Deterministic r</dt>
+                        <dd>r = SHA-512(secret prefix ‖ message). Signing uses no random number. Choose Reused r above to see why that matters.</dd>
+                    </div>
+                </dl>
+                <p class="mt-3">Ed25519 in use...</p>
+                <ul class="hl">
+                    <li>SSH keys (ssh-ed25519) and TLS 1.3</li>
+                    <li>Cardano: payment and stake keys sign transactions with Ed25519</li>
+                    <li>Decentralised identifiers and KERI: create an Ed25519 <a href="/learn/ssi/">DID</a> or <a href="/learn/ssi/keri">AID</a></li>
+                    <li>X25519, its key-exchange partner on the same curve, in TLS 1.3, Signal and WireGuard</li>
+                    <li>Bitcoin and Ethereum use a different curve, secp256k1</li>
+                </ul>
+                <a class="more" href="https://www.rfc-editor.org/rfc/rfc8032" target="_blank" rel="noopener">RFC 8032 @ IETF <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+            </div>
+        </div>
+    </div>
+    <div class="tab-pane fade" id="merkletree" role="tabpanel" aria-labelledby="merkletree-tab">
+        <section class="lab">
+            <p class="step">Choose a hash, then create</p>
+            <div class="lab-row">
+                <div class="opts" role="radiogroup" aria-label="Hash">
+                    <label class="opt"><input type="radio" class="entityos-check" checked="checked"
+                        id="learn-cryptography-merkletree-create-sha256"
+                        name="learn-cryptography-merkletree-create-curve" value="sha256" data-id="sha256"
+                        data-scope="learn-cryptography-merkletree" data-context="curve"><span>SHA-256</span></label>
+                    <label class="opt"><input type="radio" class="entityos-check" id="learn-cryptography-merkletree-create-curve-sha3256"
+                        name="learn-cryptography-merkletree-create-curve" value="sha3256" data-id="sha3256"
+                        data-scope="learn-cryptography-merkletree" data-context="curve"><span>SHA3-256</span></label>
+                    <label class="opt"><input type="radio" class="entityos-check" id="learn-cryptography-merkletree-create-blake2b"
+                        name="learn-cryptography-merkletree-create-curve" value="blake2b" data-id="blake2b"
+                        data-scope="learn-cryptography-merkletree" data-context="curve"><span>Blake2b</span></label>
+                </div>
+                <button type="button" class="btn-go entityos-click"
+                    data-controller="learn-cryptography-merkletree-create">
+                    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"/><path d="M12 12v3"/></svg>Create Merkle Tree
+                </button>
+            </div>
+            <div class="views"><div id="learn-cryptography-merkletree-view"></div></div>
+        </section>
+    </div>
+    <div class="tab-pane fade" id="lean" role="tabpanel" aria-labelledby="lean-tab">
+        <section class="lab">
+            <p class="step">Choose an implementation, then test &amp; prove</p>
+            <div class="lab-row">
+                <div class="opts" role="radiogroup" aria-label="Implementation">
+                    <label class="opt"><input type="radio" class="entityos-check" checked="checked"
+                        id="learn-cryptography-lean-implementation-correct"
+                        name="learn-cryptography-lean-implementation" value="correct" data-id="correct"
+                        data-scope="learn-cryptography-lean" data-context="implementation"><span>addMod (≥)</span></label>
+                    <label class="opt"><input type="radio" class="entityos-check"
+                        id="learn-cryptography-lean-implementation-bug"
+                        name="learn-cryptography-lean-implementation" value="bug" data-id="bug"
+                        data-scope="learn-cryptography-lean" data-context="implementation"><span>addModBug (&gt;)</span></label>
+                </div>
+                <button type="button" class="btn-go entityos-click"
+                    data-controller="learn-cryptography-lean-verify">
+                    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Test &amp; Prove
+                </button>
+            </div>
+            <div class="views"><div id="learn-cryptography-lean-view"></div></div>
+        </section>
+
+        <a data-toggle="collapse" href="#learn-cryptography-lean-info-view" class="about-toggle" role="button" aria-expanded="false" aria-controls="learn-cryptography-lean-info-view">
+            About Lean <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </a>
+        <div class="collapse" id="learn-cryptography-lean-info-view">
+            <div class="info">
+                <p>Lean 4 is a programming language and a proof assistant: the same language holds the code and the proofs about it. A small trusted kernel checks every proof, so a proof is accepted only if every step holds, whether a person or an AI wrote it.</p>
+                <p>A test checks the inputs you try. A proof covers every input, but only for the property you wrote down, so writing the right specification is half the work.</p>
+                <p>The tactics used on this page...</p>
+                <dl class="curves">
+                    <div>
+                        <dt>unfold</dt>
+                        <dd>Replaces a function's name with its definition, so the proof can see the code.</dd>
+                    </div>
+                    <div>
+                        <dt>split</dt>
+                        <dd>Splits an if-then-else into two cases, one for each branch, each with the condition as a fact.</dd>
+                    </div>
+                    <div>
+                        <dt>omega</dt>
+                        <dd>Decides linear arithmetic over whole numbers: proves the goal, or reports constraints a counterexample must meet.</dd>
+                    </div>
+                    <div>
+                        <dt>rw</dt>
+                        <dd>Rewrites the goal with a known fact, here two library facts about mod: Nat.mod_eq_sub_mod and Nat.mod_eq_of_lt.</dd>
+                    </div>
+                    <div>
+                        <dt>decide</dt>
+                        <dd>Checks a statement by evaluating every case. Fine for q = 17; far too slow for 256-bit numbers.</dd>
+                    </div>
+                </dl>
+                <p class="mt-3">Lean in cryptography today...</p>
+                <ul class="hl">
+                    <li>ArkLib: formally verified arguments of knowledge (SNARKs), including sum-check, FRI, WHIR and Fiat–Shamir, from the Verified zkEVM project</li>
+                    <li>VCV-io: game-based cryptographic security proofs in Lean</li>
+                    <li>Clean: a Lean language for building high-assurance zero-knowledge circuits</li>
+                    <li>Aeneas and Hax: translate Rust code into Lean, so the code that ships is the code that is proved</li>
+                </ul>
+                <a class="more" href="https://live.lean-lang.org" target="_blank" rel="noopener">Try Lean in your browser @ live.lean-lang.org <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+            </div>
+        </div>
+    </div>
+    <div class="tab-pane fade" id="matrix" role="tabpanel" aria-labelledby="matrix-tab">
+        <section class="lab">
+            <p class="step">Choose parameters, then create keys</p>
+            <div class="lab-row">
+                <div class="opts" role="radiogroup" aria-label="Parameters">
+                    <label class="opt"><input type="radio" class="entityos-check" checked="checked"
+                        id="learn-cryptography-matrix-parameters-toy"
+                        name="learn-cryptography-matrix-parameters" value="toy" data-id="toy"
+                        data-scope="learn-cryptography-matrix" data-context="parameters"><span>q = 97</span></label>
+                    <label class="opt"><input type="radio" class="entityos-check"
+                        id="learn-cryptography-matrix-parameters-mlkem"
+                        name="learn-cryptography-matrix-parameters" value="mlkem" data-id="mlkem"
+                        data-scope="learn-cryptography-matrix" data-context="parameters"><span>q = 3329</span></label>
+                    <label class="opt"><input type="radio" class="entityos-check"
+                        id="learn-cryptography-matrix-parameters-noisy"
+                        name="learn-cryptography-matrix-parameters" value="noisy" data-id="noisy"
+                        data-scope="learn-cryptography-matrix" data-context="parameters"><span>Too noisy</span></label>
+                </div>
+                <button type="button" class="btn-go entityos-click"
+                    data-controller="learn-cryptography-matrix-create">
+                    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>Create Lattice Keys
+                </button>
+            </div>
+            <div class="views"><div id="learn-cryptography-matrix-view"></div></div>
+        </section>
+
+        <a data-toggle="collapse" href="#learn-cryptography-matrix-info-view" class="about-toggle" role="button" aria-expanded="false" aria-controls="learn-cryptography-matrix-info-view">
+            About Lattices <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </a>
+        <div class="collapse" id="learn-cryptography-matrix-info-view">
+            <div class="info">
+                <p>Learning With Errors (LWE): given a random matrix A and b = A·s + e (mod q), find the secret s. Without the noise e, Gaussian elimination solves it in a moment. With small random noise it is believed hard, even for a quantum computer, which is why it sits under the new post-quantum standards.</p>
+                <p>Post-quantum standards from NIST (13 August 2024)...</p>
+                <dl class="curves">
+                    <div>
+                        <dt>ML-KEM (FIPS 203)</dt>
+                        <dd>Key encapsulation, formerly Kyber. It uses Module-LWE: the entries of A are polynomials with 256 coefficients mod q = 3329, in a k × k matrix where k is 2, 3 or 4 (ML-KEM-512, ML-KEM-768, ML-KEM-1024).</dd>
+                    </div>
+                    <div>
+                        <dt>ML-DSA (FIPS 204)</dt>
+                        <dd>Digital signatures, formerly Dilithium, built on the same kind of module lattice with q = 8,380,417.</dd>
+                    </div>
+                    <div>
+                        <dt>SLH-DSA (FIPS 205)</dt>
+                        <dd>The hash-based alternative, formerly SPHINCS+, built from hash functions and Merkle trees. See the Merkle Tree tab.</dd>
+                    </div>
+                </dl>
+                <p class="mt-3">How this example differs from ML-KEM...</p>
+                <ul class="hl">
+                    <li>It encrypts one bit per ciphertext; ML-KEM carries a whole 256-bit shared key in one ciphertext</li>
+                    <li>Its sizes are tiny enough to guess the secret; ML-KEM-768's secret has 768 coefficients</li>
+                    <li>ML-KEM multiplies with the number-theoretic transform (NTT), compresses ciphertexts, and uses the Fujisaki–Okamoto transform to resist chosen-ciphertext attacks</li>
+                </ul>
+                <a class="more" href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener">FIPS 203 @ NIST <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="views">
+    <div id="learn-cryptography-view"></div>
+    <div id="learn-view" style="width:100%;"></div>
+</div>
+
+<div class="note">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+    <p><strong>The functionality on this page is for learning only.</strong>In a real application you would not generate and display the private keys in the browser without careful security considerations.</p>
+</div>
+
+<div class="foot-row">
+    <a class="kit" href="https://skillzeb.io/template-explorer/resources-dsociety-learn-cryptography-pgp" target="_blank" rel="noopener" aria-label="Template on skillzeb">
+        <img src="/images/skillzeb-kit-horizontal.png" alt="skillzeb kit"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+    </a>
+    <div class="next-group">
+        <a class="next c2" href="/learn/cryptography/aes">
+            <span class="mini" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg></span>
+            <span><small>Next</small><b>AES</b></span>
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a class="next c2" href="/learn/cryptography/e2e">
+            <span class="mini" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg></span>
+            <span><small>Next</small><b>End-to-End Encryption</b></span>
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+    </div>
+</div>
+
+<script src="https://unpkg.com/openpgp@5.6.0/dist/openpgp.min.js"></script>
+
+<script type="module" src="/js/dsociety.entityos.learn.cryptography.pgp-2.0.0.js"></script>
+<script type="module" src="/js/dsociety.entityos.learn.cryptography.ed25519-2.0.0.js"></script>
+<script type="module" src="/js/dsociety.entityos.learn.cryptography.merkletree-2.0.0.js"></script>
+<script type="module" src="/js/dsociety.entityos.learn.cryptography.lean-2.0.0.js"></script>
+<script type="module" src="/js/dsociety.entityos.learn.cryptography.matrix-2.0.0.js"></script>
+
+<script>
+    // Open a tab from the address, e.g. /learn/cryptography/#ed25519, #lean or #matrix, and keep the address in step.
+    document.addEventListener('DOMContentLoaded', function ()
+    {
+        var tabs = document.querySelectorAll('#myTab [data-bs-target]');
+
+        tabs.forEach(function (tab)
+        {
+            tab.addEventListener('click', function ()
+            {
+                history.replaceState(null, '', tab.getAttribute('data-bs-target'));
+            });
+
+            if (window.location.hash != '' && tab.getAttribute('data-bs-target') == window.location.hash)
+            {
+                tab.click();
+            }
+        });
+    });
+</script>

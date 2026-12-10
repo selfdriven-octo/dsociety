@@ -82,6 +82,10 @@ sector: c1
                 <a class="nav-link" id="learn-ssi-keri-info-tech-view-acdc" data-toggle="tab" href="#keri-acdc"
                     role="tab" aria-controls="keri-acdc" aria-selected="false">ACDC</a>
             </li>
+            <li class="nav-item">
+                <a class="nav-link" id="learn-ssi-keri-info-tech-view-cesr" data-toggle="tab" href="#keri-cesr"
+                    role="tab" aria-controls="keri-cesr" aria-selected="false">CESR</a>
+            </li>
         </ul>
         <div class="tab-content">
             <div class="tab-pane fade show active" id="keri-aid" role="tabpanel" aria-labelledby="learn-ssi-keri-info-tech-view-aid">
@@ -135,8 +139,61 @@ sector: c1
                     <li>Verification uses KEL(s), witnesses, receipts</li>
                 </ul>
             </div>
-            <div class="tab-pane fade" id="keri-other" role="tabpanel" aria-label="CESR">
-                <p>CESR stands for Composable Event Streaming Representation.</p>
+            <div class="tab-pane fade cesr" id="keri-cesr" role="tabpanel" aria-labelledby="learn-ssi-keri-info-tech-view-cesr">
+                <p>CESR stands for Composable Event Streaming Representation. It's the encoding KERI and ACDC use for every key, digest and signature, and for the event streams that carry them.</p>
+                <ul class="hl">
+                    <li>Self-describing: each value starts with a short code that says what it is and how long it is</li>
+                    <li>Text or binary: the same value can be written as URL-safe Base64 text or as raw bytes, and converted either way without loss</li>
+                    <li>Composable: values can be joined into one stream, and the whole stream converted between text and binary in one go</li>
+                    <li>Self-framing: a parser reads each code, knows the length, and moves on — no delimiters, envelopes or schema needed</li>
+                </ul>
+
+                <p class="step">Anatomy of a primitive</p>
+                <div class="console">
+                    <div class="q4" aria-label="DGWe8Q4RiUtoWeRMTTGRiTAdr4_M5Wj9fs0WoqOjRzpE"><span><b class="cd">D</b>GWe</span><span>8Q4R</span><span>iUto</span><span>WeRM</span><span>TTGR</span><span>iTAd</span><span>r4_M</span><span>5Wj9</span><span>fs0W</span><span>oqOj</span><span>RzpE</span></div>
+                    <div class="key"><span><i class="sw-cd"></i>Code <b>D</b> = Ed25519 public key, transferable</span><span><i class="sw-q"></i>11 × 4 characters = 11 × 3 bytes</span></div>
+                </div>
+                <p>An Ed25519 public key is 32 bytes. Base64 turns every 3 bytes into 4 characters, and 32 isn't a multiple of 3, so CESR puts one zero byte in front: 33 bytes, 44 characters. The first character would only encode those zero bits, so the code takes its place.</p>
+                <p>Every primitive comes out as whole 4-character / 3-byte blocks — aligned on 24-bit boundaries — and that is what lets primitives be joined together and converted in bulk. An Ed25519 signature works the same way: 64 bytes plus two zero bytes is 88 characters, with the two-character code <code>0B</code> in front.</p>
+
+                <p class="step">Common codes</p>
+                <dl class="codes">
+                    <div><dt>A</dt><dd>Ed25519 private key seed</dd></div>
+                    <div><dt>B</dt><dd>Ed25519 public key, non-transferable — the key can never be rotated</dd></div>
+                    <div><dt>D</dt><dd>Ed25519 public key, transferable — control can move to new keys</dd></div>
+                    <div><dt>E</dt><dd>Blake3-256 digest — most KERI AIDs and SAIDs start with E</dd></div>
+                    <div><dt>I</dt><dd>SHA2-256 digest</dd></div>
+                    <div><dt>0B</dt><dd>Ed25519 signature</dd></div>
+                    <div><dt>-</dt><dd>Count codes — they say how many items of a kind follow in the stream</dd></div>
+                </dl>
+                <p>So the first character of an AID tells you its kind. <code>B…</code> and <code>D…</code> are basic AIDs: the public key itself. <code>E…</code> is a self-addressing AID: the Blake3 digest of the AID's own inception event.</p>
+
+                <p class="step">A KERI event on the wire</p>
+                <div class="console stream"><span class="sb">{"v":"KERI10JSON0000fb_","t":"icp","d":"E…","i":"E…","s":"0","kt":"1","k":["D…"],"nt":"1","n":["E…"],…}</span><span class="sc">-AAB</span><span class="si">AA</span>Djnl4VrOeEZeKjW1jYKBMAyZuBxFteYhcmkwGJKOjL9Vokme84uWkiDio5s314_rcVWzJm2U40zvyqTUdKUFEM<div class="key"><span><i class="sw-sb"></i>Event body</span><span><i class="sw-sc"></i>Count code</span><span><i class="sw-si"></i>Indexed signature</span></div></div>
+                <ul class="hl">
+                    <li>Event body: JSON here; CBOR and MessagePack work too. Its first field is the version string, <code>KERI10JSON0000fb_</code>: protocol KERI, version 1.0, JSON, and 0x0000fb = 251 bytes long, so a parser knows exactly where the body ends</li>
+                    <li>Count code: <code>-AAB</code>. <code>-A</code> says controller signatures follow (KERI 1.0 code table) and <code>AB</code> is the count in Base64, here 1</li>
+                    <li>Indexed signature: code <code>A</code> is an Ed25519 indexed signature, and the next <code>A</code> is index 0, meaning the first key in <code>k</code> signed it</li>
+                </ul>
+                <p>Witness receipts, later events and ACDC credentials follow in the same stream, each framed by its own codes.</p>
+
+                <p class="step">Why it matters</p>
+                <ul class="hl">
+                    <li>Crypto agility: moving to a new algorithm means a new code, not a new data format</li>
+                    <li>Text where people need it (JSON, logs, QR codes, copy and paste), compact binary where machines need it (the wire, storage)</li>
+                    <li>Speed: streams can be split, pipelined and verified without first parsing everything into objects</li>
+                    <li>Self-addressing data: a digest's length is fixed by its code, so a document can hold its own identifier. Fill the <code>d</code> field with 44 <code>#</code> characters, hash the document, then write the digest in their place. That is a SAID.</li>
+                </ul>
+
+                <p class="step">What this lab simplifies</p>
+                <ul class="hl">
+                    <li>The lab's AID is <code>B</code> plus the Base64 of the whole 65-byte curve point, so it's 88 characters. A CESR Ed25519 key is 44: the 32-byte key, one zero byte in front, code first.</li>
+                    <li><code>B</code> marks a key that can't be rotated. An AID that rotates, as in the lab's steps, would be a <code>D</code> or, more usually, an <code>E</code> self-addressing AID.</li>
+                    <li>The lab's <code>d</code> is a SHA-256 digest with <code>E</code> in front. In CESR, <code>E</code> means Blake3-256 and SHA2-256 is <code>I</code>. A real SAID is computed over the event in its own field order with the <code>#</code> placeholder, not over sorted keys.</li>
+                    <li>The size in the lab's version string, <code>0000fb</code>, is fixed. In KERI it is the event's actual length in bytes.</li>
+                </ul>
+
+                <a class="more" href="https://trustoverip.github.io/kswg-cesr-specification/" target="_blank" rel="noopener">CESR specification, Trust Over IP v1.1 <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
             </div>
         </div>
     </div>

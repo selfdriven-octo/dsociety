@@ -307,3 +307,29 @@ body.lp-body{position:relative;isolation:isolate}
 .lp [style*="rgba(0,0,0,0.7)"] sup,.info sup{font-size:.72em}
 .lp [style*="rgba(0,0,0,0.7)"] .text-success{color:#6fd3a0!important}
 .lp [style*="rgba(0,0,0,0.7)"] .text-danger{color:#ff8f8f!important}
+
+/* ── CESR explainer (KERI page, About → CESR) ── */
+.info .cesr .step{margin:30px 0 8px}
+.info .cesr code{font-family:var(--mono);font-size:.86em;color:var(--ci);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.info .cesr .console{white-space:normal;line-height:1.6}
+.info .cesr .console + p,.info .cesr .codes + p,.info .cesr .console + ul{margin-top:16px}
+.info .cesr .step + .console{margin-top:0}
+.cesr .q4{display:flex;flex-wrap:wrap;gap:6px}
+.cesr .q4 span{padding:3px 8px;border:1px solid #4a3f5c;border-radius:8px;letter-spacing:.05em}
+.cesr .cd,.cesr .sc,.cesr .si{border-radius:4px;padding:0 3px;font-weight:700;color:#1d1528}
+.cesr .cd,.cesr .sc{background:var(--s1)}
+.cesr .si{background:#ffa868}
+.cesr .sb{color:#c9bdd3}
+.cesr .stream{font-size:12.5px}
+.info .cesr .key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-family:var(--sans);font-size:12.5px;color:#c9bdd3;word-break:normal}
+.cesr .key span{display:inline-block}
+.cesr .key b{color:#fff}
+.cesr .key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.cesr .sw-cd,.cesr .sw-sc{background:var(--s1)}
+.cesr .sw-si{background:#ffa868}
+.cesr .sw-sb{background:#c9bdd3}
+.cesr .sw-q{border:1px solid #8a7d9c}
+.cesr .codes{display:grid;gap:8px;margin:6px 0 0}
+.info .cesr .codes > div{display:grid;grid-template-columns:3em minmax(0,1fr);gap:14px;align-items:baseline;margin:0;padding-top:8px;border-top:1px dashed var(--line2)}
+.cesr .codes dt{justify-self:start;min-width:2.2em;padding:1px 7px;border-radius:7px;background:var(--c);color:var(--on);font-family:var(--mono);font-size:14px;font-weight:500;text-align:center}
+.cesr .codes dd{margin:0;font-size:15px}

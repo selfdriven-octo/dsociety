@@ -11,6 +11,8 @@ sector: c6
     # Util
         - Random Text
         - Random Reference Number
+        - Special Characters (random text only)
+        - Exclude Look-alikes, base58-style: no 0 O o 1 I i l (on by default)
 
     Thank you,
     Turlia.
@@ -48,6 +50,18 @@ sector: c6
         <input type="checkbox" class="entityos-check form-check-input" data-scope="dsociety-util-generate-random-text"
             data-context="reference" data-id="1" id="utilGenerateTextReferenceNumber">
         <label class="form-check-label" for="utilGenerateTextReferenceNumber">Reference Number</label>
+    </div>
+
+    <div class="form-check form-switch">
+        <input type="checkbox" class="entityos-check form-check-input" data-scope="dsociety-util-generate-random-text"
+            data-context="special" data-id="1" id="utilGenerateTextSpecialCharacters">
+        <label class="form-check-label" for="utilGenerateTextSpecialCharacters">Special Characters</label>
+    </div>
+
+    <div class="form-check form-switch">
+        <input type="checkbox" class="entityos-check form-check-input" data-scope="dsociety-util-generate-random-text"
+            data-context="unambiguous" data-id="1" id="utilGenerateTextExcludeLookalikes" checked>
+        <label class="form-check-label" for="utilGenerateTextExcludeLookalikes">Exclude Look-alikes <span style="font-weight:400; color:var(--muted)">&middot; no <span style="font-family:var(--mono)">0 O o 1 I i l</span></span></label>
     </div>
 
     <div class="lab-row" style="margin-top:24px">

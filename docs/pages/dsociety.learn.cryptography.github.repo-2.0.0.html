@@ -22,8 +22,15 @@ sector: c2
 </section>
 
 <script type="module">
-  import { blake2b } from "https://esm.sh/@noble/hashes@1.4.0/blake2b";
-  import { utf8ToBytes, bytesToHex } from "https://esm.sh/@noble/hashes@1.4.0/utils";
+  // BLAKE2b comes from this site's own /js/blake2b.js, which the learn layout loads. No code comes from another host.
+  const blake2b = {
+    create({ dkLen }) {
+      const ctx = blake2bInit(dkLen, null);
+      return { update(bytes) { blake2bUpdate(ctx, bytes); }, digest() { return blake2bFinal(ctx); } };
+    }
+  };
+  const utf8ToBytes = text => new TextEncoder().encode(text);
+  const bytesToHex = bytes => Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
 
   async function githubJSON(url, token) {
     const headers = {

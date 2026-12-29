@@ -1,0 +1,22 @@
+{
+  "name": "dSociety Apps",
+  "short_name": "dSociety",
+  "description": "Encrypted editors for Word, Excel and Markdown files, with one vault and one identity.",
+  "lang": "en-AU",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffaf3",
+  "theme_color": "#fffaf3",
+  "categories": ["productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Docs", "url": "docs/", "icons": [{ "src": "icons/docs-96.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "Sheets", "url": "sheets/", "icons": [{ "src": "icons/sheets-96.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "Markdown", "url": "text/", "icons": [{ "src": "icons/text-96.png", "sizes": "96x96", "type": "image/png" }] }
+  ]
+}

@@ -7,7 +7,7 @@ permalink: /apps/mail/
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VfaAJ/MIGdffCa+cq4LylSHui5opynvvOA0CIkHKvnM=' 'sha256-QLqJbHYlMEpu/i8JQ746mxxol80/4ysxkcsQf3dTPZ4='; style-src 'sha256-HKfgegSKWabe+jVFwGLv1eK2JGVgvH6LF15Cjl3PGNM='; font-src data:; img-src data: 'self'; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types pmail-inert dsociety-offline">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VfaAJ/MIGdffCa+cq4LylSHui5opynvvOA0CIkHKvnM=' 'sha256-1cuJLnI+2jX5OiWA0xY384iCcVbypmAvhigx3KvOJOM='; style-src 'sha256-4pH61HPZREYF1hyMrCPCVqXXPmI3nuOMNrNgzgxXk7A='; font-src data:; img-src data: 'self'; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types pmail-inert dsociety-offline">
 <meta name="referrer" content="no-referrer">
 <title>dSociety Mail</title>
 <meta name="description" content="Email that only people you have checked can read. Every message is sealed before it leaves, and signed with an identity you hold.">
@@ -62,6 +62,7 @@ permalink: /apps/mail/
       90deg,#c9540f,#b0325a 55%,#5646a0);
   --shadow:0 14px 40px rgba(232,115,42,.09),0 2px 8px rgba(104,88,176,.06);
   --lift:0 18px 50px rgba(29,21,40,.16),0 2px 8px rgba(104,88,176,.10);
+  --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236c6274' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   --paper:#ffffff;
   --pen:#17131d;
   --mark:#ffe27a;
@@ -95,6 +96,7 @@ permalink: /apps/mail/
     --t5:#4a90b83d;
     --warm:linear-gradient(
         90deg,#ffa868,#f590ae 55%,#b9aef2);
+    --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b3a8bd' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     --shadow:0 14px 40px rgba(0,0,0,.35);
     --lift:0 18px 50px rgba(0,0,0,.55);
   }
@@ -315,6 +317,16 @@ input.t:focus {
   outline: none;
   border-color: var(--c);
   box-shadow: 0 0 0 3px var(--ct), 0 0 0 1px var(--c);
+}
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.f select {
+  padding-inline-end: 42px;
+  background: var(--surface) var(--chev) no-repeat right 14px center/16px 16px;
 }
 .f textarea {
   min-height: 110px;
@@ -932,7 +944,7 @@ ul.plain li::before {
   font-weight: 600;
   text-underline-offset: 3px;
 }
-@media (max-width: 1120px) {
+@media (max-width: 1060px) and (min-width: 941px), (max-width: 430px) {
   .brand.s span {
     display: none;
   }
@@ -958,10 +970,7 @@ ul.plain li::before {
     padding-inline: 13px;
   }
 }
-@media (max-width: 600px) {
-  #gate .brand span {
-    display: none;
-  }
+@media (max-width: 640px) {
   .apps {
     gap: 2px;
   }
@@ -972,6 +981,11 @@ ul.plain li::before {
     padding-inline: 12px;
   }
   .apps a:not([aria-current]) .n {
+    display: none;
+  }
+}
+@media (max-width: 345px) {
+  #gate .brand span {
     display: none;
   }
 }
@@ -1702,13 +1716,13 @@ dd code {
 </head>
 <body>
 <main id="gate">
-<header class="bar1"><a class="brand" href="https://www.dsociety.io/" aria-label="dSociety home"><svg viewBox="-52 -52 104 104" aria-hidden="true"><polygon points="0,0 -43.3,-25 0,-50" fill="#f0c870"/><polygon points="0,0 0,-50 43.3,-25" fill="#e8732a"/><polygon points="0,0 43.3,-25 43.3,25" fill="#c04068"/><polygon points="0,0 43.3,25 0,50" fill="#6858b0"/><polygon points="0,0 0,50 -43.3,25" fill="#4a90b8"/><polygon points="0,0 -43.3,25 -43.3,-25" fill="#8ab0c8"/><circle r="6" fill="#fff"/></svg><span>dSOCIETY</span></a><nav class="apps" id="gapps" aria-label="Apps"></nav></header>
+<header class="bar1"><a class="brand" href="../" aria-label="All apps" title="All apps"><svg viewBox="-52 -52 104 104" aria-hidden="true"><polygon points="0,0 -43.3,-25 0,-50" fill="#f0c870"/><polygon points="0,0 0,-50 43.3,-25" fill="#e8732a"/><polygon points="0,0 43.3,-25 43.3,25" fill="#c04068"/><polygon points="0,0 43.3,25 0,50" fill="#6858b0"/><polygon points="0,0 0,50 -43.3,25" fill="#4a90b8"/><polygon points="0,0 -43.3,25 -43.3,-25" fill="#8ab0c8"/><circle r="6" fill="#fff"/></svg><span>APPs</span></a><nav class="apps" id="gapps" aria-label="Apps"></nav></header>
 <svg id="bloom" aria-hidden="true"></svg>
 <div id="hall"><div id="hero"><p class="eyebrow">dSociety Mail</p><h1><span>Email</span><i>read only by</i><span class="machine grad">people you know</span></h1><p class="lede" id="h-lede">Every message is sealed before it leaves, and signed with an identity you hold. Mail that arrives is sorted by whether its sender was proven.</p><p class="motto">Decentralise · Rehumanise</p></div>
 <div id="door"><h2 id="gatehead">dSociety</h2><p id="gatemsg">Email that only people you have checked can read.</p><div id="gateform"></div></div></div>
 </main>
 <main id="home" hidden>
-<header class="bar1"><span class="brand s" role="img" aria-label="dSociety"><svg viewBox="-52 -52 104 104" aria-hidden="true"><polygon points="0,0 -43.3,-25 0,-50" fill="#f0c870"/><polygon points="0,0 0,-50 43.3,-25" fill="#e8732a"/><polygon points="0,0 43.3,-25 43.3,25" fill="#c04068"/><polygon points="0,0 43.3,25 0,50" fill="#6858b0"/><polygon points="0,0 0,50 -43.3,25" fill="#4a90b8"/><polygon points="0,0 -43.3,25 -43.3,-25" fill="#8ab0c8"/><circle r="6" fill="#fff"/></svg><span>dSOCIETY</span></span><nav class="apps" id="apps" aria-label="Apps"></nav><nav class="tabs scroll" role="tablist" id="tabs"></nav><button class="b go" id="write"></button><button class="ib" id="lock" aria-label="Lock now" title="Lock now"></button></header>
+<header class="bar1"><a class="brand s" id="toapps" href="../" aria-label="All apps" title="All apps"><svg viewBox="-52 -52 104 104" aria-hidden="true"><polygon points="0,0 -43.3,-25 0,-50" fill="#f0c870"/><polygon points="0,0 0,-50 43.3,-25" fill="#e8732a"/><polygon points="0,0 43.3,-25 43.3,25" fill="#c04068"/><polygon points="0,0 43.3,25 0,50" fill="#6858b0"/><polygon points="0,0 0,50 -43.3,25" fill="#4a90b8"/><polygon points="0,0 -43.3,25 -43.3,-25" fill="#8ab0c8"/><circle r="6" fill="#fff"/></svg><span>APPs</span></a><nav class="apps" id="apps" aria-label="Apps"></nav><nav class="tabs scroll" role="tablist" id="tabs"></nav><button class="b go" id="write"></button><button class="ib" id="lock" aria-label="Lock now" title="Lock now"></button></header>
 <div class="view" id="view"></div>
 <div id="mail" hidden>
 <nav id="boxes" class="scroll" aria-label="Folders"></nav>
@@ -1747,7 +1761,7 @@ ${i}
 </script>
 <script>
 'use strict';
-const ICONS = {"arrow-left":[["path",{"d":"m12 19-7-7 7-7"}],["path",{"d":"M19 12H5"}]],"boxes":[["path",{"d":"M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3z"}],["path",{"d":"m7 16.5-4.74-2.85"}],["path",{"d":"m7 16.5 5-3"}],["path",{"d":"M7 16.5v5.17"}],["path",{"d":"M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z"}],["path",{"d":"m17 16.5-5-3"}],["path",{"d":"m17 16.5 4.74-2.85"}],["path",{"d":"M17 16.5v5.17"}],["path",{"d":"M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0z"}],["path",{"d":"M12 8 7.26 5.15"}],["path",{"d":"m12 8 4.74-2.85"}],["path",{"d":"M12 13.5V8"}]],"bridge":[["path",{"d":"M10 9.728V16"}],["path",{"d":"M14 9.728V16"}],["path",{"d":"M18 20V4"}],["path",{"d":"m22 11-4-4A7.5 7.5 0 0 1 6 7l-4 4"}],["path",{"d":"M22 16H2"}],["path",{"d":"M6 20V4"}]],"code":[["path",{"d":"m16 18 6-6-6-6"}],["path",{"d":"m8 6-6 6 6 6"}]],"copy":[["rect",{"width":"14","height":"14","x":"8","y":"8","rx":"2","ry":"2"}],["path",{"d":"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"}]],"download":[["path",{"d":"M12 15V3"}],["path",{"d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}],["path",{"d":"m7 10 5 5 5-5"}]],"fan":[["path",{"d":"M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618z"}],["path",{"d":"M12 12v.01"}]],"file":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}]],"file-code":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M10 12.5 8 15l2 2.5"}],["path",{"d":"m14 12.5 2 2.5-2 2.5"}]],"file-pen-line":[["path",{"d":"M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"}],["path",{"d":"M14.487 7.858A1 1 0 0 1 14 7V2"}],["path",{"d":"M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"}],["path",{"d":"M8 18h1"}]],"file-spreadsheet":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M8 13h2"}],["path",{"d":"M14 13h2"}],["path",{"d":"M8 17h2"}],["path",{"d":"M14 17h2"}]],"file-text":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M10 9H8"}],["path",{"d":"M16 13H8"}],["path",{"d":"M16 17H8"}]],"files":[["path",{"d":"M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"}],["path",{"d":"M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"}],["path",{"d":"M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"}]],"fingerprint":[["path",{"d":"M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"}],["path",{"d":"M14 13.12c0 2.38 0 6.38-1 8.88"}],["path",{"d":"M17.29 21.02c.12-.6.43-2.3.5-3.02"}],["path",{"d":"M2 12a10 10 0 0 1 18-6"}],["path",{"d":"M2 16h.01"}],["path",{"d":"M21.8 16c.2-2 .131-5.354 0-6"}],["path",{"d":"M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"}],["path",{"d":"M8.65 22c.21-.66.45-1.32.57-2"}],["path",{"d":"M9 6.8a6 6 0 0 1 9 5.2v2"}]],"form":[["path",{"d":"M4 14h6"}],["path",{"d":"M4 2h10"}],["rect",{"x":"4","y":"18","width":"16","height":"4","rx":"1"}],["rect",{"x":"4","y":"6","width":"16","height":"4","rx":"1"}]],"forward":[["path",{"d":"m15 17 5-5-5-5"}],["path",{"d":"M4 18v-2a4 4 0 0 1 4-4h12"}]],"grid":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9h18"}],["path",{"d":"M3 15h18"}],["path",{"d":"M9 3v18"}],["path",{"d":"M15 3v18"}]],"home":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"}]],"inbox":[["polyline",{"points":"22 12 16 12 14 15 10 15 8 12 2 12"}],["path",{"d":"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"}]],"key-round":[["path",{"d":"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"}],["circle",{"cx":"16.5","cy":"7.5","r":".5","fill":"currentColor"}]],"link":[["path",{"d":"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"}],["path",{"d":"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"}],["path",{"d":"m9 15 6-6"}]],"list":[["path",{"d":"M3 5h.01"}],["path",{"d":"M3 12h.01"}],["path",{"d":"M3 19h.01"}],["path",{"d":"M8 5h13"}],["path",{"d":"M8 12h13"}],["path",{"d":"M8 19h13"}]],"lock":[["rect",{"width":"18","height":"11","x":"3","y":"11","rx":"2","ry":"2"}],["path",{"d":"M7 11V7a5 5 0 0 1 10 0v4"}]],"lock-keyhole":[["circle",{"cx":"12","cy":"16","r":"1"}],["rect",{"x":"3","y":"10","width":"18","height":"12","rx":"2"}],["path",{"d":"M7 10V7a5 5 0 0 1 10 0v3"}]],"mail":[["path",{"d":"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"}],["rect",{"x":"2","y":"4","width":"20","height":"16","rx":"2"}]],"mailbox":[["path",{"d":"M22 17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.5C2 7 4 5 6.5 5H18c2.2 0 4 1.8 4 4z"}],["polyline",{"points":"15,9 18,9 18,11"}],["path",{"d":"M6.5 5C9 5 11 7 11 9.5V17a2 2 0 0 1-2 2"}],["line",{"x1":"6","x2":"7","y1":"10","y2":"10"}]],"option":[["path",{"d":"M14 3h7"}],["path",{"d":"M3 3h5.28a1 1 0 0 1 .948.684l5.544 16.632a1 1 0 0 0 .949.684H21"}]],"paperclip":[["path",{"d":"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"}]],"pencil":[["path",{"d":"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"}],["path",{"d":"m15 5 4 4"}]],"person":[["path",{"d":"M12 8v6"}],["path",{"d":"m15 21-.578-1.734A26.6 26.6 0 0 0 12 14a26.6 26.6 0 0 0-2.422 5.266L9 21"}],["path",{"d":"M7 13s2.415-5 5-5 5 5 5 5"}],["circle",{"cx":"12","cy":"4","r":"1","fill":"currentColor"}]],"plug":[["path",{"d":"M12 22v-5"}],["path",{"d":"M15 8V2"}],["path",{"d":"M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"}],["path",{"d":"M9 8V2"}]],"plus":[["path",{"d":"M5 12h14"}],["path",{"d":"M12 5v14"}]],"reply":[["path",{"d":"M20 18v-2a4 4 0 0 0-4-4H4"}],["path",{"d":"m9 17-5-5 5-5"}]],"reply-all":[["path",{"d":"m12 17-5-5 5-5"}],["path",{"d":"M22 18v-2a4 4 0 0 0-4-4H7"}],["path",{"d":"m7 17-5-5 5-5"}]],"rotate-cw":[["path",{"d":"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"}],["path",{"d":"M21 3v5h-5"}]],"scroll":[["path",{"d":"M19 17V5a2 2 0 0 0-2-2H4"}],["path",{"d":"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"}]],"search":[["path",{"d":"m21 21-4.34-4.34"}],["circle",{"cx":"11","cy":"11","r":"8"}]],"section":[["path",{"d":"M16 5a4 3 0 0 0-8 0c0 4 8 3 8 7a4 3 0 0 1-8 0"}],["path",{"d":"M8 19a4 3 0 0 0 8 0c0-4-8-3-8-7a4 3 0 0 1 8 0"}]],"send":[["path",{"d":"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"}],["path",{"d":"M20.7 3.3 9.34 14.66"}]],"shield-alert":[["path",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],["path",{"d":"M12 8v4"}],["path",{"d":"M12 16h.01"}]],"square-pen":[["path",{"d":"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"}],["path",{"d":"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"}]],"stroke-width":[["path",{"d":"M3.25 3h17.5"}],["rect",{"x":"3","y":"7","width":"18","height":"4","rx":"1"}],["rect",{"x":"3","y":"15","width":"18","height":"6","rx":"1"}]],"summary":[["path",{"d":"M15 4H7"}],["path",{"d":"m18 16 3 3-3 3"}],["path",{"d":"M3 4v13a2 2 0 0 0 2 2h16"}],["path",{"d":"M7 14h7"}],["path",{"d":"M7 9h12"}]],"text":[["path",{"d":"M21 5H3"}],["path",{"d":"M15 12H3"}],["path",{"d":"M17 19H3"}]],"trash":[["path",{"d":"M10 11v6"}],["path",{"d":"M14 11v6"}],["path",{"d":"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"}],["path",{"d":"M3 6h18"}],["path",{"d":"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"}]],"trash-2":[["path",{"d":"M10 11v6"}],["path",{"d":"M14 11v6"}],["path",{"d":"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"}],["path",{"d":"M3 6h18"}],["path",{"d":"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"}]],"triangle-alert":[["path",{"d":"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"}],["path",{"d":"M12 9v4"}],["path",{"d":"M12 17h.01"}]],"upload":[["path",{"d":"M12 3v12"}],["path",{"d":"m17 8-5-5-5 5"}],["path",{"d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}]],"user-x":[["path",{"d":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"}],["circle",{"cx":"9","cy":"7","r":"4"}],["line",{"x1":"17","x2":"22","y1":"8","y2":"13"}],["line",{"x1":"22","x2":"17","y1":"8","y2":"13"}]],"users":[["path",{"d":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"}],["path",{"d":"M16 3.128a4 4 0 0 1 0 7.744"}],["path",{"d":"M22 21v-2a4 4 0 0 0-3-3.87"}],["circle",{"cx":"9","cy":"7","r":"4"}]],"view":[["path",{"d":"M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2"}],["path",{"d":"M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2"}],["circle",{"cx":"12","cy":"12","r":"1"}],["path",{"d":"M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"}]],"x":[["path",{"d":"M18 6 6 18"}],["path",{"d":"m6 6 12 12"}]]}
+const ICONS = {"arrow-left":[["path",{"d":"m12 19-7-7 7-7"}],["path",{"d":"M19 12H5"}]],"boxes":[["path",{"d":"M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3z"}],["path",{"d":"m7 16.5-4.74-2.85"}],["path",{"d":"m7 16.5 5-3"}],["path",{"d":"M7 16.5v5.17"}],["path",{"d":"M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z"}],["path",{"d":"m17 16.5-5-3"}],["path",{"d":"m17 16.5 4.74-2.85"}],["path",{"d":"M17 16.5v5.17"}],["path",{"d":"M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0z"}],["path",{"d":"M12 8 7.26 5.15"}],["path",{"d":"m12 8 4.74-2.85"}],["path",{"d":"M12 13.5V8"}]],"code":[["path",{"d":"m16 18 6-6-6-6"}],["path",{"d":"m8 6-6 6 6 6"}]],"copy":[["rect",{"width":"14","height":"14","x":"8","y":"8","rx":"2","ry":"2"}],["path",{"d":"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"}]],"download":[["path",{"d":"M12 15V3"}],["path",{"d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}],["path",{"d":"m7 10 5 5 5-5"}]],"fan":[["path",{"d":"M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618z"}],["path",{"d":"M12 12v.01"}]],"file":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}]],"file-code":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M10 12.5 8 15l2 2.5"}],["path",{"d":"m14 12.5 2 2.5-2 2.5"}]],"file-pen-line":[["path",{"d":"M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"}],["path",{"d":"M14.487 7.858A1 1 0 0 1 14 7V2"}],["path",{"d":"M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"}],["path",{"d":"M8 18h1"}]],"file-spreadsheet":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M8 13h2"}],["path",{"d":"M14 13h2"}],["path",{"d":"M8 17h2"}],["path",{"d":"M14 17h2"}]],"file-text":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M10 9H8"}],["path",{"d":"M16 13H8"}],["path",{"d":"M16 17H8"}]],"files":[["path",{"d":"M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"}],["path",{"d":"M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"}],["path",{"d":"M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"}]],"fingerprint":[["path",{"d":"M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"}],["path",{"d":"M14 13.12c0 2.38 0 6.38-1 8.88"}],["path",{"d":"M17.29 21.02c.12-.6.43-2.3.5-3.02"}],["path",{"d":"M2 12a10 10 0 0 1 18-6"}],["path",{"d":"M2 16h.01"}],["path",{"d":"M21.8 16c.2-2 .131-5.354 0-6"}],["path",{"d":"M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"}],["path",{"d":"M8.65 22c.21-.66.45-1.32.57-2"}],["path",{"d":"M9 6.8a6 6 0 0 1 9 5.2v2"}]],"form":[["path",{"d":"M4 14h6"}],["path",{"d":"M4 2h10"}],["rect",{"x":"4","y":"18","width":"16","height":"4","rx":"1"}],["rect",{"x":"4","y":"6","width":"16","height":"4","rx":"1"}]],"forward":[["path",{"d":"m15 17 5-5-5-5"}],["path",{"d":"M4 18v-2a4 4 0 0 1 4-4h12"}]],"grid":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9h18"}],["path",{"d":"M3 15h18"}],["path",{"d":"M9 3v18"}],["path",{"d":"M15 3v18"}]],"home":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"}]],"inbox":[["polyline",{"points":"22 12 16 12 14 15 10 15 8 12 2 12"}],["path",{"d":"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"}]],"key-round":[["path",{"d":"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"}],["circle",{"cx":"16.5","cy":"7.5","r":".5","fill":"currentColor"}]],"link":[["path",{"d":"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"}],["path",{"d":"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"}],["path",{"d":"m9 15 6-6"}]],"list":[["path",{"d":"M3 5h.01"}],["path",{"d":"M3 12h.01"}],["path",{"d":"M3 19h.01"}],["path",{"d":"M8 5h13"}],["path",{"d":"M8 12h13"}],["path",{"d":"M8 19h13"}]],"lock":[["rect",{"width":"18","height":"11","x":"3","y":"11","rx":"2","ry":"2"}],["path",{"d":"M7 11V7a5 5 0 0 1 10 0v4"}]],"lock-keyhole":[["circle",{"cx":"12","cy":"16","r":"1"}],["rect",{"x":"3","y":"10","width":"18","height":"12","rx":"2"}],["path",{"d":"M7 10V7a5 5 0 0 1 10 0v3"}]],"mail":[["path",{"d":"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"}],["rect",{"x":"2","y":"4","width":"20","height":"16","rx":"2"}]],"mailbox":[["path",{"d":"M22 17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.5C2 7 4 5 6.5 5H18c2.2 0 4 1.8 4 4z"}],["polyline",{"points":"15,9 18,9 18,11"}],["path",{"d":"M6.5 5C9 5 11 7 11 9.5V17a2 2 0 0 1-2 2"}],["line",{"x1":"6","x2":"7","y1":"10","y2":"10"}]],"option":[["path",{"d":"M14 3h7"}],["path",{"d":"M3 3h5.28a1 1 0 0 1 .948.684l5.544 16.632a1 1 0 0 0 .949.684H21"}]],"paperclip":[["path",{"d":"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"}]],"pencil":[["path",{"d":"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"}],["path",{"d":"m15 5 4 4"}]],"person":[["path",{"d":"M12 8v6"}],["path",{"d":"m15 21-.578-1.734A26.6 26.6 0 0 0 12 14a26.6 26.6 0 0 0-2.422 5.266L9 21"}],["path",{"d":"M7 13s2.415-5 5-5 5 5 5 5"}],["circle",{"cx":"12","cy":"4","r":"1","fill":"currentColor"}]],"plug":[["path",{"d":"M12 22v-5"}],["path",{"d":"M15 8V2"}],["path",{"d":"M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"}],["path",{"d":"M9 8V2"}]],"plus":[["path",{"d":"M5 12h14"}],["path",{"d":"M12 5v14"}]],"reply":[["path",{"d":"M20 18v-2a4 4 0 0 0-4-4H4"}],["path",{"d":"m9 17-5-5 5-5"}]],"reply-all":[["path",{"d":"m12 17-5-5 5-5"}],["path",{"d":"M22 18v-2a4 4 0 0 0-4-4H7"}],["path",{"d":"m7 17-5-5 5-5"}]],"rotate-cw":[["path",{"d":"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"}],["path",{"d":"M21 3v5h-5"}]],"scroll":[["path",{"d":"M19 17V5a2 2 0 0 0-2-2H4"}],["path",{"d":"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"}]],"search":[["path",{"d":"m21 21-4.34-4.34"}],["circle",{"cx":"11","cy":"11","r":"8"}]],"section":[["path",{"d":"M16 5a4 3 0 0 0-8 0c0 4 8 3 8 7a4 3 0 0 1-8 0"}],["path",{"d":"M8 19a4 3 0 0 0 8 0c0-4-8-3-8-7a4 3 0 0 1 8 0"}]],"send":[["path",{"d":"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"}],["path",{"d":"M20.7 3.3 9.34 14.66"}]],"shield-alert":[["path",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],["path",{"d":"M12 8v4"}],["path",{"d":"M12 16h.01"}]],"square-pen":[["path",{"d":"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"}],["path",{"d":"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"}]],"stroke-width":[["path",{"d":"M3.25 3h17.5"}],["rect",{"x":"3","y":"7","width":"18","height":"4","rx":"1"}],["rect",{"x":"3","y":"15","width":"18","height":"6","rx":"1"}]],"summary":[["path",{"d":"M15 4H7"}],["path",{"d":"m18 16 3 3-3 3"}],["path",{"d":"M3 4v13a2 2 0 0 0 2 2h16"}],["path",{"d":"M7 14h7"}],["path",{"d":"M7 9h12"}]],"text":[["path",{"d":"M21 5H3"}],["path",{"d":"M15 12H3"}],["path",{"d":"M17 19H3"}]],"trash":[["path",{"d":"M10 11v6"}],["path",{"d":"M14 11v6"}],["path",{"d":"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"}],["path",{"d":"M3 6h18"}],["path",{"d":"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"}]],"trash-2":[["path",{"d":"M10 11v6"}],["path",{"d":"M14 11v6"}],["path",{"d":"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"}],["path",{"d":"M3 6h18"}],["path",{"d":"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"}]],"triangle-alert":[["path",{"d":"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"}],["path",{"d":"M12 9v4"}],["path",{"d":"M12 17h.01"}]],"upload":[["path",{"d":"M12 3v12"}],["path",{"d":"m17 8-5-5-5 5"}],["path",{"d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}]],"user-x":[["path",{"d":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"}],["circle",{"cx":"9","cy":"7","r":"4"}],["line",{"x1":"17","x2":"22","y1":"8","y2":"13"}],["line",{"x1":"22","x2":"17","y1":"8","y2":"13"}]],"users":[["path",{"d":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"}],["path",{"d":"M16 3.128a4 4 0 0 1 0 7.744"}],["path",{"d":"M22 21v-2a4 4 0 0 0-3-3.87"}],["circle",{"cx":"9","cy":"7","r":"4"}]],"view":[["path",{"d":"M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2"}],["path",{"d":"M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2"}],["circle",{"cx":"12","cy":"12","r":"1"}],["path",{"d":"M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"}]],"x":[["path",{"d":"M18 6 6 18"}],["path",{"d":"m6 6 12 12"}]]}
 // Keeps a copy of the apps in this browser, so they open without a connection. The work is done by sw.js.
 // The page itself may connect to nothing. This one address is all that the trusted-types policy lets through.
 const Offline = (() => {
@@ -1990,7 +2004,7 @@ const Join = (() => {
 const Vault = (() => {
   const { enc, dec, b64u, unb64u } = Keri
   const KDF = { m: 65536, t: 3, p: 4 }            // RFC 9106, second recommended option: 64 MiB
-  const DB = 'postern-mail'                         // the records are those of Postern Mail, so either program opens the vault made on the same port
+  const DB = 'postern-mail'                         // where existing vaults are. Never shown
   const rand = n => crypto.getRandomValues(new Uint8Array(n))
 
   // --- AES-256-GCM through WebCrypto; random 96-bit nonce in front of the ciphertext ---
@@ -2107,7 +2121,7 @@ const Vault = (() => {
     },
     async restore (bytes, pass, tick) {
       let f; try { f = JSON.parse(dec.decode(bytes)) } catch { f = null }
-      if (!f || f.v !== 'pmail-backup/1' || !f.records || typeof f.records !== 'object') throw new Error(f && f.v === 'postern-backup/1' ? 'That is a backup of Docs, Sheets and Markdown. Mail has a vault of its own.' : 'That is not a backup of dSociety Mail or Postern Mail.')
+      if (!f || f.v !== 'pmail-backup/1' || !f.records || typeof f.records !== 'object') throw new Error(f && f.v === 'postern-backup/1' ? 'That is a backup of Docs, Sheets and Markdown. Mail has a vault of its own.' : 'That is not a Mail backup.')
       const raw = await openHeader(pass, f.header, tick), key = await aesKey(raw); raw.fill(0)
       const puts = [['header', f.header]]
       for (const k of Object.keys(f.records)) {
@@ -2127,7 +2141,7 @@ const Vault = (() => {
 /* ---------------------------------------------------------------------------
    Sealed message file. Plain JSON, carried as an email attachment or by hand:
      { v, m, sig, kel, ct }
-   m     a KERI exn on route /postern/mail: who, when, digest of the ciphertext,
+   m     a KERI exn, on the route below: who, when, digest of the ciphertext,
          and the content key wrapped to each recipient
    sig   CESR attachment: the sender's signature over m, naming the event that set the key
    kel   the sender's key event log as a CESR stream
@@ -2226,7 +2240,7 @@ const Sealed = (() => {
 
 /* ---------------------------------------------------------------------------
    Card: an identity's public side, signed by itself. { v, m, sig, kel }
-   m is a KERI exn on route /postern/card with the name and address it wants to be known by.
+   m is a KERI exn, on the route below, with the name and address it wants to be known by.
    A card proves nothing about who holds it. Reading the fingerprint aloud does that.
 --------------------------------------------------------------------------- */
 const Card = (() => {
@@ -2446,7 +2460,11 @@ const UI = (() => {
   const foot = () => h('footer', { class: 'foot' }, h('p', { class: 'motto' }, 'Decentralise · Rehumanise'), h('p', {}, 'Supported by the ', h('a', { href: 'https://selfdriven.foundation', target: '_blank', rel: 'noopener noreferrer' }, 'selfdriven Foundation')))
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's')
 
-  return { $, icon, h, btn, ib, field, when, cut, plural, toast, fail, serial, settled: () => queue, ask, openDialogs, confirmBox, formBox, pickFile, readFile, safeName, saveFile,
+  // Leaving for another page of the site, once everything is saved. A click that opens a new tab is left alone.
+  const leave = (el, first) => el.addEventListener('click', e => { if (el.target || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); first().then(settle).then(() => { location.href = el.href }).catch(fail) })
+  const settle = () => queue
+
+  return { $, leave, icon, h, btn, ib, field, when, cut, plural, toast, fail, serial, settled: () => queue, ask, openDialogs, confirmBox, formBox, pickFile, readFile, safeName, saveFile,
     drawBloom, gateSize, fan, face: t => { turn = t }, progress, pass, gateForm, link, weak, hex, title, foot }
 })()
 /* ---------------------------------------------------------------------------
@@ -2483,13 +2501,15 @@ const UI = (() => {
   // Present only when the page was served by the dSociety Mail program on this computer. Nothing else is ever contacted.
   const Bridge = (() => {
     const here = document.documentElement.dataset.bridge === 'on'
-    let token = ''
-    if (here) {
-      if (location.hash.length > 20) { token = location.hash.slice(1); history.replaceState(null, '', '/'); try { sessionStorage.setItem('bridge', token) } catch {} } else try { token = sessionStorage.getItem('bridge') || '' } catch {}
-    }
+    // A link holds a pass that works once. The key it brings back is kept, so that the plain address works from then on.
+    const post = (op, args, more) => fetch('/api/' + op, { method: 'POST', headers: { 'Content-Type': 'application/json', ...more }, body: JSON.stringify(args) }), KEPT = 'dsociety-mail-key'
+    let mine = '', let_in = Promise.resolve()
+    const key = () => { try { return localStorage.getItem(KEPT) || mine } catch { return mine } }
+    const enter = () => { const pass = location.hash.slice(1); if (pass.length < 20) return; history.replaceState(null, '', '/'); let_in = post('enter', { pass }).then(r => r.json()).then(r => { if (/^[\w-]{43}$/.test(r.key)) { mine = r.key; try { localStorage.setItem(KEPT, mine) } catch {} } }).catch(() => {}) }
+    if (here) { enter(); addEventListener('hashchange', enter) }
     const raw = async (op, args = {}) => {
-      let r
-      try { r = await fetch('/api/' + op, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Postern': token }, body: JSON.stringify(args) }) } catch { const e = new Error('The dSociety Mail program is not answering. If you restarted it, open the new link it printed.'); e.gone = true; throw e }
+      let r; await let_in
+      try { r = await post(op, args, { 'X-DSociety-Key': key() }) } catch { const e = new Error('The dSociety Mail program is not answering. Check that it is running, then run: node dsociety-mail.mjs open' + (location.port === '8025' ? '' : ' --port ' + location.port)); e.gone = true; throw e }
       if (r.ok) return r
       const e = new Error((await r.json().catch(() => ({}))).error || 'The program could not do that.'); throw e
     }
@@ -3055,11 +3075,11 @@ const UI = (() => {
         if (weak(p)) throw new Error('Use at least 14 characters with some variety, or take the suggestion.')
         if (p !== $('g-again').value) throw new Error('The two passphrases are different.')
         await Vault.create(p, name.value.trim(), tick); enter()
-      }, link('Restore a backup, or bring in Postern Mail', gateRestore))
+      }, link('Restore a backup', gateRestore))
   }
   const gateRestore = () => {
     const f = h('input', { type: 'file', id: 'g-file', required: true })
-    gateForm('Restore a backup', 'Choose a backup from here or from Postern Mail. Use one copy of an identity at a time: if two copies rotate their keys separately, the people you write to will see a forgery.',
+    gateForm('Restore a backup', 'Choose a backup saved by Mail. Use one copy of an identity at a time: if two copies rotate their keys separately, the people you write to will see a forgery.',
       [field('Backup file', f), pass('g-pass', 'Its passphrase', 'current-password')], 'Restore', async tick => { await Vault.restore(await readFile(f.files[0]), $('g-pass').value, tick); enter() },
       link('Make a new vault instead', gateCreate))
   }
@@ -3098,7 +3118,7 @@ const UI = (() => {
 
   $('lock').append(icon('lock')); $('lock').onclick = () => lock().catch(fail)
   $('write').append(icon('square-pen'), h('span', {}, 'Write')); $('write').setAttribute('aria-label', 'Write a message'); $('write').onclick = () => newDraft().catch(fail)
-  Offline.start(); if (root() && Offline.installed) { const b = document.querySelector('#gate .brand'); b.href = '../'; b.setAttribute('aria-label', 'All apps') }
+  Offline.start(); UI.leave($('toapps'), () => closeComp())
   appLinks($('apps')); appLinks($('gapps')); tint(); $('bloom').classList.add('go'); gateSize.observe($('gate')); gateSize.observe($('door')); document.fonts && document.fonts.ready.then(drawBloom); setTimeout(() => $('bloom').classList.remove('go'), 1800)
   addEventListener('dragover', e => e.preventDefault()); addEventListener('drop', e => e.preventDefault())
 

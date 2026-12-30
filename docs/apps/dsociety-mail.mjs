@@ -33,9 +33,9 @@ var __export = (target, all) => {
 };
 var __copyProps = (to, from, except, desc) => {
   if (from && typeof from === "object" || typeof from === "function") {
-    for (let key of __getOwnPropNames(from))
-      if (!__hasOwnProp.call(to, key) && key !== except)
-        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    for (let key2 of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key2) && key2 !== except)
+        __defProp(to, key2, { get: () => from[key2], enumerable: !(desc = __getOwnPropDesc(from, key2)) || desc.enumerable });
   }
   return to;
 };
@@ -934,18 +934,18 @@ function aobject2(value, title = "object") {
     throw new TypeError(title === "object" ? "expected valid options object" : `"${title}" expected object, got type=${typeof value}`);
   return value;
 }
-function _getOwnOption(options, key) {
+function _getOwnOption(options, key2) {
   const o = options;
-  if (hasOwn2(o, key))
-    return options[key];
-  if (!(key in o))
+  if (hasOwn2(o, key2))
+    return options[key2];
+  if (!(key2 in o))
     return void 0;
   for (let p = Object.getPrototypeOf(o); p !== null; p = Object.getPrototypeOf(p)) {
-    if (!hasOwn2(p, key))
+    if (!hasOwn2(p, key2))
       continue;
     if (p === Object.prototype)
       return void 0;
-    throw new TypeError(`param "${String(key)}" is invalid: expected own property`);
+    throw new TypeError(`param "${String(key2)}" is invalid: expected own property`);
   }
   return void 0;
 }
@@ -1384,15 +1384,15 @@ function getMinHashLength(fieldOrder) {
   const length = getFieldBytesLength(fieldOrder);
   return length + Math.ceil(length / 2);
 }
-function mapHashToField(key, fieldOrder, isLE3 = false) {
-  abytes2(key);
+function mapHashToField(key2, fieldOrder, isLE3 = false) {
+  abytes2(key2);
   abool2(isLE3, "isLE");
-  const len = key.length;
+  const len = key2.length;
   const fieldLen = getFieldBytesLength(fieldOrder);
   const minLen = Math.max(getMinHashLength(fieldOrder), 16);
   if (len < minLen || len > 1024)
     throw new Error("expected " + minLen + "-1024 bytes of input, got " + len);
-  const num = isLE3 ? bytesToNumberLE(key) : bytesToNumberBE(key);
+  const num = isLE3 ? bytesToNumberLE(key2) : bytesToNumberBE(key2);
   const reduced = mod(num, fieldOrder - _1n2) + _1n2;
   return isLE3 ? numberToBytesLE(reduced, fieldLen) : numberToBytesBE(reduced, fieldLen);
 }
@@ -2317,10 +2317,10 @@ function eddsa(Point, cHash, eddsaOpts = {}) {
   function modN_LE(hash2) {
     return Fn2.create(bytesToNumberLE(hash2));
   }
-  function getPrivateScalar(key) {
+  function getPrivateScalar(key2) {
     const len = lengths.secretKey;
-    abytes2(key, lengths.secretKey, "secretKey");
-    const hashed = abytes2(hash(key), 2 * len, "hashedSecretKey");
+    abytes2(key2, lengths.secretKey, "secretKey");
+    const hashed = abytes2(hash(key2), 2 * len, "hashedSecretKey");
     const head = adjustScalarBytes3(hashed.slice(0, len));
     const prefix = hashed.slice(len, 2 * len);
     const scalar = modN_LE(head);
@@ -2339,7 +2339,7 @@ function eddsa(Point, cHash, eddsaOpts = {}) {
     const msg = concatBytes2(...msgs);
     return modN_LE(hash(domain(msg, abytes2(context, void 0, "context"), !!prehash)));
   }
-  function sign2(msg, secretKey, options = {}) {
+  function sign3(msg, secretKey, options = {}) {
     validateObject(options, {}, {}, "options");
     msg = copyBytes2(abytes2(msg, void 0, "message"));
     let context = _getOwnOption(options, "context");
@@ -2402,14 +2402,14 @@ function eddsa(Point, cHash, eddsaOpts = {}) {
     seed = seed === void 0 ? randomBytes4(lengths.seed) : seed;
     return abytes2(seed, lengths.seed, "seed");
   }
-  function isValidSecretKey(key) {
-    return isBytes2(key) && key.length === lengths.secretKey;
+  function isValidSecretKey(key2) {
+    return isBytes2(key2) && key2.length === lengths.secretKey;
   }
-  function isValidPublicKey(key, zip215) {
+  function isValidPublicKey(key2, zip215) {
     if (zip215 !== void 0)
       abool2(zip215, "zip215");
     try {
-      return !!Point.fromBytes(key, zip215 === void 0 ? verifyOpts.zip215 : zip215);
+      return !!Point.fromBytes(key2, zip215 === void 0 ? verifyOpts.zip215 : zip215);
     } catch (error2) {
       return false;
     }
@@ -2436,7 +2436,7 @@ function eddsa(Point, cHash, eddsaOpts = {}) {
   return Object.freeze({
     keygen: createKeygen(randomSecretKey, getPublicKey),
     getPublicKey,
-    sign: sign2,
+    sign: sign3,
     verify: verify2,
     utils,
     Point,
@@ -2840,8 +2840,8 @@ function expand_message_xmd(msg, DST, lenInBytes, H, allowEmptyDST = false) {
   const b_0 = H(concatBytes2(Z_pad, msg, l_i_b_str, i2osp(0, 1), DST_prime));
   b[0] = H(concatBytes2(b_0, i2osp(1, 1), DST_prime));
   for (let i = 1; i < ell; i++) {
-    const args = [strxor(b_0, b[i - 1]), i2osp(i + 1, 1), DST_prime];
-    b[i] = H(concatBytes2(...args));
+    const args2 = [strxor(b_0, b[i - 1]), i2osp(i + 1, 1), DST_prime];
+    b[i] = H(concatBytes2(...args2));
   }
   const pseudo_random_bytes = concatBytes2(...b);
   return pseudo_random_bytes.slice(0, lenInBytes);
@@ -4071,9 +4071,9 @@ function createOPRF(opts) {
   const ctxOPRF = getCtx(0);
   const ctxVOPRF = getCtx(1);
   const ctxPOPRF = getCtx(2);
-  function encode7(...args) {
+  function encode7(...args2) {
     const res2 = [];
-    for (const a of args) {
+    for (const a of args2) {
       if (typeof a === "number")
         res2.push(numberToBytesBE(a, 2));
       else if (typeof a === "string")
@@ -4809,10 +4809,10 @@ function checkBlake2Opts(outputLen, opts = {}, keyLen, saltLen, persLen) {
   anumber(keyLen);
   if (outputLen <= 0 || outputLen > keyLen)
     throw new Error('"dkLen" must be 1..' + keyLen + ", got " + outputLen);
-  const { key, salt, personalization } = opts;
-  if (key !== void 0) {
-    abytes(key, void 0, "key");
-    if (key.length < 1 || key.length > keyLen)
+  const { key: key2, salt, personalization } = opts;
+  if (key2 !== void 0) {
+    abytes(key2, void 0, "key");
+    if (key2.length < 1 || key2.length > keyLen)
       throw new Error('"key" expected to be undefined or of length=1..' + keyLen);
   }
   if (salt !== void 0)
@@ -5032,11 +5032,11 @@ var init_blake2 = __esm({
         const olen = opts.dkLen === void 0 ? 64 : opts.dkLen;
         super(128, olen, Int32Array);
         checkBlake2Opts(olen, opts, 64, 16, 16);
-        let { key, personalization, salt } = opts;
+        let { key: key2, personalization, salt } = opts;
         let keyLength = 0;
-        if (key !== void 0) {
-          abytes(key, void 0, "key");
-          keyLength = key.length;
+        if (key2 !== void 0) {
+          abytes(key2, void 0, "key");
+          keyLength = key2.length;
         }
         const H = this.S;
         H[0] ^= this.outputLen | keyLength << 8 | 1 << 16 | 1 << 24;
@@ -5050,9 +5050,9 @@ var init_blake2 = __esm({
           for (let i = 0; i < 4; i++)
             H[12 + i] ^= swap8IfBE(pers[i]);
         }
-        if (key !== void 0) {
+        if (key2 !== void 0) {
           const tmp = new Uint8Array(this.blockLen);
-          tmp.set(key);
+          tmp.set(key2);
           this.update(tmp);
           clean(tmp);
         }
@@ -5392,11 +5392,11 @@ var init_blake2 = __esm({
         const olen = opts.dkLen === void 0 ? 32 : opts.dkLen;
         super(64, olen, Int32Array);
         checkBlake2Opts(olen, opts, 32, 8, 8);
-        let { key, personalization, salt } = opts;
+        let { key: key2, personalization, salt } = opts;
         let keyLength = 0;
-        if (key !== void 0) {
-          abytes(key, void 0, "key");
-          keyLength = key.length;
+        if (key2 !== void 0) {
+          abytes(key2, void 0, "key");
+          keyLength = key2.length;
         }
         const H = this.S;
         H[0] ^= this.outputLen | keyLength << 8 | 1 << 16 | 1 << 24;
@@ -5410,9 +5410,9 @@ var init_blake2 = __esm({
           H[6] ^= swap8IfBE(pers[0]);
           H[7] ^= swap8IfBE(pers[1]);
         }
-        if (key !== void 0) {
+        if (key2 !== void 0) {
           const tmp = new Uint8Array(this.blockLen);
-          tmp.set(key);
+          tmp.set(key2);
           this.update(tmp);
           clean(tmp);
         }
@@ -5567,15 +5567,15 @@ var require_sodium = __commonJS({
     module.exports = {
       crypto_aead_chacha20poly1305_ietf_ABYTES: TAG,
       crypto_aead_chacha20poly1305_ietf_NPUBBYTES: 12,
-      crypto_aead_chacha20poly1305_ietf_encrypt(c, m, ad, nsec, nonce, key) {
-        const e = crypto11.createCipheriv("chacha20-poly1305", key, nonce, { authTagLength: TAG });
+      crypto_aead_chacha20poly1305_ietf_encrypt(c, m, ad, nsec, nonce, key2) {
+        const e = crypto11.createCipheriv("chacha20-poly1305", key2, nonce, { authTagLength: TAG });
         e.setAAD(ad, { plaintextLength: m.length });
         c.set(e.update(m));
         e.final();
         c.set(e.getAuthTag(), m.length);
       },
-      crypto_aead_chacha20poly1305_ietf_decrypt(m, nsec, c, ad, nonce, key) {
-        const n = c.length - TAG, d = crypto11.createDecipheriv("chacha20-poly1305", key, nonce, { authTagLength: TAG });
+      crypto_aead_chacha20poly1305_ietf_decrypt(m, nsec, c, ad, nonce, key2) {
+        const n = c.length - TAG, d = crypto11.createDecipheriv("chacha20-poly1305", key2, nonce, { authTagLength: TAG });
         d.setAAD(ad, { plaintextLength: n });
         d.setAuthTag(c.subarray(n));
         const p = d.update(c.subarray(0, n));
@@ -5617,13 +5617,13 @@ var require_cipher = __commonJS({
     var sodium = require_sodium();
     var b4a = require_b4a();
     module.exports = class CipherState {
-      constructor(key) {
-        this.key = key || null;
+      constructor(key2) {
+        this.key = key2 || null;
         this.nonce = 0;
         this.CIPHER_ALG = "ChaChaPoly";
       }
-      initialiseKey(key) {
-        this.key = key;
+      initialiseKey(key2) {
+        this.key = key2;
         this.nonce = 0;
       }
       setNonce(nonce) {
@@ -5663,17 +5663,17 @@ var require_cipher = __commonJS({
         return 32;
       }
     };
-    function encryptWithAD(key, counter, additionalData, plaintext) {
+    function encryptWithAD(key2, counter, additionalData, plaintext) {
       if (!b4a.isBuffer(additionalData)) additionalData = b4a.from(additionalData, "hex");
       if (!b4a.isBuffer(plaintext)) plaintext = b4a.from(plaintext, "hex");
       const nonce = b4a.alloc(sodium.crypto_aead_chacha20poly1305_ietf_NPUBBYTES);
       const view = new DataView(nonce.buffer, nonce.byteOffset, nonce.byteLength);
       view.setUint32(4, counter, true);
       const ciphertext = b4a.alloc(plaintext.byteLength + sodium.crypto_aead_chacha20poly1305_ietf_ABYTES);
-      sodium.crypto_aead_chacha20poly1305_ietf_encrypt(ciphertext, plaintext, additionalData, null, nonce, key);
+      sodium.crypto_aead_chacha20poly1305_ietf_encrypt(ciphertext, plaintext, additionalData, null, nonce, key2);
       return ciphertext;
     }
-    function decryptWithAD(key, counter, additionalData, ciphertext) {
+    function decryptWithAD(key2, counter, additionalData, ciphertext) {
       if (!b4a.isBuffer(additionalData)) additionalData = b4a.from(additionalData, "hex");
       if (!b4a.isBuffer(ciphertext)) ciphertext = b4a.from(ciphertext, "hex");
       if (ciphertext.byteLength < sodium.crypto_aead_chacha20poly1305_ietf_ABYTES) throw new Error(`ciphertext length of ${ciphertext.byteLength} is shorter than the MAC`);
@@ -5681,7 +5681,7 @@ var require_cipher = __commonJS({
       const view = new DataView(nonce.buffer, nonce.byteOffset, nonce.byteLength);
       view.setUint32(4, counter, true);
       const plaintext = b4a.alloc(ciphertext.byteLength - sodium.crypto_aead_chacha20poly1305_ietf_ABYTES);
-      sodium.crypto_aead_chacha20poly1305_ietf_decrypt(plaintext, null, ciphertext, additionalData, nonce, key);
+      sodium.crypto_aead_chacha20poly1305_ietf_decrypt(plaintext, null, ciphertext, additionalData, nonce, key2);
       return plaintext;
     }
   }
@@ -5760,13 +5760,13 @@ var require_hmac = __commonJS({
     var HMACKey = scratch.subarray(BLOCKLEN * 0, BLOCKLEN * 1);
     var OuterKeyPad = scratch.subarray(BLOCKLEN * 1, BLOCKLEN * 2);
     var InnerKeyPad = scratch.subarray(BLOCKLEN * 2, BLOCKLEN * 3);
-    module.exports = function hmac(out, batch, key) {
-      if (key.byteLength > BLOCKLEN) {
-        crypto_generichash(HMACKey.subarray(0, HASHLEN), key);
+    module.exports = function hmac(out, batch, key2) {
+      if (key2.byteLength > BLOCKLEN) {
+        crypto_generichash(HMACKey.subarray(0, HASHLEN), key2);
         sodium_memzero(HMACKey.subarray(HASHLEN));
       } else {
-        HMACKey.set(key);
-        sodium_memzero(HMACKey.subarray(key.byteLength));
+        HMACKey.set(key2);
+        sodium_memzero(HMACKey.subarray(key2.byteLength));
       }
       for (let i = 0; i < HMACKey.byteLength; i++) {
         OuterKeyPad[i] = 92 ^ HMACKey[i];
@@ -5801,7 +5801,7 @@ var require_hkdf = __commonJS({
       const hmac = b4a.alloc(HASHLEN);
       return hmacDigest(hmac, salt, inputKeyMaterial);
     }
-    function hkdfExpand(key, info, length) {
+    function hkdfExpand(key2, info, length) {
       const buffer = b4a.allocUnsafeSlow(length);
       const infoBuf = b4a.from(info);
       let prev = infoBuf;
@@ -5810,12 +5810,12 @@ var require_hkdf = __commonJS({
         const pos = b4a.from([i / HASHLEN + 1]);
         const out = buffer.subarray(i, i + HASHLEN);
         result.push(out);
-        prev = hmacDigest(out, key, [prev, infoBuf, pos]);
+        prev = hmacDigest(out, key2, [prev, infoBuf, pos]);
       }
       return result;
     }
-    function hmacDigest(out, key, input) {
-      hmacBlake2b(out, input, key);
+    function hmacDigest(out, key2, input) {
+      hmacBlake2b(out, input, key2);
       return out;
     }
   }
@@ -5842,14 +5842,14 @@ var require_symmetric_state = __commonJS({
       mixHash(data) {
         accumulateDigest(this.digest, data);
       }
-      mixKeyAndHash(key) {
-        const [ck, tempH, tempK] = hkdf(this.chainingKey, key, "", 3 * HASHLEN);
+      mixKeyAndHash(key2) {
+        const [ck, tempH, tempK] = hkdf(this.chainingKey, key2, "", 3 * HASHLEN);
         this.chainingKey = ck;
         this.mixHash(tempH);
         this.initialiseKey(tempK.subarray(0, 32));
       }
-      mixKeyNormal(key) {
-        const [ck, tempK] = hkdf(this.chainingKey, key);
+      mixKeyNormal(key2) {
+        const [ck, tempK] = hkdf(this.chainingKey, key2);
         this.chainingKey = ck;
         this.initialiseKey(tempK.subarray(0, 32));
       }
@@ -6018,9 +6018,9 @@ var require_noise = __commonJS({
           );
           const takeRemoteKey = this.initiator ? message === PRESHARE_RS : message === PRESHARE_IS;
           if (takeRemoteKey) this.rs = remoteStatic;
-          const key = takeRemoteKey ? this.rs : this.s.publicKey;
-          assert(key != null, "Remote pubkey required");
-          this.mixHash(key);
+          const key2 = takeRemoteKey ? this.rs : this.s.publicKey;
+          assert(key2 != null, "Remote pubkey required");
+          this.mixHash(key2);
         }
       }
       final() {
@@ -6239,7 +6239,7 @@ var init_channel = __esm({
         return { head, body: out };
       }
     };
-    dial = ({ host: host2, port, key, seed }) => new Promise((res, rej) => {
+    dial = ({ host: host2, port, key: key2, seed }) => new Promise((res, rej) => {
       const sock = net.connect({ host: host2, port, noDelay: true, keepAlive: true, keepAliveInitialDelay: 3e4 }), read = reader(sock);
       let sent = false;
       const fail2 = (e) => {
@@ -6252,7 +6252,7 @@ var init_channel = __esm({
         try {
           const hs = new import_noise_handshake.default("IK", true, keyPair(Buffer.from(seed, "base64url"))), now = Buffer.alloc(8);
           now.writeBigUInt64BE(BigInt(Date.now()));
-          hs.initialise(PROLOGUE, Buffer.from(key, "base64url"));
+          hs.initialise(PROLOGUE, Buffer.from(key2, "base64url"));
           sock.write(hs.send(now));
           sent = true;
           hs.recv(await read(MSG2));
@@ -6617,14 +6617,14 @@ var init_blake3 = __esm({
       constructor(opts, flags2 = 0) {
         const o = opts === void 0 ? void 0 : checkOpts({}, opts, "opts", B3_KEYS);
         super(64, o === void 0 || o.dkLen === void 0 ? 32 : o.dkLen, Int32Array);
-        const key = o?.key;
+        const key2 = o?.key;
         const context = o?.context;
         const hasContext = context !== void 0;
-        if (key !== void 0) {
+        if (key2 !== void 0) {
           if (hasContext)
             throw new Error('cannot use both "key" and "context"');
-          abytes(key, 32, "key");
-          const k = copyBytes(key);
+          abytes(key2, 32, "key");
+          const k = copyBytes(key2);
           this.IV = u32(k);
           swap32IfBE(this.IV);
           this.flags = flags2 | B3_Flags.KEYED_HASH;
@@ -7075,11 +7075,11 @@ function Hp(A, dkLen) {
       Vh.destroy();
       init.destroy();
     }
-    const last = blake2b.create({ dkLen: dkLen - pos });
+    const last2 = blake2b.create({ dkLen: dkLen - pos });
     try {
-      last.update(V).digestInto(out.subarray(pos));
+      last2.update(V).digestInto(out.subarray(pos));
     } finally {
-      last.destroy();
+      last2.destroy();
     }
     return out;
   } catch (error2) {
@@ -7173,12 +7173,12 @@ function argon2InitialHash(password, salt, type, opts) {
       throw new RangeError('"salt" must be of length 8..4Gb');
     if (!Object.values(AT).includes(type))
       throw new Error('"type" was invalid');
-    let { p, dkLen, m, t, version: version3, key, personalization, maxmem, onProgress, asyncTick } = argon2Opts(opts);
-    const keyInput = key;
-    key = rememberOwned(keyInput, abytesOrZero(keyInput, "key"));
+    let { p, dkLen, m, t, version: version3, key: key2, personalization, maxmem, onProgress, asyncTick } = argon2Opts(opts);
+    const keyInput = key2;
+    key2 = rememberOwned(keyInput, abytesOrZero(keyInput, "key"));
     const personalizationInput = personalization;
     personalization = rememberOwned(personalizationInput, abytesOrZero(personalizationInput, "personalization"));
-    if (!isU32(key.length))
+    if (!isU32(key2.length))
       throw new RangeError('"key" must be of length 0..4Gb');
     if (!isU32(personalization.length))
       throw new RangeError('"personalization" must be of length 0..4Gb');
@@ -7187,7 +7187,7 @@ function argon2InitialHash(password, salt, type, opts) {
       BUF[0] = swap8IfBE(item);
       h.update(BUF8);
     }
-    for (let i of [passwordBytes, saltBytes, key, personalization]) {
+    for (let i of [passwordBytes, saltBytes, key2, personalization]) {
       BUF[0] = swap8IfBE(i.length);
       h.update(BUF8).update(i);
     }
@@ -7722,10 +7722,10 @@ var init_hkdf = __esm({
         if (saltBuf.byteLength !== this.hashSize && this._fallbackExtract !== void 0) {
           return this._fallbackExtract(new Uint8Array(saltBuf), new Uint8Array(ikmBuf)).buffer;
         }
-        const key = await this._api.importKey("raw", saltBuf, { name: this.algHash.name, hash: this.algHash.hash }, false, [
+        const key2 = await this._api.importKey("raw", saltBuf, { name: this.algHash.name, hash: this.algHash.hash }, false, [
           "sign"
         ]);
-        return await this._api.sign("HMAC", key, ikmBuf);
+        return await this._api.sign("HMAC", key2, ikmBuf);
       }
       async expand(prk, info, len) {
         await this._setup();
@@ -7733,7 +7733,7 @@ var init_hkdf = __esm({
           throw new Error("Entropy limit reached");
         }
         const prkBuf = toArrayBuffer(prk);
-        const key = await this._api.importKey("raw", prkBuf, this.algHash, false, [
+        const key2 = await this._api.importKey("raw", prkBuf, this.algHash, false, [
           "sign"
         ]);
         const okm = new Uint8Array(len);
@@ -7744,7 +7744,7 @@ var init_hkdf = __esm({
           input.set(prev);
           input.set(mid, prev.length);
           input[input.length - 1] = counter;
-          prev = new Uint8Array(await this._api.sign("HMAC", key, input));
+          prev = new Uint8Array(await this._api.sign("HMAC", key2, input));
           const block2 = prev.subarray(0, Math.min(prev.length, okm.length - offset));
           okm.set(block2, offset);
           offset += block2.length;
@@ -7888,20 +7888,20 @@ var init_dhkem = __esm({
         suiteId.set(i2Osp(this.id, 2), 3);
         this._kdf.init(suiteId);
       }
-      async serializePublicKey(key) {
-        return await this._prim.serializePublicKey(key);
+      async serializePublicKey(key2) {
+        return await this._prim.serializePublicKey(key2);
       }
-      async deserializePublicKey(key) {
-        return await this._prim.deserializePublicKey(toArrayBuffer(key));
+      async deserializePublicKey(key2) {
+        return await this._prim.deserializePublicKey(toArrayBuffer(key2));
       }
-      async serializePrivateKey(key) {
-        return await this._prim.serializePrivateKey(key);
+      async serializePrivateKey(key2) {
+        return await this._prim.serializePrivateKey(key2);
       }
-      async deserializePrivateKey(key) {
-        return await this._prim.deserializePrivateKey(toArrayBuffer(key));
+      async deserializePrivateKey(key2) {
+        return await this._prim.deserializePrivateKey(toArrayBuffer(key2));
       }
-      async importKey(format, key, isPublic = true) {
-        return await this._prim.importKey(format, key, isPublic);
+      async importKey(format, key2, isPublic = true) {
+        return await this._prim.importKey(format, key2, isPublic);
       }
       async generateKeyPair() {
         return await this._prim.generateKeyPair();
@@ -8020,7 +8020,7 @@ var XCryptoKey;
 var init_xCryptoKey = __esm({
   "node_modules/@hpke/common/esm/src/xCryptoKey.js"() {
     XCryptoKey = class {
-      constructor(name3, key, type, usages = []) {
+      constructor(name3, key2, type, usages = []) {
         Object.defineProperty(this, "key", {
           enumerable: true,
           configurable: true,
@@ -8051,7 +8051,7 @@ var init_xCryptoKey = __esm({
           writable: true,
           value: void 0
         });
-        this.key = key;
+        this.key = key2;
         this.type = type;
         this.algorithm = { name: name3 };
         this.usages = usages;
@@ -8111,43 +8111,43 @@ var init_xCurve = __esm({
         this._curve = curve2;
         this._hkdf = hkdf;
       }
-      serializePublicKey(key) {
+      serializePublicKey(key2) {
         try {
-          return Promise.resolve(key.key.buffer);
+          return Promise.resolve(key2.key.buffer);
         } catch (e) {
           return Promise.reject(new SerializeError(e));
         }
       }
-      async deserializePublicKey(key) {
+      async deserializePublicKey(key2) {
         try {
-          return await this._importRawKey(toArrayBuffer(key), true);
+          return await this._importRawKey(toArrayBuffer(key2), true);
         } catch (e) {
           throw new DeserializeError(e);
         }
       }
-      serializePrivateKey(key) {
+      serializePrivateKey(key2) {
         try {
-          return Promise.resolve(key.key.buffer);
+          return Promise.resolve(key2.key.buffer);
         } catch (e) {
           return Promise.reject(new SerializeError(e));
         }
       }
-      async deserializePrivateKey(key) {
+      async deserializePrivateKey(key2) {
         try {
-          return await this._importRawKey(toArrayBuffer(key), false);
+          return await this._importRawKey(toArrayBuffer(key2), false);
         } catch (e) {
           throw new DeserializeError(e);
         }
       }
-      async importKey(format, key, isPublic) {
+      async importKey(format, key2, isPublic) {
         try {
           if (format === "raw") {
-            return await this._importRawKey(key, isPublic);
+            return await this._importRawKey(key2, isPublic);
           }
-          if (key instanceof ArrayBuffer) {
+          if (key2 instanceof ArrayBuffer) {
             throw new Error("Invalid jwk key format");
           }
-          return await this._importJWK(key, isPublic);
+          return await this._importJWK(key2, isPublic);
         } catch (e) {
           throw new DeserializeError(e);
         }
@@ -8185,9 +8185,9 @@ var init_xCurve = __esm({
           throw new DeriveKeyPairError(e);
         }
       }
-      derivePublicKey(key) {
+      derivePublicKey(key2) {
         try {
-          const pk = this._curve.getPublicKey(key.key);
+          const pk = this._curve.getPublicKey(key2.key);
           return Promise.resolve(new XCryptoKey(this._algName, pk, "public"));
         } catch (e) {
           return Promise.reject(new DeserializeError(e));
@@ -8200,38 +8200,38 @@ var init_xCurve = __esm({
           return Promise.reject(new SerializeError(e));
         }
       }
-      _importRawKey(key, isPublic) {
+      _importRawKey(key2, isPublic) {
         return new Promise((resolve2, reject) => {
-          if (isPublic && key.byteLength !== this._nPk) {
+          if (isPublic && key2.byteLength !== this._nPk) {
             reject(new Error("Invalid length of the key"));
           }
-          if (!isPublic && key.byteLength !== this._nSk) {
+          if (!isPublic && key2.byteLength !== this._nSk) {
             reject(new Error("Invalid length of the key"));
           }
-          resolve2(new XCryptoKey(this._algName, new Uint8Array(key), isPublic ? "public" : "private", isPublic ? [] : KEM_USAGES));
+          resolve2(new XCryptoKey(this._algName, new Uint8Array(key2), isPublic ? "public" : "private", isPublic ? [] : KEM_USAGES));
         });
       }
-      _importJWK(key, isPublic) {
+      _importJWK(key2, isPublic) {
         return new Promise((resolve2, reject) => {
-          if (key.kty !== "OKP") {
-            reject(new Error(`Invalid kty: ${key.kty}`));
+          if (key2.kty !== "OKP") {
+            reject(new Error(`Invalid kty: ${key2.kty}`));
           }
-          if (key.crv !== this._algName) {
-            reject(new Error(`Invalid crv: ${key.crv}`));
+          if (key2.crv !== this._algName) {
+            reject(new Error(`Invalid crv: ${key2.crv}`));
           }
           if (isPublic) {
-            if (typeof key.d !== "undefined") {
+            if (typeof key2.d !== "undefined") {
               reject(new Error("Invalid key: `d` should not be set"));
             }
-            if (typeof key.x !== "string") {
+            if (typeof key2.x !== "string") {
               reject(new Error("Invalid key: `x` not found"));
             }
-            resolve2(new XCryptoKey(this._algName, base64UrlToBytes(key.x), "public"));
+            resolve2(new XCryptoKey(this._algName, base64UrlToBytes(key2.x), "public"));
           } else {
-            if (typeof key.d !== "string") {
+            if (typeof key2.d !== "string") {
               reject(new Error("Invalid key: `d` not found"));
             }
-            resolve2(new XCryptoKey(this._algName, base64UrlToBytes(key.d), "private", KEM_USAGES));
+            resolve2(new XCryptoKey(this._algName, base64UrlToBytes(key2.d), "private", KEM_USAGES));
           }
         });
       }
@@ -8580,7 +8580,7 @@ var init_aesGcm = __esm({
   "node_modules/@hpke/core/esm/src/aeads/aesGcm.js"() {
     init_mod();
     AesGcmContext = class extends NativeAlgorithm {
-      constructor(key) {
+      constructor(key2) {
         super();
         Object.defineProperty(this, "_rawKey", {
           enumerable: true,
@@ -8594,7 +8594,7 @@ var init_aesGcm = __esm({
           writable: true,
           value: void 0
         });
-        this._rawKey = toArrayBuffer(key);
+        this._rawKey = toArrayBuffer(key2);
       }
       async seal(iv, data, aad) {
         await this._setupKey();
@@ -8621,13 +8621,13 @@ var init_aesGcm = __esm({
           return;
         }
         await this._setup();
-        const key = await this._importKey(this._rawKey);
+        const key2 = await this._importKey(this._rawKey);
         new Uint8Array(this._rawKey).fill(0);
-        this._key = key;
+        this._key = key2;
         return;
       }
-      async _importKey(key) {
-        return await this._api.importKey("raw", key, { name: "AES-GCM" }, true, AEAD_USAGES);
+      async _importKey(key2) {
+        return await this._api.importKey("raw", key2, { name: "AES-GCM" }, true, AEAD_USAGES);
       }
     };
     Aes128Gcm = class {
@@ -8657,8 +8657,8 @@ var init_aesGcm = __esm({
           value: 16
         });
       }
-      createEncryptionContext(key) {
-        return new AesGcmContext(key);
+      createEncryptionContext(key2) {
+        return new AesGcmContext(key2);
       }
     };
     Aes256Gcm = class extends Aes128Gcm {
@@ -9156,13 +9156,13 @@ var init_cipherSuiteNative = __esm({
           return { aead: this._aead, exporterSecret };
         }
         const keyInfo = this._kdf.buildLabeledInfo(LABEL_KEY, keyScheduleContext, this._aead.keySize);
-        const key = await this._kdf.extractAndExpand(sharedSecret, ikm, keyInfo, this._aead.keySize);
+        const key2 = await this._kdf.extractAndExpand(sharedSecret, ikm, keyInfo, this._aead.keySize);
         const baseNonceInfo = this._kdf.buildLabeledInfo(LABEL_BASE_NONCE, keyScheduleContext, this._aead.nonceSize);
         const baseNonce = await this._kdf.extractAndExpand(sharedSecret, ikm, baseNonceInfo, this._aead.nonceSize);
         return {
           aead: this._aead,
           exporterSecret,
-          key,
+          key: key2,
           baseNonce: new Uint8Array(baseNonce),
           seq: 0
         };
@@ -9625,12 +9625,12 @@ function decodeURIComponentWithCharset(encodedStr, charset) {
 }
 function decodeParameterValueContinuations(header) {
   let paramKeys = /* @__PURE__ */ new Map();
-  Object.keys(header.params).forEach((key) => {
-    let match2 = key.match(/\*((\d+)\*?)?$/);
+  Object.keys(header.params).forEach((key2) => {
+    let match2 = key2.match(/\*((\d+)\*?)?$/);
     if (!match2) {
       return;
     }
-    let actualKey = key.slice(0, match2.index).toLowerCase();
+    let actualKey = key2.slice(0, match2.index).toLowerCase();
     let nr = Number(match2[2]) || 0;
     let paramVal = paramKeys.get(actualKey);
     if (!paramVal) {
@@ -9640,17 +9640,17 @@ function decodeParameterValueContinuations(header) {
       };
       paramKeys.set(actualKey, paramVal);
     }
-    let value = header.params[key];
+    let value = header.params[key2];
     let encoded = match2[0].charAt(match2[0].length - 1) === "*";
     if (nr === 0 && encoded && (match2 = value.match(/^([^']*)'[^']*'(.*)$/))) {
       paramVal.charset = match2[1] || "utf-8";
       value = match2[2];
     }
     paramVal.values.push({ nr, value, encoded });
-    delete header.params[key];
+    delete header.params[key2];
   });
-  paramKeys.forEach((paramVal, key) => {
-    if (Object.prototype.hasOwnProperty.call(header.params, key)) {
+  paramKeys.forEach((paramVal, key2) => {
+    if (Object.prototype.hasOwnProperty.call(header.params, key2)) {
       return;
     }
     let result = "";
@@ -9669,7 +9669,7 @@ function decodeParameterValueContinuations(header) {
     if (pending) {
       result += decodeURIComponentWithCharset(pending, paramVal.charset);
     }
-    header.params[key] = result;
+    header.params[key2] = result;
   });
 }
 var textEncoder, isWsp, base64Chars, base64Lookup, charsetAliases, codePageAliases, codePagePattern, ENCODING_LABELS, REPLACEMENT_LABELS, replacementDecoder, UTF16_LABELS, decoders, utf8Decoder, UTF16_ENCODINGS, UTF16_UNORDERED_LABELS, META_PRESCAN_BYTES, CHARSET_ATTRIBUTE, ENCODED_WORD_PATTERN, ENCODED_WORD_REGEX, WORD_SEPARATOR_REGEX, ENCODED_WORDS_ONLY_REGEX;
@@ -10261,7 +10261,7 @@ var init_mime_node = __esm({
           value: "",
           params: {}
         };
-        let key = false;
+        let key2 = false;
         let value = "";
         let stage = "value";
         let pendingSpace = "";
@@ -10302,10 +10302,10 @@ var init_mime_node = __esm({
         };
         const storeValue = () => {
           const result = takeValue();
-          if (key === false) {
+          if (key2 === false) {
             response.value = result;
           } else {
-            storeParam(key, result);
+            storeParam(key2, result);
           }
         };
         const storeEmptyKey = () => {
@@ -10317,7 +10317,7 @@ var init_mime_node = __esm({
             case "key":
               if (chr === "=") {
                 closeRun(i);
-                key = takeValue().trim().toLowerCase();
+                key2 = takeValue().trim().toLowerCase();
                 stage = "value";
                 break;
               }
@@ -10406,8 +10406,8 @@ var init_mime_node = __esm({
           const isSignature = content === "-- ";
           if (flowed && quoteDepth === depth && !isSignature) {
             if (delSp) {
-              const last = parts[parts.length - 1];
-              parts[parts.length - 1] = last.slice(0, -1);
+              const last2 = parts[parts.length - 1];
+              parts[parts.length - 1] = last2.slice(0, -1);
             }
             parts.push(content);
           } else {
@@ -10419,9 +10419,9 @@ var init_mime_node = __esm({
           flowed = !isSignature && content.endsWith(" ");
           depth = quoteDepth;
           if (parts.length >= FLOWED_JOIN_INTERVAL) {
-            const last = parts.pop();
+            const last2 = parts.pop();
             chunks.push(parts.join(""));
-            parts = [last];
+            parts = [last2];
           }
           lineStart = lineEnd + 1;
         }
@@ -10458,10 +10458,10 @@ var init_mime_node = __esm({
           });
           let unfoldedLine = parts.join("");
           sep = unfoldedLine.indexOf(":");
-          let key = sep < 0 ? unfoldedLine : unfoldedLine.slice(0, sep);
+          let key2 = sep < 0 ? unfoldedLine : unfoldedLine.slice(0, sep);
           let value = sep < 0 ? "" : trimWsp(foldLineBreaks(unfoldedLine.slice(sep + 1)));
-          this.headers.push({ key: key.toLowerCase(), originalKey: key, value });
-          const lowerKey = key.toLowerCase();
+          this.headers.push({ key: key2.toLowerCase(), originalKey: key2, value });
+          const lowerKey = key2.toLowerCase();
           if (CONTENT_HEADERS.has(lowerKey) && !seenContentHeaders.has(lowerKey)) {
             seenContentHeaders.add(lowerKey);
             switch (lowerKey) {
@@ -12904,7 +12904,7 @@ function escapeHtml(str) {
   return str.trim().replace(/[<>"'?&]/g, (c) => "&#x" + hexByte(c.charCodeAt(0)) + ";");
 }
 function encodeMailto(address2) {
-  return address2.replace(MAILTO_UNSAFE, (run2) => Array.from(textEncoder.encode(run2), (byte) => PERCENT_ENCODED[byte]).join(""));
+  return address2.replace(MAILTO_UNSAFE, (run3) => Array.from(textEncoder.encode(run3), (byte) => PERCENT_ENCODED[byte]).join(""));
 }
 function textToHtml(str) {
   let html = escapeHtml(str).replace(/\n/g, "<br />");
@@ -12956,15 +12956,15 @@ function replaceTags(str, prefix, pattern, replacement) {
   parts.push(str.slice(copied));
   return parts.join("");
 }
-function replaceBlocks(str, open, openToGt, close2, closeToGt, replacement) {
+function replaceBlocks(str, open2, openToGt, close2, closeToGt, replacement) {
   const nextGt = createFinder(str, />/g);
   const nextClose = createFinder(str, close2);
   const parts = [];
   let copied = 0;
   let searchFrom = 0;
   while (true) {
-    open.lastIndex = searchFrom;
-    const opener = open.exec(str);
+    open2.lastIndex = searchFrom;
+    const opener = open2.exec(str);
     if (!opener) {
       break;
     }
@@ -12998,13 +12998,13 @@ function replaceBlocks(str, open, openToGt, close2, closeToGt, replacement) {
 }
 function stripThroughLastTag(str, prefix) {
   const limit2 = str.lastIndexOf(">");
-  let last = -1;
+  let last2 = -1;
   prefix.lastIndex = 0;
   let match2;
   while ((match2 = prefix.exec(str)) && match2.index < limit2) {
-    last = match2.index;
+    last2 = match2.index;
   }
-  return last < 0 ? str : str.slice(str.indexOf(">", last) + 1);
+  return last2 < 0 ? str : str.slice(str.indexOf(">", last2) + 1);
 }
 function stripFromFirstTag(str, prefix) {
   prefix.lastIndex = 0;
@@ -13566,15 +13566,15 @@ var init_address_parser = __esm({
           return { address: `${spec.local}@${spec.domain}`, leadFrom: from, leadTo: from };
         }
         const start = this.lastWordWithAt(from, to);
-        const last = start > from ? this.whole(start, to) : null;
-        if (!last || !last.compact || last.tolerated) {
+        const last2 = start > from ? this.whole(start, to) : null;
+        if (!last2 || !last2.compact || last2.tolerated) {
           return null;
         }
-        const address2 = `${last.local}@${last.domain}`;
+        const address2 = `${last2.local}@${last2.domain}`;
         if (!this.namesDomain(from, start)) {
           return { address: address2, leadFrom: from, leadTo: start };
         }
-        return this.onlyRepeats(from, start, last) ? { address: address2, leadFrom: start, leadTo: start } : null;
+        return this.onlyRepeats(from, start, last2) ? { address: address2, leadFrom: start, leadTo: start } : null;
       }
       /** Whether unquoted text holds an '@' with something behind it a reader could take for a domain */
       namesDomain(from, to) {
@@ -13680,26 +13680,26 @@ var init_address_parser = __esm({
       }
       /** Name of an entry that is refused for a control character. Cleaned, its address would look like a valid one */
       controlledName(from, to) {
-        const [first, last] = this.trim(from, to);
-        const start = this.brackets(from, to)?.nameTo ?? this.lastWordWithAt(first, last);
+        const [first, last2] = this.trim(from, to);
+        const start = this.brackets(from, to)?.nameTo ?? this.lastWordWithAt(first, last2);
         const name3 = this.name(from, start < 0 ? to : start);
         return decodeWords(name3).includes("@") ? "" : name3;
       }
       /** Finds the last '<' of an entry and what belongs to it, null when the entry has no '<' */
       brackets(from, to) {
         const t = this.tokens;
-        let open = to - 1;
-        while (open >= from && t.kind(open) !== LT) {
-          open--;
+        let open2 = to - 1;
+        while (open2 >= from && t.kind(open2) !== LT) {
+          open2--;
         }
-        if (open < from) {
+        if (open2 < from) {
           return null;
         }
-        let nameTo = open;
+        let nameTo = open2;
         while (nameTo > from && t.kind(nameTo - 1) === LT) {
           nameTo--;
         }
-        const start = this.route(open + 1);
+        const start = this.route(open2 + 1);
         let close2 = start;
         while (close2 < to && t.kind(close2) !== GT) {
           close2++;
@@ -13888,8 +13888,8 @@ function parseStringItem(value) {
   while (cursor.input[cursor.pos] === ";") {
     cursor.pos++;
     match(cursor, SPACES);
-    const key = match(cursor, KEY);
-    if (!key) {
+    const key2 = match(cursor, KEY);
+    if (!key2) {
       return null;
     }
     let paramValue = true;
@@ -13900,7 +13900,7 @@ function parseStringItem(value) {
         return null;
       }
     }
-    params.set(key[0], paramValue);
+    params.set(key2[0], paramValue);
   }
   match(cursor, SPACES);
   return cursor.pos === cursor.input.length ? { value: item, params } : null;
@@ -14355,20 +14355,20 @@ var init_postal_mime = __esm({
             value: entry.value
           }))
         };
-        for (const key of ["from", "sender"]) {
-          const addressHeader = headers.find((line) => line.key === key);
+        for (const key2 of ["from", "sender"]) {
+          const addressHeader = headers.find((line) => line.key === key2);
           if (addressHeader && addressHeader.value) {
             const addresses = address_parser_default(addressHeader.value);
             if (addresses && addresses.length) {
-              message[key] = addresses[0];
+              message[key2] = addresses[0];
             }
           }
         }
-        for (const [key, camelKey] of [
+        for (const [key2, camelKey] of [
           ["delivered-to", "deliveredTo"],
           ["return-path", "returnPath"]
         ]) {
-          const addressHeader = headers.find((line) => line.key === key);
+          const addressHeader = headers.find((line) => line.key === key2);
           if (addressHeader && addressHeader.value) {
             const addresses = address_parser_default(addressHeader.value);
             if (addresses && addresses.length && addresses[0].address) {
@@ -14376,7 +14376,7 @@ var init_postal_mime = __esm({
             }
           }
         }
-        for (const [key, camelKey] of [
+        for (const [key2, camelKey] of [
           ["to", "to"],
           ["cc", "cc"],
           ["bcc", "bcc"],
@@ -14384,7 +14384,7 @@ var init_postal_mime = __esm({
         ]) {
           const addresses = [];
           for (const entry of headers) {
-            if (entry.key === key && entry.value) {
+            if (entry.key === key2 && entry.value) {
               for (const address2 of address_parser_default(entry.value)) {
                 addresses.push(address2);
               }
@@ -14394,13 +14394,13 @@ var init_postal_mime = __esm({
             message[camelKey] = addresses;
           }
         }
-        for (const [key, camelKey] of [
+        for (const [key2, camelKey] of [
           ["subject", "subject"],
           ["message-id", "messageId"],
           ["in-reply-to", "inReplyTo"],
           ["references", "references"]
         ]) {
-          const header = headers.find((line) => line.key === key);
+          const header = headers.find((line) => line.key === key2);
           if (header && header.value) {
             message[camelKey] = decodeWords(header.value);
           }
@@ -14607,7 +14607,7 @@ var init_core = __esm({
         ba: [],
         a: [{ kem: kemPublic(kemSecret) }]
       }, ["d"]);
-      const sign2 = (ked, seed) => ({ ked, sig: sigQb64(ed255192.sign(enc.encode(JSON.stringify(ked)), seed)) });
+      const sign3 = (ked, seed) => ({ ked, sig: sigQb64(ed255192.sign(enc.encode(JSON.stringify(ked)), seed)) });
       const toStream = (kel) => kel.map((e) => JSON.stringify(e.ked) + "-AAB" + e.sig).join("");
       const MAX_EVENTS = 2e3;
       const fromStream = (text2) => {
@@ -14655,27 +14655,27 @@ var init_core = __esm({
             need2(ked.s === (st.s + 1).toString(16), "sequence number is not the next one");
             need2(ked.p === st.d, "prior digest does not match");
           }
-          let key, kem, next = st && st.n;
+          let key2, kem, next = st && st.n;
           need2(ked.kt === "1" && ked.nt === "1", "only single-signature identifiers are supported");
           if (ked.t === "rot") need2(ked.bt === "0" && Array.isArray(ked.br) && !ked.br.length && Array.isArray(ked.ba) && !ked.ba.length, "witnesses are not supported");
-          key = one(ked.k, "expected one signing key");
-          raw32(CODE.ed25519, key);
-          if (ked.t === "rot") need2(digest(enc.encode(key)) === next, "new key was not the one committed to in advance");
+          key2 = one(ked.k, "expected one signing key");
+          raw32(CODE.ed25519, key2);
+          if (ked.t === "rot") need2(digest(enc.encode(key2)) === next, "new key was not the one committed to in advance");
           next = one(ked.n, "expected one next-key digest");
           raw32(CODE.blake3, next);
           kem = ked.a.length === 1 && ked.a[0] && ked.a[0].kem;
           need2(typeof kem === "string", "no encryption key");
           raw32(CODE.x25519, kem);
-          const memo2 = ked.d + sig + key;
+          const memo2 = ked.d + sig + key2;
           let ok = proven.has(memo2);
           if (!ok) try {
-            ok = ed255192.verify(sigRaw(sig), enc.encode(JSON.stringify(ked)), raw32(CODE.ed25519, key), { zip215: false });
+            ok = ed255192.verify(sigRaw(sig), enc.encode(JSON.stringify(ked)), raw32(CODE.ed25519, key2), { zip215: false });
           } catch {
             ok = false;
           }
           need2(ok, "signature is not valid");
           proven.add(memo2);
-          st = { i: ked.i, s: ked.t === "icp" ? 0 : st.s + 1, d: ked.d, k: key, n: next, kem };
+          st = { i: ked.i, s: ked.t === "icp" ? 0 : st.s + 1, d: ked.d, k: key2, n: next, kem };
         }
         return st;
       };
@@ -14741,7 +14741,7 @@ var init_core = __esm({
         digest,
         incept,
         rotate,
-        sign: sign2,
+        sign: sign3,
         toStream,
         fromStream,
         verify: verify2,
@@ -14792,13 +14792,13 @@ var init_core = __esm({
         if (!Keri.same(check(body2), all.subarray(-4))) throw new Error("That join code was cut short or changed. Copy it again.");
         return { aid: Keri.qb64("E", body2.subarray(0, 32)), pub: b64u(body2.subarray(32, 64)), name: tidy(dec.decode(body2.subarray(64))), print: print(body2) };
       };
-      const address2 = (host2, port, key) => `pmail://${host2}:${port}/${key}`;
+      const address2 = (host2, port, key2) => `pmail://${host2}:${port}/${key2}`;
       const readAddress = (s) => {
         const m = /^pmail:\/\/([A-Za-z0-9](?:[A-Za-z0-9.-]{0,251}[A-Za-z0-9])?):(\d{1,5})\/([\w-]{43})$/.exec(String(s).trim());
         if (!m || +m[2] < 1 || +m[2] > 65535) throw new Error("That is not a mail server address. It starts with pmail:// and is printed when the server starts.");
         return { host: m[1], port: +m[2], key: m[3] };
       };
-      const serverPrint = (key) => Keri.printOf(join(enc.encode("postern-mail server "), unb64u(key)));
+      const serverPrint = (key2) => Keri.printOf(join(enc.encode("postern-mail server "), unb64u(key2)));
       return { make, read, address: address2, readAddress, serverPrint, tidy };
     })();
     Sealed = (() => {
@@ -14851,10 +14851,10 @@ var init_core = __esm({
         });
         return { subject: str(x.subject, 300), text: str(x.text, 2e6), from: str(x.from, 254), to: people(x.to), cc: people(x.cc), re: str(x.re, 44), files: files2 };
       };
-      const make = async ({ me, kelStream, sign: sign2, meta, files: files2, recipients }) => {
-        const dt = Keri.stamp(), ck = Vault.rand(32), iv = Vault.rand(12), key = await Vault.aesKey(ck);
+      const make = async ({ me, kelStream, sign: sign3, meta, files: files2, recipients }) => {
+        const dt = Keri.stamp(), ck = Vault.rand(32), iv = Vault.rand(12), key2 = await Vault.aesKey(ck);
         const body2 = { ...meta, files: files2.map((f) => ({ name: f.name, type: f.type, size: f.bytes.length })) };
-        const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: bind(me, dt) }, key, pack(body2, files2.map((f) => f.bytes))));
+        const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: bind(me, dt) }, key2, pack(body2, files2.map((f) => f.bytes))));
         const to = [];
         for (const r of recipients) {
           const pk = await hpke.kem.deserializePublicKey(buf(Keri.raw32("C", r.kem)));
@@ -14863,7 +14863,7 @@ var init_core = __esm({
         }
         ck.fill(0);
         const m = Keri.exn(me, ROUTE, { suite: SUITE, iv: b64u(iv), ct: Keri.digest(ct), to }, dt);
-        const bytes = enc.encode(JSON.stringify({ v: "pmail/1", m, sig: await sign2(m), kel: kelStream, ct: b64u(ct) }));
+        const bytes = enc.encode(JSON.stringify({ v: "pmail/1", m, sig: await sign3(m), kel: kelStream, ct: b64u(ct) }));
         if (bytes.length > MAX) throw new Error("That message is too large to send.");
         return { d: m.d, dt, bytes };
       };
@@ -14885,7 +14885,7 @@ var init_core = __esm({
         if (Keri.digest(ct) !== a.ct) throw new Error("The encrypted content was altered after it was signed.");
         return { m: h.m, ct, kel, st, sn };
       };
-      const open = async ({ m, ct }, aid, kemSecrets) => {
+      const open2 = async ({ m, ct }, aid, kemSecrets) => {
         const t = m.a.to.find((x) => x.i === aid && Object.hasOwn(kemSecrets, x.k));
         if (!t) throw new Error("This message is not sealed to you.");
         const sk = await hpke.kem.importKey("raw", buf(unb64u(kemSecrets[t.k])), false);
@@ -14895,24 +14895,24 @@ var init_core = __esm({
         } catch {
           throw new Error("The content key could not be unwrapped.");
         }
-        const key = await Vault.aesKey(ck);
+        const key2 = await Vault.aesKey(ck);
         ck.fill(0);
         let plain;
         try {
-          plain = new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64u(m.a.iv), additionalData: bind(m.i, m.dt) }, key, ct));
+          plain = new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64u(m.a.iv), additionalData: bind(m.i, m.dt) }, key2, ct));
         } catch {
           throw new Error("Decryption failed. The content does not match the message.");
         }
         return unpack(plain);
       };
-      return { isMagic, make, read, open, padded };
+      return { isMagic, make, read, open: open2, padded };
     })();
     Card = (() => {
       const { enc, dec } = Keri, MAGIC = enc.encode('{"v":"pmail-card/1",'), ROUTE = "/postern/card";
       const isMagic = (u82) => u82.length > MAGIC.length && Keri.same(u82.subarray(0, MAGIC.length), MAGIC);
-      const make = async (me, kelStream, label, addr, sign2) => {
+      const make = async (me, kelStream, label, addr, sign3) => {
         const m = Keri.exn(me, ROUTE, { label, addr }, Keri.stamp());
-        return JSON.stringify({ v: "pmail-card/1", m, sig: await sign2(m), kel: kelStream });
+        return JSON.stringify({ v: "pmail-card/1", m, sig: await sign3(m), kel: kelStream });
       };
       const other = (u82) => {
         const m = /^\{"v":"p(doc|sheet|text)(-card)?\/1"/.exec(new TextDecoder().decode(u82.subarray(0, 32)));
@@ -15068,7 +15068,7 @@ var init_post = __esm({
       }
     };
     run = async ({ dir, port, host: host2, shown, custom }) => {
-      const me = loadKey(dir, true), key = Buffer.from(me.publicKey).toString("base64url"), store2 = new Store(dir), roster = new Roster(dir), live2 = /* @__PURE__ */ new Map(), seenFile = files(dir).seen;
+      const me = loadKey(dir, true), key2 = Buffer.from(me.publicKey).toString("base64url"), store2 = new Store(dir), roster = new Roster(dir), live2 = /* @__PURE__ */ new Map(), seenFile = files(dir).seen;
       let seen = {};
       try {
         seen = JSON.parse(fs.readFileSync(seenFile, "utf8"));
@@ -15183,9 +15183,9 @@ var init_post = __esm({
 
 Give people this address:
 
-${names2.map((h) => "  " + Join.address(h, port, key)).join("\n")}
+${names2.map((h) => "  " + Join.address(h, port, key2)).join("\n")}
 ${shown ? "" : "\nThat works on this network. For people elsewhere, open the port and start with --public <name or address>.\n"}
-Server fingerprint  ${Join.serverPrint(key)}
+Server fingerprint  ${Join.serverPrint(key2)}
 
 They send you a join code. Add it from another window:
 
@@ -15235,8 +15235,8 @@ Call them, or ask in person. Have them read you the fingerprint shown under thei
       console.log(`${name3} is revoked, and mail waiting for them will be deleted.`);
     };
     show = ({ dir }) => {
-      const key = Buffer.from(loadKey(dir).publicKey).toString("base64url"), list3 = loadMembers(dir), store2 = new Store(dir);
-      console.log("Server fingerprint  " + Join.serverPrint(key) + "\n");
+      const key2 = Buffer.from(loadKey(dir).publicKey).toString("base64url"), list3 = loadMembers(dir), store2 = new Store(dir);
+      console.log("Server fingerprint  " + Join.serverPrint(key2) + "\n");
       for (const m of list3) {
         const w = m.revoked ? 0 : store2.box(m.aid).items.length;
         console.log(`${m.name.padEnd(28)} ${Keri.fingerprint(m.aid)}  ${m.revoked ? "revoked" : w ? w + " waiting" : "nothing waiting"}`);
@@ -15259,10 +15259,10 @@ Call them, or ask in person. Have them read you the fingerprint shown under thei
       } catch {
         die("--public takes a host name or an IPv4 address, without a port.");
       }
-      const [cmd, ...args] = rest;
+      const [cmd, ...args2] = rest;
       if (!cmd) return run(conf);
-      if (cmd === "add") return add(conf, args[0], opt.fingerprint, opt.name);
-      if (cmd === "revoke") return revoke(conf, args.join(" "));
+      if (cmd === "add") return add(conf, args2[0], opt.fingerprint, opt.name);
+      if (cmd === "revoke") return revoke(conf, args2.join(" "));
       if (cmd === "list") return show(conf);
       die("Commands: server, server add <join code>, server list, server revoke <name>");
     };
@@ -15398,15 +15398,15 @@ var require_err = __commonJS({
       if (Array.isArray(err.errors)) {
         _err.aggregateErrors = err.errors.map((err2) => errSerializer(err2));
       }
-      for (const key in err) {
-        if (_err[key] === void 0) {
-          const val = err[key];
+      for (const key2 in err) {
+        if (_err[key2] === void 0) {
+          const val = err[key2];
           if (isErrorLike2(val)) {
-            if (key !== "cause" && !Object.prototype.hasOwnProperty.call(val, seen)) {
-              _err[key] = errSerializer(val);
+            if (key2 !== "cause" && !Object.prototype.hasOwnProperty.call(val, seen)) {
+              _err[key2] = errSerializer(val);
             }
           } else {
-            _err[key] = val;
+            _err[key2] = val;
           }
         }
       }
@@ -15441,15 +15441,15 @@ var require_err_with_cause = __commonJS({
       if (isErrorLike2(err.cause) && !Object.prototype.hasOwnProperty.call(err.cause, seen)) {
         _err.cause = errWithCauseSerializer(err.cause);
       }
-      for (const key in err) {
-        if (_err[key] === void 0) {
-          const val = err[key];
+      for (const key2 in err) {
+        if (_err[key2] === void 0) {
+          const val = err[key2];
           if (isErrorLike2(val)) {
             if (!Object.prototype.hasOwnProperty.call(val, seen)) {
-              _err[key] = errWithCauseSerializer(val);
+              _err[key2] = errWithCauseSerializer(val);
             }
           } else {
-            _err[key] = val;
+            _err[key2] = val;
           }
         }
       }
@@ -15532,8 +15532,8 @@ var require_req = __commonJS({
       if (req.originalUrl) {
         _req.url = req.originalUrl;
       } else {
-        const path4 = req.path;
-        _req.url = typeof path4 === "string" ? path4 : req.url ? req.url.path || req.url : void 0;
+        const path5 = req.path;
+        _req.url = typeof path5 === "string" ? path5 : req.url ? req.url.path || req.url : void 0;
       }
       if (req.query) {
         _req.query = req.query;
@@ -15689,23 +15689,23 @@ var require_redact = __commonJS({
       }
       if (typeof obj === "object") {
         const cloned = Object.create(Object.getPrototypeOf(obj));
-        for (const key in obj) {
-          if (Object.prototype.hasOwnProperty.call(obj, key)) {
-            cloned[key] = deepClone(obj[key]);
+        for (const key2 in obj) {
+          if (Object.prototype.hasOwnProperty.call(obj, key2)) {
+            cloned[key2] = deepClone(obj[key2]);
           }
         }
         return cloned;
       }
       return obj;
     }
-    function parsePath(path4) {
+    function parsePath(path5) {
       const parts = [];
       let current = "";
       let inBrackets = false;
       let inQuotes = false;
       let quoteChar = "";
-      for (let i = 0; i < path4.length; i++) {
-        const char = path4[i];
+      for (let i = 0; i < path5.length; i++) {
+        const char = path5[i];
         if (!inBrackets && char === ".") {
           if (current) {
             parts.push(current);
@@ -15744,14 +15744,14 @@ var require_redact = __commonJS({
     function setValue(obj, parts, value) {
       let current = obj;
       for (let i = 0; i < parts.length - 1; i++) {
-        const key = parts[i];
-        if (typeof current !== "object" || current === null || !(key in current)) {
+        const key2 = parts[i];
+        if (typeof current !== "object" || current === null || !(key2 in current)) {
           return false;
         }
-        if (typeof current[key] !== "object" || current[key] === null) {
+        if (typeof current[key2] !== "object" || current[key2] === null) {
           return false;
         }
-        current = current[key];
+        current = current[key2];
       }
       const lastKey = parts[parts.length - 1];
       if (lastKey === "*") {
@@ -15760,9 +15760,9 @@ var require_redact = __commonJS({
             current[i] = value;
           }
         } else if (typeof current === "object" && current !== null) {
-          for (const key in current) {
-            if (Object.prototype.hasOwnProperty.call(current, key)) {
-              current[key] = value;
+          for (const key2 in current) {
+            if (Object.prototype.hasOwnProperty.call(current, key2)) {
+              current[key2] = value;
             }
           }
         }
@@ -15776,14 +15776,14 @@ var require_redact = __commonJS({
     function removeKey(obj, parts) {
       let current = obj;
       for (let i = 0; i < parts.length - 1; i++) {
-        const key = parts[i];
-        if (typeof current !== "object" || current === null || !(key in current)) {
+        const key2 = parts[i];
+        if (typeof current !== "object" || current === null || !(key2 in current)) {
           return false;
         }
-        if (typeof current[key] !== "object" || current[key] === null) {
+        if (typeof current[key2] !== "object" || current[key2] === null) {
           return false;
         }
-        current = current[key];
+        current = current[key2];
       }
       const lastKey = parts[parts.length - 1];
       if (lastKey === "*") {
@@ -15792,9 +15792,9 @@ var require_redact = __commonJS({
             current[i] = void 0;
           }
         } else if (typeof current === "object" && current !== null) {
-          for (const key in current) {
-            if (Object.prototype.hasOwnProperty.call(current, key)) {
-              delete current[key];
+          for (const key2 in current) {
+            if (Object.prototype.hasOwnProperty.call(current, key2)) {
+              delete current[key2];
             }
           }
         }
@@ -15836,10 +15836,10 @@ var require_redact = __commonJS({
       return current;
     }
     function redactPaths(obj, paths, censor, remove = false) {
-      for (const path4 of paths) {
-        const parts = parsePath(path4);
+      for (const path5 of paths) {
+        const parts = parsePath(path5);
         if (parts.includes("*")) {
-          redactWildcardPath(obj, parts, censor, path4, remove);
+          redactWildcardPath(obj, parts, censor, path5, remove);
         } else {
           if (remove) {
             removeKey(obj, parts);
@@ -15879,19 +15879,19 @@ var require_redact = __commonJS({
         } else if (typeof current === "object" && current !== null) {
           if (remove) {
             const keysToDelete = [];
-            for (const key in current) {
-              if (Object.prototype.hasOwnProperty.call(current, key)) {
-                keysToDelete.push(key);
+            for (const key2 in current) {
+              if (Object.prototype.hasOwnProperty.call(current, key2)) {
+                keysToDelete.push(key2);
               }
             }
-            for (const key of keysToDelete) {
-              delete current[key];
+            for (const key2 of keysToDelete) {
+              delete current[key2];
             }
           } else {
-            for (const key in current) {
-              const keyPath = [...parentParts, key];
-              const actualCensor = typeof censor === "function" ? censor(current[key], keyPath) : censor;
-              current[key] = actualCensor;
+            for (const key2 in current) {
+              const keyPath = [...parentParts, key2];
+              const actualCensor = typeof censor === "function" ? censor(current[key2], keyPath) : censor;
+              current[key2] = actualCensor;
             }
           }
         }
@@ -15911,9 +15911,9 @@ var require_redact = __commonJS({
               traverse(current[i], pathLength + 1);
             }
           } else if (typeof current === "object" && current !== null) {
-            for (const key in current) {
-              pathArray[pathLength] = key;
-              traverse(current[key], pathLength + 1);
+            for (const key2 in current) {
+              pathArray[pathLength] = key2;
+              traverse(current[key2], pathLength + 1);
             }
           }
         } else if (pathLength < beforeWildcard.length) {
@@ -15924,8 +15924,8 @@ var require_redact = __commonJS({
           }
         } else {
           if (afterWildcard.includes("*")) {
-            const wrappedCensor = typeof censor === "function" ? (value, path4) => {
-              const fullPath = [...pathArray.slice(0, pathLength), ...path4];
+            const wrappedCensor = typeof censor === "function" ? (value, path5) => {
+              const fullPath = [...pathArray.slice(0, pathLength), ...path5];
               return censor(value, fullPath);
             } : censor;
             redactWildcardPath(current, afterWildcard, wrappedCensor, originalPath, remove);
@@ -15960,8 +15960,8 @@ var require_redact = __commonJS({
         return null;
       }
       const pathStructure = /* @__PURE__ */ new Map();
-      for (const path4 of pathsToClone) {
-        const parts = parsePath(path4);
+      for (const path5 of pathsToClone) {
+        const parts = parsePath(path5);
         let current = pathStructure;
         for (let i = 0; i < parts.length; i++) {
           const part = parts[i];
@@ -16000,12 +16000,12 @@ var require_redact = __commonJS({
           return cloned2;
         }
         const cloned = Object.create(Object.getPrototypeOf(source));
-        for (const key in source) {
-          if (Object.prototype.hasOwnProperty.call(source, key)) {
-            if (pathMap.has(key) || pathMap.has("*")) {
-              cloned[key] = cloneSelectively(source[key], pathMap.get(key) || pathMap.get("*"));
+        for (const key2 in source) {
+          if (Object.prototype.hasOwnProperty.call(source, key2)) {
+            if (pathMap.has(key2) || pathMap.has("*")) {
+              cloned[key2] = cloneSelectively(source[key2], pathMap.get(key2) || pathMap.get("*"));
             } else {
-              cloned[key] = source[key];
+              cloned[key2] = source[key2];
             }
           }
         }
@@ -16013,24 +16013,24 @@ var require_redact = __commonJS({
       }
       return cloneSelectively(obj, pathStructure);
     }
-    function validatePath(path4) {
-      if (typeof path4 !== "string") {
+    function validatePath(path5) {
+      if (typeof path5 !== "string") {
         throw new Error("Paths must be (non-empty) strings");
       }
-      if (path4 === "") {
+      if (path5 === "") {
         throw new Error("Invalid redaction path ()");
       }
-      if (path4.includes("..")) {
-        throw new Error(`Invalid redaction path (${path4})`);
+      if (path5.includes("..")) {
+        throw new Error(`Invalid redaction path (${path5})`);
       }
-      if (path4.includes(",")) {
-        throw new Error(`Invalid redaction path (${path4})`);
+      if (path5.includes(",")) {
+        throw new Error(`Invalid redaction path (${path5})`);
       }
       let bracketCount = 0;
       let inQuotes = false;
       let quoteChar = "";
-      for (let i = 0; i < path4.length; i++) {
-        const char = path4[i];
+      for (let i = 0; i < path5.length; i++) {
+        const char = path5[i];
         if ((char === '"' || char === "'") && bracketCount > 0) {
           if (!inQuotes) {
             inQuotes = true;
@@ -16044,20 +16044,20 @@ var require_redact = __commonJS({
         } else if (char === "]" && !inQuotes) {
           bracketCount--;
           if (bracketCount < 0) {
-            throw new Error(`Invalid redaction path (${path4})`);
+            throw new Error(`Invalid redaction path (${path5})`);
           }
         }
       }
       if (bracketCount !== 0) {
-        throw new Error(`Invalid redaction path (${path4})`);
+        throw new Error(`Invalid redaction path (${path5})`);
       }
     }
     function validatePaths(paths) {
       if (!Array.isArray(paths)) {
         throw new TypeError("paths must be an array");
       }
-      for (const path4 of paths) {
-        validatePath(path4);
+      for (const path5 of paths) {
+        validatePath(path5);
       }
     }
     function slowRedact(options = {}) {
@@ -16218,15 +16218,15 @@ var require_redaction = __commonJS({
       const result = {
         [redactFmtSym]: Redact({ paths, censor, serialize, strict, remove })
       };
-      const topCensor = (...args) => {
-        return typeof censor === "function" ? serialize(censor(...args)) : serialize(censor);
+      const topCensor = (...args2) => {
+        return typeof censor === "function" ? serialize(censor(...args2)) : serialize(censor);
       };
       return [...Object.keys(shape), ...Object.getOwnPropertySymbols(shape)].reduce((o, k) => {
         if (shape[k] === null) {
           o[k] = (value) => topCensor(value, [k]);
         } else {
-          const wrappedCensor = typeof censor === "function" ? (value, path4) => {
-            return censor(value, [k, ...path4]);
+          const wrappedCensor = typeof censor === "function" ? (value, path5) => {
+            return censor(value, [k, ...path5]);
           } : censor;
           o[k] = Redact({
             paths: shape[k],
@@ -16298,23 +16298,23 @@ var require_quick_format_unescaped = __commonJS({
       }
     }
     module.exports = format;
-    function format(f, args, opts) {
+    function format(f, args2, opts) {
       var ss = opts && opts.stringify || tryStringify;
       var offset = 1;
       if (typeof f === "object" && f !== null) {
-        var len = args.length + offset;
+        var len = args2.length + offset;
         if (len === 1) return f;
         var objects = new Array(len);
         objects[0] = ss(f);
         for (var index = 1; index < len; index++) {
-          objects[index] = ss(args[index]);
+          objects[index] = ss(args2[index]);
         }
         return objects.join(" ");
       }
       if (typeof f !== "string") {
         return f;
       }
-      var argLen = args.length;
+      var argLen = args2.length;
       if (argLen === 0) return f;
       var str = "";
       var a = 1 - offset;
@@ -16329,20 +16329,20 @@ var require_quick_format_unescaped = __commonJS({
             case 102:
               if (a >= argLen)
                 break;
-              if (args[a] == null) break;
+              if (args2[a] == null) break;
               if (lastPos < i)
                 str += f.slice(lastPos, i);
-              str += Number(args[a]);
+              str += Number(args2[a]);
               lastPos = i + 2;
               i++;
               break;
             case 105:
               if (a >= argLen)
                 break;
-              if (args[a] == null) break;
+              if (args2[a] == null) break;
               if (lastPos < i)
                 str += f.slice(lastPos, i);
-              str += Math.floor(Number(args[a]));
+              str += Math.floor(Number(args2[a]));
               lastPos = i + 2;
               i++;
               break;
@@ -16353,23 +16353,23 @@ var require_quick_format_unescaped = __commonJS({
             case 106:
               if (a >= argLen)
                 break;
-              if (args[a] === void 0) break;
+              if (args2[a] === void 0) break;
               if (lastPos < i)
                 str += f.slice(lastPos, i);
-              var type = typeof args[a];
+              var type = typeof args2[a];
               if (type === "string") {
-                str += "'" + args[a] + "'";
+                str += "'" + args2[a] + "'";
                 lastPos = i + 2;
                 i++;
                 break;
               }
               if (type === "function") {
-                str += args[a].name || "<anonymous>";
+                str += args2[a].name || "<anonymous>";
                 lastPos = i + 2;
                 i++;
                 break;
               }
-              str += ss(args[a]);
+              str += ss(args2[a]);
               lastPos = i + 2;
               i++;
               break;
@@ -16378,7 +16378,7 @@ var require_quick_format_unescaped = __commonJS({
                 break;
               if (lastPos < i)
                 str += f.slice(lastPos, i);
-              str += String(args[a]);
+              str += String(args2[a]);
               lastPos = i + 2;
               i++;
               break;
@@ -16444,10 +16444,10 @@ var require_atomic_sleep = __commonJS({
 var require_sonic_boom = __commonJS({
   "node_modules/sonic-boom/index.js"(exports, module) {
     "use strict";
-    var fs5 = __require("fs");
+    var fs6 = __require("fs");
     var EventEmitter8 = __require("events");
     var inherits = __require("util").inherits;
-    var path4 = __require("path");
+    var path5 = __require("path");
     var sleep = require_atomic_sleep();
     var assert = __require("assert");
     var BUSY_WRITE_TIMEOUT = 100;
@@ -16501,20 +16501,20 @@ var require_sonic_boom = __commonJS({
       const mode = sonic.mode;
       if (sonic.sync) {
         try {
-          if (sonic.mkdir) fs5.mkdirSync(path4.dirname(file), { recursive: true });
-          const fd = fs5.openSync(file, flags2, mode);
+          if (sonic.mkdir) fs6.mkdirSync(path5.dirname(file), { recursive: true });
+          const fd = fs6.openSync(file, flags2, mode);
           fileOpened(null, fd);
         } catch (err) {
           fileOpened(err);
           throw err;
         }
       } else if (sonic.mkdir) {
-        fs5.mkdir(path4.dirname(file), { recursive: true }, (err) => {
+        fs6.mkdir(path5.dirname(file), { recursive: true }, (err) => {
           if (err) return fileOpened(err);
-          fs5.open(file, flags2, mode, fileOpened);
+          fs6.open(file, flags2, mode, fileOpened);
         });
       } else {
-        fs5.open(file, flags2, mode, fileOpened);
+        fs6.open(file, flags2, mode, fileOpened);
       }
     }
     function SonicBoom(opts) {
@@ -16555,8 +16555,8 @@ var require_sonic_boom = __commonJS({
         this.flush = flushBuffer;
         this.flushSync = flushBufferSync;
         this._actualWrite = actualWriteBuffer;
-        fsWriteSync = () => fs5.writeSync(this.fd, this._writingBuf);
-        fsWrite = () => fs5.write(this.fd, this._writingBuf, this.release);
+        fsWriteSync = () => fs6.writeSync(this.fd, this._writingBuf);
+        fsWrite = () => fs6.write(this.fd, this._writingBuf, this.release);
       } else if (contentMode === void 0 || contentMode === kContentModeUtf8) {
         this._writingBuf = "";
         this.write = write;
@@ -16565,15 +16565,15 @@ var require_sonic_boom = __commonJS({
         this._actualWrite = actualWrite;
         fsWriteSync = () => {
           if (Buffer.isBuffer(this._writingBuf)) {
-            return fs5.writeSync(this.fd, this._writingBuf);
+            return fs6.writeSync(this.fd, this._writingBuf);
           }
-          return fs5.writeSync(this.fd, this._writingBuf, "utf8");
+          return fs6.writeSync(this.fd, this._writingBuf, "utf8");
         };
         fsWrite = () => {
           if (Buffer.isBuffer(this._writingBuf)) {
-            return fs5.write(this.fd, this._writingBuf, this.release);
+            return fs6.write(this.fd, this._writingBuf, this.release);
           }
-          return fs5.write(this.fd, this._writingBuf, "utf8", this.release);
+          return fs6.write(this.fd, this._writingBuf, "utf8", this.release);
         };
       } else {
         throw new Error(`SonicBoom supports "${kContentModeUtf8}" and "${kContentModeBuffer}", but passed ${contentMode}`);
@@ -16630,7 +16630,7 @@ var require_sonic_boom = __commonJS({
           }
         }
         if (this._fsync) {
-          fs5.fsyncSync(this.fd);
+          fs6.fsyncSync(this.fd);
         }
         const len = this._len;
         if (this._reopening) {
@@ -16744,7 +16744,7 @@ var require_sonic_boom = __commonJS({
       const onDrain = () => {
         if (!this._fsync) {
           try {
-            fs5.fsync(this.fd, (err) => {
+            fs6.fsync(this.fd, (err) => {
               this._flushPending = false;
               cb(err);
             });
@@ -16846,7 +16846,7 @@ var require_sonic_boom = __commonJS({
       const fd = this.fd;
       this.once("ready", () => {
         if (fd !== this.fd) {
-          fs5.close(fd, (err) => {
+          fs6.close(fd, (err) => {
             if (err) {
               return this.emit("error", err);
             }
@@ -16895,7 +16895,7 @@ var require_sonic_boom = __commonJS({
           buf = this._bufs[0];
         }
         try {
-          const n = Buffer.isBuffer(buf) ? fs5.writeSync(this.fd, buf) : fs5.writeSync(this.fd, buf, "utf8");
+          const n = Buffer.isBuffer(buf) ? fs6.writeSync(this.fd, buf) : fs6.writeSync(this.fd, buf, "utf8");
           const releasedBufObj = releaseWritingBuf(buf, this._len, n);
           buf = releasedBufObj.writingBuf;
           this._len = releasedBufObj.len;
@@ -16911,7 +16911,7 @@ var require_sonic_boom = __commonJS({
         }
       }
       try {
-        fs5.fsyncSync(this.fd);
+        fs6.fsyncSync(this.fd);
       } catch {
       }
     }
@@ -16932,7 +16932,7 @@ var require_sonic_boom = __commonJS({
           buf = mergeBuf(this._bufs[0], this._lens[0]);
         }
         try {
-          const n = fs5.writeSync(this.fd, buf);
+          const n = fs6.writeSync(this.fd, buf);
           buf = buf.subarray(n);
           this._len = Math.max(this._len - n, 0);
           if (buf.length <= 0) {
@@ -16960,13 +16960,13 @@ var require_sonic_boom = __commonJS({
       this._writingBuf = this._writingBuf.length ? this._writingBuf : this._bufs.shift() || "";
       if (this.sync) {
         try {
-          const written = Buffer.isBuffer(this._writingBuf) ? fs5.writeSync(this.fd, this._writingBuf) : fs5.writeSync(this.fd, this._writingBuf, "utf8");
+          const written = Buffer.isBuffer(this._writingBuf) ? fs6.writeSync(this.fd, this._writingBuf) : fs6.writeSync(this.fd, this._writingBuf, "utf8");
           release(null, written);
         } catch (err) {
           release(err);
         }
       } else {
-        fs5.write(this.fd, this._writingBuf, release);
+        fs6.write(this.fd, this._writingBuf, release);
       }
     }
     function actualWriteBuffer() {
@@ -16975,7 +16975,7 @@ var require_sonic_boom = __commonJS({
       this._writingBuf = this._writingBuf.length ? this._writingBuf : mergeBuf(this._bufs.shift(), this._lens.shift());
       if (this.sync) {
         try {
-          const written = fs5.writeSync(this.fd, this._writingBuf);
+          const written = fs6.writeSync(this.fd, this._writingBuf);
           release(null, written);
         } catch (err) {
           release(err);
@@ -16984,7 +16984,7 @@ var require_sonic_boom = __commonJS({
         if (kCopyBuffer) {
           this._writingBuf = Buffer.from(this._writingBuf);
         }
-        fs5.write(this.fd, this._writingBuf, release);
+        fs6.write(this.fd, this._writingBuf, release);
       }
     }
     function actualClose(sonic) {
@@ -17000,12 +17000,12 @@ var require_sonic_boom = __commonJS({
       sonic._lens = [];
       assert(typeof sonic.fd === "number", `sonic.fd must be a number, got ${typeof sonic.fd}`);
       try {
-        fs5.fsync(sonic.fd, closeWrapped);
+        fs6.fsync(sonic.fd, closeWrapped);
       } catch {
       }
       function closeWrapped() {
         if (sonic.fd !== 1 && sonic.fd !== 2) {
-          fs5.close(sonic.fd, done);
+          fs6.close(sonic.fd, done);
         } else {
           done();
         }
@@ -17903,20 +17903,20 @@ var require_transport = __commonJS({
       if (!unquoted) {
         return false;
       }
-      let path4 = unquoted;
-      if (path4.startsWith("file://")) {
+      let path5 = unquoted;
+      if (path5.startsWith("file://")) {
         try {
-          path4 = fileURLToPath(path4);
+          path5 = fileURLToPath(path5);
         } catch {
           return false;
         }
       }
-      return isAbsolute(path4) && !existsSync(path4);
+      return isAbsolute(path5) && !existsSync(path5);
     }
     function stripQuotes(value) {
       const first = value[0];
-      const last = value[value.length - 1];
-      if (first === '"' && last === '"' || first === "'" && last === "'") {
+      const last2 = value[value.length - 1];
+      if (first === '"' && last2 === '"' || first === "'" && last2 === "'") {
         return value.slice(1, -1);
       }
       return value;
@@ -18091,8 +18091,8 @@ var require_tools = __commonJS({
     }
     function genLog(level, hook) {
       if (!hook) return LOG;
-      return function hookWrappedLog(...args) {
-        hook.call(this, args, LOG, level);
+      return function hookWrappedLog(...args2) {
+        hook.call(this, args2, LOG, level);
       };
       function LOG(o, ...n) {
         if (typeof o === "object") {
@@ -18126,7 +18126,7 @@ var require_tools = __commonJS({
     }
     function _asString(str) {
       let result = "";
-      let last = 0;
+      let last2 = 0;
       let found = false;
       let point = 255;
       const l = str.length;
@@ -18136,15 +18136,15 @@ var require_tools = __commonJS({
       for (var i = 0; i < l && point >= 32; i++) {
         point = str.charCodeAt(i);
         if (point === 34 || point === 92) {
-          result += str.slice(last, i) + "\\";
-          last = i;
+          result += str.slice(last2, i) + "\\";
+          last2 = i;
           found = true;
         }
       }
       if (!found) {
         result = str;
       } else {
-        result += str.slice(last);
+        result += str.slice(last2);
       }
       return point < 32 ? JSON.stringify(str) : '"' + result + '"';
     }
@@ -18173,15 +18173,15 @@ var require_tools = __commonJS({
       }
       const wildcardStringifier = stringifiers[wildcardFirstSym];
       let propStr = "";
-      for (const key in obj) {
-        value = obj[key];
-        if (Object.prototype.hasOwnProperty.call(obj, key) && value !== void 0) {
-          if (serializers[key]) {
-            value = serializers[key](value);
-          } else if (key === errorKey && serializers.err) {
+      for (const key2 in obj) {
+        value = obj[key2];
+        if (Object.prototype.hasOwnProperty.call(obj, key2) && value !== void 0) {
+          if (serializers[key2]) {
+            value = serializers[key2](value);
+          } else if (key2 === errorKey && serializers.err) {
             value = serializers.err(value);
           }
-          const stringifier = stringifiers[key] || wildcardStringifier;
+          const stringifier = stringifiers[key2] || wildcardStringifier;
           switch (typeof value) {
             case "undefined":
             case "function":
@@ -18201,7 +18201,7 @@ var require_tools = __commonJS({
               value = (stringifier || stringify2)(value, stringifySafe);
           }
           if (value === void 0) continue;
-          const strKey = asString(key);
+          const strKey = asString(key2);
           propStr += "," + strKey + ":" + value;
         }
       }
@@ -18246,14 +18246,14 @@ var require_tools = __commonJS({
       const serializers = instance[serializersSym];
       const formatter = instance[formattersSym].bindings;
       bindings = formatter(bindings);
-      for (const key in bindings) {
-        value = bindings[key];
-        const valid = (key.length < 5 || key !== "level" && key !== "serializers" && key !== "formatters" && key !== "customLevels") && bindings.hasOwnProperty(key) && value !== void 0;
+      for (const key2 in bindings) {
+        value = bindings[key2];
+        const valid = (key2.length < 5 || key2 !== "level" && key2 !== "serializers" && key2 !== "formatters" && key2 !== "customLevels") && bindings.hasOwnProperty(key2) && value !== void 0;
         if (valid === true) {
-          value = serializers[key] ? serializers[key](value) : value;
-          value = (stringifiers[key] || wildcardStringifier || stringify2)(value, stringifySafe);
+          value = serializers[key2] ? serializers[key2](value) : value;
+          value = (stringifiers[key2] || wildcardStringifier || stringify2)(value, stringifySafe);
           if (value === void 0) continue;
-          data += ',"' + key + '":' + value;
+          data += ',"' + key2 + '":' + value;
         }
       }
       return data;
@@ -18424,9 +18424,9 @@ var require_levels = __commonJS({
     var levelMethods = {
       fatal: (hook) => {
         const logFatal = genLog(DEFAULT_LEVELS.fatal, hook);
-        return function(...args) {
+        return function(...args2) {
           const stream = this[streamSym];
-          logFatal.call(this, ...args);
+          logFatal.call(this, ...args2);
           if (typeof stream.flushSync === "function") {
             try {
               stream.flushSync();
@@ -18488,12 +18488,12 @@ var require_levels = __commonJS({
       const useOnlyCustomLevelsVal = this[useOnlyCustomLevelsSym];
       const levelComparison = this[levelCompSym];
       const hook = this[hooksSym].logMethod;
-      for (const key in values) {
-        if (levelComparison(values[key], levelVal) === false) {
-          this[key] = noop3;
+      for (const key2 in values) {
+        if (levelComparison(values[key2], levelVal) === false) {
+          this[key2] = noop3;
           continue;
         }
-        this[key] = isStandardLevel(key, useOnlyCustomLevelsVal) ? levelMethods[key](hook) : genLog(values[key], hook);
+        this[key2] = isStandardLevel(key2, useOnlyCustomLevelsVal) ? levelMethods[key2](hook) : genLog(values[key2], hook);
       }
       this.emit(
         "level-change",
@@ -18545,7 +18545,7 @@ var require_levels = __commonJS({
     function assertDefaultLevelFound(defaultLevel, customLevels, useOnlyCustomLevels) {
       if (typeof defaultLevel === "number") {
         const values = [].concat(
-          Object.keys(customLevels || {}).map((key) => customLevels[key]),
+          Object.keys(customLevels || {}).map((key2) => customLevels[key2]),
           useOnlyCustomLevels ? [] : Object.keys(nums).map((level) => +level),
           Infinity
         );
@@ -18923,28 +18923,28 @@ var require_safe_stable_stringify = __commonJS({
       }
       return value === void 0 ? true : value;
     }
-    function getBooleanOption(options, key) {
+    function getBooleanOption(options, key2) {
       let value;
-      if (hasOwnProperty.call(options, key)) {
-        value = options[key];
+      if (hasOwnProperty.call(options, key2)) {
+        value = options[key2];
         if (typeof value !== "boolean") {
-          throw new TypeError(`The "${key}" argument must be of type boolean`);
+          throw new TypeError(`The "${key2}" argument must be of type boolean`);
         }
       }
       return value === void 0 ? true : value;
     }
-    function getPositiveIntegerOption(options, key) {
+    function getPositiveIntegerOption(options, key2) {
       let value;
-      if (hasOwnProperty.call(options, key)) {
-        value = options[key];
+      if (hasOwnProperty.call(options, key2)) {
+        value = options[key2];
         if (typeof value !== "number") {
-          throw new TypeError(`The "${key}" argument must be of type number`);
+          throw new TypeError(`The "${key2}" argument must be of type number`);
         }
         if (!Number.isInteger(value)) {
-          throw new TypeError(`The "${key}" argument must be an integer`);
+          throw new TypeError(`The "${key2}" argument must be an integer`);
         }
         if (value < 1) {
-          throw new RangeError(`The "${key}" argument must be >= 1`);
+          throw new RangeError(`The "${key2}" argument must be >= 1`);
         }
       }
       return value === void 0 ? Infinity : value;
@@ -18996,12 +18996,12 @@ var require_safe_stable_stringify = __commonJS({
       const comparator = typeof deterministic === "function" ? deterministic : void 0;
       const maximumDepth = getPositiveIntegerOption(options, "maximumDepth");
       const maximumBreadth = getPositiveIntegerOption(options, "maximumBreadth");
-      function stringifyFnReplacer(key, parent, stack, replacer, spacer, indentation) {
-        let value = parent[key];
+      function stringifyFnReplacer(key2, parent, stack, replacer, spacer, indentation) {
+        let value = parent[key2];
         if (typeof value === "object" && value !== null && typeof value.toJSON === "function") {
-          value = value.toJSON(key);
+          value = value.toJSON(key2);
         }
-        value = replacer.call(parent, key, value);
+        value = replacer.call(parent, key2, value);
         switch (typeof value) {
           case "string":
             return strEscape(value);
@@ -19072,10 +19072,10 @@ ${indentation}`;
             }
             stack.push(value);
             for (let i = 0; i < maximumPropertiesToStringify; i++) {
-              const key2 = keys[i];
-              const tmp = stringifyFnReplacer(key2, value, stack, replacer, spacer, indentation);
+              const key3 = keys[i];
+              const tmp = stringifyFnReplacer(key3, value, stack, replacer, spacer, indentation);
               if (tmp !== void 0) {
-                res += `${separator}${strEscape(key2)}:${whitespace}${tmp}`;
+                res += `${separator}${strEscape(key3)}:${whitespace}${tmp}`;
                 separator = join;
               }
             }
@@ -19107,9 +19107,9 @@ ${originalIndentation}`;
             return fail2 ? fail2(value) : void 0;
         }
       }
-      function stringifyArrayReplacer(key, value, stack, replacer, spacer, indentation) {
+      function stringifyArrayReplacer(key2, value, stack, replacer, spacer, indentation) {
         if (typeof value === "object" && value !== null && typeof value.toJSON === "function") {
-          value = value.toJSON(key);
+          value = value.toJSON(key2);
         }
         switch (typeof value) {
           case "string":
@@ -19168,10 +19168,10 @@ ${indentation}`;
               whitespace = " ";
             }
             let separator = "";
-            for (const key2 of replacer) {
-              const tmp = stringifyArrayReplacer(key2, value[key2], stack, replacer, spacer, indentation);
+            for (const key3 of replacer) {
+              const tmp = stringifyArrayReplacer(key3, value[key3], stack, replacer, spacer, indentation);
               if (tmp !== void 0) {
-                res += `${separator}${strEscape(key2)}:${whitespace}${tmp}`;
+                res += `${separator}${strEscape(key3)}:${whitespace}${tmp}`;
                 separator = join;
               }
             }
@@ -19198,7 +19198,7 @@ ${originalIndentation}`;
             return fail2 ? fail2(value) : void 0;
         }
       }
-      function stringifyIndent(key, value, stack, spacer, indentation) {
+      function stringifyIndent(key2, value, stack, spacer, indentation) {
         switch (typeof value) {
           case "string":
             return strEscape(value);
@@ -19207,9 +19207,9 @@ ${originalIndentation}`;
               return "null";
             }
             if (typeof value.toJSON === "function") {
-              value = value.toJSON(key);
+              value = value.toJSON(key2);
               if (typeof value !== "object") {
-                return stringifyIndent(key, value, stack, spacer, indentation);
+                return stringifyIndent(key2, value, stack, spacer, indentation);
               }
               if (value === null) {
                 return "null";
@@ -19275,10 +19275,10 @@ ${indentation}`;
             }
             stack.push(value);
             for (let i = 0; i < maximumPropertiesToStringify; i++) {
-              const key2 = keys[i];
-              const tmp = stringifyIndent(key2, value[key2], stack, spacer, indentation);
+              const key3 = keys[i];
+              const tmp = stringifyIndent(key3, value[key3], stack, spacer, indentation);
               if (tmp !== void 0) {
-                res += `${separator}${strEscape(key2)}: ${tmp}`;
+                res += `${separator}${strEscape(key3)}: ${tmp}`;
                 separator = join;
               }
             }
@@ -19310,7 +19310,7 @@ ${originalIndentation}`;
             return fail2 ? fail2(value) : void 0;
         }
       }
-      function stringifySimple(key, value, stack) {
+      function stringifySimple(key2, value, stack) {
         switch (typeof value) {
           case "string":
             return strEscape(value);
@@ -19319,9 +19319,9 @@ ${originalIndentation}`;
               return "null";
             }
             if (typeof value.toJSON === "function") {
-              value = value.toJSON(key);
+              value = value.toJSON(key2);
               if (typeof value !== "object") {
-                return stringifySimple(key, value, stack);
+                return stringifySimple(key2, value, stack);
               }
               if (value === null) {
                 return "null";
@@ -19377,10 +19377,10 @@ ${originalIndentation}`;
             }
             stack.push(value);
             for (let i = 0; i < maximumPropertiesToStringify; i++) {
-              const key2 = keys[i];
-              const tmp = stringifySimple(key2, value[key2], stack);
+              const key3 = keys[i];
+              const tmp = stringifySimple(key3, value[key3], stack);
               if (tmp !== void 0) {
-                res += `${separator}${strEscape(key2)}:${tmp}`;
+                res += `${separator}${strEscape(key3)}:${tmp}`;
                 separator = ",";
               }
             }
@@ -19501,10 +19501,10 @@ var require_multistream = __commonJS({
           }
         }
       }
-      function emit(...args) {
+      function emit(...args2) {
         for (const { stream } of this.streams) {
           if (typeof stream.emit === "function") {
-            stream.emit(...args);
+            stream.emit(...args2);
           }
         }
       }
@@ -19605,7 +19605,7 @@ var require_multistream = __commonJS({
 var require_pino = __commonJS({
   "node_modules/pino/pino.js"(exports, module) {
     "use strict";
-    var os4 = __require("node:os");
+    var os5 = __require("node:os");
     var stdSerializers = require_pino_std_serializers();
     var caller = require_caller();
     var redaction = require_redaction();
@@ -19652,7 +19652,7 @@ var require_pino = __commonJS({
     } = symbols;
     var { epochTime, nullTime } = time;
     var { pid } = process;
-    var hostname = os4.hostname();
+    var hostname = os5.hostname();
     var defaultErrorSerializer = stdSerializers.err;
     var defaultOptions = {
       level: "info",
@@ -19688,9 +19688,9 @@ var require_pino = __commonJS({
     };
     var normalize = createArgsNormalizer(defaultOptions);
     var serializers = Object.assign(/* @__PURE__ */ Object.create(null), stdSerializers);
-    function pino2(...args) {
+    function pino2(...args2) {
       const instance = {};
-      const { opts, stream } = normalize(instance, caller(), ...args);
+      const { opts, stream } = normalize(instance, caller(), ...args2);
       if (opts.level && typeof opts.level === "string" && DEFAULT_LEVELS[opts.level.toLowerCase()] !== void 0) opts.level = opts.level.toLowerCase();
       const {
         redact,
@@ -20662,8 +20662,8 @@ var init_token_parser = __esm({
         }
         item.truncated = true;
         let siblings = item.parentNode?.childNodes || [];
-        let key = siblings[siblings.length - 2];
-        this.truncatedAttributes.push(key && key.type === "ATOM" && typeof key.value === "string" ? key.value.toUpperCase() : "?");
+        let key2 = siblings[siblings.length - 2];
+        this.truncatedAttributes.push(key2 && key2.type === "ATOM" && typeof key2.value === "string" ? key2.value.toUpperCase() : "?");
       }
       /**
        * Processes the entire input string character by character using a state machine.
@@ -21350,12 +21350,12 @@ function readSearchResponse(str) {
   if (!str.trimEnd().endsWith(")")) {
     return readSearchNumbers(str);
   }
-  const open = str.lastIndexOf(" (");
-  const match2 = open < 0 ? null : RE_SEARCH_MODSEQ.exec(str.slice(open));
+  const open2 = str.lastIndexOf(" (");
+  const match2 = open2 < 0 ? null : RE_SEARCH_MODSEQ.exec(str.slice(open2));
   if (!match2) {
     return null;
   }
-  const search2 = readSearchNumbers(str.slice(0, open));
+  const search2 = readSearchNumbers(str.slice(0, open2));
   return search2 && {
     ...search2,
     attributes: [
@@ -24629,14 +24629,14 @@ var require_ipv6 = __commonJS({
         const halves = address2.split("::");
         if (halves.length === 2) {
           let first = halves[0].split(":");
-          let last = halves[1].split(":");
+          let last2 = halves[1].split(":");
           if (first.length === 1 && first[0] === "") {
             first = [];
           }
-          if (last.length === 1 && last[0] === "") {
-            last = [];
+          if (last2.length === 1 && last2[0] === "") {
+            last2 = [];
           }
-          const remaining = this.groups - (first.length + last.length);
+          const remaining = this.groups - (first.length + last2.length);
           if (!remaining) {
             throw new address_error_1.AddressError("Error parsing groups");
           }
@@ -24647,7 +24647,7 @@ var require_ipv6 = __commonJS({
           for (let i = 0; i < remaining; i++) {
             groups.push("0");
           }
-          groups = groups.concat(last);
+          groups = groups.concat(last2);
         } else if (halves.length === 1) {
           groups = address2.split(":");
           this.elidedGroups = 0;
@@ -26618,9 +26618,9 @@ var init_libqp = __esm({
           this._encodeSlices(Buffer.of(this._heldByte), buf[0]);
           this._heldByte = void 0;
         }
-        const last = buf[buf.length - 1];
-        if (isWhitespace(last) || this.options.binary && last === 13) {
-          this._heldByte = last;
+        const last2 = buf[buf.length - 1];
+        if (isWhitespace(last2) || this.options.binary && last2 === 13) {
+          this._heldByte = last2;
           buf = buf.subarray(0, buf.length - 1);
         }
         this._encodeSlices(buf, this._heldByte);
@@ -26851,17 +26851,17 @@ var require_safer = __commonJS({
     var buffer = __require("buffer");
     var Buffer5 = buffer.Buffer;
     var safer = {};
-    var key;
-    for (key in buffer) {
-      if (!buffer.hasOwnProperty(key)) continue;
-      if (key === "SlowBuffer" || key === "Buffer") continue;
-      safer[key] = buffer[key];
+    var key2;
+    for (key2 in buffer) {
+      if (!buffer.hasOwnProperty(key2)) continue;
+      if (key2 === "SlowBuffer" || key2 === "Buffer") continue;
+      safer[key2] = buffer[key2];
     }
     var Safer = safer.Buffer = {};
-    for (key in Buffer5) {
-      if (!Buffer5.hasOwnProperty(key)) continue;
-      if (key === "allocUnsafe" || key === "allocUnsafeSlow") continue;
-      Safer[key] = Buffer5[key];
+    for (key2 in Buffer5) {
+      if (!Buffer5.hasOwnProperty(key2)) continue;
+      if (key2 === "allocUnsafe" || key2 === "allocUnsafeSlow") continue;
+      Safer[key2] = Buffer5[key2];
     }
     safer.Buffer.prototype = Buffer5.prototype;
     if (!Safer.from || Safer.from === Uint8Array.from) {
@@ -26964,9 +26964,9 @@ var require_merge_exports = __commonJS({
     "use strict";
     var hasOwn4 = typeof Object.hasOwn === "undefined" ? Function.call.bind(Object.prototype.hasOwnProperty) : Object.hasOwn;
     function mergeModules(target, module2) {
-      for (var key in module2) {
-        if (hasOwn4(module2, key)) {
-          target[key] = module2[key];
+      for (var key2 in module2) {
+        if (hasOwn4(module2, key2)) {
+          target[key2] = module2[key2];
         }
       }
     }
@@ -30560,8 +30560,8 @@ var require_lib = __commonJS({
             enc = codecDef;
             break;
           case "object":
-            for (var key in codecDef) {
-              codecOptions[key] = codecDef[key];
+            for (var key2 in codecDef) {
+              codecOptions[key2] = codecDef[key2];
             }
             if (!codecOptions.encodingName) {
               codecOptions.encodingName = enc;
@@ -30703,9 +30703,9 @@ var require_config = __commonJS({
     exports.EncodingOrders = (function() {
       var aliases = EncodingAliases;
       var names2 = [];
-      for (var key in EncodingNames) {
-        if (hasOwnProperty.call(EncodingNames, key)) {
-          names2[names2.length] = key;
+      for (var key2 in EncodingNames) {
+        if (hasOwnProperty.call(EncodingNames, key2)) {
+          names2[names2.length] = key2;
         }
       }
       var orders = [];
@@ -30761,9 +30761,9 @@ var require_util2 = __commonJS({
         return nativeObjectKeys(object);
       }
       var keys = [];
-      for (var key in object) {
-        if (hasOwnProperty.call(object, key)) {
-          keys[keys.length] = key;
+      for (var key2 in object) {
+        if (hasOwnProperty.call(object, key2)) {
+          keys[keys.length] = key2;
         }
       }
       return keys;
@@ -34420,8 +34420,8 @@ var init_charset = __esm({
       pushText(text2, final) {
         text2 = this.highSurrogate + (text2 || "");
         this.highSurrogate = "";
-        let last = text2.charCodeAt(text2.length - 1);
-        if (!final && last >= 55296 && last <= 56319) {
+        let last2 = text2.charCodeAt(text2.length - 1);
+        if (!final && last2 >= 55296 && last2 <= 56319) {
           this.highSurrogate = text2.slice(-1);
           text2 = text2.slice(0, -1);
         }
@@ -36530,16 +36530,16 @@ var init_libmime = __esm({
       }
       return -1;
     };
-    setOwnProperty = (obj, key, value) => {
-      if (key === "__proto__") {
-        Object.defineProperty(obj, key, {
+    setOwnProperty = (obj, key2, value) => {
+      if (key2 === "__proto__") {
+        Object.defineProperty(obj, key2, {
           value,
           writable: true,
           enumerable: true,
           configurable: true
         });
       } else {
-        obj[key] = value;
+        obj[key2] = value;
       }
     };
     PROTOTYPE_KEYS = new Set(Object.getOwnPropertyNames(Object.prototype));
@@ -36613,13 +36613,13 @@ var init_libmime = __esm({
           }
           let prefixLength = lineDepth && line.charCodeAt(lineDepth) === 32 ? lineDepth + 1 : lineDepth;
           let content = line.slice(prefixLength);
-          let last = parts.length ? parts[parts.length - 1] : "";
-          let isSoftBreak = lineDepth === depth && last.endsWith(" ") && !(partsLength === 3 && parts.join("") === "-- ");
+          let last2 = parts.length ? parts[parts.length - 1] : "";
+          let isSoftBreak = lineDepth === depth && last2.endsWith(" ") && !(partsLength === 3 && parts.join("") === "-- ");
           if (isSoftBreak) {
             if (delSp) {
               parts.pop();
-              partsLength -= last.length;
-              pushPart(last.slice(0, -1));
+              partsLength -= last2.length;
+              pushPart(last2.slice(0, -1));
               pushPart(content);
             } else {
               pushPart(lineDepth ? content : content.replace(/^ /, ""));
@@ -36855,9 +36855,9 @@ var init_libmime = __esm({
        * @return {Object} An object of {key, value}
        */
       decodeHeader(headerLine) {
-        let line = (headerLine || "").toString().replace(/(?:\r?\n|\r)[ \t]*/g, " ").trim(), match2 = line.match(/^\s*([^:]+):(.*)$/), key = (match2 && match2[1] || "").trim().toLowerCase(), value = (match2 && match2[2] || "").trim();
+        let line = (headerLine || "").toString().replace(/(?:\r?\n|\r)[ \t]*/g, " ").trim(), match2 = line.match(/^\s*([^:]+):(.*)$/), key2 = (match2 && match2[1] || "").trim().toLowerCase(), value = (match2 && match2[2] || "").trim();
         return {
-          key,
+          key: key2,
           value
         };
       }
@@ -36910,9 +36910,9 @@ var init_libmime = __esm({
       buildHeaderValue(structured) {
         let paramsArray = [];
         let params = structured.params || {};
-        Object.keys(params).forEach((key) => {
-          let value2 = params[key];
-          let param = key.replace(/[\x00-\x1f\x7f]/g, "");
+        Object.keys(params).forEach((key2) => {
+          let value2 = params[key2];
+          let param = key2.replace(/[\x00-\x1f\x7f]/g, "");
           if (!this.isPlainParamValue(value2) || value2.length >= 75) {
             this.buildHeaderParam(param, value2, 50).forEach((encodedParam) => {
               if (!/[\s"\\;:/=(),<>@[\]?]|^[-']|'$/.test(encodedParam.value) || encodedParam.key.endsWith("*")) {
@@ -36962,7 +36962,7 @@ var init_libmime = __esm({
           enumerable: false,
           configurable: true
         });
-        let key = false;
+        let key2 = false;
         let value = "";
         let valueEnd = 0;
         let stage = STAGE_VALUE;
@@ -36980,10 +36980,10 @@ var init_libmime = __esm({
             if (name3 && !Object.hasOwn(response.params, name3)) {
               setOwnProperty(response.params, name3, "");
             }
-          } else if (key === false) {
+          } else if (key2 === false) {
             response.value = collected;
-          } else if (!Object.hasOwn(response.params, key)) {
-            setOwnProperty(response.params, key, collected);
+          } else if (!Object.hasOwn(response.params, key2)) {
+            setOwnProperty(response.params, key2, collected);
           }
         };
         for (let i = 0, len = str.length; i < len; i++) {
@@ -37002,7 +37002,7 @@ var init_libmime = __esm({
           switch (stage) {
             case STAGE_KEY:
               if (chr === "=") {
-                key = value.substring(0, valueEnd).toLowerCase();
+                key2 = value.substring(0, valueEnd).toLowerCase();
                 value = "";
                 valueEnd = 0;
                 stage = STAGE_VALUE;
@@ -37026,7 +37026,7 @@ var init_libmime = __esm({
               if (escaped) {
                 value += chr;
                 valueEnd = value.length;
-                tokenOpen = key !== false && !quote;
+                tokenOpen = key2 !== false && !quote;
               } else if (chr === "\\") {
                 escaped = true;
                 continue;
@@ -37047,7 +37047,7 @@ var init_libmime = __esm({
               } else {
                 value += chr;
                 valueEnd = value.length;
-                tokenOpen = key !== false && !quote;
+                tokenOpen = key2 !== false && !quote;
               }
               escaped = false;
               break;
@@ -37055,15 +37055,15 @@ var init_libmime = __esm({
         }
         commit();
         let continuations = /* @__PURE__ */ new Map();
-        for (let key2 of Object.keys(response.params)) {
-          let match2 = key2.match(/\*((\d+)\*?)?$/);
+        for (let key3 of Object.keys(response.params)) {
+          let match2 = key3.match(/\*((\d+)\*?)?$/);
           if (!match2) {
             continue;
           }
-          let actualKey = key2.substring(0, match2.index).toLowerCase();
+          let actualKey = key3.substring(0, match2.index).toLowerCase();
           let nr = Number(match2[2]) || 0;
-          let value2 = response.params[key2];
-          delete response.params[key2];
+          let value2 = response.params[key3];
+          delete response.params[key3];
           let continuation = continuations.get(actualKey);
           if (!continuation) {
             continuation = {
@@ -37078,11 +37078,11 @@ var init_libmime = __esm({
           }
           continuation.values.push({ nr, value: value2 });
         }
-        for (let [key2, continuation] of continuations) {
+        for (let [key3, continuation] of continuations) {
           let value2 = continuation.values.sort((a, b) => a.nr - b.nr).map((val) => val.value).join("");
-          response.decodedParams.push(key2);
+          response.decodedParams.push(key3);
           if (!continuation.charset) {
-            setOwnProperty(response.params, key2, this.decodeWords(value2));
+            setOwnProperty(response.params, key3, this.decodeWords(value2));
             continue;
           }
           let qpValue = value2.replace(/[=_\s]/g, (s) => {
@@ -37092,7 +37092,7 @@ var init_libmime = __esm({
             let c = s.charCodeAt(0).toString(16);
             return "%" + (c.length < 2 ? "0" : "") + c;
           }).replace(/%/g, "=");
-          setOwnProperty(response.params, key2, this.decodeWord(continuation.charset, "Q", qpValue));
+          setOwnProperty(response.params, key3, this.decodeWord(continuation.charset, "Q", qpValue));
         }
         return response;
       }
@@ -37112,7 +37112,7 @@ var init_libmime = __esm({
        * @param {String} [fromCharset='UTF-8'] Source character set
        * @return {Array} A list of encoded keys and headers
        */
-      buildHeaderParam(key, data, maxLength, fromCharset) {
+      buildHeaderParam(key2, data, maxLength, fromCharset) {
         let list3 = [];
         if (typeof data !== "string" && !Buffer4.isBuffer(data)) {
           data = data === null || data === void 0 ? "" : data.toString();
@@ -37128,7 +37128,7 @@ var init_libmime = __esm({
           if (encodedStr.length <= maxLength) {
             return [
               {
-                key,
+                key: key2,
                 value: encodedStr
               }
             ];
@@ -37200,7 +37200,7 @@ var init_libmime = __esm({
           // encoded lines: {name}*{part}*
           // unencoded lines: {name}*{part}
           // if any line needs to be encoded then the first line (part==0) is always encoded
-          key: key + "*" + i2 + (item.encoded ? "*" : ""),
+          key: key2 + "*" + i2 + (item.encoded ? "*" : ""),
           value: item.line
         }));
       }
@@ -37613,16 +37613,16 @@ var init_charsets2 = __esm({
     ];
     CHARSET_MAP = /* @__PURE__ */ new Map();
     CHARACTER_SETS.forEach((entry) => {
-      let key = entry.replace(/[_-\s]/g, "").toLowerCase();
-      let modifiedKey = key.replace(/^windows/, "win").replace(/^usascii/, "ascii").replace(/^iso8859/, "latin");
-      CHARSET_MAP.set(key, entry);
+      let key2 = entry.replace(/[_-\s]/g, "").toLowerCase();
+      let modifiedKey = key2.replace(/^windows/, "win").replace(/^usascii/, "ascii").replace(/^iso8859/, "latin");
+      CHARSET_MAP.set(key2, entry);
       if (!CHARSET_MAP.has(modifiedKey)) {
         CHARSET_MAP.set(modifiedKey, entry);
       }
     });
     resolveCharset = (charset) => {
-      let key = charset.replace(/[_-\s]/g, "").toLowerCase();
-      return CHARSET_MAP.get(key) ?? null;
+      let key2 = charset.replace(/[_-\s]/g, "").toLowerCase();
+      return CHARSET_MAP.get(key2) ?? null;
     };
   }
 });
@@ -37767,8 +37767,8 @@ function buildConnectionError(cid, code, message, meta) {
 }
 function restampConnectionError(err, meta) {
   let error2 = buildConnectionError(err.cid, err.code, err.message, err);
-  for (let key of CONNECTION_ERROR_SITE_KEYS) {
-    delete error2[key];
+  for (let key2 of CONNECTION_ERROR_SITE_KEYS) {
+    delete error2[key2];
   }
   if (meta) {
     Object.assign(error2, meta);
@@ -37816,72 +37816,72 @@ function hasCapability(connection, capability2) {
 function buildStatusQueryAttributes(connection, statusQuery) {
   let attributes = [];
   let query = statusQuery || {};
-  Object.keys(query).forEach((key) => {
-    if (!query[key]) {
+  Object.keys(query).forEach((key2) => {
+    if (!query[key2]) {
       return;
     }
-    switch (key.toUpperCase()) {
+    switch (key2.toUpperCase()) {
       case "MESSAGES":
       case "UIDNEXT":
       case "UIDVALIDITY":
       case "UNSEEN":
-        attributes.push({ type: "ATOM", value: key.toUpperCase() });
+        attributes.push({ type: "ATOM", value: key2.toUpperCase() });
         break;
       case "RECENT":
         if (!isRev2Active(connection)) {
-          attributes.push({ type: "ATOM", value: key.toUpperCase() });
+          attributes.push({ type: "ATOM", value: key2.toUpperCase() });
         }
         break;
       case "HIGHESTMODSEQ":
         if (connection.capabilities.has("CONDSTORE") || connection.capabilities.has("QRESYNC")) {
-          attributes.push({ type: "ATOM", value: key.toUpperCase() });
+          attributes.push({ type: "ATOM", value: key2.toUpperCase() });
         }
         break;
       case "SIZE":
         if (hasCapability(connection, "STATUS=SIZE")) {
-          attributes.push({ type: "ATOM", value: key.toUpperCase() });
+          attributes.push({ type: "ATOM", value: key2.toUpperCase() });
         }
         break;
       case "DELETED":
         if (isRev2Active(connection) || connection.capabilities.has("QUOTA=RES-MESSAGE")) {
-          attributes.push({ type: "ATOM", value: key.toUpperCase() });
+          attributes.push({ type: "ATOM", value: key2.toUpperCase() });
         }
         break;
     }
   });
   return attributes;
 }
-function encodePath(connection, path4) {
-  path4 = (path4 || "").toString();
-  if (!connection.enabled.has("UTF8=ACCEPT") && !isRev2Active(connection) && /[&\x00-\x08\x0b-\x0c\x0e-\x1f\u0080-\uffff]/.test(path4)) {
+function encodePath(connection, path5) {
+  path5 = (path5 || "").toString();
+  if (!connection.enabled.has("UTF8=ACCEPT") && !isRev2Active(connection) && /[&\x00-\x08\x0b-\x0c\x0e-\x1f\u0080-\uffff]/.test(path5)) {
     try {
-      path4 = import_iconv_lite2.default.encode(path4, "utf-7-imap").toString();
+      path5 = import_iconv_lite2.default.encode(path5, "utf-7-imap").toString();
     } catch {
     }
   }
-  return path4;
+  return path5;
 }
-function decodePath(connection, path4) {
-  path4 = (path4 || "").toString();
-  if (!connection.enabled.has("UTF8=ACCEPT") && !isRev2Active(connection) && /[&]/.test(path4)) {
+function decodePath(connection, path5) {
+  path5 = (path5 || "").toString();
+  if (!connection.enabled.has("UTF8=ACCEPT") && !isRev2Active(connection) && /[&]/.test(path5)) {
     try {
-      path4 = import_iconv_lite2.default.decode(Buffer.from(path4), "utf-7-imap").toString();
+      path5 = import_iconv_lite2.default.decode(Buffer.from(path5), "utf-7-imap").toString();
     } catch {
     }
   }
-  return path4;
+  return path5;
 }
-function normalizePath(connection, path4, skipNamespace) {
-  if (Array.isArray(path4)) {
-    path4 = path4.join(connection.namespace && connection.namespace.delimiter || "");
+function normalizePath(connection, path5, skipNamespace) {
+  if (Array.isArray(path5)) {
+    path5 = path5.join(connection.namespace && connection.namespace.delimiter || "");
   }
-  if (path4.toUpperCase() === "INBOX") {
+  if (path5.toUpperCase() === "INBOX") {
     return "INBOX";
   }
-  if (!skipNamespace && connection.namespace && connection.namespace.prefix && !path4.startsWith(connection.namespace.prefix)) {
-    path4 = connection.namespace.prefix + path4;
+  if (!skipNamespace && connection.namespace && connection.namespace.prefix && !path5.startsWith(connection.namespace.prefix)) {
+    path5 = connection.namespace.prefix + path5;
   }
-  return path4;
+  return path5;
 }
 function comparePaths(connection, a, b) {
   if (!a || !b) {
@@ -37939,9 +37939,9 @@ function getMessageLimit(response) {
   let uid = parseUintValue(section[2] && section[2].value, MAX_UINT32_DIGITS);
   return uid ? { limit: limit2, uid } : { limit: limit2 };
 }
-function emitSafe(connection, event, ...args) {
+function emitSafe(connection, event, ...args2) {
   try {
-    connection.emit(event, ...args);
+    connection.emit(event, ...args2);
   } catch (err) {
     connection.log.warn({ msg: "Event listener failed", event, err, cid: connection.id });
   }
@@ -38095,9 +38095,9 @@ function mergeFetchRows(rows) {
   for (let row of rows) {
     let { bodyParts, binaryParts, ...rest } = row;
     Object.assign(merged, rest);
-    bodyParts?.forEach((value, key) => (merged.bodyParts ??= /* @__PURE__ */ new Map()).set(key, value));
-    binaryParts?.forEach((key) => (merged.binaryParts ??= /* @__PURE__ */ new Set()).add(key));
-    row.partialOrigins?.forEach((value, key) => (partialOrigins ??= /* @__PURE__ */ new Map()).set(key, value));
+    bodyParts?.forEach((value, key2) => (merged.bodyParts ??= /* @__PURE__ */ new Map()).set(key2, value));
+    binaryParts?.forEach((key2) => (merged.binaryParts ??= /* @__PURE__ */ new Set()).add(key2));
+    row.partialOrigins?.forEach((value, key2) => (partialOrigins ??= /* @__PURE__ */ new Map()).set(key2, value));
   }
   if (partialOrigins) {
     Object.defineProperty(merged, "partialOrigins", { value: partialOrigins, writable: true, configurable: true });
@@ -38122,7 +38122,7 @@ async function formatMessageResponse(untagged, mailbox, idHashAlgorithm, connect
   if (map2.seq && typeof responseType === "string" && responseType.toUpperCase() === "UIDFETCH") {
     map2.uid = map2.seq;
   }
-  let key;
+  let key2;
   let origin = false;
   let partialOrigins;
   let recordOrigin = (sectionKey) => {
@@ -38138,7 +38138,7 @@ async function formatMessageResponse(untagged, mailbox, idHashAlgorithm, connect
     let attribute = attributes[i];
     if (i % 2 === 0) {
       origin = false;
-      key = imap_compiler_default({
+      key2 = imap_compiler_default({
         attributes: [attribute]
       }).toString().toLowerCase().replace(/<(\d+)(\.\d+)?>$/, (match2, start) => {
         origin = parseUintValue(start, MAX_UINT32_DIGITS);
@@ -38146,7 +38146,7 @@ async function formatMessageResponse(untagged, mailbox, idHashAlgorithm, connect
       });
       continue;
     }
-    if (typeof key !== "string") {
+    if (typeof key2 !== "string") {
       continue;
     }
     let getString = (attribute2) => {
@@ -38173,7 +38173,7 @@ async function formatMessageResponse(untagged, mailbox, idHashAlgorithm, connect
     };
     let getArray = (attribute2) => getStringList(attribute2);
     let getUint = (attribute2, maxDigits) => parseUintValue(getString(attribute2), maxDigits);
-    switch (key) {
+    switch (key2) {
       case "body[]":
       case "binary[]":
         map2.source = getBuffer(attribute);
@@ -38241,9 +38241,9 @@ async function formatMessageResponse(untagged, mailbox, idHashAlgorithm, connect
         break;
       }
       default: {
-        let match2 = key.match(/(body|binary)\[/i);
+        let match2 = key2.match(/(body|binary)\[/i);
         if (match2) {
-          let partKey = key.replace(/^(body|binary)\[|]$/gi, "");
+          let partKey = key2.replace(/^(body|binary)\[|]$/gi, "");
           partKey = partKey.split(".fields", 1)[0];
           let value = getBuffer(attribute);
           if (partKey === "header") {
@@ -38268,14 +38268,14 @@ async function formatMessageResponse(untagged, mailbox, idHashAlgorithm, connect
     }
   }
   if (map2.emailId || map2.uid) {
-    let path4 = mailbox.path;
-    if (/[\u0080-\uffff]/.test(path4)) {
+    let path5 = mailbox.path;
+    if (/[\u0080-\uffff]/.test(path5)) {
       try {
-        path4 = import_iconv_lite2.default.encode(path4, "utf-7-imap").toString();
+        path5 = import_iconv_lite2.default.encode(path5, "utf-7-imap").toString();
       } catch {
       }
     }
-    map2.id = map2.emailId || createHash(idHashAlgorithm || "md5").update([path4, mailbox.uidValidity?.toString() || "", map2.uid.toString()].join(":")).digest("hex");
+    map2.id = map2.emailId || createHash(idHashAlgorithm || "md5").update([path5, mailbox.uidValidity?.toString() || "", map2.uid.toString()].join(":")).digest("hex");
   }
   if (partialOrigins) {
     Object.defineProperty(map2, "partialOrigins", { value: partialOrigins, writable: true, configurable: true });
@@ -38364,15 +38364,15 @@ function parseEnvelope(entry) {
   return envelope;
 }
 function getStructuredParams(arr) {
-  let key;
+  let key2;
   let params = {};
   [].concat(arr || []).forEach((val, j) => {
     if (j % 2) {
-      if (!isUnsafeKey(key)) {
-        params[key] = libmime_default.decodeWords((val && val.value || "").toString());
+      if (!isUnsafeKey(key2)) {
+        params[key2] = libmime_default.decodeWords((val && val.value || "").toString());
       }
     } else {
-      key = (val && val.value || "").toString().toLowerCase();
+      key2 = (val && val.value || "").toString().toLowerCase();
     }
   });
   if (params.filename && !params["filename*"] && /^[a-z\-_0-9]+'[a-z]*'[^'\x00-\x08\x0b\x0c\x0e-\x1f\u0080-\uffff]+/.test(params.filename)) {
@@ -38381,18 +38381,18 @@ function getStructuredParams(arr) {
       params["filename*"] = `${encoding}''${encodedValue}`;
     }
   }
-  Object.keys(params).forEach((key2) => {
+  Object.keys(params).forEach((key3) => {
     let actualKey;
     let nr;
     let value;
-    let match2 = key2.match(/\*((\d+)\*?)?$/);
+    let match2 = key3.match(/\*((\d+)\*?)?$/);
     if (!match2) {
       return;
     }
-    actualKey = key2.substring(0, match2.index).toLowerCase();
+    actualKey = key3.substring(0, match2.index).toLowerCase();
     nr = Number(match2[2]) || 0;
     if (isUnsafeKey(actualKey)) {
-      delete params[key2];
+      delete params[key3];
       return;
     }
     if (!params[actualKey] || typeof params[actualKey] !== "object") {
@@ -38401,20 +38401,20 @@ function getStructuredParams(arr) {
         values: []
       };
     }
-    value = params[key2];
+    value = params[key3];
     if (nr === 0 && match2[0].at(-1) === "*" && (match2 = value.match(/^([^']*)'[^']*'(.*)$/))) {
       params[actualKey].charset = match2[1] || "utf-8";
       value = match2[2];
     }
     params[actualKey].values.push({ nr, value });
-    delete params[key2];
+    delete params[key3];
   });
-  Object.keys(params).forEach((key2) => {
+  Object.keys(params).forEach((key3) => {
     let value;
-    if (params[key2] && Array.isArray(params[key2].values)) {
-      value = params[key2].values.sort((a, b) => a.nr - b.nr).map((val) => val && val.value || "").join("");
-      if (params[key2].charset) {
-        params[key2] = libmime_default.decodeWords("=?" + params[key2].charset + "?Q?" + value.replace(/[=?_\s]/g, (s) => {
+    if (params[key3] && Array.isArray(params[key3].values)) {
+      value = params[key3].values.sort((a, b) => a.nr - b.nr).map((val) => val && val.value || "").join("");
+      if (params[key3].charset) {
+        params[key3] = libmime_default.decodeWords("=?" + params[key3].charset + "?Q?" + value.replace(/[=?_\s]/g, (s) => {
           if (s === " ") {
             return "_";
           }
@@ -38422,7 +38422,7 @@ function getStructuredParams(arr) {
           return "%" + (c.length < 2 ? "0" : "") + c;
         }).replace(/%/g, "=") + "?=");
       } else {
-        params[key2] = libmime_default.decodeWords(value);
+        params[key3] = libmime_default.decodeWords(value);
       }
     }
   });
@@ -38601,8 +38601,8 @@ function isValidSequenceValue(value) {
 function isDecimalString(value, maxDigits) {
   return typeof value === "string" && value.length > 0 && value.length <= maxDigits && /^[0-9]+$/.test(value);
 }
-function isUnsafeKey(key) {
-  return UNSAFE_OBJECT_KEYS.has(key);
+function isUnsafeKey(key2) {
+  return UNSAFE_OBJECT_KEYS.has(key2);
 }
 function getStringList(list3) {
   if (!Array.isArray(list3)) {
@@ -39001,7 +39001,7 @@ var init_proxy_connection = __esm({
             requestHeaders["Proxy-Authorization"] = `Basic ${Buffer.from(credentials).toString("base64")}`;
           }
           socket.write(`CONNECT ${authority} HTTP/1.1\r
-` + Object.keys(requestHeaders).map((key) => `${key}: ${requestHeaders[key]}`).join("\r\n") + "\r\n\r\n");
+` + Object.keys(requestHeaders).map((key2) => `${key2}: ${requestHeaders[key2]}`).join("\r\n") + "\r\n\r\n");
           socket.on("data", onSocketData);
         }
         socket = secureProxy ? tls.connect(connectOptions, onConnected) : net3.connect(connectOptions, onConnected);
@@ -39577,9 +39577,9 @@ var require_libqp = __commonJS({
           this._encodeSlices(Buffer.of(this._heldByte), buf[0]);
           this._heldByte = void 0;
         }
-        const last = buf[buf.length - 1];
-        if (isWhitespace3(last) || this.options.binary && last === 13) {
-          this._heldByte = last;
+        const last2 = buf[buf.length - 1];
+        if (isWhitespace3(last2) || this.options.binary && last2 === 13) {
+          this._heldByte = last2;
           buf = buf.subarray(0, buf.length - 1);
         }
         this._encodeSlices(buf, this._heldByte);
@@ -40219,8 +40219,8 @@ var require_charset = __commonJS({
       pushText(text2, final) {
         text2 = this.highSurrogate + (text2 || "");
         this.highSurrogate = "";
-        let last = text2.charCodeAt(text2.length - 1);
-        if (!final && last >= 55296 && last <= 56319) {
+        let last2 = text2.charCodeAt(text2.length - 1);
+        if (!final && last2 >= 55296 && last2 <= 56319) {
           this.highSurrogate = text2.slice(-1);
           text2 = text2.slice(0, -1);
         }
@@ -42381,16 +42381,16 @@ var require_libmime = __commonJS({
       }
       return -1;
     };
-    var setOwnProperty2 = (obj, key, value) => {
-      if (key === "__proto__") {
-        Object.defineProperty(obj, key, {
+    var setOwnProperty2 = (obj, key2, value) => {
+      if (key2 === "__proto__") {
+        Object.defineProperty(obj, key2, {
           value,
           writable: true,
           enumerable: true,
           configurable: true
         });
       } else {
-        obj[key] = value;
+        obj[key2] = value;
       }
     };
     var PROTOTYPE_KEYS2 = new Set(Object.getOwnPropertyNames(Object.prototype));
@@ -42464,13 +42464,13 @@ var require_libmime = __commonJS({
           }
           let prefixLength = lineDepth && line.charCodeAt(lineDepth) === 32 ? lineDepth + 1 : lineDepth;
           let content = line.slice(prefixLength);
-          let last = parts.length ? parts[parts.length - 1] : "";
-          let isSoftBreak = lineDepth === depth && last.endsWith(" ") && !(partsLength === 3 && parts.join("") === "-- ");
+          let last2 = parts.length ? parts[parts.length - 1] : "";
+          let isSoftBreak = lineDepth === depth && last2.endsWith(" ") && !(partsLength === 3 && parts.join("") === "-- ");
           if (isSoftBreak) {
             if (delSp) {
               parts.pop();
-              partsLength -= last.length;
-              pushPart(last.slice(0, -1));
+              partsLength -= last2.length;
+              pushPart(last2.slice(0, -1));
               pushPart(content);
             } else {
               pushPart(lineDepth ? content : content.replace(/^ /, ""));
@@ -42706,9 +42706,9 @@ var require_libmime = __commonJS({
        * @return {Object} An object of {key, value}
        */
       decodeHeader(headerLine) {
-        let line = (headerLine || "").toString().replace(/(?:\r?\n|\r)[ \t]*/g, " ").trim(), match2 = line.match(/^\s*([^:]+):(.*)$/), key = (match2 && match2[1] || "").trim().toLowerCase(), value = (match2 && match2[2] || "").trim();
+        let line = (headerLine || "").toString().replace(/(?:\r?\n|\r)[ \t]*/g, " ").trim(), match2 = line.match(/^\s*([^:]+):(.*)$/), key2 = (match2 && match2[1] || "").trim().toLowerCase(), value = (match2 && match2[2] || "").trim();
         return {
-          key,
+          key: key2,
           value
         };
       }
@@ -42761,9 +42761,9 @@ var require_libmime = __commonJS({
       buildHeaderValue(structured) {
         let paramsArray = [];
         let params = structured.params || {};
-        Object.keys(params).forEach((key) => {
-          let value2 = params[key];
-          let param = key.replace(/[\x00-\x1f\x7f]/g, "");
+        Object.keys(params).forEach((key2) => {
+          let value2 = params[key2];
+          let param = key2.replace(/[\x00-\x1f\x7f]/g, "");
           if (!this.isPlainParamValue(value2) || value2.length >= 75) {
             this.buildHeaderParam(param, value2, 50).forEach((encodedParam) => {
               if (!/[\s"\\;:/=(),<>@[\]?]|^[-']|'$/.test(encodedParam.value) || encodedParam.key.endsWith("*")) {
@@ -42813,7 +42813,7 @@ var require_libmime = __commonJS({
           enumerable: false,
           configurable: true
         });
-        let key = false;
+        let key2 = false;
         let value = "";
         let valueEnd = 0;
         let stage = STAGE_VALUE2;
@@ -42831,10 +42831,10 @@ var require_libmime = __commonJS({
             if (name3 && !Object.hasOwn(response.params, name3)) {
               setOwnProperty2(response.params, name3, "");
             }
-          } else if (key === false) {
+          } else if (key2 === false) {
             response.value = collected;
-          } else if (!Object.hasOwn(response.params, key)) {
-            setOwnProperty2(response.params, key, collected);
+          } else if (!Object.hasOwn(response.params, key2)) {
+            setOwnProperty2(response.params, key2, collected);
           }
         };
         for (let i = 0, len = str.length; i < len; i++) {
@@ -42853,7 +42853,7 @@ var require_libmime = __commonJS({
           switch (stage) {
             case STAGE_KEY2:
               if (chr === "=") {
-                key = value.substring(0, valueEnd).toLowerCase();
+                key2 = value.substring(0, valueEnd).toLowerCase();
                 value = "";
                 valueEnd = 0;
                 stage = STAGE_VALUE2;
@@ -42877,7 +42877,7 @@ var require_libmime = __commonJS({
               if (escaped) {
                 value += chr;
                 valueEnd = value.length;
-                tokenOpen = key !== false && !quote;
+                tokenOpen = key2 !== false && !quote;
               } else if (chr === "\\") {
                 escaped = true;
                 continue;
@@ -42898,7 +42898,7 @@ var require_libmime = __commonJS({
               } else {
                 value += chr;
                 valueEnd = value.length;
-                tokenOpen = key !== false && !quote;
+                tokenOpen = key2 !== false && !quote;
               }
               escaped = false;
               break;
@@ -42906,15 +42906,15 @@ var require_libmime = __commonJS({
         }
         commit();
         let continuations = /* @__PURE__ */ new Map();
-        for (let key2 of Object.keys(response.params)) {
-          let match2 = key2.match(/\*((\d+)\*?)?$/);
+        for (let key3 of Object.keys(response.params)) {
+          let match2 = key3.match(/\*((\d+)\*?)?$/);
           if (!match2) {
             continue;
           }
-          let actualKey = key2.substring(0, match2.index).toLowerCase();
+          let actualKey = key3.substring(0, match2.index).toLowerCase();
           let nr = Number(match2[2]) || 0;
-          let value2 = response.params[key2];
-          delete response.params[key2];
+          let value2 = response.params[key3];
+          delete response.params[key3];
           let continuation = continuations.get(actualKey);
           if (!continuation) {
             continuation = {
@@ -42929,11 +42929,11 @@ var require_libmime = __commonJS({
           }
           continuation.values.push({ nr, value: value2 });
         }
-        for (let [key2, continuation] of continuations) {
+        for (let [key3, continuation] of continuations) {
           let value2 = continuation.values.sort((a, b) => a.nr - b.nr).map((val) => val.value).join("");
-          response.decodedParams.push(key2);
+          response.decodedParams.push(key3);
           if (!continuation.charset) {
-            setOwnProperty2(response.params, key2, this.decodeWords(value2));
+            setOwnProperty2(response.params, key3, this.decodeWords(value2));
             continue;
           }
           let qpValue = value2.replace(/[=_\s]/g, (s) => {
@@ -42943,7 +42943,7 @@ var require_libmime = __commonJS({
             let c = s.charCodeAt(0).toString(16);
             return "%" + (c.length < 2 ? "0" : "") + c;
           }).replace(/%/g, "=");
-          setOwnProperty2(response.params, key2, this.decodeWord(continuation.charset, "Q", qpValue));
+          setOwnProperty2(response.params, key3, this.decodeWord(continuation.charset, "Q", qpValue));
         }
         return response;
       }
@@ -42963,7 +42963,7 @@ var require_libmime = __commonJS({
        * @param {String} [fromCharset='UTF-8'] Source character set
        * @return {Array} A list of encoded keys and headers
        */
-      buildHeaderParam(key, data, maxLength, fromCharset) {
+      buildHeaderParam(key2, data, maxLength, fromCharset) {
         let list3 = [];
         if (typeof data !== "string" && !node_buffer_1.Buffer.isBuffer(data)) {
           data = data === null || data === void 0 ? "" : data.toString();
@@ -42979,7 +42979,7 @@ var require_libmime = __commonJS({
           if (encodedStr.length <= maxLength) {
             return [
               {
-                key,
+                key: key2,
                 value: encodedStr
               }
             ];
@@ -43051,7 +43051,7 @@ var require_libmime = __commonJS({
           // encoded lines: {name}*{part}*
           // unencoded lines: {name}*{part}
           // if any line needs to be encoded then the first line (part==0) is always encoded
-          key: key + "*" + i2 + (item.encoded ? "*" : ""),
+          key: key2 + "*" + i2 + (item.encoded ? "*" : ""),
           value: item.line
         }));
       }
@@ -43237,45 +43237,45 @@ var require_headers = __commonJS({
        * @param {string} key
        * @returns {boolean}
        */
-      hasHeader(key) {
+      hasHeader(key2) {
         if (!this.parsed) {
           this._parseHeaders();
         }
         let lines = this._getLines();
-        key = this._normalizeHeader(key);
-        return typeof lines.find((line) => line.key === key) === "object";
+        key2 = this._normalizeHeader(key2);
+        return typeof lines.find((line) => line.key === key2) === "object";
       }
       /**
        * @param {string} key
        * @returns {string[]}
        */
-      get(key) {
+      get(key2) {
         if (!this.parsed) {
           this._parseHeaders();
         }
         let headerLines = this._getLines();
-        key = this._normalizeHeader(key);
-        let lines = headerLines.filter((line) => line.key === key).map((line) => this._decodeHeaderValue(line.line));
+        key2 = this._normalizeHeader(key2);
+        let lines = headerLines.filter((line) => line.key === key2).map((line) => this._decodeHeaderValue(line.line));
         return lines;
       }
       /**
        * @param {string} key
        * @returns {DecodedHeader[]}
        */
-      getDecoded(key) {
-        return this.get(key).map((line) => this.libmime.decodeHeader(line)).filter((line) => line && line.value);
+      getDecoded(key2) {
+        return this.get(key2).map((line) => this.libmime.decodeHeader(line)).filter((line) => line && line.value);
       }
       /**
        * @param {string} key
        * @returns {string}
        */
-      getFirst(key) {
+      getFirst(key2) {
         if (!this.parsed) {
           this._parseHeaders();
         }
         let lines = this._getLines();
-        key = this._normalizeHeader(key);
-        let header = lines.find((line) => line.key === key);
+        key2 = this._normalizeHeader(key2);
+        let header = lines.find((line) => line.key === key2);
         if (!header) {
           return "";
         }
@@ -43296,7 +43296,7 @@ var require_headers = __commonJS({
        * @param {number} [index]
        * @returns {void}
        */
-      add(key, value, index) {
+      add(key2, value, index) {
         if (typeof value === "undefined") {
           return;
         }
@@ -43307,7 +43307,7 @@ var require_headers = __commonJS({
           value = Buffer.from(value);
         }
         value = value.toString("binary");
-        this.addFormatted(key, this.libmime.foldLines(key + ": " + value.replace(/[\r\n]/g, ""), 76, false), index);
+        this.addFormatted(key2, this.libmime.foldLines(key2 + ": " + value.replace(/[\r\n]/g, ""), 76, false), index);
       }
       /**
        * @param {string} key
@@ -43315,7 +43315,7 @@ var require_headers = __commonJS({
        * @param {number} [index]
        * @returns {void}
        */
-      addFormatted(key, line, index) {
+      addFormatted(key2, line, index) {
         if (!this.parsed) {
           this._parseHeaders();
         }
@@ -43333,7 +43333,7 @@ var require_headers = __commonJS({
           return;
         }
         let header = {
-          key: this._normalizeHeader(key),
+          key: this._normalizeHeader(key2),
           line
         };
         if (index < 1) {
@@ -43348,14 +43348,14 @@ var require_headers = __commonJS({
        * @param {string} key
        * @returns {void}
        */
-      remove(key) {
+      remove(key2) {
         if (!this.parsed) {
           this._parseHeaders();
         }
         let lines = this._getLines();
-        key = this._normalizeHeader(key);
+        key2 = this._normalizeHeader(key2);
         for (let i = lines.length - 1; i >= 0; i--) {
-          if (lines[i].key === key) {
+          if (lines[i].key === key2) {
             this.changed = true;
             lines.splice(i, 1);
           }
@@ -43367,18 +43367,18 @@ var require_headers = __commonJS({
        * @param {number} [relativeIndex]
        * @returns {void}
        */
-      update(key, value, relativeIndex) {
+      update(key2, value, relativeIndex) {
         if (!this.parsed) {
           this._parseHeaders();
         }
         let lines = this._getLines();
-        let keyName = key;
+        let keyName = key2;
         let index = 0;
-        key = this._normalizeHeader(key);
+        key2 = this._normalizeHeader(key2);
         let relativeIndexCount = 0;
         let relativeMatchFound = false;
         for (let i = lines.length - 1; i >= 0; i--) {
-          if (lines[i].key === key) {
+          if (lines[i].key === key2) {
             if (relativeIndex && relativeIndex !== relativeIndexCount) {
               relativeIndexCount++;
               continue;
@@ -43437,8 +43437,8 @@ var require_headers = __commonJS({
        * @param {string} key
        * @returns {string}
        */
-      _normalizeHeader(key) {
-        return (key || "").toLowerCase().trim();
+      _normalizeHeader(key2) {
+        return (key2 || "").toLowerCase().trim();
       }
       /**
        * Rewrites the line breaks of a header line so that the line can only ever parse
@@ -45068,12 +45068,12 @@ async function refetchDroppedSections(client, response, range, options, sections
   if (retry.headers) {
     response.headers = retry.headers;
   }
-  for (let [key, value] of retry.bodyParts || []) {
-    (response.bodyParts ??= /* @__PURE__ */ new Map()).set(key, value);
-    if (retry.binaryParts && retry.binaryParts.has(key)) {
-      (response.binaryParts ??= /* @__PURE__ */ new Set()).add(key);
+  for (let [key2, value] of retry.bodyParts || []) {
+    (response.bodyParts ??= /* @__PURE__ */ new Map()).set(key2, value);
+    if (retry.binaryParts && retry.binaryParts.has(key2)) {
+      (response.binaryParts ??= /* @__PURE__ */ new Set()).add(key2);
     } else if (response.binaryParts) {
-      response.binaryParts.delete(key);
+      response.binaryParts.delete(key2);
     }
   }
 }
@@ -45432,28 +45432,28 @@ async function downloadMessageParts(client, range, parts, options) {
       continue;
     }
     if (keyParts.length === 1) {
-      let key = keyParts[0];
+      let key2 = keyParts[0];
       if (content.length > maxBytes) {
         client.log.warn({
           msg: "Server returned more than the requested window, truncating the part",
-          part: key,
+          part: key2,
           maxBytes,
           received: content.length,
           cid: client.id
         });
         content = content.subarray(0, maxBytes);
       }
-      if (!data[key]) {
-        data[key] = { content };
+      if (!data[key2]) {
+        data[key2] = { content };
       } else {
-        data[key].content = content;
+        data[key2].content = content;
       }
     } else if (keyParts.length === 2) {
-      let key = keyParts[0];
-      if (!data[key]) {
-        data[key] = {};
+      let key2 = keyParts[0];
+      if (!data[key2]) {
+        data[key2] = {};
       }
-      let entry = data[key];
+      let entry = data[key2];
       if (!entry.meta) {
         entry.meta = {};
       }
@@ -45546,8 +45546,8 @@ var init_download = __esm({
       if (expected.uid && response.uid && response.uid !== expected.uid) {
         return true;
       }
-      for (let [key, start] of expected.origins) {
-        let origin = response.partialOrigins && response.partialOrigins.get(key);
+      for (let [key2, start] of expected.origins) {
+        let origin = response.partialOrigins && response.partialOrigins.get(key2);
         if (typeof origin === "number" && origin !== start) {
           return true;
         }
@@ -45565,7 +45565,7 @@ async function id(connection, clientInfo) {
   let response;
   try {
     let map2 = {};
-    let formattedClientInfo = !clientInfo ? null : Object.keys(clientInfo).map((key) => [key, formatValue(key, clientInfo[key])]).filter((entry) => entry[1]).flatMap((entry) => entry);
+    let formattedClientInfo = !clientInfo ? null : Object.keys(clientInfo).map((key2) => [key2, formatValue(key2, clientInfo[key2])]).filter((entry) => entry[1]).flatMap((entry) => entry);
     if (formattedClientInfo && !formattedClientInfo.length) {
       formattedClientInfo = null;
     }
@@ -45575,13 +45575,13 @@ async function id(connection, clientInfo) {
         // Even indices (i % 2 === 0) are keys, odd indices are the corresponding values.
         ID: async (untagged) => {
           let params = untagged.attributes && untagged.attributes[0];
-          let key;
+          let key2;
           (Array.isArray(params) ? params : [].concat(params || [])).forEach((val, i) => {
             let value = getStringValue(val);
             if (i % 2 === 0) {
-              key = value;
-            } else if (key !== void 0 && value !== void 0) {
-              let name3 = key.toLowerCase().trim();
+              key2 = value;
+            } else if (key2 !== void 0 && value !== void 0) {
+              let name3 = key2.toLowerCase().trim();
               if (!isUnsafeKey(name3)) {
                 map2[name3] = value;
               }
@@ -45598,8 +45598,8 @@ async function id(connection, clientInfo) {
     return false;
   }
 }
-function formatValue(key, value) {
-  switch (key.toLowerCase()) {
+function formatValue(key2, value) {
+  switch (key2.toLowerCase()) {
     case "date":
       return formatDateTime(value);
     default:
@@ -46774,22 +46774,22 @@ async function list2(connection, reference, mailbox, options) {
     let auxArgsAvailable = hasCapability(connection, "SPECIAL-USE") || connection.capabilities.has("CHILDREN") || supportsExtendedList;
     let stageHasAuxArgs = (stage) => (stage.status || stage.subscribed) && stage.aux !== false && !connection.skipListAuxArgs && auxArgsAvailable;
     let buildListArgs = (stage) => {
-      let args = [];
+      let args2 = [];
       if (stage.status) {
-        args.push({ type: "ATOM", value: "STATUS" }, statusQueryAttributes);
+        args2.push({ type: "ATOM", value: "STATUS" }, statusQueryAttributes);
       }
       if (stageHasAuxArgs(stage)) {
         if (hasCapability(connection, "SPECIAL-USE")) {
-          args.push({ type: "ATOM", value: "SPECIAL-USE" });
+          args2.push({ type: "ATOM", value: "SPECIAL-USE" });
         }
         if (connection.capabilities.has("CHILDREN") || supportsExtendedList) {
-          args.push({ type: "ATOM", value: "CHILDREN" });
+          args2.push({ type: "ATOM", value: "CHILDREN" });
         }
       }
       if (stage.subscribed) {
-        args.push({ type: "ATOM", value: "SUBSCRIBED" });
+        args2.push({ type: "ATOM", value: "SUBSCRIBED" });
       }
-      return args;
+      return args2;
     };
     let addSpecialUseMatch = (entry, type, source) => {
       if (!specialUseMatches[type]) {
@@ -46875,8 +46875,8 @@ async function list2(connection, reference, mailbox, options) {
               return;
             }
             let map2 = { path: statusPath };
-            parseStatusList(statusList, (key, value) => {
-              map2[key] = value;
+            parseStatusList(statusList, (key2, value) => {
+              map2[key2] = value;
             });
             statusMap.set(statusPath, map2);
           }
@@ -47178,9 +47178,9 @@ async function select(connection, pathInput, options) {
     return;
   }
   options = options || {};
-  let path4 = normalizePath(connection, pathInput);
-  if (!connection.folders.has(path4)) {
-    let folders = await connection.run("LIST", "", path4);
+  let path5 = normalizePath(connection, pathInput);
+  if (!connection.folders.has(path5)) {
+    let folders = await connection.run("LIST", "", path5);
     if (!folders) {
       throw new Error("Failed to fetch folders");
     }
@@ -47188,14 +47188,14 @@ async function select(connection, pathInput, options) {
       connection.folders.set(folder.path, folder);
     });
   }
-  let folderListData = connection.folders.has(path4) ? connection.folders.get(path4) : false;
+  let folderListData = connection.folders.has(path5) ? connection.folders.get(path5) : false;
   let response;
   try {
-    let map2 = { path: path4 };
+    let map2 = { path: path5 };
     if (folderListData) {
-      ["delimiter", "specialUse", "subscribed", "listed"].forEach((key) => {
-        if (folderListData[key]) {
-          map2[key] = folderListData[key];
+      ["delimiter", "specialUse", "subscribed", "listed"].forEach((key2) => {
+        if (folderListData[key2]) {
+          map2[key2] = folderListData[key2];
         }
       });
     }
@@ -47211,7 +47211,7 @@ async function select(connection, pathInput, options) {
       ]);
       map2.qresync = true;
     }
-    let encodedPath = encodePath(connection, path4);
+    let encodedPath = encodePath(connection, path5);
     let selectCommand = {
       command: !options.readOnly ? "SELECT" : "EXAMINE",
       /* c8 ignore next */
@@ -47231,14 +47231,14 @@ async function select(connection, pathInput, options) {
           }
           let section2 = !untagged.attributes[0].value && untagged.attributes[0].section;
           if (section2 && section2.length > 1 && section2[0] && section2[0].type === "ATOM" && typeof section2[0].value === "string") {
-            let key = section2[0].value.toLowerCase();
+            let key2 = section2[0].value.toLowerCase();
             let value;
             if (section2[1] && typeof section2[1].value === "string") {
               value = section2[1].value;
             } else if (Array.isArray(section2[1])) {
               value = getStringList(section2[1]);
             }
-            let field = VALUED_RESPONSE_CODES[key];
+            let field = VALUED_RESPONSE_CODES[key2];
             if (field) {
               let parsed = field.parse(value);
               if (parsed !== false) {
@@ -47271,12 +47271,12 @@ async function select(connection, pathInput, options) {
         // since the client's last known state. Only received when QRESYNC was requested.
         // A dummy mailbox object is passed because the mailbox isn't officially open yet.
         VANISHED: async (untagged) => {
-          await connection.untaggedVanished(untagged, { path: path4, uidNext: false, uidValidity: false });
+          await connection.untaggedVanished(untagged, { path: path5, uidNext: false, uidValidity: false });
         },
         // Untagged FETCH during SELECT/EXAMINE: only occurs with QRESYNC, delivering
         // updated flags for messages that changed since the client's last modseq.
         FETCH: async (untagged) => {
-          await connection.untaggedFetch(untagged, { path: path4, uidNext: false, uidValidity: false });
+          await connection.untaggedFetch(untagged, { path: path5, uidNext: false, uidValidity: false });
         }
       }
     });
@@ -47290,7 +47290,7 @@ async function select(connection, pathInput, options) {
     }
     let currentMailbox = connection.mailbox;
     connection.mailbox = false;
-    let reopened = !currentMailbox || currentMailbox.path !== path4 || !!currentMailbox.uidValidity && !!map2.uidValidity && currentMailbox.uidValidity !== map2.uidValidity;
+    let reopened = !currentMailbox || currentMailbox.path !== path5 || !!currentMailbox.uidValidity && !!map2.uidValidity && currentMailbox.uidValidity !== map2.uidValidity;
     if (currentMailbox && reopened) {
       emitSafe(connection, "mailboxClose", currentMailbox);
     }
@@ -47301,10 +47301,10 @@ async function select(connection, pathInput, options) {
       emitSafe(connection, "mailboxOpen", connection.mailbox);
     } else {
       if (typeof map2.exists === "number" && map2.exists !== currentMailbox.exists) {
-        emitSafe(connection, "exists", { path: path4, count: map2.exists, prevCount: currentMailbox.exists });
+        emitSafe(connection, "exists", { path: path5, count: map2.exists, prevCount: currentMailbox.exists });
       }
       if (map2.highestModseq && map2.highestModseq !== currentMailbox.highestModseq) {
-        emitSafe(connection, "highestModseq", { path: path4, highestModseq: map2.highestModseq, prevHighestModseq: currentMailbox.highestModseq });
+        emitSafe(connection, "highestModseq", { path: path5, highestModseq: map2.highestModseq, prevHighestModseq: currentMailbox.highestModseq });
       }
     }
     response.next();
@@ -47416,9 +47416,9 @@ async function fetch(connection, range, query, options) {
       if (query.uid) {
         queryStructure.push({ type: "ATOM", value: "UID" });
       }
-      ["flags", "bodyStructure", "envelope", "internalDate"].forEach((key) => {
-        if (items[key]) {
-          queryStructure.push({ type: "ATOM", value: key.toUpperCase() });
+      ["flags", "bodyStructure", "envelope", "internalDate"].forEach((key2) => {
+        if (items[key2]) {
+          queryStructure.push({ type: "ATOM", value: key2.toUpperCase() });
         }
       });
       if (items.size) {
@@ -47469,13 +47469,13 @@ async function fetch(connection, range, query, options) {
           if (!part) {
             return;
           }
-          let key;
+          let key2;
           let partial;
           if (typeof part === "object") {
             if (!part.key || typeof part.key !== "string") {
               return;
             }
-            key = part.key.toUpperCase();
+            key2 = part.key.toUpperCase();
             if (part.start || part.maxLength) {
               partial = [Number(part.start) || 0];
               if (part.maxLength && !isNaN(part.maxLength)) {
@@ -47483,11 +47483,11 @@ async function fetch(connection, range, query, options) {
               }
             }
           } else if (typeof part === "string") {
-            key = part.toUpperCase();
+            key2 = part.toUpperCase();
           } else {
             return;
           }
-          setBodyPeek({ type: "ATOM", value: key }, partial);
+          setBodyPeek({ type: "ATOM", value: key2 }, partial);
         });
       }
       let queryAttribute = queryStructure;
@@ -47533,11 +47533,11 @@ async function fetch(connection, range, query, options) {
             }
             let formatted = await formatMessageResponse(untagged, mailbox, connection.idHashAlgorithm, connection);
             if (typeof options.onUntaggedFetch === "function") {
-              let key = options.uid ? formatted.uid || formatted.seq : formatted.seq;
-              if (retryCount && key <= maxDelivered) {
+              let key2 = options.uid ? formatted.uid || formatted.seq : formatted.seq;
+              if (retryCount && key2 <= maxDelivered) {
                 return;
               }
-              maxDelivered = Math.max(maxDelivered, key);
+              maxDelivered = Math.max(maxDelivered, key2);
               try {
                 await new Promise((resolve2, reject) => {
                   options.onUntaggedFetch(formatted, (err) => {
@@ -47604,49 +47604,49 @@ var init_fetch = __esm({
 });
 
 // node_modules/imapflow/dist/esm/commands/create.js
-async function create(connection, path4) {
+async function create(connection, path5) {
   if (!isAuthenticatedState(connection)) {
     return;
   }
-  path4 = normalizePath(connection, path4);
+  path5 = normalizePath(connection, path5);
   let response;
   try {
     let map2 = {
-      path: path4
+      path: path5
     };
-    response = await connection.exec("CREATE", [{ type: "ATOM", value: encodePath(connection, path4) }]);
+    response = await connection.exec("CREATE", [{ type: "ATOM", value: encodePath(connection, path5) }]);
     let section = response.response.attributes && response.response.attributes[0] && response.response.attributes[0].section && response.response.attributes[0].section.length ? response.response.attributes[0].section : false;
     if (section) {
-      let key;
+      let key2;
       section.forEach((attribute, i) => {
         if (i % 2 === 0) {
-          key = attribute && typeof attribute.value === "string" ? attribute.value : false;
+          key2 = attribute && typeof attribute.value === "string" ? attribute.value : false;
           return;
         }
-        if (!key) {
+        if (!key2) {
           return;
         }
         let value;
-        switch (key.toLowerCase()) {
+        switch (key2.toLowerCase()) {
           case "mailboxid":
-            key = "mailboxId";
+            key2 = "mailboxId";
             value = Array.isArray(attribute) && attribute[0] && typeof attribute[0].value === "string" ? attribute[0].value : false;
             break;
         }
-        if (key && value) {
-          map2[key] = value;
+        if (key2 && value) {
+          map2[key2] = value;
         }
       });
     }
     map2.created = true;
     response.next();
-    await connection.run("SUBSCRIBE", path4);
+    await connection.run("SUBSCRIBE", path5);
     return map2;
   } catch (err) {
     let errorCode = getStatusCode(err.response);
     if (errorCode === "ALREADYEXISTS") {
       return {
-        path: path4,
+        path: path5,
         created: false
       };
     }
@@ -47661,21 +47661,21 @@ var init_create = __esm({
 });
 
 // node_modules/imapflow/dist/esm/commands/delete.js
-async function deleteMailbox(connection, path4) {
+async function deleteMailbox(connection, path5) {
   if (!isAuthenticatedState(connection)) {
     return;
   }
-  path4 = normalizePath(connection, path4);
+  path5 = normalizePath(connection, path5);
   let selected = getSelectedMailbox(connection);
-  if (selected && selected.path === path4) {
+  if (selected && selected.path === path5) {
     await connection.run("CLOSE", { unselect: true });
   }
   let response;
   try {
     let map2 = {
-      path: path4
+      path: path5
     };
-    response = await connection.exec("DELETE", [{ type: "ATOM", value: encodePath(connection, path4) }]);
+    response = await connection.exec("DELETE", [{ type: "ATOM", value: encodePath(connection, path5) }]);
     response.next();
     return map2;
   } catch (err) {
@@ -47690,24 +47690,24 @@ var init_delete = __esm({
 });
 
 // node_modules/imapflow/dist/esm/commands/rename.js
-async function rename(connection, path4, newPath) {
+async function rename(connection, path5, newPath) {
   if (!isAuthenticatedState(connection)) {
     return;
   }
-  path4 = normalizePath(connection, path4);
+  path5 = normalizePath(connection, path5);
   newPath = normalizePath(connection, newPath);
   let selected = getSelectedMailbox(connection);
-  if (selected && selected.path === path4) {
+  if (selected && selected.path === path5) {
     await connection.run("CLOSE", { unselect: true });
   }
   let response;
   try {
     let map2 = {
-      path: path4,
+      path: path5,
       newPath
     };
     response = await connection.exec("RENAME", [
-      { type: "ATOM", value: encodePath(connection, path4) },
+      { type: "ATOM", value: encodePath(connection, path5) },
       { type: "ATOM", value: encodePath(connection, newPath) }
     ]);
     response.next();
@@ -47752,14 +47752,14 @@ var init_close = __esm({
 });
 
 // node_modules/imapflow/dist/esm/commands/subscription.js
-async function setSubscription(connection, command2, path4) {
+async function setSubscription(connection, command2, path5) {
   if (!isAuthenticatedState(connection)) {
     return;
   }
-  path4 = normalizePath(connection, path4);
+  path5 = normalizePath(connection, path5);
   let response;
   try {
-    response = await connection.exec(command2, [{ type: "ATOM", value: encodePath(connection, path4) }]);
+    response = await connection.exec(command2, [{ type: "ATOM", value: encodePath(connection, path5) }]);
     response.next();
     return true;
   } catch (err) {
@@ -47774,8 +47774,8 @@ var init_subscription = __esm({
 });
 
 // node_modules/imapflow/dist/esm/commands/subscribe.js
-async function subscribe(connection, path4) {
-  return await setSubscription(connection, "SUBSCRIBE", path4);
+async function subscribe(connection, path5) {
+  return await setSubscription(connection, "SUBSCRIBE", path5);
 }
 var init_subscribe = __esm({
   "node_modules/imapflow/dist/esm/commands/subscribe.js"() {
@@ -47784,8 +47784,8 @@ var init_subscribe = __esm({
 });
 
 // node_modules/imapflow/dist/esm/commands/unsubscribe.js
-async function unsubscribe(connection, path4) {
-  return await setSubscription(connection, "UNSUBSCRIBE", path4);
+async function unsubscribe(connection, path5) {
+  return await setSubscription(connection, "UNSUBSCRIBE", path5);
 }
 var init_unsubscribe = __esm({
   "node_modules/imapflow/dist/esm/commands/unsubscribe.js"() {
@@ -48204,12 +48204,12 @@ function parseEsearchResponse(attrs) {
       i++;
       continue;
     }
-    const key = token.value.toUpperCase();
+    const key2 = token.value.toUpperCase();
     if (i + 1 >= attrs.length) {
       i++;
       continue;
     }
-    switch (key) {
+    switch (key2) {
       // COUNT is a plain message count; MIN and MAX are sequence numbers or UIDs. All
       // three are bounded decimal runs - isNaN() would also admit '1e400' (Infinity)
       case "COUNT": {
@@ -48289,8 +48289,8 @@ function checkEsearchAnswer(attrs, uid, problems) {
   }
   const items = /* @__PURE__ */ new Map();
   for (; i < attrs.length; i += 2) {
-    const key = attrs[i];
-    if (Array.isArray(key) || !key || key.type !== "ATOM" || typeof key.value !== "string") {
+    const key2 = attrs[i];
+    if (Array.isArray(key2) || !key2 || key2.type !== "ATOM" || typeof key2.value !== "string") {
       problems.add("item name is not an atom");
       return correlator;
     }
@@ -48299,7 +48299,7 @@ function checkEsearchAnswer(attrs, uid, problems) {
       problems.add("item without a value");
       return correlator;
     }
-    const name3 = key.value.toUpperCase();
+    const name3 = key2.value.toUpperCase();
     if (items.has(name3)) {
       problems.add("repeated item");
     }
@@ -48787,45 +48787,45 @@ var init_append = __esm({
 });
 
 // node_modules/imapflow/dist/esm/commands/status.js
-async function status(connection, path4, query) {
-  if (!isAuthenticatedState(connection) || !path4) {
+async function status(connection, path5, query) {
+  if (!isAuthenticatedState(connection) || !path5) {
     return false;
   }
-  path4 = normalizePath(connection, path4);
-  let encodedPath = encodePath(connection, path4);
+  path5 = normalizePath(connection, path5);
+  let encodedPath = encodePath(connection, path5);
   let attributes = [{ type: encodedPath.indexOf("&") >= 0 ? "STRING" : "ATOM", value: encodedPath }];
   let queryAttributes = buildStatusQueryAttributes(connection, query);
   let syntheticRecent = query && query.recent && isRev2Active(connection);
   if (!queryAttributes.length) {
-    return syntheticRecent ? { path: path4, recent: 0 } : false;
+    return syntheticRecent ? { path: path5, recent: 0 } : false;
   }
   attributes.push(queryAttributes);
   let response;
   try {
-    let map2 = { path: path4 };
+    let map2 = { path: path5 };
     response = await connection.exec("STATUS", attributes, {
       untagged: {
         // STATUS response: * STATUS <mailbox> (<key> <value> <key> <value> ...)
         // Parsed as alternating key-value pairs (i % 2 pattern).
         STATUS: async (untagged) => {
           let selected = getSelectedMailbox(connection);
-          let currentMailbox = selected && selected.path === path4 ? selected : false;
+          let currentMailbox = selected && selected.path === path5 ? selected : false;
           let list3 = untagged.attributes && Array.isArray(untagged.attributes[1]) ? untagged.attributes[1] : false;
           if (!list3) {
             return;
           }
           let updates = [];
-          parseStatusList(list3, (key, value) => {
-            map2[key] = value;
-            if (currentMailbox && MAILBOX_UPDATERS[key]) {
-              updates.push([key, value]);
+          parseStatusList(list3, (key2, value) => {
+            map2[key2] = value;
+            if (currentMailbox && MAILBOX_UPDATERS[key2]) {
+              updates.push([key2, value]);
             }
           });
           if (currentMailbox && map2.uidValidity && currentMailbox.uidValidity && map2.uidValidity !== currentMailbox.uidValidity) {
             return;
           }
-          for (let [key, value] of updates) {
-            MAILBOX_UPDATERS[key](value, currentMailbox, connection, path4);
+          for (let [key2, value] of updates) {
+            MAILBOX_UPDATERS[key2](value, currentMailbox, connection, path5);
           }
         }
       }
@@ -48837,12 +48837,12 @@ async function status(connection, path4, query) {
     return map2;
   } catch (err) {
     if (err.responseStatus === "NO") {
-      let folders = await connection.run("LIST", "", path4, { listOnly: true }).catch((listErr) => {
+      let folders = await connection.run("LIST", "", path5, { listOnly: true }).catch((listErr) => {
         logConnectionError(connection, "Failed to check if the mailbox exists", listErr);
         return false;
       });
       if (folders && !folders.length) {
-        throw createImapError(`Mailbox doesn't exist: ${path4}`, "NotFound", { response: err });
+        throw createImapError(`Mailbox doesn't exist: ${path5}`, "NotFound", { response: err });
       }
     }
     connection.log.warn({ err, cid: connection.id });
@@ -48856,21 +48856,21 @@ var init_status = __esm({
     init_status_fields();
     init_errors3();
     MAILBOX_UPDATERS = {
-      messages: (value, mailbox, connection, path4) => {
+      messages: (value, mailbox, connection, path5) => {
         let prevCount = mailbox.exists;
         if (prevCount !== value) {
           mailbox.exists = value;
-          emitSafe(connection, "exists", { path: path4, count: value, prevCount });
+          emitSafe(connection, "exists", { path: path5, count: value, prevCount });
         }
       },
       uidNext: (value, mailbox) => {
         mailbox.uidNext = value;
       },
-      highestModseq: (value, mailbox, connection, path4) => {
+      highestModseq: (value, mailbox, connection, path5) => {
         let prevHighestModseq = mailbox.highestModseq;
         if (prevHighestModseq !== value) {
           mailbox.highestModseq = value;
-          emitSafe(connection, "highestModseq", { path: path4, highestModseq: value, prevHighestModseq });
+          emitSafe(connection, "highestModseq", { path: path5, highestModseq: value, prevHighestModseq });
         }
       }
     };
@@ -49033,43 +49033,43 @@ var init_compress = __esm({
 });
 
 // node_modules/imapflow/dist/esm/commands/quota.js
-async function quota(connection, path4) {
-  if (!isAuthenticatedState(connection) || !path4) {
+async function quota(connection, path5) {
+  if (!isAuthenticatedState(connection) || !path5) {
     return;
   }
   if (!connection.capabilities.has("QUOTA") && ![...connection.capabilities.keys()].some((capability2) => capability2.startsWith("QUOTA=RES-"))) {
     return false;
   }
-  path4 = normalizePath(connection, path4);
-  let map2 = { path: path4 };
+  path5 = normalizePath(connection, path5);
+  let map2 = { path: path5 };
   let processQuotaResponse = (untagged) => {
     let attributes = untagged.attributes && untagged.attributes[1];
     if (!attributes || !Array.isArray(attributes) || !attributes.length) {
       return false;
     }
-    let key = false;
+    let key2 = false;
     attributes.forEach((attribute, i) => {
       const position = i % 3;
       if (position === 0) {
-        key = attribute && typeof attribute.value === "string" ? attribute.value.toLowerCase() : false;
+        key2 = attribute && typeof attribute.value === "string" ? attribute.value.toLowerCase() : false;
         return;
       }
-      if (!key) {
+      if (!key2) {
         return;
       }
       let value = parseUintValue(attribute && attribute.value);
       if (value === false) {
         return;
       }
-      if (isUnsafeKey(key) || key === "path" || key === "quotaroot") {
+      if (isUnsafeKey(key2) || key2 === "path" || key2 === "quotaroot") {
         return;
       }
-      let resource = map2[key];
+      let resource = map2[key2];
       if (typeof resource !== "object") {
         resource = {};
-        map2[key] = resource;
+        map2[key2] = resource;
       }
-      const multiplier = key === "storage" ? 1024 : 1;
+      const multiplier = key2 === "storage" ? 1024 : 1;
       if (position === 1) {
         resource.usage = value * multiplier;
       } else if (position === 2) {
@@ -49083,7 +49083,7 @@ async function quota(connection, path4) {
   let quotaFound = false;
   let response;
   try {
-    response = await connection.exec("GETQUOTAROOT", [{ type: "ATOM", value: encodePath(connection, path4) }], {
+    response = await connection.exec("GETQUOTAROOT", [{ type: "ATOM", value: encodePath(connection, path5) }], {
       untagged: {
         // QUOTAROOT response tells us which quota root applies to this mailbox.
         // A mailbox may have zero or one quota root.
@@ -49265,16 +49265,16 @@ async function runIdle(connection) {
   }
 }
 async function pollOnce(connection, session2) {
-  let path4 = connection.mailbox && connection.mailbox.path;
+  let path5 = connection.mailbox && connection.mailbox.path;
   switch (connection.missingIdleCommand) {
     case "SELECT":
       connection.log.debug({ msg: `Running SELECT to detect changes in folder`, cid: connection.id });
-      await connection.runInternal("SELECT", path4, { readOnly: session2.selectCommand.command === "EXAMINE" });
+      await connection.runInternal("SELECT", path5, { readOnly: session2.selectCommand.command === "EXAMINE" });
       break;
     case "STATUS": {
       connection.log.debug({ msg: `Running STATUS to detect changes in folder`, cid: connection.id });
       let polled = connection.mailbox;
-      let status2 = await connection.runInternal("STATUS", path4, {
+      let status2 = await connection.runInternal("STATUS", path5, {
         messages: true,
         uidNext: true,
         uidValidity: true,
@@ -49285,8 +49285,8 @@ async function pollOnce(connection, session2) {
         throw createImapError("STATUS poll failed", "PollFailed");
       }
       if (polled && connection.mailbox === polled && status2.uidValidity && polled.uidValidity && status2.uidValidity !== polled.uidValidity) {
-        connection.log.info({ msg: "UIDVALIDITY changed, selecting the mailbox again", path: path4, cid: connection.id });
-        await connection.runInternal("SELECT", path4, { readOnly: session2.selectCommand.command === "EXAMINE" });
+        connection.log.info({ msg: "UIDVALIDITY changed, selecting the mailbox again", path: path5, cid: connection.id });
+        await connection.runInternal("SELECT", path5, { readOnly: session2.selectCommand.command === "EXAMINE" });
       }
       break;
     }
@@ -49731,7 +49731,7 @@ async function searchPaged(client, query, options) {
   if (!limit2 || !query || typeof query !== "object") {
     return await client.run("SEARCH", query, options) || false;
   }
-  const keys = Object.fromEntries(Object.entries(query).filter(([key]) => key !== "all" && key !== "uid"));
+  const keys = Object.fromEntries(Object.entries(query).filter(([key2]) => key2 !== "all" && key2 !== "uid"));
   const hasKeys = Object.keys(keys).length > 0;
   const results = [];
   const add2 = (uids) => {
@@ -49896,9 +49896,9 @@ function flattenLoggedError(value, depth = 0, seen = /* @__PURE__ */ new Set()) 
     message: value.message,
     stack: value.stack
   };
-  for (let key of /* @__PURE__ */ new Set([...Object.keys(value), "cause", "errors"])) {
-    if (key in value) {
-      flatErr[key] = flattenLoggedError(value[key], depth + 1, seen);
+  for (let key2 of /* @__PURE__ */ new Set([...Object.keys(value), "cause", "errors"])) {
+    if (key2 in value) {
+      flatErr[key2] = flattenLoggedError(value[key2], depth + 1, seen);
     }
   }
   return flatErr;
@@ -49994,9 +49994,9 @@ var init_imap_flow = __esm({
           vendor: "Postal Systems",
           "support-url": "https://github.com/postalsys/imapflow/issues"
         }, typeof platform === "string" && platform ? { os: platform } : {}, this.options.clientInfo || {});
-        for (let key of Object.keys(this.clientInfo)) {
-          if (typeof this.clientInfo[key] === "string") {
-            this.clientInfo[key] = this.clientInfo[key].normalize("NFD").replace(new RegExp("\\p{Diacritic}", "gu"), "");
+        for (let key2 of Object.keys(this.clientInfo)) {
+          if (typeof this.clientInfo[key2] === "string") {
+            this.clientInfo[key2] = this.clientInfo[key2].normalize("NFD").replace(new RegExp("\\p{Diacritic}", "gu"), "");
           }
         }
         this.serverInfo = null;
@@ -50314,9 +50314,9 @@ var init_imap_flow = __esm({
         }
       }
       /** @internal */
-      getSectionHandler(key) {
-        if (this.sectionHandlers[key]) {
-          return this.sectionHandlers[key];
+      getSectionHandler(key2) {
+        if (this.sectionHandlers[key2]) {
+          return this.sectionHandlers[key2];
         }
       }
       // Releases a readable stream item exactly once. The item's `next` callback is the parser's
@@ -51570,12 +51570,12 @@ var init_imap_flow = __esm({
         }
       }
       /** @internal */
-      async ensureSelectedMailbox(path4) {
-        if (!path4) {
+      async ensureSelectedMailbox(path5) {
+        if (!path5) {
           return false;
         }
-        if (!this.mailbox || !comparePaths(this, this.mailbox.path, Array.isArray(path4) ? normalizePath(this, path4) : path4)) {
-          return await this.mailboxOpen(path4);
+        if (!this.mailbox || !comparePaths(this, this.mailbox.path, Array.isArray(path5) ? normalizePath(this, path5) : path5)) {
+          return await this.mailboxOpen(path5);
         }
         return true;
       }
@@ -51771,13 +51771,13 @@ var init_imap_flow = __esm({
           host: this.host,
           port: this.port
         }, this.tlsServername(), this.options.tls || {});
-        this.untaggedHandlers.OK = (...args) => this.initialOK(...args);
-        this.untaggedHandlers.BYE = (...args) => this.serverBye(...args);
+        this.untaggedHandlers.OK = (...args2) => this.initialOK(...args2);
+        this.untaggedHandlers.BYE = (...args2) => this.serverBye(...args2);
         this.untaggedHandlers.PREAUTH = () => this.initialPREAUTH();
-        this.untaggedHandlers.CAPABILITY = (...args) => this.untaggedCapability(...args);
-        this.sectionHandlers.CAPABILITY = (...args) => this.sectionCapability(...args);
-        this.untaggedHandlers.EXISTS = (...args) => this.untaggedExists(...args);
-        this.untaggedHandlers.EXPUNGE = (...args) => this.untaggedExpunge(...args);
+        this.untaggedHandlers.CAPABILITY = (...args2) => this.untaggedCapability(...args2);
+        this.sectionHandlers.CAPABILITY = (...args2) => this.sectionCapability(...args2);
+        this.untaggedHandlers.EXISTS = (...args2) => this.untaggedExists(...args2);
+        this.untaggedHandlers.EXPUNGE = (...args2) => this.untaggedExpunge(...args2);
         this.untaggedHandlers.FETCH = (untagged) => this.untaggedFetch(untagged);
         this.untaggedHandlers.VANISHED = (untagged) => this.untaggedVanished(untagged);
         let transport = this.options.transport;
@@ -52214,9 +52214,9 @@ var init_imap_flow = __esm({
        * let quota = await client.getQuota();
        * console.log(quota.storage.used, quota.storage.limit)
        */
-      async getQuota(path4) {
-        path4 = path4 || "INBOX";
-        return await this.run("QUOTA", path4);
+      async getQuota(path5) {
+        path5 = path5 || "INBOX";
+        return await this.run("QUOTA", path5);
       }
       /**
        * Lists available mailboxes as an Array
@@ -52268,8 +52268,8 @@ var init_imap_flow = __esm({
        * console.log(info.path);
        * // "INBOX.parent.child" // assumes "INBOX." as namespace prefix and "." as delimiter
        */
-      async mailboxCreate(path4) {
-        return await this.run("CREATE", path4);
+      async mailboxCreate(path5) {
+        return await this.run("CREATE", path5);
       }
       /**
        * Renames a mailbox. Throws on error.
@@ -52284,8 +52284,8 @@ var init_imap_flow = __esm({
        * console.log(info.newPath);
        * // "INBOX.Important stuff" // assumes "INBOX." as namespace prefix
        */
-      async mailboxRename(path4, newPath) {
-        return await this.run("RENAME", path4, newPath);
+      async mailboxRename(path5, newPath) {
+        return await this.run("RENAME", path5, newPath);
       }
       /**
        * Deletes a mailbox. Throws on error.
@@ -52299,8 +52299,8 @@ var init_imap_flow = __esm({
        * console.log(info.path);
        * // "INBOX.Important stuff" // assumes "INBOX." as namespace prefix
        */
-      async mailboxDelete(path4) {
-        return await this.run("DELETE", path4);
+      async mailboxDelete(path5) {
+        return await this.run("DELETE", path5);
       }
       /**
        * Subscribes to a mailbox
@@ -52311,8 +52311,8 @@ var init_imap_flow = __esm({
        * @example
        * await client.mailboxSubscribe('Important stuff');
        */
-      async mailboxSubscribe(path4) {
-        return await this.run("SUBSCRIBE", path4);
+      async mailboxSubscribe(path5) {
+        return await this.run("SUBSCRIBE", path5);
       }
       /**
        * Unsubscribes from a mailbox
@@ -52323,8 +52323,8 @@ var init_imap_flow = __esm({
        * @example
        * await client.mailboxUnsubscribe('Important stuff');
        */
-      async mailboxUnsubscribe(path4) {
-        return await this.run("UNSUBSCRIBE", path4);
+      async mailboxUnsubscribe(path5) {
+        return await this.run("UNSUBSCRIBE", path5);
       }
       /**
        * Opens a mailbox to access messages. You can perform message operations only against an opened mailbox.
@@ -52341,20 +52341,20 @@ var init_imap_flow = __esm({
        * console.log(mailbox.exists);
        * // 125
        */
-      async mailboxOpen(path4, options) {
+      async mailboxOpen(path5, options) {
         try {
-          return await this.run("SELECT", path4, options);
+          return await this.run("SELECT", path5, options);
         } catch (err) {
           if (err.responseStatus === "NO") {
             try {
-              let normalized2 = normalizePath(this, path4);
+              let normalized2 = normalizePath(this, path5);
               let folders = await this.run("LIST", "", normalized2, { listOnly: true });
               let exists = Array.isArray(folders) && folders.some((entry) => comparePaths(this, entry.path, normalized2) && ![...entry.flags || []].some((flag) => typeof flag === "string" && flag.toUpperCase() === "\\NONEXISTENT"));
               if (!exists) {
                 err.mailboxMissing = true;
               }
             } catch (E) {
-              this.log.trace({ msg: "Failed to verify failed mailbox", path: path4, err: E });
+              this.log.trace({ msg: "Failed to verify failed mailbox", path: path5, err: E });
             }
           }
           throw err;
@@ -52384,8 +52384,8 @@ var init_imap_flow = __esm({
        * console.log(status.unseen);
        * // 123
        */
-      async status(path4, query) {
-        return await this.run("STATUS", path4, query);
+      async status(path5, query) {
+        return await this.run("STATUS", path5, query);
       }
       /**
        * Starts listening for new or deleted messages from the currently opened mailbox. Only required if `disableAutoIdle` is set to `true`
@@ -52578,8 +52578,8 @@ var init_imap_flow = __esm({
        * @example
        * await client.append('INBOX', rawMessageBuffer, ['\\Seen'], new Date(2000, 1, 1));
        */
-      async append(path4, content, flags2, idate) {
-        return await this.run("APPEND", path4, content, flags2, idate) || false;
+      async append(path5, content, flags2, idate) {
+        return await this.run("APPEND", path5, content, flags2, idate) || false;
       }
       /**
        * Copies messages from current mailbox to destination mailbox
@@ -52834,11 +52834,11 @@ var init_imap_flow = __esm({
         }
         if (seq === "*") {
           options = Object.assign({}, options);
-          let last = this.resolveStar(options);
-          if (!last) {
+          let last2 = this.resolveStar(options);
+          if (!last2) {
             return false;
           }
-          seq = last;
+          seq = last2;
         }
         this.requireUid(options, "FETCH");
         let response = await this.run("FETCH", (seq || "").toString(), query, options);
@@ -52895,7 +52895,7 @@ var init_imap_flow = __esm({
         return await downloadMessageParts(this, range, parts, options);
       }
       /** @internal */
-      async run(command2, ...args) {
+      async run(command2, ...args2) {
         command2 = command2.toUpperCase();
         if (!this.commands.has(command2)) {
           return false;
@@ -52912,7 +52912,7 @@ var init_imap_flow = __esm({
           if (typeof this.preCheck === "function") {
             await this.preCheck();
           }
-          return await this.runInternal(command2, ...args);
+          return await this.runInternal(command2, ...args2);
         } finally {
           if (counted) {
             this._runsInFlight--;
@@ -52934,7 +52934,7 @@ var init_imap_flow = __esm({
        *   unknown command.
        * @internal
        */
-      async runInternal(command2, ...args) {
+      async runInternal(command2, ...args2) {
         command2 = command2.toUpperCase();
         if (!this.commands.has(command2)) {
           return false;
@@ -52944,7 +52944,7 @@ var init_imap_flow = __esm({
         }
         let handler = this.commands.get(command2);
         try {
-          return await handler(this, ...args);
+          return await handler(this, ...args2);
         } finally {
           this.releaseOrphanedResponse(command2);
         }
@@ -53005,7 +53005,7 @@ var init_imap_flow = __esm({
             }
             const lock = this.locks.shift();
             unsettled = lock;
-            const { resolve: resolve2, reject, path: path4, options, lockId } = lock;
+            const { resolve: resolve2, reject, path: path5, options, lockId } = lock;
             if (lock.acquireTimer) {
               clearTimer(lock.acquireTimer);
               lock.acquireTimer = null;
@@ -53021,7 +53021,7 @@ var init_imap_flow = __esm({
                 this.log.warn({
                   msg: "Mailbox lock held for a long time",
                   lockId: lock.lockId,
-                  path: path4,
+                  path: path5,
                   heldFor: Date.now() - lock.heldAt,
                   /* c8 ignore next */
                   // the held-lock-warning diagnostic with a description set is a timing-dependent log detail
@@ -53058,9 +53058,9 @@ var init_imap_flow = __esm({
               }
             };
             if (!this.usable || !this.socket || this.socket.destroyed) {
-              this.log.trace({ msg: "Failed to acquire mailbox lock", path: path4, lockId, idling: this.idling });
+              this.log.trace({ msg: "Failed to acquire mailbox lock", path: path5, lockId, idling: this.idling });
               unsettled = null;
-              reject(this.createNoConnectionError(false, { rejectedFrom: "mailboxLock", path: path4 }));
+              reject(this.createNoConnectionError(false, { rejectedFrom: "mailboxLock", path: path5 }));
               continue;
             }
             const grantLock = () => {
@@ -53068,12 +53068,12 @@ var init_imap_flow = __esm({
               armHeldTimer();
               this.autoidle();
               unsettled = null;
-              resolve2({ path: path4, release });
+              resolve2({ path: path5, release });
             };
-            if (this.mailbox && this.mailbox.path === path4 && !!this.mailbox.readOnly === !!options.readOnly) {
+            if (this.mailbox && this.mailbox.path === path5 && !!this.mailbox.readOnly === !!options.readOnly) {
               this.log.trace({
                 msg: "Mailbox lock acquired [existing]",
-                path: path4,
+                path: path5,
                 lockId,
                 idling: this.idling,
                 ...options.description && { description: options.description }
@@ -53082,13 +53082,13 @@ var init_imap_flow = __esm({
               break;
             }
             try {
-              await this.mailboxOpen(path4, options);
+              await this.mailboxOpen(path5, options);
               if (!this.mailbox) {
-                throw this.createNoConnectionError(false, { rejectedFrom: "mailboxLock", path: path4 });
+                throw this.createNoConnectionError(false, { rejectedFrom: "mailboxLock", path: path5 });
               }
               this.log.trace({
                 msg: "Mailbox lock acquired [selected]",
-                path: path4,
+                path: path5,
                 lockId,
                 idling: this.idling,
                 ...options.description && { description: options.description }
@@ -53098,7 +53098,7 @@ var init_imap_flow = __esm({
             } catch (err) {
               this.log.trace({
                 msg: "Failed to acquire mailbox lock",
-                path: path4,
+                path: path5,
                 lockId,
                 idling: this.idling,
                 ...options.description && { description: options.description },
@@ -53149,9 +53149,9 @@ var init_imap_flow = __esm({
        *   lock.release();
        * }
        */
-      getMailboxLock(path4, options) {
+      getMailboxLock(path5, options) {
         options = options || {};
-        let lockPath = normalizePath(this, path4);
+        let lockPath = normalizePath(this, path5);
         let lockId = ++this.lockCounter;
         this.log.trace({
           msg: "Requesting lock",
@@ -53194,13 +53194,13 @@ var init_imap_flow = __esm({
         let synteticLogger = {};
         let levels = ["trace", "debug", "info", "warn", "error", "fatal"];
         for (let level of levels) {
-          synteticLogger[level] = (...args) => {
+          synteticLogger[level] = (...args2) => {
             if (reachesLogger(level)) {
               const logMethod = mainLogger[level];
               if (typeof logMethod === "function") {
-                logMethod.apply(mainLogger, args);
+                logMethod.apply(mainLogger, args2);
               } else {
-                let entry = args[0];
+                let entry = args2[0];
                 try {
                   if (entry && typeof entry === "object" && entry.err) {
                     entry = Object.assign({}, entry, { err: flattenLoggedError(entry.err) });
@@ -53211,9 +53211,9 @@ var init_imap_flow = __esm({
                 }
               }
             }
-            if (this.emitLogs && args && args[0] && typeof args[0] === "object") {
+            if (this.emitLogs && args2 && args2[0] && typeof args2[0] === "object") {
               try {
-                let logEntry = Object.assign({ level, t: Date.now(), cid: this.id, lo: ++this.lo }, args[0]);
+                let logEntry = Object.assign({ level, t: Date.now(), cid: this.id, lo: ++this.lo }, args2[0]);
                 if (logEntry.err) {
                   logEntry.err = flattenLoggedError(logEntry.err);
                 }
@@ -53609,16 +53609,16 @@ var init_url = __esm({
       let query;
       if (parseQueryString) {
         const parsed = /* @__PURE__ */ Object.create(null);
-        u.searchParams.forEach((value, key) => {
-          if (Object.prototype.hasOwnProperty.call(parsed, key)) {
-            const existing = parsed[key];
+        u.searchParams.forEach((value, key2) => {
+          if (Object.prototype.hasOwnProperty.call(parsed, key2)) {
+            const existing = parsed[key2];
             if (Array.isArray(existing)) {
               existing.push(value);
             } else {
-              parsed[key] = [existing, value];
+              parsed[key2] = [existing, value];
             }
           } else {
-            parsed[key] = value;
+            parsed[key2] = value;
           }
         });
         query = parsed;
@@ -53692,13 +53692,13 @@ var init_errors4 = __esm({
 var isProtoKey, copyOwnKeys;
 var init_objects = __esm({
   "node_modules/nodemailer/dist/esm/shared/objects.js"() {
-    isProtoKey = (key) => key === "__proto__";
+    isProtoKey = (key2) => key2 === "__proto__";
     copyOwnKeys = (target, source, skip) => {
-      Object.keys(source || {}).forEach((key) => {
-        if (isProtoKey(key) || skip && skip(key)) {
+      Object.keys(source || {}).forEach((key2) => {
+        if (isProtoKey(key2) || skip && skip(key2)) {
           return;
         }
-        target[key] = source[key];
+        target[key2] = source[key2];
       });
       return target;
     };
@@ -53726,9 +53726,9 @@ function setUrlCredentials(headers, url) {
 }
 function getOriginSettings(url, options) {
   const headers = {};
-  const tls5 = copyOwnKeys({}, options.tls, (key) => !TLS_OPTION_KEYS.includes(key));
-  for (const [key, value] of Object.entries(options.headers || {})) {
-    const name3 = key.toLowerCase().trim();
+  const tls5 = copyOwnKeys({}, options.tls, (key2) => !TLS_OPTION_KEYS.includes(key2));
+  for (const [key2, value] of Object.entries(options.headers || {})) {
+    const name3 = key2.toLowerCase().trim();
     if (!isProtoKey(name3)) {
       headers[name3] = value;
     }
@@ -53750,7 +53750,7 @@ function encodeBody(body2) {
     return body2;
   }
   if (typeof body2 === "object") {
-    return Buffer.from(Object.entries(body2).map(([key, value]) => encodeURIComponent(key) + "=" + encodeURIComponent(value.toString().trim())).join("&"));
+    return Buffer.from(Object.entries(body2).map(([key2, value]) => encodeURIComponent(key2) + "=" + encodeURIComponent(value.toString().trim())).join("&"));
   }
   return Buffer.from(body2.toString().trim());
 }
@@ -54063,7 +54063,7 @@ function hexValue2(code) {
   }
   return code >= 97 && code <= 102 ? code - 97 + 10 : -1;
 }
-function resolveContent(data, key, options, callback) {
+function resolveContent(data, key2, options, callback) {
   if (!callback && typeof options === "function") {
     callback = options;
     options = false;
@@ -54075,12 +54075,12 @@ function resolveContent(data, key, options, callback) {
       callback = callbackPromise(resolve2, reject);
     });
   }
-  resolveContentValue(data, key, options, callback);
+  resolveContentValue(data, key2, options, callback);
   return promise;
 }
-function resolveContentValue(data, key, options, callback) {
-  let content = data && data[key] && data[key].content || data[key];
-  const encoding = (typeof data[key] === "object" && data[key].encoding || "utf8").toString().toLowerCase().replace(/[-_\s]/g, "");
+function resolveContentValue(data, key2, options, callback) {
+  let content = data && data[key2] && data[key2].content || data[key2];
+  const encoding = (typeof data[key2] === "object" && data[key2].encoding || "utf8").toString().toLowerCase().replace(/[-_\s]/g, "");
   if (!content) {
     return callback(null, content);
   }
@@ -54090,10 +54090,10 @@ function resolveContentValue(data, key, options, callback) {
         if (err) {
           return callback(err);
         }
-        if (data[key].content) {
-          data[key].content = value;
+        if (data[key2].content) {
+          data[key2].content = value;
         } else {
-          data[key] = value;
+          data[key2] = value;
         }
         callback(null, value);
       });
@@ -54123,8 +54123,8 @@ function resolveContentValue(data, key, options, callback) {
       return resolveStream(fs2.createReadStream(content.path), callback);
     }
   }
-  if (typeof data[key].content === "string" && !["utf8", "usascii", "ascii"].includes(encoding)) {
-    content = Buffer.from(data[key].content, encoding);
+  if (typeof data[key2].content === "string" && !["utf8", "usascii", "ascii"].includes(encoding)) {
+    content = Buffer.from(data[key2].content, encoding);
   }
   setImmediate(() => callback(null, content));
 }
@@ -54200,7 +54200,7 @@ function createDefaultLogger(levels) {
     }
     levelNames.set(level, levelName);
   });
-  const print = (level, entry, message, ...args) => {
+  const print = (level, entry, message, ...args2) => {
     let prefix = "";
     if (entry) {
       if (entry.tnx === "server") {
@@ -54215,7 +54215,7 @@ function createDefaultLogger(levels) {
         prefix = "[#" + entry.cid + "] " + prefix;
       }
     }
-    message = util.format(message, ...args);
+    message = util.format(message, ...args2);
     message.split(/\r?\n/).forEach((line) => {
       console.log("[%s] %s %s", (/* @__PURE__ */ new Date()).toISOString().substr(0, 19).replace(/T/, " "), levelNames.get(level), prefix + line);
     });
@@ -54355,7 +54355,7 @@ var init_shared = __esm({
           if (dnsCache.size > MAX_CACHE_SIZE) {
             const toDelete = Math.floor(MAX_CACHE_SIZE * 0.1);
             const keys = Array.from(dnsCache.keys()).slice(0, toDelete);
-            keys.forEach((key) => dnsCache.delete(key));
+            keys.forEach((key2) => dnsCache.delete(key2));
           }
         }
         if (!cached.expires || cached.expires >= now) {
@@ -54512,10 +54512,10 @@ var init_shared = __esm({
           pass: url.password || ""
         };
       }
-      Object.keys(url.query || {}).forEach((key) => {
+      Object.keys(url.query || {}).forEach((key2) => {
         let obj = options;
-        let lKey = key;
-        let value = url.query[key];
+        let lKey = key2;
+        let value = url.query[key2];
         if (!isNaN(value)) {
           value = Number(value);
         }
@@ -54527,13 +54527,13 @@ var init_shared = __esm({
             value = false;
             break;
         }
-        if (key.indexOf("tls.") === 0) {
-          lKey = key.substr(4);
+        if (key2.indexOf("tls.") === 0) {
+          lKey = key2.substr(4);
           if (!options.tls) {
             options.tls = {};
           }
           obj = options.tls;
-        } else if (key.indexOf(".") >= 0) {
+        } else if (key2.indexOf(".") >= 0) {
           return;
         }
         if (!isProtoKey(lKey) && !(lKey in obj)) {
@@ -54542,7 +54542,7 @@ var init_shared = __esm({
       });
       return options;
     };
-    _logFunc = (logger2, level, defaults, data, message, ...args) => {
+    _logFunc = (logger2, level, defaults, data, message, ...args2) => {
       const entry = Object.assign({}, defaults || {}, data || {});
       delete entry.level;
       let logLevel = level;
@@ -54550,7 +54550,7 @@ var init_shared = __esm({
         logLevel = ["info", "debug", "log", "trace", "warn", "error"].find((name3) => typeof logger2[name3] === "function");
       }
       if (logLevel) {
-        logger2[logLevel](entry, message, ...args);
+        logger2[logLevel](entry, message, ...args2);
       }
     };
     getLogger = (options, defaults) => {
@@ -54565,19 +54565,19 @@ var init_shared = __esm({
       }
       const logger2 = options.logger === true ? createDefaultLogger(levels) : options.logger;
       levels.forEach((level) => {
-        response[level] = (...args) => {
-          const data = typeof args[0] === "string" ? void 0 : args.shift();
-          _logFunc(logger2, level, defaults, data, ...args);
+        response[level] = (...args2) => {
+          const data = typeof args2[0] === "string" ? void 0 : args2.shift();
+          _logFunc(logger2, level, defaults, data, ...args2);
         };
       });
       return response;
     };
-    callbackPromise = (resolve2, reject) => function(...args) {
-      const err = args.shift();
+    callbackPromise = (resolve2, reject) => function(...args2) {
+      const err = args2.shift();
       if (err) {
         reject(err);
       } else {
-        resolve2(...args);
+        resolve2(...args2);
       }
     };
     parseDataURI = (uri) => {
@@ -54608,10 +54608,10 @@ var init_shared = __esm({
         const entry = metaEntries[i];
         const sepPos = entry.indexOf("=");
         if (sepPos > 0) {
-          const key = entry.substring(0, sepPos).trim();
+          const key2 = entry.substring(0, sepPos).trim();
           const value = entry.substring(sepPos + 1).trim();
-          if (key && !isProtoKey(key)) {
-            params[key] = value;
+          if (key2 && !isProtoKey(key2)) {
+            params[key2] = value;
           }
         }
       }
@@ -54633,24 +54633,24 @@ var init_shared = __esm({
       };
     };
     getSourceFilename = (source) => {
-      let path4 = (source || "").toString();
-      const isUrl = /^\s*https?:[\\/]*/i.exec(path4);
+      let path5 = (source || "").toString();
+      const isUrl = /^\s*https?:[\\/]*/i.exec(path5);
       if (isUrl) {
-        path4 = path4.slice(isUrl[0].length).replace(/[?#][\s\S]*$/, "").replace(/^[^\\/]*/, "");
+        path5 = path5.slice(isUrl[0].length).replace(/[?#][\s\S]*$/, "").replace(/^[^\\/]*/, "");
       }
-      return path4.split(/[/\\]/).pop().split("?").shift();
+      return path5.split(/[/\\]/).pop().split("?").shift();
     };
-    assign = function(...args) {
-      const target = args.shift() || {};
-      args.forEach((source) => {
-        Object.keys(source || {}).forEach((key) => {
-          if (isProtoKey(key)) {
+    assign = function(...args2) {
+      const target = args2.shift() || {};
+      args2.forEach((source) => {
+        Object.keys(source || {}).forEach((key2) => {
+          if (isProtoKey(key2)) {
             return;
           }
-          if (["tls", "auth"].includes(key) && source[key] && typeof source[key] === "object") {
-            target[key] = copyOwnKeys(target[key] || {}, source[key]);
+          if (["tls", "auth"].includes(key2) && source[key2] && typeof source[key2] === "object") {
+            target[key2] = copyOwnKeys(target[key2] || {}, source[key2]);
           } else {
-            target[key] = source[key];
+            target[key2] = source[key2];
           }
         });
       });
@@ -57225,9 +57225,9 @@ function encodeWords(value, mimeWordEncoding, maxLength, encodeAll) {
 }
 function buildHeaderValue(structured) {
   const paramsArray = [];
-  Object.keys(structured.params || {}).forEach((key) => {
-    const value2 = structured.params[key];
-    const param = key.replace(/[\x00-\x1f\x7f]/g, "");
+  Object.keys(structured.params || {}).forEach((key2) => {
+    const value2 = structured.params[key2];
+    const param = key2.replace(/[\x00-\x1f\x7f]/g, "");
     if (!isPlainParamValue(value2) || value2.length >= 75) {
       buildHeaderParam(param, value2, 50).forEach((encodedParam) => {
         if (!/[\s"\\;:/=(),<>@[\]?]|^[-']|'$/.test(encodedParam.value) || encodedParam.key.substr(-1) === "*") {
@@ -57245,7 +57245,7 @@ function buildHeaderValue(structured) {
   const value = typeof structured.value === "string" ? structured.value.replace(/[\x00-\x1f\x7f]/g, "") : structured.value;
   return value + (paramsArray.length ? "; " + paramsArray.join("; ") : "");
 }
-function buildHeaderParam(key, data, maxLength) {
+function buildHeaderParam(key2, data, maxLength) {
   const list3 = [];
   let encodedStr = typeof data === "string" ? data : (data || "").toString();
   let chr;
@@ -57257,7 +57257,7 @@ function buildHeaderParam(key, data, maxLength) {
     if (encodedStr.length <= maxLength) {
       return [
         {
-          key,
+          key: key2,
           value: encodedStr
         }
       ];
@@ -57340,7 +57340,7 @@ function buildHeaderParam(key, data, maxLength) {
     // encoded lines: {name}*{part}*
     // unencoded lines: {name}*{part}
     // if any line needs to be encoded then the first line (part==0) is always encoded
-    key: key + "*" + i2 + (item.encoded ? "*" : ""),
+    key: key2 + "*" + i2 + (item.encoded ? "*" : ""),
     value: item.line
   }));
 }
@@ -57373,7 +57373,7 @@ function parseHeaderValue(str, options) {
       response.params[name3] = value2;
     }
   };
-  let key = false;
+  let key2 = false;
   let value = "";
   let stage = "value";
   let quote = false;
@@ -57400,10 +57400,10 @@ function parseHeaderValue(str, options) {
   };
   const storeValue = () => {
     const taken = takeValue();
-    if (key === false) {
+    if (key2 === false) {
       response.value = taken;
     } else {
-      setParam(key, taken);
+      setParam(key2, taken);
     }
   };
   const storeEmptyKey = () => {
@@ -57411,7 +57411,7 @@ function parseHeaderValue(str, options) {
   };
   for (let i = 0, len = str.length; i < len; i++) {
     chr = str.charAt(i);
-    if (stripComments && chr === "(" && !quote && !quoteClosed && !(stage === "value" && key !== false && !pendingSpace)) {
+    if (stripComments && chr === "(" && !quote && !quoteClosed && !(stage === "value" && key2 !== false && !pendingSpace)) {
       let end = _findCommentEnd(str, i);
       if (end < 0 && str.indexOf(";", i) < 0) {
         end = len - 1;
@@ -57424,7 +57424,7 @@ function parseHeaderValue(str, options) {
     }
     if (stage === "key") {
       if (chr === "=") {
-        key = takeValue().trim();
+        key2 = takeValue().trim();
         stage = "value";
         continue;
       }
@@ -57466,16 +57466,16 @@ function parseHeaderValue(str, options) {
     storeEmptyKey();
   }
   const continuations = /* @__PURE__ */ new Map();
-  Object.keys(response.params).forEach((key2) => {
-    const match2 = key2.match(/(\*(\d+)|\*(\d+)\*|\*)$/);
+  Object.keys(response.params).forEach((key3) => {
+    const match2 = key3.match(/(\*(\d+)|\*(\d+)\*|\*)$/);
     if (!match2) {
       return;
     }
-    const actualKey = key2.substr(0, match2.index);
+    const actualKey = key3.substr(0, match2.index);
     const nr = Number(match2[2] || match2[3]) || 0;
     const encoded = match2[0].substr(-1) === "*";
-    let value2 = response.params[key2];
-    delete response.params[key2];
+    let value2 = response.params[key3];
+    delete response.params[key3];
     if (!_isParamName(actualKey)) {
       return;
     }
@@ -57491,16 +57491,16 @@ function parseHeaderValue(str, options) {
     }
     continuation.sections.push({ nr, value: value2, encoded });
   });
-  continuations.forEach((continuation, key2) => {
-    if (Object.prototype.hasOwnProperty.call(response.params, key2)) {
+  continuations.forEach((continuation, key3) => {
+    if (Object.prototype.hasOwnProperty.call(response.params, key3)) {
       return;
     }
     continuation.sections.sort((a, b) => a.nr - b.nr);
     if (!continuation.charset) {
-      response.params[key2] = continuation.sections.map((section) => section.value).join("");
+      response.params[key3] = continuation.sections.map((section) => section.value).join("");
       return;
     }
-    response.params[key2] = "=?" + continuation.charset + "?Q?" + continuation.sections.map(_encodeContinuationSection).join("") + "?=";
+    response.params[key3] = "=?" + continuation.charset + "?Q?" + continuation.sections.map(_encodeContinuationSection).join("") + "?=";
   });
   return response;
 }
@@ -57948,15 +57948,15 @@ var init_parser = __esm({
           return { address: `${spec.local}@${spec.domain}`, leadFrom: from, leadTo: from };
         }
         const start = this.lastWordWithAt(from, to);
-        const last = start > from ? this.whole(start, to) : null;
-        if (!last || !last.compact || last.tolerated) {
+        const last2 = start > from ? this.whole(start, to) : null;
+        if (!last2 || !last2.compact || last2.tolerated) {
           return null;
         }
-        const address2 = `${last.local}@${last.domain}`;
+        const address2 = `${last2.local}@${last2.domain}`;
         if (!this.namesDomain(from, start)) {
           return { address: address2, leadFrom: from, leadTo: start };
         }
-        return this.onlyRepeats(from, start, last) ? { address: address2, leadFrom: start, leadTo: start } : null;
+        return this.onlyRepeats(from, start, last2) ? { address: address2, leadFrom: start, leadTo: start } : null;
       }
       /** Whether unquoted text holds an '@' with something behind it a reader could take for a domain */
       namesDomain(from, to) {
@@ -58053,18 +58053,18 @@ var init_parser = __esm({
       /** Finds the last '<' of an entry and what belongs to it, null when the entry has no '<' */
       brackets(from, to) {
         const t = this.tokens;
-        let open = to - 1;
-        while (open >= from && t.kind(open) !== LT2) {
-          open--;
+        let open2 = to - 1;
+        while (open2 >= from && t.kind(open2) !== LT2) {
+          open2--;
         }
-        if (open < from) {
+        if (open2 < from) {
           return null;
         }
-        let nameTo = open;
+        let nameTo = open2;
         while (nameTo > from && t.kind(nameTo - 1) === LT2) {
           nameTo--;
         }
-        const start = this.route(open + 1);
+        const start = this.route(open2 + 1);
         let close2 = start;
         while (close2 < to && t.kind(close2) !== GT2) {
           close2++;
@@ -58301,15 +58301,15 @@ function stripWhitespaceInAngleBrackets(value) {
   let result = "";
   let pos = 0;
   for (; ; ) {
-    const open = value.indexOf("<", pos);
-    if (open < 0) {
+    const open2 = value.indexOf("<", pos);
+    if (open2 < 0) {
       break;
     }
-    const close2 = value.indexOf(">", open + 1);
+    const close2 = value.indexOf(">", open2 + 1);
     if (close2 < 0) {
       break;
     }
-    result += value.slice(pos, open) + value.slice(open, close2 + 1).replace(/\s/g, "");
+    result += value.slice(pos, open2) + value.slice(open2, close2 + 1).replace(/\s/g, "");
     pos = close2 + 1;
   }
   return result + value.slice(pos);
@@ -58461,29 +58461,29 @@ var init_mime_node2 = __esm({
        * @param value Header value
        * @return current node
        */
-      setHeader(key, value) {
+      setHeader(key2, value) {
         let added = false;
-        if (!value && key && typeof key === "object") {
-          if (key.key && "value" in key) {
-            this.setHeader(key.key, key.value);
-          } else if (Array.isArray(key)) {
-            key.forEach((i) => {
+        if (!value && key2 && typeof key2 === "object") {
+          if (key2.key && "value" in key2) {
+            this.setHeader(key2.key, key2.value);
+          } else if (Array.isArray(key2)) {
+            key2.forEach((i) => {
               this.setHeader(i.key, i.value);
             });
           } else {
-            Object.keys(key).forEach((i) => {
-              this.setHeader(i, key[i]);
+            Object.keys(key2).forEach((i) => {
+              this.setHeader(i, key2[i]);
             });
           }
           return this;
         }
-        key = this._normalizeHeaderKey(key);
+        key2 = this._normalizeHeaderKey(key2);
         const headerValue = {
-          key,
+          key: key2,
           value
         };
         for (let i = 0, len = this._headers.length; i < len; i++) {
-          if (this._headers[i].key === key) {
+          if (this._headers[i].key === key2) {
             if (!added) {
               this._headers[i] = headerValue;
               added = true;
@@ -58509,28 +58509,28 @@ var init_mime_node2 = __esm({
        * @param value Header value
        * @return current node
        */
-      addHeader(key, value) {
-        if (!value && key && typeof key === "object") {
-          if (key.key && key.value) {
-            this.addHeader(key.key, key.value);
-          } else if (Array.isArray(key)) {
-            key.forEach((i) => {
+      addHeader(key2, value) {
+        if (!value && key2 && typeof key2 === "object") {
+          if (key2.key && key2.value) {
+            this.addHeader(key2.key, key2.value);
+          } else if (Array.isArray(key2)) {
+            key2.forEach((i) => {
               this.addHeader(i.key, i.value);
             });
           } else {
-            Object.keys(key).forEach((i) => {
-              this.addHeader(i, key[i]);
+            Object.keys(key2).forEach((i) => {
+              this.addHeader(i, key2[i]);
             });
           }
           return this;
         } else if (Array.isArray(value)) {
           value.forEach((val) => {
-            this.addHeader(key, val);
+            this.addHeader(key2, val);
           });
           return this;
         }
         this._headers.push({
-          key: this._normalizeHeaderKey(key),
+          key: this._normalizeHeaderKey(key2),
           value
         });
         return this;
@@ -58541,10 +58541,10 @@ var init_mime_node2 = __esm({
        * @param key Key to search for
        * @retun Value for the key
        */
-      getHeader(key) {
-        key = this._normalizeHeaderKey(key);
+      getHeader(key2) {
+        key2 = this._normalizeHeaderKey(key2);
         for (let i = 0, len = this._headers.length; i < len; i++) {
-          if (this._headers[i].key === key) {
+          if (this._headers[i].key === key2) {
             return this._headers[i].value;
           }
         }
@@ -58660,13 +58660,13 @@ var init_mime_node2 = __esm({
           }
         }
         this._headers.forEach((header) => {
-          let key = header.key;
+          let key2 = header.key;
           let value = header.value;
           let structured;
           let param;
           const options = {};
           const formattedHeaders = FORMATTED_HEADERS;
-          if (value && typeof value === "object" && !formattedHeaders.includes(key)) {
+          if (value && typeof value === "object" && !formattedHeaders.includes(key2)) {
             copyOwnKeys(options, value, (optionKey) => optionKey === "value");
             value = (value.value || "").toString();
             if (!value.trim()) {
@@ -58675,9 +58675,9 @@ var init_mime_node2 = __esm({
           }
           if (options.prepared) {
             if (options.foldLines) {
-              headers.push(foldLines2(key + ": " + value));
+              headers.push(foldLines2(key2 + ": " + value));
             } else {
-              headers.push(key + ": " + value);
+              headers.push(key2 + ": " + value);
             }
             return;
           }
@@ -58721,18 +58721,18 @@ var init_mime_node2 = __esm({
               }
               break;
           }
-          value = this.encodeHeaderValue(key, value);
+          value = this.encodeHeaderValue(key2, value);
           if (!(value || "").toString().trim()) {
             return;
           }
           if (typeof this.normalizeHeaderKey === "function") {
-            const normalized2 = this.normalizeHeaderKey(key, value);
+            const normalized2 = this.normalizeHeaderKey(key2, value);
             const cleaned = typeof normalized2 === "string" ? normalized2.replace(/[\x00-\x1f\x7f]/g, "") : "";
             if (cleaned) {
-              key = cleaned;
+              key2 = cleaned;
             }
           }
-          headers.push(foldLines2(key + ": " + value, 76));
+          headers.push(foldLines2(key2 + ": " + value, 76));
         });
         return headers.join("\r\n");
       }
@@ -58966,15 +58966,15 @@ var init_mime_node2 = __esm({
         const refused = [];
         const seenRecipients = /* @__PURE__ */ new Set();
         const recipients = [];
-        ["to", "cc", "bcc"].forEach((key) => {
-          if (envelope[key]) {
-            refused.push(this._collectAddresses(envelope[key], recipients, seenRecipients, true));
+        ["to", "cc", "bcc"].forEach((key2) => {
+          if (envelope[key2]) {
+            refused.push(this._collectAddresses(envelope[key2], recipients, seenRecipients, true));
           }
         });
         this._envelope.to = recipients.map((to) => to.address);
         this._refused.to = refused.flat();
         const standardFields = ["to", "cc", "bcc", "from"];
-        copyOwnKeys(this._envelope, envelope, (key) => standardFields.includes(key));
+        copyOwnKeys(this._envelope, envelope, (key2) => standardFields.includes(key2));
         return this;
       }
       /**
@@ -58986,13 +58986,13 @@ var init_mime_node2 = __esm({
         const addresses = {};
         const seenByKey = /* @__PURE__ */ new Map();
         this._headers.forEach((header) => {
-          const key = header.key.toLowerCase();
-          if (["from", "sender", "reply-to", "to", "cc", "bcc"].includes(key)) {
-            if (!Array.isArray(addresses[key])) {
-              addresses[key] = [];
-              seenByKey.set(key, /* @__PURE__ */ new Set());
+          const key2 = header.key.toLowerCase();
+          if (["from", "sender", "reply-to", "to", "cc", "bcc"].includes(key2)) {
+            if (!Array.isArray(addresses[key2])) {
+              addresses[key2] = [];
+              seenByKey.set(key2, /* @__PURE__ */ new Set());
             }
-            this._convertAddresses(this._parseAddresses(header.value), addresses[key], seenByKey.get(key));
+            this._convertAddresses(this._parseAddresses(header.value), addresses[key2], seenByKey.get(key2));
           }
         });
         return addresses;
@@ -59237,13 +59237,13 @@ var init_mime_node2 = __esm({
         const flattened = [];
         const seen = /* @__PURE__ */ new WeakSet();
         const stack = [];
-        const enter = (list3, target) => {
+        const enter2 = (list3, target) => {
           if (!seen.has(list3)) {
             seen.add(list3);
             stack.push({ list: list3, pos: 0, target });
           }
         };
-        enter(Array.isArray(addresses) ? addresses : [addresses], flattened);
+        enter2(Array.isArray(addresses) ? addresses : [addresses], flattened);
         while (stack.length) {
           const frame = stack[stack.length - 1];
           if (frame.pos >= frame.list.length) {
@@ -59252,7 +59252,7 @@ var init_mime_node2 = __esm({
           }
           const address2 = frame.list[frame.pos++];
           if (Array.isArray(address2)) {
-            enter(address2, frame.target);
+            enter2(address2, frame.target);
             continue;
           }
           if (address2 && Array.isArray(address2.group) && !address2.address) {
@@ -59262,7 +59262,7 @@ var init_mime_node2 = __esm({
               flattened.push(entry);
               target = entry.group;
             }
-            enter(address2.group, target);
+            enter2(address2.group, target);
             continue;
           }
           if (address2 && typeof address2 === "object" && ("address" in address2 || "name" in address2)) {
@@ -59291,7 +59291,7 @@ var init_mime_node2 = __esm({
         if (normalized2 === address2.address && typeof address2.name === "string" && !("group" in address2)) {
           return address2;
         }
-        const copy2 = copyOwnKeys({}, address2, (key) => key === "group");
+        const copy2 = copyOwnKeys({}, address2, (key2) => key2 === "group");
         copy2.address = normalized2;
         copy2.name = (address2.name || "").toString();
         return copy2;
@@ -59331,9 +59331,9 @@ var init_mime_node2 = __esm({
        * @return key in Camel-Case form
        * @internal
        */
-      _normalizeHeaderKey(key) {
-        key = (key || "").toString().replace(/[\s\x00-\x20\x7f:]/g, "").toLowerCase().replace(/^X-SMTPAPI$|^(MIME|DKIM|ARC|BIMI)\b|^OTP(?=-Token$)|^[a-z]|-(SPF|FBL|ID|MD5)$|-[a-z]/gi, (c) => c.toUpperCase()).replace(/^Content-Features$/i, "Content-features");
-        return key;
+      _normalizeHeaderKey(key2) {
+        key2 = (key2 || "").toString().replace(/[\s\x00-\x20\x7f:]/g, "").toLowerCase().replace(/^X-SMTPAPI$|^(MIME|DKIM|ARC|BIMI)\b|^OTP(?=-Token$)|^[a-z]|-(SPF|FBL|ID|MD5)$|-[a-z]/gi, (c) => c.toUpperCase()).replace(/^Content-Features$/i, "Content-features");
+        return key2;
       }
       /**
        * Checks if the content type is multipart and defines boundary if needed.
@@ -59374,9 +59374,9 @@ var init_mime_node2 = __esm({
        * @param value Header value
        * @returns Encoded header value
        */
-      encodeHeaderValue(key, value) {
-        key = this._normalizeHeaderKey(key);
-        switch (key) {
+      encodeHeaderValue(key2, value) {
+        key2 = this._normalizeHeaderKey(key2);
+        switch (key2) {
           // Structured headers
           case "From":
           case "Sender":
@@ -59443,16 +59443,16 @@ var init_mime_node2 = __esm({
        * @param [options.textEncoding] either 'Q' (the default) or 'B'
        * @returns Encoded header value
        */
-      static encodeHeaderValue(key, value, options) {
-        return new _MimeNode(false, { textEncoding: options?.textEncoding }).encodeHeaderValue(key, value);
+      static encodeHeaderValue(key2, value, options) {
+        return new _MimeNode(false, { textEncoding: options?.textEncoding }).encodeHeaderValue(key2, value);
       }
       /**
        * Alias of encodeHeaderValue, kept for callers that used the method before it was public
        *
        * @internal
        */
-      _encodeHeaderValue(key, value) {
-        return this.encodeHeaderValue(key, value);
+      _encodeHeaderValue(key2, value) {
+        return this.encodeHeaderValue(key2, value);
       }
       /**
        * Rebuilds address object using punycode and other adjustments
@@ -59717,9 +59717,9 @@ var init_mail_composer = __esm({
           this.message.setHeader("OTP-Token", formatOtpToken(this.mail.otp));
         }
         ["from", "sender", "to", "cc", "bcc", "reply-to", "in-reply-to", "references", "subject", "message-id", "date"].forEach((header) => {
-          const key = header.replace(/-(\w)/g, (o, c) => c.toUpperCase());
-          if (this.mail[key]) {
-            this.message.setHeader(header, this.mail[key]);
+          const key2 = header.replace(/-(\w)/g, (o, c) => c.toUpperCase());
+          if (this.mail[key2]) {
+            this.message.setHeader(header, this.mail[key2]);
           }
         });
         if (this.mail.envelope) {
@@ -60620,13 +60620,13 @@ var init_dkim = __esm({
             setImmediate(() => this.sendNextChunk());
             return;
           }
-          const key = this.keys[keyPos++];
+          const key2 = this.keys[keyPos++];
           let dkimField;
           try {
             dkimField = sign_default(this.headers, this.hashAlgo, this.bodyHash, {
-              domainName: key.domainName,
-              keySelector: key.keySelector,
-              privateKey: key.privateKey,
+              domainName: key2.domainName,
+              keySelector: key2.keySelector,
+              privateKey: key2.privateKey,
               headerFieldNames: this.options.headerFieldNames,
               skipFields: this.options.skipFields
             });
@@ -60860,7 +60860,7 @@ function httpProxyClient(proxyUrl, destinationPort, destinationHost, tlsOptions,
     socket.write(
       // HTTP method
       "CONNECT " + authority + " HTTP/1.1\r\n" + // HTTP request headers
-      Object.keys(reqHeaders).map((key) => key + ": " + reqHeaders[key]).join("\r\n") + // End request
+      Object.keys(reqHeaders).map((key2) => key2 + ": " + reqHeaders[key2]).join("\r\n") + // End request
       "\r\n\r\n"
     );
     socket.on("data", onSocketData);
@@ -60891,8 +60891,8 @@ var init_mail_message = __esm({
     init_shared();
     init_mime_node2();
     init_mime_funcs();
-    hasOwn3 = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
-    isSet = (options, key) => hasOwn3(options, key) || key in options && options[key] !== Object.prototype[key];
+    hasOwn3 = (obj, key2) => Object.prototype.hasOwnProperty.call(obj, key2);
+    isSet = (options, key2) => hasOwn3(options, key2) || key2 in options && options[key2] !== Object.prototype[key2];
     copyEntry = (entry) => entry && typeof entry === "object" && !Buffer.isBuffer(entry) && typeof entry.pipe !== "function" ? copyOwnKeys({}, entry) : entry;
     MailMessage = class {
       constructor(mailer, data) {
@@ -60904,26 +60904,26 @@ var init_mail_message = __esm({
         const defaults = mailer._defaults || {};
         copyOwnKeys(this.data, data);
         this.data.headers = this.data.headers || {};
-        copyOwnKeys(this.data, defaults, (key) => hasOwn3(this.data, key));
-        copyOwnKeys(this.data.headers, defaults.headers, (key) => hasOwn3(this.data.headers, key));
-        for (const key of ["attachments", "alternatives"]) {
-          const list3 = this.data[key];
+        copyOwnKeys(this.data, defaults, (key2) => hasOwn3(this.data, key2));
+        copyOwnKeys(this.data.headers, defaults.headers, (key2) => hasOwn3(this.data.headers, key2));
+        for (const key2 of ["attachments", "alternatives"]) {
+          const list3 = this.data[key2];
           if (list3) {
-            this.data[key] = Array.isArray(list3) ? list3.map(copyEntry) : copyEntry(list3);
+            this.data[key2] = Array.isArray(list3) ? list3.map(copyEntry) : copyEntry(list3);
           }
         }
-        ["disableFileAccess", "disableUrlAccess", "normalizeHeaderKey", "maxRecipients"].forEach((key) => {
-          if (isSet(options, key)) {
-            this.data[key] = options[key];
+        ["disableFileAccess", "disableUrlAccess", "normalizeHeaderKey", "maxRecipients"].forEach((key2) => {
+          if (isSet(options, key2)) {
+            this.data[key2] = options[key2];
           }
         });
-        ["disableFileAccess", "disableUrlAccess"].forEach((key) => {
-          if (!isSet(options, key) && hasOwn3(defaults, key)) {
-            this.data[key] = this.data[key] || defaults[key];
+        ["disableFileAccess", "disableUrlAccess"].forEach((key2) => {
+          if (!isSet(options, key2) && hasOwn3(defaults, key2)) {
+            this.data[key2] = this.data[key2] || defaults[key2];
           }
         });
       }
-      resolveContent(data, key, options, callback) {
+      resolveContent(data, key2, options, callback) {
         if (!callback && typeof options === "function") {
           callback = options;
           options = false;
@@ -60933,7 +60933,7 @@ var init_mail_message = __esm({
           disableFileAccess: this.data.disableFileAccess || options.disableFileAccess,
           disableUrlAccess: this.data.disableUrlAccess || options.disableUrlAccess
         };
-        return resolveContent(data, key, policy, callback);
+        return resolveContent(data, key2, policy, callback);
       }
       resolveAll(callback) {
         let keys;
@@ -60947,21 +60947,21 @@ var init_mail_message = __esm({
           if (pos >= keys.length) {
             return callback(null, this.data);
           }
-          const args = keys[pos++];
-          if (!args[0] || !args[0][args[1]]) {
+          const args2 = keys[pos++];
+          if (!args2[0] || !args2[0][args2[1]]) {
             return resolveNext();
           }
-          resolveContent(...args, { disableFileAccess: this.data.disableFileAccess, disableUrlAccess: this.data.disableUrlAccess }, (err, value) => {
+          resolveContent(...args2, { disableFileAccess: this.data.disableFileAccess, disableUrlAccess: this.data.disableUrlAccess }, (err, value) => {
             if (err) {
               return callback(err);
             }
             const node = {
               content: value
             };
-            if (args[0][args[1]] && typeof args[0][args[1]] === "object" && !Buffer.isBuffer(args[0][args[1]])) {
-              copyOwnKeys(node, args[0][args[1]], (key) => key in node || ["content", "path", "href", "raw", "httpHeaders", "tls"].includes(key));
+            if (args2[0][args2[1]] && typeof args2[0][args2[1]] === "object" && !Buffer.isBuffer(args2[0][args2[1]])) {
+              copyOwnKeys(node, args2[0][args2[1]], (key2) => key2 in node || ["content", "path", "href", "raw", "httpHeaders", "tls"].includes(key2));
             }
-            args[0][args[1]] = node;
+            args2[0][args2[1]] = node;
             resolveNext();
           });
         };
@@ -61030,9 +61030,9 @@ var init_mail_message = __esm({
       releaseStreams() {
         const data = this.data;
         const values = [data.html, data.text, data.watchHtml, data.amp, data.raw, data.icalEvent];
-        for (const key of ["attachments", "alternatives"]) {
-          if (Array.isArray(data[key])) {
-            for (const entry of data[key]) {
+        for (const key2 of ["attachments", "alternatives"]) {
+          if (Array.isArray(data[key2])) {
+            for (const entry of data[key2]) {
               values.push(entry);
             }
           }
@@ -61069,12 +61069,12 @@ var init_mail_message = __esm({
        * @internal
        */
       _normalizeResolved(data) {
-        ["html", "text", "watchHtml", "amp"].forEach((key) => {
-          if (data[key] && data[key].content) {
-            if (typeof data[key].content === "string") {
-              data[key] = data[key].content;
-            } else if (Buffer.isBuffer(data[key].content)) {
-              data[key] = data[key].content.toString();
+        ["html", "text", "watchHtml", "amp"].forEach((key2) => {
+          if (data[key2] && data[key2].content) {
+            if (typeof data[key2].content === "string") {
+              data[key2] = data[key2].content;
+            } else if (Buffer.isBuffer(data[key2].content)) {
+              data[key2] = data[key2].content.toString();
             }
           }
         });
@@ -61099,17 +61099,17 @@ var init_mail_message = __esm({
           });
         }
         data.normalizedHeaders = {};
-        Object.keys(data.headers || {}).forEach((key) => {
-          if (isProtoKey(key)) {
+        Object.keys(data.headers || {}).forEach((key2) => {
+          if (isProtoKey(key2)) {
             return;
           }
-          let value = [].concat(data.headers[key] || []).shift();
+          let value = [].concat(data.headers[key2] || []).shift();
           value = value && value.value || value;
           if (value) {
-            if (["references", "in-reply-to", "message-id", "content-id"].includes(key)) {
-              value = this.message.encodeHeaderValue(key, value);
+            if (["references", "in-reply-to", "message-id", "content-id"].includes(key2)) {
+              value = this.message.encodeHeaderValue(key2, value);
             }
-            data.normalizedHeaders[key] = value;
+            data.normalizedHeaders[key2] = value;
           }
         });
         if (data.list && typeof data.list === "object") {
@@ -61161,9 +61161,9 @@ var init_mail_message = __esm({
       }
       /** @internal */
       _getListHeaders(listData) {
-        return Object.keys(listData).map((key) => ({
-          key: "list-" + key.toLowerCase().trim(),
-          value: [].concat(listData[key] || []).map((value) => ({
+        return Object.keys(listData).map((key2) => ({
+          key: "list-" + key2.toLowerCase().trim(),
+          value: [].concat(listData[key2] || []).map((value) => ({
             prepared: true,
             foldLines: true,
             value: [].concat(value || []).map((value2) => {
@@ -61175,7 +61175,7 @@ var init_mail_message = __esm({
               if (value2 && value2.url) {
                 let comment = (value2.comment || "").toString().replace(/\r?\n|\r/g, " ");
                 const needsEncoding = !isPlainText(comment) || /\x7f/.test(comment);
-                if (key.toLowerCase().trim() === "id") {
+                if (key2.toLowerCase().trim() === "id") {
                   comment = needsEncoding ? encodeWord(comment) : quoteString3(comment);
                   return (value2.comment ? comment + " " : "") + this._formatListUrl(value2.url).replace(/^<[^:]+:\/{0,2}/, "<");
                 }
@@ -61258,7 +61258,7 @@ var init_mailer = __esm({
         this.options = options || {};
         this._defaults = defaults || {};
         this._defaultPlugins = {
-          compile: [(...args) => this._convertDataImages(...args)],
+          compile: [(...args2) => this._convertDataImages(...args2)],
           stream: []
         };
         this._userPlugins = {
@@ -61288,21 +61288,21 @@ var init_mailer = __esm({
             }, "Transport Error: %s", err.message);
             this.emit("error", err);
           });
-          this.transporter.on("idle", (...args) => {
-            this.emit("idle", ...args);
+          this.transporter.on("idle", (...args2) => {
+            this.emit("idle", ...args2);
           });
-          this.transporter.on("clear", (...args) => {
-            this.emit("clear", ...args);
+          this.transporter.on("clear", (...args2) => {
+            this.emit("clear", ...args2);
           });
         }
         ["close", "isIdle", "verify"].forEach((method) => {
-          this[method] = (...args) => {
+          this[method] = (...args2) => {
             if (typeof this.transporter[method] === "function") {
               if (method === "verify" && typeof this.getSocket === "function") {
                 this.transporter.getSocket = this.getSocket;
                 this.getSocket = false;
               }
-              return this.transporter[method](...args);
+              return this.transporter[method](...args2);
             }
             this.logger.warn({
               tnx: "transport",
@@ -61434,7 +61434,7 @@ var init_mailer = __esm({
                 this.logger.debug({
                   tnx: "DKIM",
                   messageId: mail.message.messageId(),
-                  dkimDomains: dkim.keys.map((key) => key.keySelector + "." + key.domainName).join(", ")
+                  dkimDomains: dkim.keys.map((key2) => key2.keySelector + "." + key2.domainName).join(", ")
                 }, "Signing outgoing message with %s keys", dkim.keys.length);
                 return dkim.sign(input, mail.data._dkim);
               });
@@ -61643,11 +61643,11 @@ var init_mailer = __esm({
           callback();
         });
       }
-      set(key, value) {
-        return this.meta.set(key, value);
+      set(key2, value) {
+        return this.meta.set(key2, value);
       }
-      get(key) {
-        return this.meta.get(key);
+      get(key2) {
+        return this.meta.get(key2);
       }
     };
     mailer_default = Mail2;
@@ -61859,10 +61859,10 @@ var init_smtp_connection = __esm({
           sid: this.id
         });
         this.customAuth = /* @__PURE__ */ new Map();
-        for (const key of Object.keys(this.options.customAuth || {})) {
-          const mapKey = (key || "").toString().trim().toUpperCase();
+        for (const key2 of Object.keys(this.options.customAuth || {})) {
+          const mapKey = (key2 || "").toString().trim().toUpperCase();
           if (mapKey) {
-            this.customAuth.set(mapKey, this.options.customAuth[key]);
+            this.customAuth.set(mapKey, this.options.customAuth[key2]);
           }
         }
         this.version = version2;
@@ -62035,9 +62035,9 @@ var init_smtp_connection = __esm({
             resolved: resolved.host,
             cached: !!resolved.cached
           }, "Resolved %s as %s [cache %s]", opts.host, resolved.host, resolved.cached ? "hit" : "miss");
-          for (const key of Object.keys(resolved)) {
-            if (key.charAt(0) !== "_" && resolved[key]) {
-              opts[key] = resolved[key];
+          for (const key2 of Object.keys(resolved)) {
+            if (key2.charAt(0) !== "_" && resolved[key2]) {
+              opts[key2] = resolved[key2];
             }
           }
           callback(resolved);
@@ -62812,7 +62812,7 @@ var init_smtp_connection = __esm({
        * @internal
        */
       _setEnvelope(envelope, callback) {
-        const args = [];
+        const args2 = [];
         let useSmtpUtf8 = false;
         this._envelope = envelope || {};
         this._envelope.from = (this._envelope.from && this._envelope.from.address || this._envelope.from || "").toString().trim();
@@ -62858,31 +62858,31 @@ var init_smtp_connection = __esm({
           this._actionMAIL(str, callback);
         });
         if (useSmtpUtf8 && this._supportedExtensions.includes("SMTPUTF8")) {
-          args.push("SMTPUTF8");
+          args2.push("SMTPUTF8");
           this._usingSmtpUtf8 = true;
         }
         if (this._envelope.use8BitMime && this._supportedExtensions.includes("8BITMIME")) {
-          args.push("BODY=8BITMIME");
+          args2.push("BODY=8BITMIME");
           this._using8BitMime = true;
         }
         if (this._envelope.size && this._supportedExtensions.includes("SIZE")) {
           const sizeValue = Number(this._envelope.size) || 0;
           if (sizeValue > 0) {
-            args.push("SIZE=" + sizeValue);
+            args2.push("SIZE=" + sizeValue);
           }
         }
         if (this._envelope.dsn && this._supportedExtensions.includes("DSN")) {
           if (this._envelope.dsn.ret) {
-            args.push("RET=" + encodeXText(this._envelope.dsn.ret));
+            args2.push("RET=" + encodeXText(this._envelope.dsn.ret));
           }
           if (this._envelope.dsn.envid) {
-            args.push("ENVID=" + encodeXText(this._envelope.dsn.envid));
+            args2.push("ENVID=" + encodeXText(this._envelope.dsn.envid));
           }
         }
         if (this._envelope.requireTLSExtensionEnabled) {
-          args.push("REQUIRETLS");
+          args2.push("REQUIRETLS");
         }
-        const mailFrom = "MAIL FROM:<" + this._envelope.from + ">" + (args.length ? " " + args.join(" ") : "");
+        const mailFrom = "MAIL FROM:<" + this._envelope.from + ">" + (args2.length ? " " + args2.join(" ") : "");
         this._recipientQueue = [];
         if (!this._envelope.pipelined) {
           this._sendCommand(mailFrom);
@@ -62960,16 +62960,16 @@ var init_smtp_connection = __esm({
       /** @internal */
       _getDsnRcptToArgs() {
         const envelope = this._envelope;
-        const args = [];
+        const args2 = [];
         if (envelope.dsn && this._supportedExtensions.includes("DSN")) {
           if (envelope.dsn.notify) {
-            args.push("NOTIFY=" + encodeXText(envelope.dsn.notify));
+            args2.push("NOTIFY=" + encodeXText(envelope.dsn.notify));
           }
           if (envelope.dsn.orcpt) {
-            args.push("ORCPT=" + encodeXText(envelope.dsn.orcpt));
+            args2.push("ORCPT=" + encodeXText(envelope.dsn.orcpt));
           }
         }
-        return args.length ? " " + args.join(" ") : "";
+        return args2.length ? " " + args2.join(" ") : "";
       }
       /** @internal */
       _createSendStream(callback) {
@@ -63754,9 +63754,9 @@ var init_xoauth2 = __esm({
         }
         const customParams = this.options.customParams || {};
         Object.assign(urlOptions, customParams);
-        for (const key of Object.keys(customParams)) {
-          const param = customParams[key];
-          loggedUrlOptions[key] = (param === void 0 || param === null ? "" : String(param)).substr(0, 6) + "...";
+        for (const key2 of Object.keys(customParams)) {
+          const param = customParams[key2];
+          loggedUrlOptions[key2] = (param === void 0 || param === null ? "" : String(param)).substr(0, 6) + "...";
         }
         this.logger.debug({
           tnx: "OAUTH2",
@@ -64922,31 +64922,31 @@ var init_services = __esm({
 });
 
 // node_modules/nodemailer/dist/esm/well-known/index.js
-function normalizeKey(key) {
-  return key.replace(/[^a-zA-Z0-9.-]/g, "").toLowerCase();
+function normalizeKey(key2) {
+  return key2.replace(/[^a-zA-Z0-9.-]/g, "").toLowerCase();
 }
 function normalizeService(service) {
   const response = {};
-  Object.keys(service).forEach((key) => {
-    if (!["domains", "aliases"].includes(key)) {
-      response[key] = service[key];
+  Object.keys(service).forEach((key2) => {
+    if (!["domains", "aliases"].includes(key2)) {
+      response[key2] = service[key2];
     }
   });
   return response;
 }
-function wellKnown(key) {
-  key = normalizeKey(key.split("@").pop());
-  return normalized[key] || false;
+function wellKnown(key2) {
+  key2 = normalizeKey(key2.split("@").pop());
+  return normalized[key2] || false;
 }
 var normalized;
 var init_well_known = __esm({
   "node_modules/nodemailer/dist/esm/well-known/index.js"() {
     init_services();
     normalized = {};
-    Object.keys(services).forEach((key) => {
-      const service = services[key];
+    Object.keys(services).forEach((key2) => {
+      const service = services[key2];
       const normalizedService = normalizeService(service);
-      normalized[normalizeKey(key)] = normalizedService;
+      normalized[normalizeKey(key2)] = normalizedService;
       [].concat(service.aliases || []).forEach((alias) => {
         normalized[normalizeKey(alias)] = normalizedService;
       });
@@ -65597,7 +65597,7 @@ var init_smtp_transport = __esm({
         }
         const authData = Object.assign({}, this.options.auth && typeof this.options.auth === "object" ? this.options.auth : {});
         if (typeof authOpts === "object") {
-          copyOwnKeys(authData, authOpts, (key) => !MESSAGE_AUTH_KEYS.includes(key));
+          copyOwnKeys(authData, authOpts, (key2) => !MESSAGE_AUTH_KEYS.includes(key2));
         }
         if (Object.keys(authData).length === 0) {
           return false;
@@ -65925,7 +65925,7 @@ var init_sendmail_transport = __esm({
           err.code = ESENDMAIL;
           return done(err);
         }
-        const args = this.args ? ["-i"].concat(this.args).concat(envelope.to) : ["-i"].concat(envelope.from ? ["-f", envelope.from] : []).concat(envelope.to);
+        const args2 = this.args ? ["-i"].concat(this.args).concat(envelope.to) : ["-i"].concat(envelope.from ? ["-f", envelope.from] : []).concat(envelope.to);
         const callback = (err) => {
           if (returned) {
             return;
@@ -65944,7 +65944,7 @@ var init_sendmail_transport = __esm({
         };
         let sendmail;
         try {
-          sendmail = this._spawn(this.path, args);
+          sendmail = this._spawn(this.path, args2);
         } catch (E) {
           this.logger.error({
             err: E,
@@ -66406,7 +66406,7 @@ function createTransport(transporter, defaults) {
     const urlConfig = typeof transporter === "string" ? transporter : transporter.url;
     if (urlConfig) {
       const parsed = parseConnectionUrl(urlConfig);
-      options = typeof transporter === "object" ? assign(false, copyOwnKeys({}, transporter, (key) => key === "url"), parsed) : parsed;
+      options = typeof transporter === "object" ? assign(false, copyOwnKeys({}, transporter, (key2) => key2 === "url"), parsed) : parsed;
     } else {
       options = transporter;
     }
@@ -66502,11 +66502,11 @@ function getTestMessageUrl(info) {
   const infoProps = /* @__PURE__ */ new Map();
   const response = info.response.toString();
   if (response.length > 2 && response.charAt(response.length - 1) === "]") {
-    const open = response.indexOf("[", response.lastIndexOf("]", response.length - 2) + 1);
-    if (open >= 0 && open < response.length - 2) {
-      const props = response.substring(open + 1, response.length - 1);
-      props.replace(/\b([A-Z0-9]+)=([^\s]+)/g, (m, key, value) => {
-        infoProps.set(key, value);
+    const open2 = response.indexOf("[", response.lastIndexOf("]", response.length - 2) + 1);
+    if (open2 >= 0 && open2 < response.length - 2) {
+      const props = response.substring(open2 + 1, response.length - 1);
+      props.replace(/\b([A-Z0-9]+)=([^\s]+)/g, (m, key2, value) => {
+        infoProps.set(key2, value);
         return m;
       });
     }
@@ -66552,7 +66552,7 @@ var init_app = __esm({
 <html lang="en-AU" data-bridge="on">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VfaAJ/MIGdffCa+cq4LylSHui5opynvvOA0CIkHKvnM=' 'sha256-QLqJbHYlMEpu/i8JQ746mxxol80/4ysxkcsQf3dTPZ4='; style-src 'sha256-HKfgegSKWabe+jVFwGLv1eK2JGVgvH6LF15Cjl3PGNM='; font-src data:; img-src data:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types pmail-inert">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VfaAJ/MIGdffCa+cq4LylSHui5opynvvOA0CIkHKvnM=' 'sha256-1cuJLnI+2jX5OiWA0xY384iCcVbypmAvhigx3KvOJOM='; style-src 'sha256-4pH61HPZREYF1hyMrCPCVqXXPmI3nuOMNrNgzgxXk7A='; font-src data:; img-src data:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types pmail-inert">
 <meta name="referrer" content="no-referrer">
 <title>dSociety Mail</title>
 <meta name="description" content="Email that only people you have checked can read. Every message is sealed before it leaves, and signed with an identity you hold.">
@@ -66604,6 +66604,7 @@ var init_app = __esm({
       90deg,#c9540f,#b0325a 55%,#5646a0);
   --shadow:0 14px 40px rgba(232,115,42,.09),0 2px 8px rgba(104,88,176,.06);
   --lift:0 18px 50px rgba(29,21,40,.16),0 2px 8px rgba(104,88,176,.10);
+  --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236c6274' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   --paper:#ffffff;
   --pen:#17131d;
   --mark:#ffe27a;
@@ -66637,6 +66638,7 @@ var init_app = __esm({
     --t5:#4a90b83d;
     --warm:linear-gradient(
         90deg,#ffa868,#f590ae 55%,#b9aef2);
+    --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b3a8bd' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     --shadow:0 14px 40px rgba(0,0,0,.35);
     --lift:0 18px 50px rgba(0,0,0,.55);
   }
@@ -66857,6 +66859,16 @@ input.t:focus {
   outline: none;
   border-color: var(--c);
   box-shadow: 0 0 0 3px var(--ct), 0 0 0 1px var(--c);
+}
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.f select {
+  padding-inline-end: 42px;
+  background: var(--surface) var(--chev) no-repeat right 14px center/16px 16px;
 }
 .f textarea {
   min-height: 110px;
@@ -67474,7 +67486,7 @@ ul.plain li::before {
   font-weight: 600;
   text-underline-offset: 3px;
 }
-@media (max-width: 1120px) {
+@media (max-width: 1060px) and (min-width: 941px), (max-width: 430px) {
   .brand.s span {
     display: none;
   }
@@ -67500,10 +67512,7 @@ ul.plain li::before {
     padding-inline: 13px;
   }
 }
-@media (max-width: 600px) {
-  #gate .brand span {
-    display: none;
-  }
+@media (max-width: 640px) {
   .apps {
     gap: 2px;
   }
@@ -67514,6 +67523,11 @@ ul.plain li::before {
     padding-inline: 12px;
   }
   .apps a:not([aria-current]) .n {
+    display: none;
+  }
+}
+@media (max-width: 345px) {
+  #gate .brand span {
     display: none;
   }
 }
@@ -68244,13 +68258,13 @@ dd code {
 </head>
 <body>
 <main id="gate">
-<header class="bar1"><a class="brand" href="https://www.dsociety.io/" aria-label="dSociety home"><svg viewBox="-52 -52 104 104" aria-hidden="true"><polygon points="0,0 -43.3,-25 0,-50" fill="#f0c870"/><polygon points="0,0 0,-50 43.3,-25" fill="#e8732a"/><polygon points="0,0 43.3,-25 43.3,25" fill="#c04068"/><polygon points="0,0 43.3,25 0,50" fill="#6858b0"/><polygon points="0,0 0,50 -43.3,25" fill="#4a90b8"/><polygon points="0,0 -43.3,25 -43.3,-25" fill="#8ab0c8"/><circle r="6" fill="#fff"/></svg><span>dSOCIETY</span></a><nav class="apps" id="gapps" aria-label="Apps"></nav></header>
+<header class="bar1"><a class="brand" href="https://www.dsociety.io/apps/" target="_blank" rel="noopener" aria-label="All apps" title="All apps"><svg viewBox="-52 -52 104 104" aria-hidden="true"><polygon points="0,0 -43.3,-25 0,-50" fill="#f0c870"/><polygon points="0,0 0,-50 43.3,-25" fill="#e8732a"/><polygon points="0,0 43.3,-25 43.3,25" fill="#c04068"/><polygon points="0,0 43.3,25 0,50" fill="#6858b0"/><polygon points="0,0 0,50 -43.3,25" fill="#4a90b8"/><polygon points="0,0 -43.3,25 -43.3,-25" fill="#8ab0c8"/><circle r="6" fill="#fff"/></svg><span>APPs</span></a><nav class="apps" id="gapps" aria-label="Apps"></nav></header>
 <svg id="bloom" aria-hidden="true"></svg>
 <div id="hall"><div id="hero"><p class="eyebrow">dSociety Mail</p><h1><span>Email</span><i>read only by</i><span class="machine grad">people you know</span></h1><p class="lede" id="h-lede">Every message is sealed before it leaves, and signed with an identity you hold. Mail that arrives is sorted by whether its sender was proven.</p><p class="motto">Decentralise \xB7 Rehumanise</p></div>
 <div id="door"><h2 id="gatehead">dSociety</h2><p id="gatemsg">Email that only people you have checked can read.</p><div id="gateform"></div></div></div>
 </main>
 <main id="home" hidden>
-<header class="bar1"><span class="brand s" role="img" aria-label="dSociety"><svg viewBox="-52 -52 104 104" aria-hidden="true"><polygon points="0,0 -43.3,-25 0,-50" fill="#f0c870"/><polygon points="0,0 0,-50 43.3,-25" fill="#e8732a"/><polygon points="0,0 43.3,-25 43.3,25" fill="#c04068"/><polygon points="0,0 43.3,25 0,50" fill="#6858b0"/><polygon points="0,0 0,50 -43.3,25" fill="#4a90b8"/><polygon points="0,0 -43.3,25 -43.3,-25" fill="#8ab0c8"/><circle r="6" fill="#fff"/></svg><span>dSOCIETY</span></span><nav class="apps" id="apps" aria-label="Apps"></nav><nav class="tabs scroll" role="tablist" id="tabs"></nav><button class="b go" id="write"></button><button class="ib" id="lock" aria-label="Lock now" title="Lock now"></button></header>
+<header class="bar1"><a class="brand s" id="toapps" href="https://www.dsociety.io/apps/" target="_blank" rel="noopener" aria-label="All apps" title="All apps"><svg viewBox="-52 -52 104 104" aria-hidden="true"><polygon points="0,0 -43.3,-25 0,-50" fill="#f0c870"/><polygon points="0,0 0,-50 43.3,-25" fill="#e8732a"/><polygon points="0,0 43.3,-25 43.3,25" fill="#c04068"/><polygon points="0,0 43.3,25 0,50" fill="#6858b0"/><polygon points="0,0 0,50 -43.3,25" fill="#4a90b8"/><polygon points="0,0 -43.3,25 -43.3,-25" fill="#8ab0c8"/><circle r="6" fill="#fff"/></svg><span>APPs</span></a><nav class="apps" id="apps" aria-label="Apps"></nav><nav class="tabs scroll" role="tablist" id="tabs"></nav><button class="b go" id="write"></button><button class="ib" id="lock" aria-label="Lock now" title="Lock now"></button></header>
 <div class="view" id="view"></div>
 <div id="mail" hidden>
 <nav id="boxes" class="scroll" aria-label="Folders"></nav>
@@ -68289,7 +68303,7 @@ var V=(()=>{var mu=Object.create;var sr=Object.defineProperty;var yu=Object.getO
 </script>
 <script>
 'use strict';
-const ICONS = {"arrow-left":[["path",{"d":"m12 19-7-7 7-7"}],["path",{"d":"M19 12H5"}]],"boxes":[["path",{"d":"M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3z"}],["path",{"d":"m7 16.5-4.74-2.85"}],["path",{"d":"m7 16.5 5-3"}],["path",{"d":"M7 16.5v5.17"}],["path",{"d":"M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z"}],["path",{"d":"m17 16.5-5-3"}],["path",{"d":"m17 16.5 4.74-2.85"}],["path",{"d":"M17 16.5v5.17"}],["path",{"d":"M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0z"}],["path",{"d":"M12 8 7.26 5.15"}],["path",{"d":"m12 8 4.74-2.85"}],["path",{"d":"M12 13.5V8"}]],"bridge":[["path",{"d":"M10 9.728V16"}],["path",{"d":"M14 9.728V16"}],["path",{"d":"M18 20V4"}],["path",{"d":"m22 11-4-4A7.5 7.5 0 0 1 6 7l-4 4"}],["path",{"d":"M22 16H2"}],["path",{"d":"M6 20V4"}]],"code":[["path",{"d":"m16 18 6-6-6-6"}],["path",{"d":"m8 6-6 6 6 6"}]],"copy":[["rect",{"width":"14","height":"14","x":"8","y":"8","rx":"2","ry":"2"}],["path",{"d":"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"}]],"download":[["path",{"d":"M12 15V3"}],["path",{"d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}],["path",{"d":"m7 10 5 5 5-5"}]],"fan":[["path",{"d":"M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618z"}],["path",{"d":"M12 12v.01"}]],"file":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}]],"file-code":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M10 12.5 8 15l2 2.5"}],["path",{"d":"m14 12.5 2 2.5-2 2.5"}]],"file-pen-line":[["path",{"d":"M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"}],["path",{"d":"M14.487 7.858A1 1 0 0 1 14 7V2"}],["path",{"d":"M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"}],["path",{"d":"M8 18h1"}]],"file-spreadsheet":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M8 13h2"}],["path",{"d":"M14 13h2"}],["path",{"d":"M8 17h2"}],["path",{"d":"M14 17h2"}]],"file-text":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M10 9H8"}],["path",{"d":"M16 13H8"}],["path",{"d":"M16 17H8"}]],"files":[["path",{"d":"M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"}],["path",{"d":"M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"}],["path",{"d":"M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"}]],"fingerprint":[["path",{"d":"M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"}],["path",{"d":"M14 13.12c0 2.38 0 6.38-1 8.88"}],["path",{"d":"M17.29 21.02c.12-.6.43-2.3.5-3.02"}],["path",{"d":"M2 12a10 10 0 0 1 18-6"}],["path",{"d":"M2 16h.01"}],["path",{"d":"M21.8 16c.2-2 .131-5.354 0-6"}],["path",{"d":"M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"}],["path",{"d":"M8.65 22c.21-.66.45-1.32.57-2"}],["path",{"d":"M9 6.8a6 6 0 0 1 9 5.2v2"}]],"form":[["path",{"d":"M4 14h6"}],["path",{"d":"M4 2h10"}],["rect",{"x":"4","y":"18","width":"16","height":"4","rx":"1"}],["rect",{"x":"4","y":"6","width":"16","height":"4","rx":"1"}]],"forward":[["path",{"d":"m15 17 5-5-5-5"}],["path",{"d":"M4 18v-2a4 4 0 0 1 4-4h12"}]],"grid":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9h18"}],["path",{"d":"M3 15h18"}],["path",{"d":"M9 3v18"}],["path",{"d":"M15 3v18"}]],"home":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"}]],"inbox":[["polyline",{"points":"22 12 16 12 14 15 10 15 8 12 2 12"}],["path",{"d":"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"}]],"key-round":[["path",{"d":"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"}],["circle",{"cx":"16.5","cy":"7.5","r":".5","fill":"currentColor"}]],"link":[["path",{"d":"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"}],["path",{"d":"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"}],["path",{"d":"m9 15 6-6"}]],"list":[["path",{"d":"M3 5h.01"}],["path",{"d":"M3 12h.01"}],["path",{"d":"M3 19h.01"}],["path",{"d":"M8 5h13"}],["path",{"d":"M8 12h13"}],["path",{"d":"M8 19h13"}]],"lock":[["rect",{"width":"18","height":"11","x":"3","y":"11","rx":"2","ry":"2"}],["path",{"d":"M7 11V7a5 5 0 0 1 10 0v4"}]],"lock-keyhole":[["circle",{"cx":"12","cy":"16","r":"1"}],["rect",{"x":"3","y":"10","width":"18","height":"12","rx":"2"}],["path",{"d":"M7 10V7a5 5 0 0 1 10 0v3"}]],"mail":[["path",{"d":"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"}],["rect",{"x":"2","y":"4","width":"20","height":"16","rx":"2"}]],"mailbox":[["path",{"d":"M22 17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.5C2 7 4 5 6.5 5H18c2.2 0 4 1.8 4 4z"}],["polyline",{"points":"15,9 18,9 18,11"}],["path",{"d":"M6.5 5C9 5 11 7 11 9.5V17a2 2 0 0 1-2 2"}],["line",{"x1":"6","x2":"7","y1":"10","y2":"10"}]],"option":[["path",{"d":"M14 3h7"}],["path",{"d":"M3 3h5.28a1 1 0 0 1 .948.684l5.544 16.632a1 1 0 0 0 .949.684H21"}]],"paperclip":[["path",{"d":"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"}]],"pencil":[["path",{"d":"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"}],["path",{"d":"m15 5 4 4"}]],"person":[["path",{"d":"M12 8v6"}],["path",{"d":"m15 21-.578-1.734A26.6 26.6 0 0 0 12 14a26.6 26.6 0 0 0-2.422 5.266L9 21"}],["path",{"d":"M7 13s2.415-5 5-5 5 5 5 5"}],["circle",{"cx":"12","cy":"4","r":"1","fill":"currentColor"}]],"plug":[["path",{"d":"M12 22v-5"}],["path",{"d":"M15 8V2"}],["path",{"d":"M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"}],["path",{"d":"M9 8V2"}]],"plus":[["path",{"d":"M5 12h14"}],["path",{"d":"M12 5v14"}]],"reply":[["path",{"d":"M20 18v-2a4 4 0 0 0-4-4H4"}],["path",{"d":"m9 17-5-5 5-5"}]],"reply-all":[["path",{"d":"m12 17-5-5 5-5"}],["path",{"d":"M22 18v-2a4 4 0 0 0-4-4H7"}],["path",{"d":"m7 17-5-5 5-5"}]],"rotate-cw":[["path",{"d":"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"}],["path",{"d":"M21 3v5h-5"}]],"scroll":[["path",{"d":"M19 17V5a2 2 0 0 0-2-2H4"}],["path",{"d":"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"}]],"search":[["path",{"d":"m21 21-4.34-4.34"}],["circle",{"cx":"11","cy":"11","r":"8"}]],"section":[["path",{"d":"M16 5a4 3 0 0 0-8 0c0 4 8 3 8 7a4 3 0 0 1-8 0"}],["path",{"d":"M8 19a4 3 0 0 0 8 0c0-4-8-3-8-7a4 3 0 0 1 8 0"}]],"send":[["path",{"d":"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"}],["path",{"d":"M20.7 3.3 9.34 14.66"}]],"shield-alert":[["path",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],["path",{"d":"M12 8v4"}],["path",{"d":"M12 16h.01"}]],"square-pen":[["path",{"d":"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"}],["path",{"d":"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"}]],"stroke-width":[["path",{"d":"M3.25 3h17.5"}],["rect",{"x":"3","y":"7","width":"18","height":"4","rx":"1"}],["rect",{"x":"3","y":"15","width":"18","height":"6","rx":"1"}]],"summary":[["path",{"d":"M15 4H7"}],["path",{"d":"m18 16 3 3-3 3"}],["path",{"d":"M3 4v13a2 2 0 0 0 2 2h16"}],["path",{"d":"M7 14h7"}],["path",{"d":"M7 9h12"}]],"text":[["path",{"d":"M21 5H3"}],["path",{"d":"M15 12H3"}],["path",{"d":"M17 19H3"}]],"trash":[["path",{"d":"M10 11v6"}],["path",{"d":"M14 11v6"}],["path",{"d":"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"}],["path",{"d":"M3 6h18"}],["path",{"d":"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"}]],"trash-2":[["path",{"d":"M10 11v6"}],["path",{"d":"M14 11v6"}],["path",{"d":"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"}],["path",{"d":"M3 6h18"}],["path",{"d":"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"}]],"triangle-alert":[["path",{"d":"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"}],["path",{"d":"M12 9v4"}],["path",{"d":"M12 17h.01"}]],"upload":[["path",{"d":"M12 3v12"}],["path",{"d":"m17 8-5-5-5 5"}],["path",{"d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}]],"user-x":[["path",{"d":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"}],["circle",{"cx":"9","cy":"7","r":"4"}],["line",{"x1":"17","x2":"22","y1":"8","y2":"13"}],["line",{"x1":"22","x2":"17","y1":"8","y2":"13"}]],"users":[["path",{"d":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"}],["path",{"d":"M16 3.128a4 4 0 0 1 0 7.744"}],["path",{"d":"M22 21v-2a4 4 0 0 0-3-3.87"}],["circle",{"cx":"9","cy":"7","r":"4"}]],"view":[["path",{"d":"M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2"}],["path",{"d":"M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2"}],["circle",{"cx":"12","cy":"12","r":"1"}],["path",{"d":"M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"}]],"x":[["path",{"d":"M18 6 6 18"}],["path",{"d":"m6 6 12 12"}]]}
+const ICONS = {"arrow-left":[["path",{"d":"m12 19-7-7 7-7"}],["path",{"d":"M19 12H5"}]],"boxes":[["path",{"d":"M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3z"}],["path",{"d":"m7 16.5-4.74-2.85"}],["path",{"d":"m7 16.5 5-3"}],["path",{"d":"M7 16.5v5.17"}],["path",{"d":"M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z"}],["path",{"d":"m17 16.5-5-3"}],["path",{"d":"m17 16.5 4.74-2.85"}],["path",{"d":"M17 16.5v5.17"}],["path",{"d":"M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0z"}],["path",{"d":"M12 8 7.26 5.15"}],["path",{"d":"m12 8 4.74-2.85"}],["path",{"d":"M12 13.5V8"}]],"code":[["path",{"d":"m16 18 6-6-6-6"}],["path",{"d":"m8 6-6 6 6 6"}]],"copy":[["rect",{"width":"14","height":"14","x":"8","y":"8","rx":"2","ry":"2"}],["path",{"d":"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"}]],"download":[["path",{"d":"M12 15V3"}],["path",{"d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}],["path",{"d":"m7 10 5 5 5-5"}]],"fan":[["path",{"d":"M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618z"}],["path",{"d":"M12 12v.01"}]],"file":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}]],"file-code":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M10 12.5 8 15l2 2.5"}],["path",{"d":"m14 12.5 2 2.5-2 2.5"}]],"file-pen-line":[["path",{"d":"M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"}],["path",{"d":"M14.487 7.858A1 1 0 0 1 14 7V2"}],["path",{"d":"M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"}],["path",{"d":"M8 18h1"}]],"file-spreadsheet":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M8 13h2"}],["path",{"d":"M14 13h2"}],["path",{"d":"M8 17h2"}],["path",{"d":"M14 17h2"}]],"file-text":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M10 9H8"}],["path",{"d":"M16 13H8"}],["path",{"d":"M16 17H8"}]],"files":[["path",{"d":"M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"}],["path",{"d":"M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"}],["path",{"d":"M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"}]],"fingerprint":[["path",{"d":"M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"}],["path",{"d":"M14 13.12c0 2.38 0 6.38-1 8.88"}],["path",{"d":"M17.29 21.02c.12-.6.43-2.3.5-3.02"}],["path",{"d":"M2 12a10 10 0 0 1 18-6"}],["path",{"d":"M2 16h.01"}],["path",{"d":"M21.8 16c.2-2 .131-5.354 0-6"}],["path",{"d":"M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"}],["path",{"d":"M8.65 22c.21-.66.45-1.32.57-2"}],["path",{"d":"M9 6.8a6 6 0 0 1 9 5.2v2"}]],"form":[["path",{"d":"M4 14h6"}],["path",{"d":"M4 2h10"}],["rect",{"x":"4","y":"18","width":"16","height":"4","rx":"1"}],["rect",{"x":"4","y":"6","width":"16","height":"4","rx":"1"}]],"forward":[["path",{"d":"m15 17 5-5-5-5"}],["path",{"d":"M4 18v-2a4 4 0 0 1 4-4h12"}]],"grid":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9h18"}],["path",{"d":"M3 15h18"}],["path",{"d":"M9 3v18"}],["path",{"d":"M15 3v18"}]],"home":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"}]],"inbox":[["polyline",{"points":"22 12 16 12 14 15 10 15 8 12 2 12"}],["path",{"d":"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"}]],"key-round":[["path",{"d":"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"}],["circle",{"cx":"16.5","cy":"7.5","r":".5","fill":"currentColor"}]],"link":[["path",{"d":"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"}],["path",{"d":"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"}],["path",{"d":"m9 15 6-6"}]],"list":[["path",{"d":"M3 5h.01"}],["path",{"d":"M3 12h.01"}],["path",{"d":"M3 19h.01"}],["path",{"d":"M8 5h13"}],["path",{"d":"M8 12h13"}],["path",{"d":"M8 19h13"}]],"lock":[["rect",{"width":"18","height":"11","x":"3","y":"11","rx":"2","ry":"2"}],["path",{"d":"M7 11V7a5 5 0 0 1 10 0v4"}]],"lock-keyhole":[["circle",{"cx":"12","cy":"16","r":"1"}],["rect",{"x":"3","y":"10","width":"18","height":"12","rx":"2"}],["path",{"d":"M7 10V7a5 5 0 0 1 10 0v3"}]],"mail":[["path",{"d":"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"}],["rect",{"x":"2","y":"4","width":"20","height":"16","rx":"2"}]],"mailbox":[["path",{"d":"M22 17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.5C2 7 4 5 6.5 5H18c2.2 0 4 1.8 4 4z"}],["polyline",{"points":"15,9 18,9 18,11"}],["path",{"d":"M6.5 5C9 5 11 7 11 9.5V17a2 2 0 0 1-2 2"}],["line",{"x1":"6","x2":"7","y1":"10","y2":"10"}]],"option":[["path",{"d":"M14 3h7"}],["path",{"d":"M3 3h5.28a1 1 0 0 1 .948.684l5.544 16.632a1 1 0 0 0 .949.684H21"}]],"paperclip":[["path",{"d":"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"}]],"pencil":[["path",{"d":"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"}],["path",{"d":"m15 5 4 4"}]],"person":[["path",{"d":"M12 8v6"}],["path",{"d":"m15 21-.578-1.734A26.6 26.6 0 0 0 12 14a26.6 26.6 0 0 0-2.422 5.266L9 21"}],["path",{"d":"M7 13s2.415-5 5-5 5 5 5 5"}],["circle",{"cx":"12","cy":"4","r":"1","fill":"currentColor"}]],"plug":[["path",{"d":"M12 22v-5"}],["path",{"d":"M15 8V2"}],["path",{"d":"M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"}],["path",{"d":"M9 8V2"}]],"plus":[["path",{"d":"M5 12h14"}],["path",{"d":"M12 5v14"}]],"reply":[["path",{"d":"M20 18v-2a4 4 0 0 0-4-4H4"}],["path",{"d":"m9 17-5-5 5-5"}]],"reply-all":[["path",{"d":"m12 17-5-5 5-5"}],["path",{"d":"M22 18v-2a4 4 0 0 0-4-4H7"}],["path",{"d":"m7 17-5-5 5-5"}]],"rotate-cw":[["path",{"d":"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"}],["path",{"d":"M21 3v5h-5"}]],"scroll":[["path",{"d":"M19 17V5a2 2 0 0 0-2-2H4"}],["path",{"d":"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"}]],"search":[["path",{"d":"m21 21-4.34-4.34"}],["circle",{"cx":"11","cy":"11","r":"8"}]],"section":[["path",{"d":"M16 5a4 3 0 0 0-8 0c0 4 8 3 8 7a4 3 0 0 1-8 0"}],["path",{"d":"M8 19a4 3 0 0 0 8 0c0-4-8-3-8-7a4 3 0 0 1 8 0"}]],"send":[["path",{"d":"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"}],["path",{"d":"M20.7 3.3 9.34 14.66"}]],"shield-alert":[["path",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],["path",{"d":"M12 8v4"}],["path",{"d":"M12 16h.01"}]],"square-pen":[["path",{"d":"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"}],["path",{"d":"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"}]],"stroke-width":[["path",{"d":"M3.25 3h17.5"}],["rect",{"x":"3","y":"7","width":"18","height":"4","rx":"1"}],["rect",{"x":"3","y":"15","width":"18","height":"6","rx":"1"}]],"summary":[["path",{"d":"M15 4H7"}],["path",{"d":"m18 16 3 3-3 3"}],["path",{"d":"M3 4v13a2 2 0 0 0 2 2h16"}],["path",{"d":"M7 14h7"}],["path",{"d":"M7 9h12"}]],"text":[["path",{"d":"M21 5H3"}],["path",{"d":"M15 12H3"}],["path",{"d":"M17 19H3"}]],"trash":[["path",{"d":"M10 11v6"}],["path",{"d":"M14 11v6"}],["path",{"d":"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"}],["path",{"d":"M3 6h18"}],["path",{"d":"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"}]],"trash-2":[["path",{"d":"M10 11v6"}],["path",{"d":"M14 11v6"}],["path",{"d":"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"}],["path",{"d":"M3 6h18"}],["path",{"d":"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"}]],"triangle-alert":[["path",{"d":"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"}],["path",{"d":"M12 9v4"}],["path",{"d":"M12 17h.01"}]],"upload":[["path",{"d":"M12 3v12"}],["path",{"d":"m17 8-5-5-5 5"}],["path",{"d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}]],"user-x":[["path",{"d":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"}],["circle",{"cx":"9","cy":"7","r":"4"}],["line",{"x1":"17","x2":"22","y1":"8","y2":"13"}],["line",{"x1":"22","x2":"17","y1":"8","y2":"13"}]],"users":[["path",{"d":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"}],["path",{"d":"M16 3.128a4 4 0 0 1 0 7.744"}],["path",{"d":"M22 21v-2a4 4 0 0 0-3-3.87"}],["circle",{"cx":"9","cy":"7","r":"4"}]],"view":[["path",{"d":"M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2"}],["path",{"d":"M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2"}],["circle",{"cx":"12","cy":"12","r":"1"}],["path",{"d":"M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"}]],"x":[["path",{"d":"M18 6 6 18"}],["path",{"d":"m6 6 12 12"}]]}
 // Keeps a copy of the apps in this browser, so they open without a connection. The work is done by sw.js.
 // The page itself may connect to nothing. This one address is all that the trusted-types policy lets through.
 const Offline = (() => {
@@ -68532,7 +68546,7 @@ const Join = (() => {
 const Vault = (() => {
   const { enc, dec, b64u, unb64u } = Keri
   const KDF = { m: 65536, t: 3, p: 4 }            // RFC 9106, second recommended option: 64 MiB
-  const DB = 'postern-mail'                         // the records are those of Postern Mail, so either program opens the vault made on the same port
+  const DB = 'postern-mail'                         // where existing vaults are. Never shown
   const rand = n => crypto.getRandomValues(new Uint8Array(n))
 
   // --- AES-256-GCM through WebCrypto; random 96-bit nonce in front of the ciphertext ---
@@ -68649,7 +68663,7 @@ const Vault = (() => {
     },
     async restore (bytes, pass, tick) {
       let f; try { f = JSON.parse(dec.decode(bytes)) } catch { f = null }
-      if (!f || f.v !== 'pmail-backup/1' || !f.records || typeof f.records !== 'object') throw new Error(f && f.v === 'postern-backup/1' ? 'That is a backup of Docs, Sheets and Markdown. Mail has a vault of its own.' : 'That is not a backup of dSociety Mail or Postern Mail.')
+      if (!f || f.v !== 'pmail-backup/1' || !f.records || typeof f.records !== 'object') throw new Error(f && f.v === 'postern-backup/1' ? 'That is a backup of Docs, Sheets and Markdown. Mail has a vault of its own.' : 'That is not a Mail backup.')
       const raw = await openHeader(pass, f.header, tick), key = await aesKey(raw); raw.fill(0)
       const puts = [['header', f.header]]
       for (const k of Object.keys(f.records)) {
@@ -68669,7 +68683,7 @@ const Vault = (() => {
 /* ---------------------------------------------------------------------------
    Sealed message file. Plain JSON, carried as an email attachment or by hand:
      { v, m, sig, kel, ct }
-   m     a KERI exn on route /postern/mail: who, when, digest of the ciphertext,
+   m     a KERI exn, on the route below: who, when, digest of the ciphertext,
          and the content key wrapped to each recipient
    sig   CESR attachment: the sender's signature over m, naming the event that set the key
    kel   the sender's key event log as a CESR stream
@@ -68768,7 +68782,7 @@ const Sealed = (() => {
 
 /* ---------------------------------------------------------------------------
    Card: an identity's public side, signed by itself. { v, m, sig, kel }
-   m is a KERI exn on route /postern/card with the name and address it wants to be known by.
+   m is a KERI exn, on the route below, with the name and address it wants to be known by.
    A card proves nothing about who holds it. Reading the fingerprint aloud does that.
 --------------------------------------------------------------------------- */
 const Card = (() => {
@@ -68988,7 +69002,11 @@ const UI = (() => {
   const foot = () => h('footer', { class: 'foot' }, h('p', { class: 'motto' }, 'Decentralise \xB7 Rehumanise'), h('p', {}, 'Supported by the ', h('a', { href: 'https://selfdriven.foundation', target: '_blank', rel: 'noopener noreferrer' }, 'selfdriven Foundation')))
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's')
 
-  return { $, icon, h, btn, ib, field, when, cut, plural, toast, fail, serial, settled: () => queue, ask, openDialogs, confirmBox, formBox, pickFile, readFile, safeName, saveFile,
+  // Leaving for another page of the site, once everything is saved. A click that opens a new tab is left alone.
+  const leave = (el, first) => el.addEventListener('click', e => { if (el.target || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); first().then(settle).then(() => { location.href = el.href }).catch(fail) })
+  const settle = () => queue
+
+  return { $, leave, icon, h, btn, ib, field, when, cut, plural, toast, fail, serial, settled: () => queue, ask, openDialogs, confirmBox, formBox, pickFile, readFile, safeName, saveFile,
     drawBloom, gateSize, fan, face: t => { turn = t }, progress, pass, gateForm, link, weak, hex, title, foot }
 })()
 /* ---------------------------------------------------------------------------
@@ -69025,13 +69043,15 @@ const UI = (() => {
   // Present only when the page was served by the dSociety Mail program on this computer. Nothing else is ever contacted.
   const Bridge = (() => {
     const here = document.documentElement.dataset.bridge === 'on'
-    let token = ''
-    if (here) {
-      if (location.hash.length > 20) { token = location.hash.slice(1); history.replaceState(null, '', '/'); try { sessionStorage.setItem('bridge', token) } catch {} } else try { token = sessionStorage.getItem('bridge') || '' } catch {}
-    }
+    // A link holds a pass that works once. The key it brings back is kept, so that the plain address works from then on.
+    const post = (op, args, more) => fetch('/api/' + op, { method: 'POST', headers: { 'Content-Type': 'application/json', ...more }, body: JSON.stringify(args) }), KEPT = 'dsociety-mail-key'
+    let mine = '', let_in = Promise.resolve()
+    const key = () => { try { return localStorage.getItem(KEPT) || mine } catch { return mine } }
+    const enter = () => { const pass = location.hash.slice(1); if (pass.length < 20) return; history.replaceState(null, '', '/'); let_in = post('enter', { pass }).then(r => r.json()).then(r => { if (/^[\\w-]{43}$/.test(r.key)) { mine = r.key; try { localStorage.setItem(KEPT, mine) } catch {} } }).catch(() => {}) }
+    if (here) { enter(); addEventListener('hashchange', enter) }
     const raw = async (op, args = {}) => {
-      let r
-      try { r = await fetch('/api/' + op, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Postern': token }, body: JSON.stringify(args) }) } catch { const e = new Error('The dSociety Mail program is not answering. If you restarted it, open the new link it printed.'); e.gone = true; throw e }
+      let r; await let_in
+      try { r = await post(op, args, { 'X-DSociety-Key': key() }) } catch { const e = new Error('The dSociety Mail program is not answering. Check that it is running, then run: node dsociety-mail.mjs open' + (location.port === '8025' ? '' : ' --port ' + location.port)); e.gone = true; throw e }
       if (r.ok) return r
       const e = new Error((await r.json().catch(() => ({}))).error || 'The program could not do that.'); throw e
     }
@@ -69597,11 +69617,11 @@ const UI = (() => {
         if (weak(p)) throw new Error('Use at least 14 characters with some variety, or take the suggestion.')
         if (p !== $('g-again').value) throw new Error('The two passphrases are different.')
         await Vault.create(p, name.value.trim(), tick); enter()
-      }, link('Restore a backup, or bring in Postern Mail', gateRestore))
+      }, link('Restore a backup', gateRestore))
   }
   const gateRestore = () => {
     const f = h('input', { type: 'file', id: 'g-file', required: true })
-    gateForm('Restore a backup', 'Choose a backup from here or from Postern Mail. Use one copy of an identity at a time: if two copies rotate their keys separately, the people you write to will see a forgery.',
+    gateForm('Restore a backup', 'Choose a backup saved by Mail. Use one copy of an identity at a time: if two copies rotate their keys separately, the people you write to will see a forgery.',
       [field('Backup file', f), pass('g-pass', 'Its passphrase', 'current-password')], 'Restore', async tick => { await Vault.restore(await readFile(f.files[0]), $('g-pass').value, tick); enter() },
       link('Make a new vault instead', gateCreate))
   }
@@ -69640,7 +69660,7 @@ const UI = (() => {
 
   $('lock').append(icon('lock')); $('lock').onclick = () => lock().catch(fail)
   $('write').append(icon('square-pen'), h('span', {}, 'Write')); $('write').setAttribute('aria-label', 'Write a message'); $('write').onclick = () => newDraft().catch(fail)
-  Offline.start(); if (root() && Offline.installed) { const b = document.querySelector('#gate .brand'); b.href = '../'; b.setAttribute('aria-label', 'All apps') }
+  Offline.start(); UI.leave($('toapps'), () => closeComp())
   appLinks($('apps')); appLinks($('gapps')); tint(); $('bloom').classList.add('go'); gateSize.observe($('gate')); gateSize.observe($('door')); document.fonts && document.fonts.ready.then(drawBloom); setTimeout(() => $('bloom').classList.remove('go'), 1800)
   addEventListener('dragover', e => e.preventDefault()); addEventListener('drop', e => e.preventDefault())
 
@@ -69663,7 +69683,7 @@ const UI = (() => {
 var app_default2;
 var init_app2 = __esm({
   "build/mail/app.csp"() {
-    app_default2 = "default-src 'none'; script-src 'sha256-VfaAJ/MIGdffCa+cq4LylSHui5opynvvOA0CIkHKvnM=' 'sha256-QLqJbHYlMEpu/i8JQ746mxxol80/4ysxkcsQf3dTPZ4='; style-src 'sha256-HKfgegSKWabe+jVFwGLv1eK2JGVgvH6LF15Cjl3PGNM='; font-src data:; img-src data:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types pmail-inert";
+    app_default2 = "default-src 'none'; script-src 'sha256-VfaAJ/MIGdffCa+cq4LylSHui5opynvvOA0CIkHKvnM=' 'sha256-1cuJLnI+2jX5OiWA0xY384iCcVbypmAvhigx3KvOJOM='; style-src 'sha256-4pH61HPZREYF1hyMrCPCVqXXPmI3nuOMNrNgzgxXk7A='; font-src data:; img-src data:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types pmail-inert";
   }
 });
 
@@ -69671,23 +69691,38 @@ var init_app2 = __esm({
 var bridge_exports = {};
 import http2 from "node:http";
 import crypto10 from "node:crypto";
-var arg, PORT, HOST, ORIGIN, TOKEN3, IDLE, MAX_MAIL, Refused, need, only, int, text, host, address, why, session, post, timer, drop, touch, live, inbox, ask, ids, OPS, HEAD, same, body, queue, server;
+import fs5 from "node:fs";
+import os4 from "node:os";
+import path4 from "node:path";
+import { spawn as spawn2 } from "node:child_process";
+var args, arg, PORT, COMMAND, HOST, ORIGIN, IDLE, MAX_MAIL, Refused, need, only, int, text, host, address, why, same, DIR, FILE, SELF, AT4, readKey, newKey, last, key, TEN, STARTED, used, sign2, makePass, redeem, session, post, timer, drop, touch, live, inbox, ask, ids, OPS, HEAD, body, queue, server, run2, enter, launch, open;
 var init_bridge = __esm({
-  "src/mail/bridge.mjs"() {
+  async "src/mail/bridge.mjs"() {
     init_imap_flow();
     init_nodemailer();
     init_app();
     init_app2();
     init_channel();
-    arg = process.argv.indexOf("--port");
-    PORT = arg > 0 ? Number(process.argv[arg + 1]) : 8025;
+    args = process.argv.slice(2);
+    arg = args.indexOf("--port");
+    PORT = arg >= 0 ? Number(args.splice(arg, 2)[1]) : 8025;
+    COMMAND = args.shift() || "run";
+    if (args.length || !["run", "open", "link", "new-key"].includes(COMMAND)) {
+      console.error(`Use one of these. Add --port and a number if yours is not 8025.
+
+  node dsociety-mail.mjs            run the app on this computer
+  node dsociety-mail.mjs open       open it in your browser, while it is running
+  node dsociety-mail.mjs link       print a link to open, instead
+  node dsociety-mail.mjs new-key    shut out every browser that was let in
+  node dsociety-mail.mjs server     run a mail server for a group`);
+      process.exit(1);
+    }
     if (!Number.isInteger(PORT) || PORT < 1024 || PORT > 65535) {
       console.error("Use --port with a number from 1024 to 65535.");
       process.exit(1);
     }
     HOST = "127.0.0.1:" + PORT;
     ORIGIN = "http://" + HOST;
-    TOKEN3 = crypto10.randomBytes(24).toString("base64url");
     IDLE = 15 * 6e4;
     MAX_MAIL = 4e7;
     Refused = class extends Error {
@@ -69722,6 +69757,47 @@ var init_bridge = __esm({
       if (/TIMEDOUT|ETIMEOUT|CONNREFUSED|UNREACH|ECONNECTION|CONNRESET|ESOCKET|NoConnection|Timeout/i.test(c)) return "Could not reach " + server2 + ".";
       if (e.response && /^[45]\d\d/.test(e.response)) return server2 + " said: " + String(e.response).replace(/[^\x20-\x7e]/g, " ").slice(0, 200);
       return server2 + " ended the request with an error.";
+    };
+    same = (a, b) => typeof a === "string" && a.length === b.length && crypto10.timingSafeEqual(Buffer.from(a), Buffer.from(b));
+    DIR = path4.join(os4.homedir(), ".dsociety-mail");
+    FILE = path4.join(DIR, PORT + ".key");
+    SELF = "node dsociety-mail.mjs";
+    AT4 = PORT === 8025 ? "" : " --port " + PORT;
+    readKey = () => {
+      try {
+        const k = fs5.readFileSync(FILE, "utf8").trim();
+        return /^[\w-]{43}$/.test(k) ? k : "";
+      } catch {
+        return "";
+      }
+    };
+    newKey = () => {
+      const k = crypto10.randomBytes(32).toString("base64url"), tmp = FILE + "." + process.pid;
+      fs5.mkdirSync(DIR, { recursive: true, mode: 448 });
+      fs5.chmodSync(DIR, 448);
+      fs5.rmSync(tmp, { force: true });
+      fs5.writeFileSync(tmp, k + "\n", { mode: 384, flag: "wx" });
+      fs5.renameSync(tmp, FILE);
+      return k;
+    };
+    last = "";
+    key = () => last = readKey() || last;
+    TEN = 10 * 6e4;
+    STARTED = Date.now();
+    used = /* @__PURE__ */ new Map();
+    sign2 = (k, what) => crypto10.createHmac("sha256", k).update("dsociety-mail pass " + PORT + " " + what).digest("base64url");
+    makePass = (k) => {
+      const what = Date.now().toString(36) + "." + crypto10.randomBytes(16).toString("base64url");
+      return what + "." + sign2(k, what);
+    };
+    redeem = (pass) => {
+      const m = typeof pass === "string" && /^(([0-9a-z]{8,9})\.[\w-]{22})\.([\w-]{43})$/.exec(pass);
+      if (!m) return false;
+      const at = parseInt(m[2], 36), now = Date.now();
+      for (const [k, t] of used) if (t < now - TEN) used.delete(k);
+      if (!same(m[3], sign2(key(), m[1])) || at < STARTED || at < now - TEN || at > now + 1e3 || used.has(m[1])) return false;
+      used.set(m[1], at);
+      return true;
     };
     session = null;
     post = null;
@@ -69921,7 +69997,6 @@ var init_bridge = __esm({
       }
     };
     HEAD = { "Content-Security-Policy": app_default2.trim() + "; frame-ancestors 'none'", "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer", "Cross-Origin-Opener-Policy": "same-origin", "Cross-Origin-Resource-Policy": "same-origin", "Cross-Origin-Embedder-Policy": "require-corp", "Permissions-Policy": "camera=(), microphone=(), geolocation=()", "Cache-Control": "no-store" };
-    same = (a, b) => typeof a === "string" && a.length === b.length && crypto10.timingSafeEqual(Buffer.from(a), Buffer.from(b));
     body = (req, max) => new Promise((res, rej) => {
       const parts = [];
       let n = 0;
@@ -69948,20 +70023,31 @@ var init_bridge = __esm({
         return res.end(app_default);
       }
       const op = /^\/api\/([a-z]+)$/.exec(req.url)?.[1];
-      if (req.method !== "POST" || !op || !Object.hasOwn(OPS, op) || req.headers.origin !== ORIGIN || !same(req.headers["x-postern"], TOKEN3) || req.headers["content-type"] !== "application/json") return silence();
+      if (req.method !== "POST" || !op || req.headers.origin !== ORIGIN || req.headers["content-type"] !== "application/json") return silence();
+      if (op === "enter") {
+        let a = null;
+        try {
+          a = JSON.parse((await body(req, 1024)).toString("utf8"));
+        } catch {
+        }
+        if (!redeem(a?.pass)) return silence();
+        res.writeHead(200, { ...HEAD, "Content-Type": "application/json" });
+        return res.end(JSON.stringify({ key: key() }));
+      }
+      if (!Object.hasOwn(OPS, op) || !same(req.headers["x-dsociety-key"], key())) return silence();
       let out, status2 = 200;
       try {
         const raw = await body(req, /^(send|postput)$/.test(op) ? MAX_MAIL * 1.4 : 16384);
-        let args;
+        let args2;
         try {
-          args = JSON.parse(raw.toString("utf8"));
+          args2 = JSON.parse(raw.toString("utf8"));
         } catch {
           throw new Refused("Bad request");
         }
-        const run2 = queue.then(() => OPS[op](args));
-        queue = run2.catch(() => {
+        const run3 = queue.then(() => OPS[op](args2));
+        queue = run3.catch(() => {
         });
-        out = await run2;
+        out = await run3;
       } catch (e) {
         if (res.destroyed) return;
         status2 = 400;
@@ -69971,20 +70057,91 @@ var init_bridge = __esm({
       res.writeHead(status2, { ...HEAD, "Content-Type": bin ? "application/octet-stream" : "application/json" });
       res.end(bin ? out : JSON.stringify(out));
     });
-    server.on("error", (e) => {
-      console.error(e.code === "EADDRINUSE" ? `Port ${PORT} is in use. dSociety Mail may already be running. Your vault belongs to the port it was made on, so close the other program before you try another port.` : e.message);
-      process.exit(1);
-    });
-    server.listen(PORT, "127.0.0.1", () => console.log(`dSociety Mail is running on this computer only.
+    run2 = () => {
+      let lasts = true;
+      try {
+        if (!key()) last = newKey();
+        fs5.chmodSync(FILE, 384);
+      } catch (e) {
+        lasts = false;
+        last ||= crypto10.randomBytes(32).toString("base64url");
+        console.error(`Could not keep the key in ${FILE} (${e.code || e.message}), so browsers will have to be let in again each time this program starts.
+`);
+      }
+      server.on("error", (e) => {
+        console.error(e.code === "EADDRINUSE" ? `Port ${PORT} is in use. dSociety Mail may already be running: try  ${SELF} open${AT4}
+Your vault belongs to the port it was made on, so close the other program before you try another port.` : e.message);
+        process.exit(1);
+      });
+      server.listen(PORT, "127.0.0.1", () => console.log(process.stdout.isTTY || !lasts ? `dSociety Mail is running on this computer only.
 
-  Open  ${ORIGIN}/#${TOKEN3}
+  Open  ${ORIGIN}/#${makePass(last)}
 
-The link works until you stop this program with Ctrl+C.`));
-    for (const s of ["SIGINT", "SIGTERM"]) process.on(s, () => {
-      drop();
-      server.close();
-      setTimeout(() => process.exit(0), 300);
+That link works once, within 10 minutes. The browser you open it in is then remembered, so bookmark ${ORIGIN}/
+For another link, run  ${SELF} open${AT4}
+Stop this program with Ctrl+C.` : `dSociety Mail is running on this computer only, at ${ORIGIN}/
+To let a browser in, run  ${SELF} open${AT4}`));
+      for (const s of ["SIGINT", "SIGTERM"]) process.on(s, () => {
+        drop();
+        server.close();
+        setTimeout(() => process.exit(0), 300);
+      });
+    };
+    enter = (pass) => new Promise((done) => {
+      const r = http2.request({ host: "127.0.0.1", port: PORT, path: "/api/enter", method: "POST", timeout: 5e3, headers: { Host: HOST, Origin: ORIGIN, "Content-Type": "application/json" } }, (m) => {
+        let b = "";
+        m.on("data", (d) => {
+          if (b.length < 1e3) b += d;
+        });
+        m.on("end", () => {
+          try {
+            done(JSON.parse(b).key || "");
+          } catch {
+            done("");
+          }
+        });
+      });
+      r.on("timeout", () => r.destroy());
+      r.on("error", (e) => done(e.code === "ECONNREFUSED" ? null : ""));
+      r.end(JSON.stringify({ pass }));
     });
+    launch = (url) => {
+      const [cmd, list3] = process.platform === "darwin" ? ["open", [url]] : process.platform === "win32" ? ["cmd", ["/c", "start", '""', url]] : ["xdg-open", [url]];
+      const c = spawn2(cmd, list3, { stdio: "ignore", detached: true, windowsVerbatimArguments: true, windowsHide: true });
+      c.on("error", () => {
+      });
+      c.unref();
+    };
+    open = async (show2) => {
+      const k = readKey(), stop = (why2) => {
+        console.error(why2);
+        process.exit(1);
+      };
+      const got = await enter(makePass(k || "none"));
+      if (got === null) stop(`dSociety Mail is not running on port ${PORT}. Start it with  ${SELF}${AT4}`);
+      if (!k || got !== k) stop(`Something answers on port ${PORT}, but not to the key in ${FILE}. It may be an older version of dSociety Mail, or one that another user started. Restart it from this account, then try again.`);
+      const url = ORIGIN + "/#" + makePass(k);
+      if (show2) return console.log(url);
+      launch(url);
+      console.log(`Opening dSociety Mail in your default browser.
+
+Your vault is in the browser you made it in. If that is another one, or nothing opens, open this there:
+
+  ${url}
+
+It works once, within 10 minutes. After that, ${ORIGIN}/ is enough in that browser.`);
+    };
+    if (COMMAND === "run") run2();
+    else if (COMMAND === "new-key") {
+      try {
+        newKey();
+        console.log(`Every browser that was let in is shut out. Your vault is not affected.
+To let one in again, run  ${SELF} open${AT4}`);
+      } catch (e) {
+        console.error(`Could not write ${FILE} (${e.code || e.message}).`);
+        process.exit(1);
+      }
+    } else await open(COMMAND === "link");
   }
 });
 
@@ -69992,4 +70149,4 @@ The link works until you stop this program with Ctrl+C.`));
 if (process.argv[2] === "server") {
   const { main: main2 } = await Promise.resolve().then(() => (init_post(), post_exports));
   await main2(process.argv.slice(3));
-} else await Promise.resolve().then(() => (init_bridge(), bridge_exports));
+} else await init_bridge().then(() => bridge_exports);

@@ -7,7 +7,7 @@ permalink: /apps/
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ho1K6Pt4A2A4dmHentORe6aOkYNTBs4vH56sfUOyJA0='; style-src 'sha256-PNKuHYeGuAg5coRonrrfuRAabidIraq8qB+jERnZRc0='; font-src data:; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types dsociety-offline">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ho1K6Pt4A2A4dmHentORe6aOkYNTBs4vH56sfUOyJA0='; style-src 'sha256-jeFdEfgA65PUEMbQuIDLSjCrKFR1ysISDmgySU4PRMQ='; font-src data:; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types dsociety-offline">
 <meta name="referrer" content="no-referrer">
 <title>dSociety Apps</title>
 <meta name="description" content="Encrypted editors for Word, Excel and Markdown files, and email that only people you have checked can read. No account.">
@@ -60,6 +60,7 @@ permalink: /apps/
       90deg,#c9540f,#b0325a 55%,#5646a0);
   --shadow:0 14px 40px rgba(232,115,42,.09),0 2px 8px rgba(104,88,176,.06);
   --lift:0 18px 50px rgba(29,21,40,.16),0 2px 8px rgba(104,88,176,.10);
+  --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236c6274' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   --paper:#ffffff;
   --pen:#17131d;
   --mark:#ffe27a;
@@ -93,6 +94,7 @@ permalink: /apps/
     --t5:#4a90b83d;
     --warm:linear-gradient(
         90deg,#ffa868,#f590ae 55%,#b9aef2);
+    --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b3a8bd' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     --shadow:0 14px 40px rgba(0,0,0,.35);
     --lift:0 18px 50px rgba(0,0,0,.55);
   }
@@ -529,6 +531,17 @@ code {
   font-size: 13px;
   color: var(--muted);
 }
+pre {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--raise);
+  color: var(--ink);
+  font: 13.5px/1.7 var(--mono);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .lab + .lab {
   margin-top: 22px;
 }
@@ -653,10 +666,14 @@ ol li::marker {
 </div></section>
 <section class="lab c3" id="mailbox"><h2>Connect Mail to a mailbox</h2>
 <p>A web page cannot speak to a mail server. A small program on your computer can, and it opens the same app, connected. The program sees your mailbox password, but never the keys of your identity or what a sealed message says.</p>
-<ol class="steps"><li>Install <a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js</a>, version 20 or later.</li><li>Download the program. It is one file. <span class="act"><a class="go" id="get" href="dsociety-mail.mjs" download><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg>dsociety-mail.mjs</a></span></li><li>Open a terminal in the folder you saved it in, and run <code>node dsociety-mail.mjs</code></li><li>Open the link it prints, and create your vault there. It is separate from any vault on this site.</li><li>Under <b>This device</b>, connect a mailbox or join a mail server.</li></ol>
+<ol class="steps"><li>Install <a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js</a>, version 20 or later.</li><li>Download the program. It is one file. <span class="act"><a class="go" id="get" href="dsociety-mail.mjs" download><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg>dsociety-mail.mjs</a></span></li><li>Open a terminal in the folder you saved it in, and run <code>node dsociety-mail.mjs</code></li><li>Open the link it prints, and create your vault there. It is separate from any vault on this site. The link works once. After that, bookmark the page, or run <code>node dsociety-mail.mjs open</code></li><li>Under <b>This device</b>, connect a mailbox or join a mail server.</li></ol>
 <div class="how">
 <details><summary>Which mailboxes work<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>Any that offers IMAP and SMTP with a password or an app password, such as Gmail, iCloud, Fastmail and Yahoo. Use an app password made for this, not your main one. Microsoft mailboxes, and some work accounts, only accept their own sign-in page, which Mail does not support yet.</p></details>
-<details><summary>Run a mail server for your group<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>The same file can hold sealed mail for a group, so nobody needs an email account or a domain. It cannot read what it holds. Run it on a computer that stays on:</p><p><code>node dsociety-mail.mjs server</code></p><p>It prints an address to give to your members. Each of them chooses <b>Join a mail server</b> and sends you a join code. Add them with <code>node dsociety-mail.mjs server add</code> followed by the code, and type the fingerprint they read to you.</p></details>
+<details><summary>Keep it running in the background<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>On macOS and Linux, <a href="https://pm2.keymetrics.io/" target="_blank" rel="noopener">pm2</a> starts the program again after a crash or when the computer restarts. Move the file out of your downloads first, then run these in its folder:</p><pre>npm install -g pm2
+pm2 start dsociety-mail.mjs --name mail
+pm2 save
+pm2 startup</pre><p>The last one prints a line to paste and run. To open the app, use your bookmark or <code>node dsociety-mail.mjs open</code></p><p>New mail is still fetched only while the app is open and unlocked, because the program does not have your keys.</p></details>
+<details><summary>Run a mail server for your group<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>The same file can hold sealed mail for a group, so nobody needs an email account or a domain. It cannot read what it holds. Run it on a computer that stays on:</p><p><code>node dsociety-mail.mjs server</code></p><p>It prints an address to give to your members. Each of them chooses <b>Join a mail server</b> and sends you a join code. Add them with <code>node dsociety-mail.mjs server add</code> followed by the code, and type the fingerprint they read to you.</p><p>To keep it running, use pm2 as above, with <code>pm2 start dsociety-mail.mjs --name mail-server -- server</code></p></details>
 </div>
 <p class="fine"><a href="licences.txt">Licences</a> of the software inside these apps.</p></section>
 <section class="note" id="vaults"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg><div><h3>Which vault an installed app uses</h3><ul>

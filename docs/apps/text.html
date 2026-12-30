@@ -7,7 +7,7 @@ permalink: /apps/text/
 <html lang="en-AU" data-app="text">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-i6BFBhzSsa73JtejZtT0Gbf/MwhMY1EFuca9vVY/aHM=' 'sha256-JzkFyIq/EYKyHKOL+I5gNemnLW2qdrlYlXMaxcI08yo='; style-src 'sha256-dwcSUmM3sMwR/o+kIGlVgrMtiy9Tp687WScdyXaiqac='; font-src data:; img-src blob: data: 'self'; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types pdoc-xml psheet-xml ProseMirrorClipboard dsociety-offline">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-i6BFBhzSsa73JtejZtT0Gbf/MwhMY1EFuca9vVY/aHM=' 'sha256-53Bnq6MxJF8WXMTUmK/O7y5owTt8LHo5H59PLlfERFo='; style-src 'sha256-91NYaYRmc0uk0uDg21SnmUstk7hu4dFNfbOyarPrkhc='; font-src data:; img-src blob: data: 'self'; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types pdoc-xml psheet-xml ProseMirrorClipboard dsociety-offline">
 <meta name="referrer" content="no-referrer">
 <title>dSociety Markdown</title>
 <meta name="description" content="Edit Markdown and other plain text files that stay encrypted in your browser. Sign them with an identity you hold, and share them with people you have checked.">
@@ -62,6 +62,7 @@ permalink: /apps/text/
       90deg,#c9540f,#b0325a 55%,#5646a0);
   --shadow:0 14px 40px rgba(232,115,42,.09),0 2px 8px rgba(104,88,176,.06);
   --lift:0 18px 50px rgba(29,21,40,.16),0 2px 8px rgba(104,88,176,.10);
+  --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236c6274' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   --paper:#ffffff;
   --pen:#17131d;
   --mark:#ffe27a;
@@ -95,6 +96,7 @@ permalink: /apps/text/
     --t5:#4a90b83d;
     --warm:linear-gradient(
         90deg,#ffa868,#f590ae 55%,#b9aef2);
+    --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b3a8bd' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     --shadow:0 14px 40px rgba(0,0,0,.35);
     --lift:0 18px 50px rgba(0,0,0,.55);
   }
@@ -315,6 +317,16 @@ input.t:focus {
   outline: none;
   border-color: var(--c);
   box-shadow: 0 0 0 3px var(--ct), 0 0 0 1px var(--c);
+}
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.f select {
+  padding-inline-end: 42px;
+  background: var(--surface) var(--chev) no-repeat right 14px center/16px 16px;
 }
 .f textarea {
   min-height: 110px;
@@ -932,7 +944,7 @@ ul.plain li::before {
   font-weight: 600;
   text-underline-offset: 3px;
 }
-@media (max-width: 1120px) {
+@media (max-width: 1060px) and (min-width: 941px), (max-width: 430px) {
   .brand.s span {
     display: none;
   }
@@ -958,10 +970,7 @@ ul.plain li::before {
     padding-inline: 13px;
   }
 }
-@media (max-width: 600px) {
-  #gate .brand span {
-    display: none;
-  }
+@media (max-width: 640px) {
   .apps {
     gap: 2px;
   }
@@ -972,6 +981,11 @@ ul.plain li::before {
     padding-inline: 12px;
   }
   .apps a:not([aria-current]) .n {
+    display: none;
+  }
+}
+@media (max-width: 345px) {
+  #gate .brand span {
     display: none;
   }
 }
@@ -1245,10 +1259,10 @@ dialog .row.end {
 :is(.doc, .text, .sheet) .g select {
   min-height: 40px;
   font-size: 16px;
-  background: var(--surface);
+  background: var(--surface) var(--chev) no-repeat right 10px center/14px 14px;
   border: 1px solid var(--line2);
   border-radius: 10px;
-  padding: 4px 6px;
+  padding: 4px 30px 4px 12px;
   margin-inline: 2px;
   flex: none;
 }
@@ -1326,7 +1340,9 @@ dialog .row.end {
   width: 138px;
 }
 .doc .g #size {
-  width: 74px;
+  width: 76px;
+  padding-inline: 11px 26px;
+  background-position-x: right 8px;
 }
 .doc #desk {
   overflow: auto;
@@ -1491,7 +1507,9 @@ dialog .row.end {
   width: 146px;
 }
 .sheet .g #size {
-  width: 74px;
+  width: 76px;
+  padding-inline: 11px 26px;
+  background-position-x: right 8px;
 }
 @media (max-width: 560px) {
   .sheet .g #fmt {
@@ -2158,12 +2176,12 @@ dialog .row.end {
 </head>
 <body>
 <main id="gate">
-<header class="bar1"><a class="brand" href="https://www.dsociety.io/" aria-label="dSociety home"><svg viewBox="-52 -52 104 104" aria-hidden="true"><polygon points="0,0 -43.3,-25 0,-50" fill="#f0c870"/><polygon points="0,0 0,-50 43.3,-25" fill="#e8732a"/><polygon points="0,0 43.3,-25 43.3,25" fill="#c04068"/><polygon points="0,0 43.3,25 0,50" fill="#6858b0"/><polygon points="0,0 0,50 -43.3,25" fill="#4a90b8"/><polygon points="0,0 -43.3,25 -43.3,-25" fill="#8ab0c8"/><circle r="6" fill="#fff"/></svg><span>dSOCIETY</span></a><nav class="apps" id="gapps" aria-label="Apps"></nav></header>
+<header class="bar1"><a class="brand" href="../" aria-label="All apps" title="All apps"><svg viewBox="-52 -52 104 104" aria-hidden="true"><polygon points="0,0 -43.3,-25 0,-50" fill="#f0c870"/><polygon points="0,0 0,-50 43.3,-25" fill="#e8732a"/><polygon points="0,0 43.3,-25 43.3,25" fill="#c04068"/><polygon points="0,0 43.3,25 0,50" fill="#6858b0"/><polygon points="0,0 0,50 -43.3,25" fill="#4a90b8"/><polygon points="0,0 -43.3,25 -43.3,-25" fill="#8ab0c8"/><circle r="6" fill="#fff"/></svg><span>APPs</span></a><nav class="apps" id="gapps" aria-label="Apps"></nav></header>
 <svg id="bloom" aria-hidden="true"></svg>
 <div id="hall"><div id="hero"><p class="eyebrow" id="h-app"></p><h1><span id="h-what"></span><i id="h-how"></i><span class="machine grad" id="h-who"></span></h1><p class="lede" id="h-lede"></p><p class="motto">Decentralise · Rehumanise</p></div>
 <div id="door"><h2 id="gatehead">dSociety</h2><p id="gatemsg">Edit Word, Excel and Markdown files that stay sealed.</p><div id="gateform"></div></div></div>
 </main>
-<main id="home" hidden><header class="bar1"><span class="brand s" role="img" aria-label="dSociety"><svg viewBox="-52 -52 104 104" aria-hidden="true"><polygon points="0,0 -43.3,-25 0,-50" fill="#f0c870"/><polygon points="0,0 0,-50 43.3,-25" fill="#e8732a"/><polygon points="0,0 43.3,-25 43.3,25" fill="#c04068"/><polygon points="0,0 43.3,25 0,50" fill="#6858b0"/><polygon points="0,0 0,50 -43.3,25" fill="#4a90b8"/><polygon points="0,0 -43.3,25 -43.3,-25" fill="#8ab0c8"/><circle r="6" fill="#fff"/></svg><span>dSOCIETY</span></span><nav class="apps" id="apps" aria-label="Apps"></nav><nav class="tabs scroll" role="tablist" id="tabs"></nav><button class="ib" id="lock" aria-label="Lock now" title="Lock now"></button></header><div class="view" id="view"></div></main>
+<main id="home" hidden><header class="bar1"><a class="brand s" id="toapps" href="../" aria-label="All apps" title="All apps"><svg viewBox="-52 -52 104 104" aria-hidden="true"><polygon points="0,0 -43.3,-25 0,-50" fill="#f0c870"/><polygon points="0,0 0,-50 43.3,-25" fill="#e8732a"/><polygon points="0,0 43.3,-25 43.3,25" fill="#c04068"/><polygon points="0,0 43.3,25 0,50" fill="#6858b0"/><polygon points="0,0 0,50 -43.3,25" fill="#4a90b8"/><polygon points="0,0 -43.3,25 -43.3,-25" fill="#8ab0c8"/><circle r="6" fill="#fff"/></svg><span>APPs</span></a><nav class="apps" id="apps" aria-label="Apps"></nav><nav class="tabs scroll" role="tablist" id="tabs"></nav><button class="ib" id="lock" aria-label="Lock now" title="Lock now"></button></header><div class="view" id="view"></div></main>
 <template id="t-doc"><main id="edit" hidden>
 <header class="top"><button class="ib" id="back" aria-label="All files" title="All files"></button><input id="title" aria-label="Document title" autocomplete="off" spellcheck="false" maxlength="120"><button class="ib" id="side" aria-label="Versions, sharing and checks" title="Versions, sharing and checks"></button><button class="b" id="plain" aria-label="Save as .docx, not encrypted" title="Save as .docx, not encrypted"></button><button class="b go" id="seal" aria-label="Seal this version" title="Seal this version"></button></header>
 <div><div id="tools" role="toolbar" aria-label="Formatting"></div><div id="more" role="toolbar" aria-label="More formatting" hidden></div><div id="find" hidden></div></div>
@@ -2403,8 +2421,8 @@ const Keri = (() => {
   const CROCK = '0123456789ABCDEFGHJKMNPQRSTVWXYZ'
   const base32 = u8 => { let bits = 0, n = 0, s = ''; for (const b of u8) { n = (n << 8) | b; bits += 8; while (bits >= 5) { s += CROCK[(n >> (bits - 5)) & 31]; bits -= 5 } n &= (1 << bits) - 1 } return s }
   const group = s => s.match(/.{4}/g).join('-')
-  // These labels are part of what people compare, so they stay as Postern has them: one identity reads out the same in both.
-  // Postern Sheets used a label of its own. What someone reads out from that app is still accepted when typed in.
+  // These labels are part of what people compare, so they never change.
+  // An earlier, separate version of Sheets used a label of its own. What someone reads out from that app is still accepted when typed in.
   const printOf = (label, aid) => base32(blake3(enc.encode(label + aid)).subarray(0, 10)), LABEL = 'postern-docs fingerprint ', OLD_LABEL = 'postern-sheets fingerprint '
   const fingerprint = aid => group(printOf(LABEL, aid))
   const readFingerprint = s => s.toUpperCase().replace(/[^0-9A-Z]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1')
@@ -2433,11 +2451,11 @@ const Keri = (() => {
 const Vault = (() => {
   const { enc, dec, b64u, unb64u, same } = Keri
   const KDF = { m: 65536, t: 3, p: 4 }            // RFC 9106, second recommended option: 64 MiB
-  const DB = 'dsociety-vault', HEADER = 'postern-vault/1', BACKUP = 'postern-backup/1'          // the formats are Postern's, unchanged, so a backup opens in either
-  // The separate Postern apps, whose backups can be brought in.
+  const DB = 'dsociety-vault', HEADER = 'postern-vault/1', BACKUP = 'postern-backup/1'          // bound into every vault and backup, so they never change
+  // Earlier, separate versions, whose backups can be brought in.
   const OLD = {
-    doc: { name: 'Postern Docs', db: 'postern-docs', header: 'pdoc-vault/1', backup: 'pdoc-backup/1', tag: 'Docs' },
-    sheet: { name: 'Postern Sheets', db: 'postern-sheets', header: 'psheet-vault/1', backup: 'psheet-backup/1', tag: 'Sheets' }
+    doc: { name: 'Docs (earlier version)', db: 'postern-docs', header: 'pdoc-vault/1', backup: 'pdoc-backup/1', tag: 'Docs' },
+    sheet: { name: 'Sheets (earlier version)', db: 'postern-sheets', header: 'psheet-vault/1', backup: 'psheet-backup/1', tag: 'Sheets' }
   }
   const rand = n => crypto.getRandomValues(new Uint8Array(n))
 
@@ -2723,7 +2741,7 @@ const Vault = (() => {
 --------------------------------------------------------------------------- */
 const Sealed = (() => {
   const { enc, dec, b64u, unb64u } = Keri
-  // Postern's formats, unchanged, so files go both ways. The names are bound into the encryption.
+  // The names are bound into the encryption of every sealed file, so they never change.
   const KINDS = {
     doc: { v: 'pdoc/1', info: enc.encode('postern-docs/1 content key') },
     sheet: { v: 'psheet/1', info: enc.encode('postern-sheets/1 content key') },
@@ -2809,7 +2827,7 @@ const Sealed = (() => {
 })()
 
 /* ---------------------------------------------------------------------------
-   Bringing in a vault made by the separate Postern Docs or Postern Sheets app.
+   Bringing in a vault made by an earlier, separate version of Docs or Sheets.
    The first one into an empty browser becomes this vault: its identity carries on.
    After that, the other one's identity is kept as an earlier identity. Its decryption keys
    come along, so its files still open. Its signing keys do not, so only one log ever grows.
@@ -5614,7 +5632,11 @@ const UI = (() => {
   const foot = () => h('footer', { class: 'foot' }, h('p', { class: 'motto' }, 'Decentralise · Rehumanise'), h('p', {}, 'Supported by the ', h('a', { href: 'https://selfdriven.foundation', target: '_blank', rel: 'noopener noreferrer' }, 'selfdriven Foundation')))
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's')
 
-  return { $, icon, h, btn, ib, field, when, cut, plural, toast, fail, serial, settled: () => queue, ask, openDialogs, confirmBox, formBox, pickFile, readFile, safeName, saveFile,
+  // Leaving for another page of the site, once everything is saved. A click that opens a new tab is left alone.
+  const leave = (el, first) => el.addEventListener('click', e => { if (el.target || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); first().then(settle).then(() => { location.href = el.href }).catch(fail) })
+  const settle = () => queue
+
+  return { $, leave, icon, h, btn, ib, field, when, cut, plural, toast, fail, serial, settled: () => queue, ask, openDialogs, confirmBox, formBox, pickFile, readFile, safeName, saveFile,
     drawBloom, gateSize, fan, face: t => { turn = t }, progress, pass, gateForm, link, weak, hex, title, foot }
 })()
 
@@ -5695,11 +5717,11 @@ const Shell = (() => {
         if (weak(p)) throw new Error('Use at least 14 characters with some variety, or take the suggestion.')
         if (p !== $('g-again').value) throw new Error('The two passphrases are different.')
         await Vault.create(p, name.value.trim(), tick); enter()
-      }, link('Restore a backup, or bring in Postern', gateRestore))
+      }, link('Restore a backup', gateRestore))
   }
   const gateRestore = () => {
     const f = h('input', { type: 'file', id: 'g-file', required: true })
-    gateForm('Restore a backup', 'Choose a backup from here or from Postern. If you have the separate Postern Docs and Postern Sheets, start with Docs: its identity carries on. Use one copy of an identity at a time, because two copies that both seal look like forgery to the people you share with.',
+    gateForm('Restore a backup', 'Choose a backup saved by Docs, Sheets or Markdown. If yours are from the earlier, separate versions of Docs and Sheets, start with Docs: its identity carries on. Use one copy of an identity at a time, because two copies that both seal look like forgery to the people you share with.',
       [field('Backup file', f), pass('g-pass', 'Its passphrase', 'current-password')], 'Restore', async tick => {
         const bytes = await readFile(f.files[0]), kind = Vault.kindOf(bytes), p = $('g-pass').value
         if (!kind) throw new Error('That is not a backup this app can read.')
@@ -5745,7 +5767,8 @@ const Shell = (() => {
     tint(); v.replaceChildren(fan({ files: APPS[app].turn, people: 0, me: 240 }[tab]), h('div', {}, { files: filesView, people: peopleView, me: meView }[tab](), foot())); v.scrollTop = keep === true ? at : 0
   }
   const myKel = () => Keri.fromStream(Vault.state.kel), myState = () => Keri.verify(myKel()), myAids = () => [myState().i, ...Vault.state.past.map(p => p.aid)]
-  const nameOf = aid => { const s = Vault.state; if (aid === myState().i) return s.label + ' (you)'; const p = s.past.find(p => p.aid === aid); if (p) return p.label + ' (you, in ' + p.from + ')'; const c = s.contacts.find(c => c.aid === aid); return c ? c.label : 'Not enrolled, ' + cut(aid) }
+  const cameFrom = p => (Object.values(Vault.OLD).find(o => p.from.includes(o.tag)) || { name: p.from }).name      // vaults hold the name as it was when brought in
+  const nameOf = aid => { const s = Vault.state; if (aid === myState().i) return s.label + ' (you)'; const p = s.past.find(p => p.aid === aid); if (p) return p.label + ' (you, in ' + cameFrom(p) + ')'; const c = s.contacts.find(c => c.aid === aid); return c ? c.label : 'Not enrolled, ' + cut(aid) }
   const WORD = { doc: 'document', sheet: 'workbook', text: 'text file' }, ICON = { doc: 'file-text', sheet: 'file-spreadsheet', text: 'file-code' }, START = { doc: 'Document', sheet: 'Workbook', text: 'Text' }
   const isMd = rec => /^(md|markdown)$/.test(rec.ext || ''), called = d => d.kind === 'text' && isMd(d) ? 'Markdown' : START[d.kind]
 
@@ -5949,7 +5972,7 @@ const Shell = (() => {
   }
   const bringIn = async kind => {
     const o = kind && Vault.OLD[kind], f = !kind && h('input', { type: 'file', id: 'b-file', required: true }), p = pass('b-pass', o ? o.name + ' passphrase' : 'Its passphrase', 'current-password'), bar = progress()
-    const r = await formBox(o ? 'Bring in ' + o.name : 'Bring in a Postern vault', [h('p', { class: 'muted' }, o ? 'Its files and people are copied into this vault. The old one is not changed.' : 'Choose a backup saved by Postern Docs or Postern Sheets. Its files and people are added to this vault.'), f && field('Backup file', f), p, bar.el], 'Bring it in', async () => {
+    const r = await formBox(o ? 'Bring in ' + o.name : 'Bring in an older vault', [h('p', { class: 'muted' }, o ? 'Its files and people are copied into this vault. The old one is not changed.' : 'Choose a backup saved by an earlier, separate version of Docs or Sheets. Its files and people are added to this vault.'), f && field('Backup file', f), p, bar.el], 'Bring it in', async () => {
       let bytes = null, k = kind
       if (f) { bytes = await readFile(f.files[0]); k = Vault.kindOf(bytes); if (k === 'own') throw new Error('That backup is a whole vault. It can only be restored into a browser that has no vault here yet.'); if (!k) throw new Error('That is not a backup this app can read.') }
       else if (await Vault.oldInUse(k)) throw new Error(o.name + ' is open in another tab. Close it there first.')
@@ -5979,14 +6002,14 @@ const Shell = (() => {
     return [title('This device', 'key-round', 'Your identity, your keys and your vault, all held in this browser.'), h('div', { class: 'cols' },
       h('section', {}, h('h3', {}, 'Identity'), h('div', { class: 'fp' }, Keri.fingerprint(me.i)), h('p', { class: 'mono muted small' }, me.i),
         h('div', { class: 'row' }, btn('Rotate keys', 'rotate-cw', rotate), btn('Copy identifier', 'copy', () => copy(me.i, 'Identifier'))),
-        s.past.length > 0 && [h('h3', {}, 'Earlier identities'), h('p', { class: 'muted' }, 'These open files that were sealed to them. They no longer sign.'), h('ul', { class: 'plain muted' }, s.past.map(p => h('li', {}, p.label + ', ' + p.from + ', ' + cut(p.aid))))]),
+        s.past.length > 0 && [h('h3', {}, 'Earlier identities'), h('p', { class: 'muted' }, 'These open files that were sealed to them. They no longer sign.'), h('ul', { class: 'plain muted' }, s.past.map(p => h('li', {}, p.label + ', ' + cameFrom(p) + ', ' + cut(p.aid))))]),
       h('section', {}, h('h3', {}, 'Key event log'), h('p', { class: 'muted' }, 'Signed, and chained by digest. Each sealed version of a file is anchored here.'),
         h('div', { class: 'kel', tabindex: 0 }, [...kel].reverse().slice(0, 200).map(({ ked }) => h('div', {}, h('span', { class: 'dim' }, parseInt(ked.s, 16)), h('span', {}, EVENTS[ked.t]), h('code', { title: ked.d }, ked.t === 'ixn' ? ked.a.map(a => a.d).join() : ked.d)))),
         h('div', { class: 'row' }, btn('Save log', 'download', () => saveFile('Key event log.txt', Keri.enc.encode(s.kel)).catch(fail)))),
       h('section', {}, h('h3', {}, 'Vault'), field('Lock after', mins),
         h('div', { class: 'row' }, btn('Save a backup', 'download', backup), btn('Change passphrase', 'key-round', changePass)), h('p', { class: 'small muted' }, s.backedUp ? 'Last backup ' + when(s.backedUp) + '.' : 'No backup yet.'),
         howTo() && h('p', { class: 'small muted' }, 'dSociety can be installed, to open from its own icon and without a connection. ', h('a', { href: howTo(), target: '_blank', rel: 'noopener' }, 'How to install')),
-        h('div', { class: 'row' }, btn('Bring in a Postern vault', 'folder-open', () => bringIn().catch(fail)), btn('Erase this vault', 'trash-2', wipe, 'warn'))),
+        h('div', { class: 'row' }, btn('Bring in an older vault', 'folder-open', () => bringIn().catch(fail)), btn('Erase this vault', 'trash-2', wipe, 'warn'))),
       h('section', {}, h('h3', {}, 'What this does not protect'), h('ul', { class: 'plain muted' }, [
         'An unlocked screen. A browser extension or malware on this device can read what you can read.',
         'A plain copy you save or export, or text you copy out.',
@@ -6013,7 +6036,7 @@ const Shell = (() => {
   // ======================= start =======================
   const start = async () => {
     $('lock').append(icon('lock')); $('lock').onclick = () => lock(undefined, true).catch(fail)
-    Offline.start(); if (Offline.installed && urlOf(app)) { const b = document.querySelector('#gate .brand'); b.href = '../'; b.setAttribute('aria-label', 'All apps') }
+    Offline.start(); UI.leave($('toapps'), async () => {})
     goApp(app); show('gate'); $('bloom').classList.add('go'); gateSize.observe($('gate')); gateSize.observe($('door')); document.fonts && document.fonts.ready.then(drawBloom); setTimeout(() => $('bloom').classList.remove('go'), 1800)
     addEventListener('popstate', () => { const m = /\/(docs|sheets|text)(\/|$)/.exec(location.pathname); if (m && place !== 'edit') { goApp(m[1]); if (place === 'home') home() } })
     addEventListener('dragover', e => e.preventDefault()); addEventListener('drop', e => { if (!e.target.closest || !e.target.closest('.ProseMirror')) e.preventDefault() })

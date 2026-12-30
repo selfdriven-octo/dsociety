@@ -9403,10 +9403,10 @@ function isUtf8(bytes) {
     if (i + count >= bytes.length) {
       return false;
     }
-    const second = bytes[i + 1];
+    const second2 = bytes[i + 1];
     const min = lead === 224 ? 160 : lead === 240 ? 144 : 128;
     const max = lead === 237 ? 159 : lead === 244 ? 143 : 191;
-    if (second < min || second > max) {
+    if (second2 < min || second2 > max) {
       return false;
     }
     for (let k = 2; k <= count; k++) {
@@ -14829,7 +14829,7 @@ var init_core = __esm({
         }
         return out;
       };
-      const unpack = (u82) => {
+      const unpack2 = (u82) => {
         const bad = () => {
           throw new Error("The sealed content is malformed.");
         }, n = new DataView(u82.buffer, u82.byteOffset, u82.length).getUint32(0);
@@ -14904,7 +14904,7 @@ var init_core = __esm({
         } catch {
           throw new Error("Decryption failed. The content does not match the message.");
         }
-        return unpack(plain);
+        return unpack2(plain);
       };
       return { isMagic, make, read, open: open2, padded };
     })();
@@ -32717,15 +32717,15 @@ var require_encoding_convert = __commonJS({
     function UNICODEToUTF8(data) {
       var i = 0;
       var len = data && data.length;
-      var c, second;
+      var c, second2;
       var results = createBuffer(8, len * 4);
       var n = 0;
       for (; i < len; i++) {
         c = data[i];
         if (c >= 55296 && c <= 56319 && i + 1 < len) {
-          second = data[i + 1];
-          if (second >= 56320 && second <= 57343) {
-            c = (c - 55296) * 1024 + second - 56320 + 65536;
+          second2 = data[i + 1];
+          if (second2 >= 56320 && second2 <= 57343) {
+            c = (c - 55296) * 1024 + second2 - 56320 + 65536;
             i++;
           }
         }
@@ -38661,20 +38661,20 @@ function* parseRangeEntries(range) {
       continue;
     }
     let first = Number(entry.substring(0, colon));
-    let second = Number(entry.slice(colon + 1));
-    if (isValidSequenceValue(first) && isValidSequenceValue(second)) {
-      yield [first, second];
+    let second2 = Number(entry.slice(colon + 1));
+    if (isValidSequenceValue(first) && isValidSequenceValue(second2)) {
+      yield [first, second2];
     }
   }
 }
 function* iterateRange(range) {
   let count = 0;
-  for (let [first, second] of parseRangeEntries(range)) {
-    let step = first <= second ? 1 : -1;
+  for (let [first, second2] of parseRangeEntries(range)) {
+    let step = first <= second2 ? 1 : -1;
     for (let i = first; count < EXPANDED_RANGE_LIMIT; i += step) {
       yield i;
       count++;
-      if (i === second) {
+      if (i === second2) {
         break;
       }
     }
@@ -38685,8 +38685,8 @@ function* iterateRange(range) {
 }
 function countRange(range) {
   let count = 0;
-  for (let [first, second] of parseRangeEntries(range)) {
-    count += Math.abs(second - first) + 1;
+  for (let [first, second2] of parseRangeEntries(range)) {
+    count += Math.abs(second2 - first) + 1;
     if (count >= EXPANDED_RANGE_LIMIT) {
       return EXPANDED_RANGE_LIMIT;
     }
@@ -48497,12 +48497,12 @@ async function search(connection, query, options) {
                 continue;
               }
               let first = resolveId(part.substring(0, colon));
-              let second = resolveId(part.slice(colon + 1));
-              if (!isValidSequenceValue(first) || !isValidSequenceValue(second)) {
+              let second2 = resolveId(part.slice(colon + 1));
+              if (!isValidSequenceValue(first) || !isValidSequenceValue(second2)) {
                 discarded = true;
                 continue;
               }
-              for (let id2 = Math.min(first, second); id2 <= Math.max(first, second); id2++) {
+              for (let id2 = Math.min(first, second2); id2 <= Math.max(first, second2); id2++) {
                 if (overBudget()) {
                   truncated = true;
                   break sequenceSetLoop;
@@ -49841,12 +49841,12 @@ var init_uid_paging = __esm({
         return false;
       }
       const first = match2[1] === "*" ? "*" : Number(match2[1]);
-      const second = match2[2] === void 0 ? first : match2[2] === "*" ? "*" : Number(match2[2]);
-      if (first === "*" || second === "*") {
-        const other = first === "*" ? second : first;
+      const second2 = match2[2] === void 0 ? first : match2[2] === "*" ? "*" : Number(match2[2]);
+      if (first === "*" || second2 === "*") {
+        const other = first === "*" ? second2 : first;
         return { from: other, to: "*" };
       }
-      return { from: Math.min(first, second), to: Math.max(first, second) };
+      return { from: Math.min(first, second2), to: Math.max(first, second2) };
     };
     inWindow = (uid, window) => uid >= window.from && (window.to === "*" || uid <= window.to);
   }
@@ -66550,10 +66550,10 @@ var app_default;
 var init_app = __esm({
   "build/mail/app.html"() {
     app_default = `<!DOCTYPE html>
-<html lang="en-AU" data-app="mail" data-bridge="on">
+<html lang="en-AU" data-app="mail" data-bridge="on" data-version="2.2.0">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4Zt41ID1EMRSqtvbT+jznWEookUCBNWJ1pocGz4t6Xg=' 'sha256-YxF29f2oYzGshZKaMvdSlYP+5DlCBI7XcIrU7HNUthI='; style-src 'sha256-tg7VLrr/P6nmC3/9pS353WuKz6oz4lEvp3sTy8os19I='; font-src data:; img-src blob: data: 'self'; connect-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types pdoc-xml psheet-xml pmail-inert ProseMirrorClipboard">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4Zt41ID1EMRSqtvbT+jznWEookUCBNWJ1pocGz4t6Xg=' 'sha256-XCDKvLPySKjWTDzId2fPHLW5vWDA8IVZHE8y3F7CZMs='; style-src 'sha256-mz6mPzABL/fSid5uZNkwr0u2vxPdBkcwK8cDAcUHxjY='; font-src data:; img-src blob: data: 'self'; connect-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types pdoc-xml psheet-xml pmail-inert ProseMirrorClipboard">
 <meta name="referrer" content="no-referrer">
 <title>dSociety Apps</title>
 <meta name="description" content="Email that only people you have checked can read. Every message is sealed before it leaves, and signed with an identity you hold.">
@@ -67640,6 +67640,27 @@ dialog .row.end {
   background: var(--ct);
   color: var(--ci);
   font-weight: 600;
+}
+#newer {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 8px 8px 8px 20px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  box-shadow: var(--lift);
+  z-index: 6;
+}
+#newer p {
+  margin: 0;
 }
 #toast {
   position: absolute;
@@ -69743,6 +69764,7 @@ const Vault = (() => {
     for (const [k, box] of records) if (k.startsWith('d:')) { const rec = await open(k, box, key); docs.push(rec); seen.push([rec.id, { key: k, box }]) }
     vk = key; header = h; state = { ...me, docs }; rows.clear(); for (const [id, r] of seen) rows.set(id, r)
   }
+  const pack = (v, all) => { const records = {}; for (const [k, box] of all) if (k !== 'header') records[k] = b64u(box); return enc.encode(JSON.stringify({ v, header: all.get('header'), records })) }
   // A backup as its header and records, once its shape has been checked. Nothing in it is believed until it has been decrypted.
   const unpack = bytes => {
     let f; try { f = JSON.parse(dec.decode(bytes)) } catch { f = null }
@@ -69860,11 +69882,18 @@ const Vault = (() => {
       header = next
     }),
     // A backup is the encrypted records as they are; it opens only with the passphrase.
-    async backup () {
-      const all_ = await all(), records = {}; mine(all_.get('header'))
-      for (const [k, box] of all_) if (k !== 'header') records[k] = b64u(box)
-      return enc.encode(JSON.stringify({ v: BACKUP, header: all_.get('header'), records }))
+    async backup () { const r = await all(); mine(r.get('header')); return pack(BACKUP, r) },
+    // Every vault in this browser as backups, this one first, whether it is unlocked or not. Other tabs are locked first, so that their drafts are in it.
+    async packs () {
+      tell('lock'); const busy = async () => { try { return (await navigator.locks.query()).held.some(l => l.name.startsWith(DB)) } catch { return false } }
+      for (let i = 0; i < 40; i++) { await new Promise(r => setTimeout(r, 250)); if (i > 2 && !await busy()) break }
+      if (await busy()) throw new Error('This vault is still in use in another tab. Close that tab, then try again.')
+      const out = [], r = await all(); if (r.get('header')) out.push(pack(BACKUP, r))
+      for (const k of Object.keys(OLD)) { const db = await oldDb(k); if (!db) continue; const o = await readAll(db); db.close(); if (o.get('header') && o.get('state')) out.push(pack(OLD[k].backup, o)) }
+      return out
     },
+    // Tells an old vault by its backup, the way olds() does by its records.
+    markOf: bytes => Keri.digest(unb64u(JSON.parse(dec.decode(bytes)).records.state)),
     // What kind of backup a file is: 'own', 'doc', 'sheet' or null.
     kindOf (bytes) { const s = new TextDecoder().decode(bytes.subarray(0, 40)); if (s.startsWith('{"v":"' + BACKUP + '"')) return 'own'; return Object.keys(OLD).find(k => s.startsWith('{"v":"' + OLD[k].backup + '"')) || null },
     async restore (bytes, pass, tick) {
@@ -69884,6 +69913,9 @@ const Vault = (() => {
       return { kind: 'own', aid: matches(me.kel, secrets), state: { ...me, docs }, secrets, blobs, mail }
     },
     async wipe () { const [h] = await grab(['header']); mine(h); const names = await keysIn(); await swap([['header', h]], [], names); forget(); tell('change') },
+
+    // Everything here, without a passphrase: for the copy that stays behind when a vault has moved.
+    async eraseAll () { await swap([], [], await keysIn()); forget(); tell('change'); for (const k of Object.keys(await api.olds())) await api.eraseOld(k) },
 
     // --- Mail's records ---
     // Named here without the m: that keeps them apart. Only the tab that holds Mail writes them.
@@ -73435,9 +73467,11 @@ const App = (() => {
     const key = () => { try { return localStorage.getItem(KEPT) || mine } catch { return mine } }
     const enter = () => { const pass = location.hash.slice(1); if (pass.length < 20) return; history.replaceState(null, '', location.pathname); let_in = post('enter', { pass }).then(r => r.json()).then(r => { if (/^[\\w-]{43}$/.test(r.key)) { mine = r.key; try { localStorage.setItem(KEPT, mine) } catch {} } }).catch(() => {}) }
     if (here) { enter(); addEventListener('hashchange', enter) }
+    // Which version of the program is running, or '' when it is not there or too old to say.
+    const version = () => fetch('/version').then(r => r.ok ? r.text() : '').catch(() => '')
     const raw = async (op, args = {}) => {
       let r; await let_in
-      try { r = await post(op, args, { 'X-DSociety-Key': key() }) } catch { const e = new Error('dSociety Connect is not answering. Check that it is running, then run: node dsociety-connect.mjs open' + (location.port === '8025' ? '' : ' --port ' + location.port)); e.gone = true; throw e }
+      try { r = await post(op, args, { 'X-DSociety-Key': key() }) } catch { const e = new Error('dSociety Connect is not answering. Check that it is running, then run: node dsociety-apps.mjs open' + (location.port === '8025' ? '' : ' --port ' + location.port)); e.gone = true; throw e }
       if (r.ok) return r
       const e = new Error((await r.json().catch(() => ({}))).error || 'The program could not do that.'); throw e
     }
@@ -73450,7 +73484,7 @@ const App = (() => {
     }
     // The bridge forgets the password when idle, so a dropped session is set up again once.
     const call = async (op, args) => { try { return await raw(op, args) } catch (e) { if (e.message !== 'not connected') throw e; await connect(); return raw(op, args) } }
-    return { here, raw, connect, json: async (op, args) => (await call(op, args)).json(), bytes: async (op, args) => new Uint8Array(await (await call(op, args)).arrayBuffer()) }
+    return { here, raw, connect, version, key: async () => { await let_in; return key() }, json: async (op, args) => (await call(op, args)).json(), bytes: async (op, args) => new Uint8Array(await (await call(op, args)).arrayBuffer()) }
   })()
   const online = () => Bridge.here && !!S().account
   const onPost = () => online() && S().account.kind === 'post', onEmail = () => online() && S().account.kind !== 'post'
@@ -74030,10 +74064,53 @@ const App = (() => {
   // Takes a file that belongs to Mail: a sealed message, a card, or a saved email.
   const isMine = u8 => Card.isMagic(u8) || Sealed.isMagic(u8), isEmail = u8 => /^[\\w-]+:[^\\n]*\\r?\\n/.test(new TextDecoder().decode(u8.subarray(0, 400)))
   // inside: for the tests, which forge and tamper.
-  return { inside: { Keri, Vault, Sealed, Card, Join, Mail }, start, open, begin, close, forget, hold: getHold, view: k => k === 'mail' ? draw.all() : k === 'people' ? peopleView() : meView(), go, take, isMine, isEmail, bridged: Bridge.here, get live () { return Vault.open } }
+  return { inside: { Keri, Vault, Sealed, Card, Join, Mail }, start, open, begin, close, forget, hold: getHold, view: k => k === 'mail' ? draw.all() : k === 'people' ? peopleView() : meView(), go, take, isMine, isEmail, bridged: Bridge.here, program: { raw: Bridge.raw, key: Bridge.key, version: Bridge.version }, get live () { return Vault.open } }
 })()
 return App
 })(Vault)
+
+/* ---------------------------------------------------------------------------
+   Moving a vault between the two addresses of the program on a computer.
+   Up to version 2.1 it was at 127.0.0.1. Now it has a name, and a browser keeps the storage of each apart.
+   The page at the old address hands the vault to the program, still encrypted, and the page at the new one takes it from there.
+   Nothing is deleted at the old address until somebody asks for it there.
+--------------------------------------------------------------------------- */
+const Move = (() => {
+  const { b64u } = Keri, FLAG = 'dsociety-moved', port = location.port ? ':' + location.port : ''
+  const name = 'apps.dsociety.localhost' + port, plain = '127.0.0.1' + port, old = Post.bridged && location.hostname === '127.0.0.1'
+  // These lead every such name to this computer. Safari leaves that to macOS, and a page cannot tell whether it is a version that does.
+  const known = /(Chrome|Firefox)\\//.test(navigator.userAgent)
+  const came = () => { try { return performance.getEntriesByType('navigation')[0].type } catch { return '' } }
+  const ask = async (op, args) => (await Post.program.raw(op, args)).json()
+  const api = {
+    name, plain, old,
+    // Offered at the old address, where the browser is sure to find the new one. Somebody who comes back with the back button is left alone.
+    offer: old && known, get back () { return came() === 'back_forward' },
+    get done () { try { return !!localStorage.getItem(FLAG) } catch { return false } },
+    mark (on) { try { on ? localStorage.setItem(FLAG, '1') : localStorage.removeItem(FLAG) } catch {} },
+    // Opens the new address, and lets the browser in there if it was let in here.
+    async go (path) { let pass = ''; if (await Post.program.key()) { try { pass = '#' + (await ask('pass')).pass } catch {} } location.replace('http://' + name + path + pass) },
+    async send (packs, tick) {
+      if (!await Post.program.key()) throw new Error('This browser was not let in at this address. Run  node dsociety-apps.mjs link  and open what it prints, with 127.0.0.1 in place of the name. Then try again.')
+      // Each one goes with its length in front.
+      const all = new Uint8Array(packs.reduce((n, p) => n + 4 + p.length, 0)); let at = 0
+      for (const p of packs) { new DataView(all.buffer).setUint32(at, p.length); all.set(p, at + 4); at += 4 + p.length }
+      const N = 4e6; for (let i = 0; i < all.length; i += N) { await ask('hand', { part: b64u(all.subarray(i, i + N)), first: i === 0, last: i + N >= all.length }); tick(Math.min(1, (i + N) / all.length)) }
+    },
+    // What is on its way to this address, or nothing.
+    async waiting () {
+      if (!Post.bridged || old || !await Post.program.key()) return []
+      try {
+        const { size } = await ask('waiting'); if (!size) return []
+        const all = new Uint8Array(size), packs = []; for (let i = 0; i < size;) { const b = new Uint8Array(await (await Post.program.raw('take', { from: i })).arrayBuffer()); if (!b.length) return []; all.set(b, i); i += b.length }
+        for (let at = 0; at < size;) { const n = new DataView(all.buffer).getUint32(at); packs.push(all.subarray(at + 4, at + 4 + n)); at += 4 + n }
+        return packs.map(bytes => ({ kind: Vault.kindOf(bytes), bytes })).filter(p => p.kind)
+      } catch { return [] }
+    },
+    arrived: () => ask('handed').catch(() => {})
+  }
+  return api
+})()
 
 /* ---------------------------------------------------------------------------
    Shell: the first screen, the vault, locking, the list of files, people, this device, and sealing. Shared by all the apps.
@@ -74106,7 +74183,48 @@ const Shell = (() => {
 
   const show = id => { for (const k of ['gate', 'home', 'edit']) $(k).hidden = k !== id; place = id; tint() }
   let olds = {}                   // vaults of the separate apps that are in this browser
-  const gate = async () => { show('gate'); if (await Vault.exists()) return gateUnlock(); olds = await Vault.olds(); const k = ['doc', 'sheet', 'mail'].find(k => olds[k]); k ? gateBring(k) : gateCreate() }
+  let staying = false
+  const gate = async () => {
+    show('gate'); const has = await Vault.exists(); if (!has) olds = await Vault.olds(); const k = !has && ['doc', 'sheet', 'mail'].find(k => olds[k])
+    if (Move.offer && !staying) {
+      if (has || k) return Move.done ? gateMoved() : gateMove()
+      if (!Move.back) { $('gatehead').textContent = 'One moment'; $('gatemsg').textContent = 'Opening ' + Move.name + '.'; return Move.go(location.pathname) }
+    }
+    if (has) return gateUnlock()
+    const sent = await Move.waiting(); if (sent.length) return gateArrive(sent)
+    k ? gateBring(k) : gateCreate()
+  }
+  // --- the program's old address, and its new one ---
+  const stay = () => link('Stay at this address', () => { staying = true; gate().catch(fail) })
+  const gateMove = () => gateForm('This app has a new address', 'It is now at ' + Move.name + '. Your vault can go there in one step. It stays encrypted, and keeps its passphrase.', [], 'Move my vault there', async tick => {
+    if (await Vault.oldInUse('mail')) throw new Error('Mail is open in another tab. Close it there first.')
+    await Move.send(await Vault.packs(), tick); Move.mark(true); await Move.go(location.pathname)
+  }, stay())
+  const gateMoved = () => gateForm('Your vault has moved', 'Open it at ' + Move.name + '. The copy here is from before the move, so do not go on using it.', [], 'Open the new address', () => Move.go(location.pathname), [
+    link('Erase the copy here', () => eraseHere().catch(fail)), link('Use it here instead', () => { Move.mark(false); staying = true; gate().catch(fail) })])
+  const eraseHere = async () => {
+    const t = h('input', { id: 'w-word', autocomplete: 'off', autocapitalize: 'none' })
+    if (await formBox('Erase the copy here?', [h('p', {}, 'Do this once you have opened your vault at ' + Move.name + '. What you find there stays. This deletes what is stored for ' + Move.plain + ', and cannot be undone.'), field('Type erase to confirm', t)], 'Erase the copy', async () => { if (t.value.trim().toLowerCase() !== 'erase') throw new Error('Type the word erase.'); if (await Vault.oldInUse('mail')) throw new Error('Mail is open in another tab. Close it there first.'); await Vault.eraseAll(); Move.mark(false); return true })) await gate()
+  }
+  const gateArrive = sent => {
+    const own = sent.find(p => p.kind === 'own'), first = own || sent[0]
+    gateForm('Your vault is here', 'It came from ' + Move.plain + ', and is still encrypted. Enter its passphrase to open it at this address.', [pass('g-pass', 'Passphrase', 'current-password')], 'Open it', async tick => {
+      const p = $('g-pass').value
+      if (own) await Vault.restore(own.bytes, p, tick); else await Bring.found(await Vault.readOld(first.kind, first.bytes, p, x => tick(x / 2)), p, x => tick(.5 + x / 2))
+      await Move.arrived(); enter(first.kind === 'mail' ? 'mail' : undefined)
+      await ask(done => h('div', { class: 'stack' }, h('h2', {}, 'Your vault has moved'), h('p', {}, 'Bookmark this page. If you installed the app from ' + Move.plain + ', install it again from here and remove the old one.'),
+        h('p', { class: 'muted' }, 'The copy at ' + Move.plain + ' is still there. Open that address once more to erase it.'), h('div', { class: 'row end' }, btn('Done', null, () => done(1), 'go'))))
+      // An older vault that came along, unless it was already in this one.
+      for (const s of sent) if (s !== first && Vault.markOf(s.bytes) !== Vault.state.brought[s.kind]) await bringIn(s.kind, s.bytes)
+    }, link('Start with a new vault instead', gateCreate))
+    $('g-pass').focus({ preventScroll: true })
+  }
+  // A vault that comes to an address where there is one already is added to it.
+  const arrivals = async () => {
+    const sent = await Move.waiting(); let left = 0
+    for (const s of sent) { if (!Vault.open) return; if (s.kind !== 'own' && Vault.markOf(s.bytes) === Vault.state.brought[s.kind]) continue; if (!await bringIn(s.kind, s.bytes)) left++ }
+    if (sent.length && !left) await Move.arrived()
+  }
   const gateCreate = () => {
     const name = h('input', { id: 'g-name', maxlength: 60, required: true, autocomplete: 'off', placeholder: 'Ana, laptop' }), p1 = pass('g-new', 'Passphrase, 14 characters or more', 'new-password'), p2 = pass('g-again', 'Same passphrase again', 'new-password')
     const shown = h('p', { class: 'mono', hidden: true })
@@ -74147,7 +74265,7 @@ const Shell = (() => {
 
   // --- locking ---
   let idle = Date.now()
-  const enter = kind => { idle = Date.now(); $('gateform').replaceChildren(); tab = 'files'; door = ''; if (kind === 'mail') goApp('mail'); show('home'); if (Post.bridged && app !== 'mail') mailBehind(); home(); Vault.olds().then(o => { olds = o; if (Vault.open && !cur && app !== 'mail') home() }).catch(() => {}) }
+  const enter = kind => { idle = Date.now(); $('gateform').replaceChildren(); tab = 'files'; door = ''; if (kind === 'mail') goApp('mail'); show('home'); if (Post.bridged && app !== 'mail') mailBehind(); home(); if (Post.bridged) arrivals().catch(fail); Vault.olds().then(o => { olds = o; if (Vault.open && !cur && app !== 'mail') home() }).catch(() => {}) }
   const shut = () => { openDialogs.forEach(f => f()); openDialogs.clear(); document.querySelectorAll('[popover]').forEach(p => p.remove()) }
   const clear = () => { door = ''; $('view').replaceChildren(); $('toast').hidden = true; $('toast').textContent = ''; show('gate') }
   const lock = async (msg, everywhere) => { if (!Vault.open) return; shut(); await closeEditor(); await Post.close(); await settled(); Vault.lock(everywhere); clear(); gateUnlock(msg) }
@@ -74406,18 +74524,20 @@ const Shell = (() => {
         : fromFile ? 'Stop using ' + o.name + ' now. If both copies sign, their key logs conflict and people will refuse what you send.' : kind === 'mail' ? 'The old vault is still in this browser. Open a message or two here, then erase the old one from the notice under Files in Docs, Sheets or Markdown.' : 'The old vault is still in this browser. Open a file or two here, then erase the old one from the notice under Files. Do not seal in ' + o.name + ' again.'),
       h('div', { class: 'row end' }, btn('Done', null, () => done(1), 'go'))))
   }
-  const bringIn = async kind => {
+  // given: a vault that came from the program's other address. Otherwise kind is an old vault in this browser, or nothing for a file.
+  const bringIn = async (kind, given) => {
     const o = kind && Vault.OLD[kind], f = !kind && h('input', { type: 'file', id: 'b-file', required: true }), p = pass('b-pass', o ? o.name + ' passphrase' : 'Its passphrase', 'current-password'), bar = progress()
-    const r = await formBox(o ? 'Bring in ' + o.name : 'Bring in another vault', [h('p', { class: 'muted' }, kind === 'mail' ? 'Its identity, people and messages are copied into this vault. The old one is not changed.' : o ? 'Its files and people are copied into this vault. The old one is not changed.' : 'Choose a backup of a vault from another browser or device, or one saved by an earlier, separate version of Docs, Sheets or Mail. What is in it is added to this vault.'), f && field('Backup file', f), p, bar.el], 'Bring it in', async () => {
-      let bytes = null, k = kind
-      if (f) { bytes = await readFile(f.files[0]); k = Vault.kindOf(bytes); if (!k) throw new Error('That is not a backup this app can read.') }
+    const r = await formBox(given ? 'Bring in the vault from ' + Move.plain : o ? 'Bring in ' + o.name : 'Bring in another vault', [h('p', { class: 'muted' }, given && !o ? 'It is still encrypted. What is in it is added to the vault at this address.' : kind === 'mail' ? 'Its identity, people and messages are copied into this vault. The old one is not changed.' : o ? 'Its files and people are copied into this vault. The old one is not changed.' : 'Choose a backup of a vault from another browser or device, or one saved by an earlier, separate version of Docs, Sheets or Mail. What is in it is added to this vault.'), f && field('Backup file', f), p, bar.el], 'Bring it in', async () => {
+      let bytes = given || null, k = kind
+      if (given) { /* it is already here */ } else if (f) { bytes = await readFile(f.files[0]); k = Vault.kindOf(bytes); if (!k) throw new Error('That is not a backup this app can read.') }
       else if (await Vault.oldInUse(k)) throw new Error(o.name + ' is open in another tab. Close it there first.')
       const old = k === 'own' ? await Vault.readOwn(bytes, $('b-pass').value, bar.set) : await Vault.readOld(k, bytes, $('b-pass').value, bar.set), post = k === 'mail' || !!old.mail
       // Mail is closed here while its records change, and must not be open anywhere else.
       if (post) { if (Post.live) await Post.close(); if (!await Post.hold()) throw new Error('Mail is open in another tab. Close it there first.') }
       try { return { k, got: await serial(() => Bring.merge(old)) } } finally { if (post) await Post.close(); door = '' }
     })
-    if (r) await brought(r.k, r.got, !kind); else if (app === 'mail') home()
+    if (r) await brought(r.k, r.got, !kind || !!given); else if (app === 'mail') home()
+    return !!r
   }
   const eraseOld = async kind => {
     const o = Vault.OLD[kind]
@@ -74476,6 +74596,12 @@ const Shell = (() => {
     if (await formBox('Erase this vault?', [h('p', {}, 'This deletes your identities, every file and every message in this browser. Without a backup, nobody can recover them. Mail on a server is not touched.'), field('Type erase to confirm', t)], 'Erase everything', async () => { if (t.value.trim().toLowerCase() !== 'erase') throw new Error('Type the word erase.'); if (Post.live) await Post.close(); await serial(() => Vault.wipe()); Post.forget(); return true })) { clear(); await gate() }
   }
 
+  // The page stays as it was when the program is replaced, so it looks now and then whether that has happened.
+  const newer = async () => {
+    if ($('newer')) return; const v = await Post.program.version(); if (!v || v === document.documentElement.dataset.version || $('newer')) return
+    document.body.append(h('div', { id: 'newer', role: 'status' }, h('p', {}, 'dSociety Connect was updated.'), btn('Reload', 'rotate-cw', () => lock().then(() => location.reload()).catch(fail), 'go')))
+  }
+
   // ======================= start =======================
   const start = async () => {
     $('lock').append(icon('lock')); $('lock').onclick = () => lock(undefined, true).catch(fail)
@@ -74486,6 +74612,7 @@ const Shell = (() => {
     addEventListener('popstate', () => { const k = atPath(); if (k && place !== 'edit') { goApp(k); if (place === 'home') home() } })
     addEventListener('dragover', e => e.preventDefault()); addEventListener('drop', e => { if (!e.target.closest || !e.target.closest('.ProseMirror')) e.preventDefault() })
     if (!window.isSecureContext || !crypto.subtle) { $('gatemsg').textContent = 'This page needs a secure address (https), dSociety Connect or a local file to use the browser\u2019s encryption. Open it that way.'; return }
+    if (Post.bridged) { addEventListener('hashchange', newer); document.addEventListener('visibilitychange', () => { if (!document.hidden) newer() }); setInterval(newer, 5 * 60000); newer() }
     await Vault.init(); await gate()
   }
 
@@ -75326,7 +75453,7 @@ Shell.start().catch(Shell.fail)
 var app_default2;
 var init_app2 = __esm({
   "build/mail/app.csp"() {
-    app_default2 = "default-src 'none'; script-src 'sha256-4Zt41ID1EMRSqtvbT+jznWEookUCBNWJ1pocGz4t6Xg=' 'sha256-YxF29f2oYzGshZKaMvdSlYP+5DlCBI7XcIrU7HNUthI='; style-src 'sha256-tg7VLrr/P6nmC3/9pS353WuKz6oz4lEvp3sTy8os19I='; font-src data:; img-src blob: data: 'self'; connect-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types pdoc-xml psheet-xml pmail-inert ProseMirrorClipboard";
+    app_default2 = "default-src 'none'; script-src 'sha256-4Zt41ID1EMRSqtvbT+jznWEookUCBNWJ1pocGz4t6Xg=' 'sha256-XCDKvLPySKjWTDzId2fPHLW5vWDA8IVZHE8y3F7CZMs='; style-src 'sha256-mz6mPzABL/fSid5uZNkwr0u2vxPdBkcwK8cDAcUHxjY='; font-src data:; img-src blob: data: 'self'; connect-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types pdoc-xml psheet-xml pmail-inert ProseMirrorClipboard";
   }
 });
 
@@ -75426,7 +75553,7 @@ import fs5 from "node:fs";
 import os4 from "node:os";
 import path4 from "node:path";
 import { spawn as spawn2 } from "node:child_process";
-var args, arg, PORT, COMMAND, HOST, ORIGIN, IDLE, MAX_MAIL, Refused, need, only, int, text, host, address, why, same, DIR, FILE, SELF, AT4, readKey, newKey, last, key, TEN, STARTED, used, sign2, makePass, redeem, session, post, timer, drop, touch, live, inbox, ask, ids, OPS, HEAD, body, queue, server, run2, enter, launch, open;
+var args, arg, PORT, COMMAND, NAME, PLAIN, HOSTS, ORIGIN, IDLE, MAX_MAIL, Refused, need, only, int, text, host, address, why, same, DIR, FILE, SAFARI, SELF, AT4, readKey, newKey, last, key, TEN, STARTED, used, sign2, makePass, redeem, PARCEL, parcel, late, unpack, session, post, timer, drop, touch, live, inbox, ask, ids, OPS, BESIDE, HEAD, body, queue, answer, OPTIONS, server, second, SECOND, OLDER, run2, enter, launch, open;
 var init_bridge = __esm({
   async "src/mail/bridge.mjs"() {
     init_imap_flow();
@@ -75443,19 +75570,21 @@ var init_bridge = __esm({
     if (args.length || !["run", "open", "link", "new-key"].includes(COMMAND)) {
       console.error(`Use one of these. Add --port and a number if yours is not 8025.
 
-  node dsociety-connect.mjs            run the apps on this computer
-  node dsociety-connect.mjs open       open them in your browser, while it is running
-  node dsociety-connect.mjs link       print a link to open, instead
-  node dsociety-connect.mjs new-key    shut out every browser that was let in
-  node dsociety-connect.mjs server     run a mail server for a group`);
+  node dsociety-apps.mjs            run the apps on this computer
+  node dsociety-apps.mjs open       open them in your browser, while it is running
+  node dsociety-apps.mjs link       print a link to open, instead
+  node dsociety-apps.mjs new-key    shut out every browser that was let in
+  node dsociety-apps.mjs server     run a mail server for a group`);
       process.exit(1);
     }
     if (!Number.isInteger(PORT) || PORT < 1024 || PORT > 65535) {
       console.error("Use --port with a number from 1024 to 65535.");
       process.exit(1);
     }
-    HOST = "127.0.0.1:" + PORT;
-    ORIGIN = "http://" + HOST;
+    NAME = "apps.dsociety.localhost";
+    PLAIN = "127.0.0.1";
+    HOSTS = [NAME, PLAIN].map((n) => n + ":" + PORT);
+    ORIGIN = "http://" + HOSTS[0];
     IDLE = 15 * 6e4;
     MAX_MAIL = 4e7;
     Refused = class extends Error {
@@ -75494,7 +75623,8 @@ var init_bridge = __esm({
     same = (a, b) => typeof a === "string" && a.length === b.length && crypto10.timingSafeEqual(Buffer.from(a), Buffer.from(b));
     DIR = path4.join(os4.homedir(), ".dsociety-mail");
     FILE = path4.join(DIR, PORT + ".key");
-    SELF = "node dsociety-connect.mjs";
+    SAFARI = `If the browser cannot find that name, put ${PLAIN} in place of ${NAME}. Safari finds it from macOS 26.`;
+    SELF = "node dsociety-apps.mjs";
     AT4 = PORT === 8025 ? "" : " --port " + PORT;
     readKey = () => {
       try {
@@ -75531,6 +75661,13 @@ var init_bridge = __esm({
       if (!same(m[3], sign2(key(), m[1])) || at < STARTED || at < now - TEN || at > now + 1e3 || used.has(m[1])) return false;
       used.set(m[1], at);
       return true;
+    };
+    PARCEL = 512e6;
+    parcel = null;
+    late = null;
+    unpack = () => {
+      clearTimeout(late);
+      parcel = null;
     };
     session = null;
     post = null;
@@ -75727,8 +75864,50 @@ var init_bridge = __esm({
         only(a, []);
         drop();
         return { ok: true };
+      },
+      async pass(a) {
+        only(a, []);
+        return { pass: makePass(key()) };
+      },
+      async hand(a) {
+        only(a, ["part", "first", "last"]);
+        need(typeof a.part === "string", "Bad request");
+        if (a.first === true) {
+          unpack();
+          parcel = { parts: [], size: 0, whole: null };
+        }
+        need(parcel && !parcel.whole, "Bad request");
+        const b = Buffer.from(a.part, "base64url");
+        parcel.size += b.length;
+        if (parcel.size > PARCEL) {
+          unpack();
+          throw new Refused("Your vault is too large to move this way. Save a backup, and restore it at the new address.");
+        }
+        parcel.parts.push(b);
+        if (a.last === true) {
+          parcel.whole = Buffer.concat(parcel.parts);
+          parcel.parts = [];
+          late = setTimeout(unpack, 30 * 6e4);
+          late.unref();
+        }
+        return { ok: true };
+      },
+      async waiting(a) {
+        only(a, []);
+        return { size: parcel?.whole ? parcel.whole.length : 0 };
+      },
+      async take(a) {
+        only(a, ["from"]);
+        need(parcel?.whole, "gone");
+        return parcel.whole.subarray(int(a.from, 0, PARCEL)).subarray(0, 4e6);
+      },
+      async handed(a) {
+        only(a, []);
+        unpack();
+        return { ok: true };
       }
     };
+    BESIDE = ["pass", "hand", "waiting", "take", "handed"];
     HEAD = { "Content-Security-Policy": app_default2.trim() + "; frame-ancestors 'none'", "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer", "Cross-Origin-Opener-Policy": "same-origin", "Cross-Origin-Resource-Policy": "same-origin", "Cross-Origin-Embedder-Policy": "require-corp", "Permissions-Policy": "camera=(), microphone=(), geolocation=()", "Cache-Control": "no-store" };
     body = (req, max) => new Promise((res, rej) => {
       const parts = [];
@@ -75744,14 +75923,14 @@ var init_bridge = __esm({
       req.on("error", rej);
     });
     queue = Promise.resolve();
-    server = http2.createServer({ maxHeaderSize: 8192, headersTimeout: 1e4, requestTimeout: 3e5 }, async (req, res) => {
+    answer = async (req, res) => {
       const silence = () => req.socket.destroy();
       const app = req.method === "GET" && /^\/(?:(?:docs|sheets|text|mail)\/?)?$/.test(req.url);
       if (app && req.headers.host === "localhost:" + PORT) {
-        res.writeHead(302, { Location: ORIGIN + req.url });
+        res.writeHead(302, { Location: (/(Chrome|Firefox)\//.test(req.headers["user-agent"]) ? ORIGIN : "http://" + HOSTS[1]) + req.url });
         return res.end();
       }
-      if (req.headers.host !== HOST) return silence();
+      if (!HOSTS.includes(req.headers.host)) return silence();
       if (app) {
         res.writeHead(200, { ...HEAD, "Content-Type": "text/html; charset=utf-8" });
         return res.end(app_default);
@@ -75764,8 +75943,12 @@ var init_bridge = __esm({
         res.writeHead(200, { ...HEAD, "Content-Type": "image/png" });
         return res.end(icons_default[req.url]);
       }
+      if (req.method === "GET" && req.url === "/version") {
+        res.writeHead(200, { ...HEAD, "Content-Type": "text/plain" });
+        return res.end("2.2.0");
+      }
       const op = /^\/api\/([a-z]+)$/.exec(req.url)?.[1];
-      if (req.method !== "POST" || !op || req.headers.origin !== ORIGIN || req.headers["content-type"] !== "application/json") return silence();
+      if (req.method !== "POST" || !op || req.headers.origin !== "http://" + req.headers.host || req.headers["content-type"] !== "application/json") return silence();
       if (op === "enter") {
         let a = null;
         try {
@@ -75774,20 +75957,20 @@ var init_bridge = __esm({
         }
         if (!redeem(a?.pass)) return silence();
         res.writeHead(200, { ...HEAD, "Content-Type": "application/json" });
-        return res.end(JSON.stringify({ key: key() }));
+        return res.end(JSON.stringify({ key: key(), version: "2.2.0" }));
       }
       if (!Object.hasOwn(OPS, op) || !same(req.headers["x-dsociety-key"], key())) return silence();
       let out, status2 = 200;
       try {
-        const raw = await body(req, /^(send|postput)$/.test(op) ? MAX_MAIL * 1.4 : 16384);
+        const raw = await body(req, /^(send|postput)$/.test(op) ? MAX_MAIL * 1.4 : op === "hand" ? 8e6 : 16384);
         let args2;
         try {
           args2 = JSON.parse(raw.toString("utf8"));
         } catch {
           throw new Refused("Bad request");
         }
-        const run3 = queue.then(() => OPS[op](args2));
-        queue = run3.catch(() => {
+        const run3 = BESIDE.includes(op) ? OPS[op](args2) : queue.then(() => OPS[op](args2));
+        if (!BESIDE.includes(op)) queue = run3.catch(() => {
         });
         out = await run3;
       } catch (e) {
@@ -75798,7 +75981,18 @@ var init_bridge = __esm({
       const bin = Buffer.isBuffer(out);
       res.writeHead(status2, { ...HEAD, "Content-Type": bin ? "application/octet-stream" : "application/json" });
       res.end(bin ? out : JSON.stringify(out));
-    });
+    };
+    OPTIONS = { maxHeaderSize: 8192, headersTimeout: 1e4, requestTimeout: 3e5 };
+    server = http2.createServer(OPTIONS, answer);
+    second = http2.createServer(OPTIONS, answer);
+    SECOND = "::1";
+    OLDER = (v) => `Another version of this program (${v || "older than 2.2"}) is running on port ${PORT}. This file is ${"2.2.0"}. Stop that one, then start this one.
+
+If pm2 runs it, find its name with  pm2 list  and then, in this folder:
+
+  pm2 delete <its name>
+  pm2 start ${SELF.slice(5)} --name dsociety${AT4 && " --" + AT4}
+  pm2 save`;
     run2 = () => {
       let lasts = true;
       try {
@@ -75810,41 +76004,51 @@ var init_bridge = __esm({
         console.error(`Could not keep the key in ${FILE} (${e.code || e.message}), so browsers will have to be let in again each time this program starts.
 `);
       }
-      server.on("error", (e) => {
-        console.error(e.code === "EADDRINUSE" ? `Port ${PORT} is in use. dSociety Connect may already be running: try  ${SELF} open${AT4}
-Your vault belongs to the port it was made on, so close the other program before you try another port.` : e.message);
+      const stop = (why2) => {
+        console.error(why2);
         process.exit(1);
+      };
+      server.on("error", async (e) => {
+        if (e.code !== "EADDRINUSE") return stop(e.message);
+        const there = await enter(makePass(key())), ours = there && there.key && same(there.key, key());
+        stop(ours && there.version !== "2.2.0" ? OLDER(there.version) : `Port ${PORT} is in use. dSociety Connect may already be running: try  ${SELF} open${AT4}
+Your vault belongs to the port it was made on, so close the other program before you try another port.`);
       });
-      server.listen(PORT, "127.0.0.1", () => console.log(process.stdout.isTTY || !lasts ? `dSociety Connect is running on this computer only.
+      const ready = () => console.log(process.stdout.isTTY || !lasts ? `dSociety Connect is running on this computer only.
 
   Open  ${ORIGIN}/#${makePass(last)}
 
 That link works once, within 10 minutes. The browser you open it in is then remembered, so bookmark ${ORIGIN}/
+${SAFARI}
 For another link, run  ${SELF} open${AT4}
 Stop this program with Ctrl+C.` : `dSociety Connect is running on this computer only, at ${ORIGIN}/
-To let a browser in, run  ${SELF} open${AT4}`));
+To let a browser in, run  ${SELF} open${AT4}`);
+      second.on("error", (e) => e.code === "EADDRINUSE" ? stop(`Another program has port ${PORT} at this computer's second address, ${SECOND}. Close it first, because a browser could take it for this one.`) : ready());
+      server.listen(PORT, PLAIN, () => second.listen(PORT, SECOND, ready));
       for (const s of ["SIGINT", "SIGTERM"]) process.on(s, () => {
         drop();
         server.close();
+        second.close();
         setTimeout(() => process.exit(0), 300);
       });
     };
     enter = (pass) => new Promise((done) => {
-      const r = http2.request({ host: "127.0.0.1", port: PORT, path: "/api/enter", method: "POST", timeout: 5e3, headers: { Host: HOST, Origin: ORIGIN, "Content-Type": "application/json" } }, (m) => {
+      const r = http2.request({ host: PLAIN, port: PORT, path: "/api/enter", method: "POST", timeout: 5e3, headers: { Host: HOSTS[1], Origin: "http://" + HOSTS[1], "Content-Type": "application/json" } }, (m) => {
         let b = "";
         m.on("data", (d) => {
           if (b.length < 1e3) b += d;
         });
         m.on("end", () => {
           try {
-            done(JSON.parse(b).key || "");
+            const r2 = JSON.parse(b);
+            done({ key: String(r2.key || ""), version: String(r2.version || "").replace(/[^\w.-]/g, "").slice(0, 20) });
           } catch {
-            done("");
+            done({});
           }
         });
       });
       r.on("timeout", () => r.destroy());
-      r.on("error", (e) => done(e.code === "ECONNREFUSED" ? null : ""));
+      r.on("error", (e) => done(e.code === "ECONNREFUSED" ? null : {}));
       r.end(JSON.stringify({ pass }));
     });
     launch = (url) => {
@@ -75861,7 +76065,8 @@ To let a browser in, run  ${SELF} open${AT4}`));
       };
       const got = await enter(makePass(k || "none"));
       if (got === null) stop(`dSociety Connect is not running on port ${PORT}. Start it with  ${SELF}${AT4}`);
-      if (!k || got !== k) stop(`Something answers on port ${PORT}, but not to the key in ${FILE}. It may be an older version, or one that another user started. Restart it from this account, then try again.`);
+      if (!k || got.key !== k) stop(`Something answers on port ${PORT}, but not to the key in ${FILE}. It may be an older version, or one that another user started. Restart it from this account, then try again.`);
+      if (got.version !== "2.2.0") stop(OLDER(got.version));
       const url = ORIGIN + "/#" + makePass(k);
       if (show2) return console.log(url);
       launch(url);
@@ -75871,7 +76076,8 @@ Your vault is in the browser you made it in. If that is another one, or nothing 
 
   ${url}
 
-It works once, within 10 minutes. After that, ${ORIGIN}/ is enough in that browser.`);
+It works once, within 10 minutes. After that, ${ORIGIN}/ is enough in that browser.
+${SAFARI}`);
     };
     if (COMMAND === "run") run2();
     else if (COMMAND === "new-key") {

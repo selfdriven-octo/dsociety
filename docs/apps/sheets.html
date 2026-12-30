@@ -7,7 +7,7 @@ permalink: /apps/sheets/
 <html lang="en-AU" data-app="sheets">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4Zt41ID1EMRSqtvbT+jznWEookUCBNWJ1pocGz4t6Xg=' 'sha256-YxF29f2oYzGshZKaMvdSlYP+5DlCBI7XcIrU7HNUthI='; style-src 'sha256-tg7VLrr/P6nmC3/9pS353WuKz6oz4lEvp3sTy8os19I='; font-src data:; img-src blob: data: 'self'; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types pdoc-xml psheet-xml pmail-inert ProseMirrorClipboard dsociety-offline">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4Zt41ID1EMRSqtvbT+jznWEookUCBNWJ1pocGz4t6Xg=' 'sha256-XCDKvLPySKjWTDzId2fPHLW5vWDA8IVZHE8y3F7CZMs='; style-src 'sha256-mz6mPzABL/fSid5uZNkwr0u2vxPdBkcwK8cDAcUHxjY='; font-src data:; img-src blob: data: 'self'; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types pdoc-xml psheet-xml pmail-inert ProseMirrorClipboard dsociety-offline">
 <meta name="referrer" content="no-referrer">
 <title>dSociety Sheets</title>
 <meta name="description" content="Edit Excel files that stay encrypted in your browser. Sign them with an identity you hold, and share them with people you have checked.">
@@ -1094,6 +1094,27 @@ dialog .row.end {
   background: var(--ct);
   color: var(--ci);
   font-weight: 600;
+}
+#newer {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 8px 8px 8px 20px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  box-shadow: var(--lift);
+  z-index: 6;
+}
+#newer p {
+  margin: 0;
 }
 #toast {
   position: absolute;
@@ -3197,6 +3218,7 @@ const Vault = (() => {
     for (const [k, box] of records) if (k.startsWith('d:')) { const rec = await open(k, box, key); docs.push(rec); seen.push([rec.id, { key: k, box }]) }
     vk = key; header = h; state = { ...me, docs }; rows.clear(); for (const [id, r] of seen) rows.set(id, r)
   }
+  const pack = (v, all) => { const records = {}; for (const [k, box] of all) if (k !== 'header') records[k] = b64u(box); return enc.encode(JSON.stringify({ v, header: all.get('header'), records })) }
   // A backup as its header and records, once its shape has been checked. Nothing in it is believed until it has been decrypted.
   const unpack = bytes => {
     let f; try { f = JSON.parse(dec.decode(bytes)) } catch { f = null }
@@ -3314,11 +3336,18 @@ const Vault = (() => {
       header = next
     }),
     // A backup is the encrypted records as they are; it opens only with the passphrase.
-    async backup () {
-      const all_ = await all(), records = {}; mine(all_.get('header'))
-      for (const [k, box] of all_) if (k !== 'header') records[k] = b64u(box)
-      return enc.encode(JSON.stringify({ v: BACKUP, header: all_.get('header'), records }))
+    async backup () { const r = await all(); mine(r.get('header')); return pack(BACKUP, r) },
+    // Every vault in this browser as backups, this one first, whether it is unlocked or not. Other tabs are locked first, so that their drafts are in it.
+    async packs () {
+      tell('lock'); const busy = async () => { try { return (await navigator.locks.query()).held.some(l => l.name.startsWith(DB)) } catch { return false } }
+      for (let i = 0; i < 40; i++) { await new Promise(r => setTimeout(r, 250)); if (i > 2 && !await busy()) break }
+      if (await busy()) throw new Error('This vault is still in use in another tab. Close that tab, then try again.')
+      const out = [], r = await all(); if (r.get('header')) out.push(pack(BACKUP, r))
+      for (const k of Object.keys(OLD)) { const db = await oldDb(k); if (!db) continue; const o = await readAll(db); db.close(); if (o.get('header') && o.get('state')) out.push(pack(OLD[k].backup, o)) }
+      return out
     },
+    // Tells an old vault by its backup, the way olds() does by its records.
+    markOf: bytes => Keri.digest(unb64u(JSON.parse(dec.decode(bytes)).records.state)),
     // What kind of backup a file is: 'own', 'doc', 'sheet' or null.
     kindOf (bytes) { const s = new TextDecoder().decode(bytes.subarray(0, 40)); if (s.startsWith('{"v":"' + BACKUP + '"')) return 'own'; return Object.keys(OLD).find(k => s.startsWith('{"v":"' + OLD[k].backup + '"')) || null },
     async restore (bytes, pass, tick) {
@@ -3338,6 +3367,9 @@ const Vault = (() => {
       return { kind: 'own', aid: matches(me.kel, secrets), state: { ...me, docs }, secrets, blobs, mail }
     },
     async wipe () { const [h] = await grab(['header']); mine(h); const names = await keysIn(); await swap([['header', h]], [], names); forget(); tell('change') },
+
+    // Everything here, without a passphrase: for the copy that stays behind when a vault has moved.
+    async eraseAll () { await swap([], [], await keysIn()); forget(); tell('change'); for (const k of Object.keys(await api.olds())) await api.eraseOld(k) },
 
     // --- Mail's records ---
     // Named here without the m: that keeps them apart. Only the tab that holds Mail writes them.
@@ -6889,9 +6921,11 @@ const App = (() => {
     const key = () => { try { return localStorage.getItem(KEPT) || mine } catch { return mine } }
     const enter = () => { const pass = location.hash.slice(1); if (pass.length < 20) return; history.replaceState(null, '', location.pathname); let_in = post('enter', { pass }).then(r => r.json()).then(r => { if (/^[\w-]{43}$/.test(r.key)) { mine = r.key; try { localStorage.setItem(KEPT, mine) } catch {} } }).catch(() => {}) }
     if (here) { enter(); addEventListener('hashchange', enter) }
+    // Which version of the program is running, or '' when it is not there or too old to say.
+    const version = () => fetch('/version').then(r => r.ok ? r.text() : '').catch(() => '')
     const raw = async (op, args = {}) => {
       let r; await let_in
-      try { r = await post(op, args, { 'X-DSociety-Key': key() }) } catch { const e = new Error('dSociety Connect is not answering. Check that it is running, then run: node dsociety-connect.mjs open' + (location.port === '8025' ? '' : ' --port ' + location.port)); e.gone = true; throw e }
+      try { r = await post(op, args, { 'X-DSociety-Key': key() }) } catch { const e = new Error('dSociety Connect is not answering. Check that it is running, then run: node dsociety-apps.mjs open' + (location.port === '8025' ? '' : ' --port ' + location.port)); e.gone = true; throw e }
       if (r.ok) return r
       const e = new Error((await r.json().catch(() => ({}))).error || 'The program could not do that.'); throw e
     }
@@ -6904,7 +6938,7 @@ const App = (() => {
     }
     // The bridge forgets the password when idle, so a dropped session is set up again once.
     const call = async (op, args) => { try { return await raw(op, args) } catch (e) { if (e.message !== 'not connected') throw e; await connect(); return raw(op, args) } }
-    return { here, raw, connect, json: async (op, args) => (await call(op, args)).json(), bytes: async (op, args) => new Uint8Array(await (await call(op, args)).arrayBuffer()) }
+    return { here, raw, connect, version, key: async () => { await let_in; return key() }, json: async (op, args) => (await call(op, args)).json(), bytes: async (op, args) => new Uint8Array(await (await call(op, args)).arrayBuffer()) }
   })()
   const online = () => Bridge.here && !!S().account
   const onPost = () => online() && S().account.kind === 'post', onEmail = () => online() && S().account.kind !== 'post'
@@ -7484,10 +7518,53 @@ const App = (() => {
   // Takes a file that belongs to Mail: a sealed message, a card, or a saved email.
   const isMine = u8 => Card.isMagic(u8) || Sealed.isMagic(u8), isEmail = u8 => /^[\w-]+:[^\n]*\r?\n/.test(new TextDecoder().decode(u8.subarray(0, 400)))
   // inside: for the tests, which forge and tamper.
-  return { inside: { Keri, Vault, Sealed, Card, Join, Mail }, start, open, begin, close, forget, hold: getHold, view: k => k === 'mail' ? draw.all() : k === 'people' ? peopleView() : meView(), go, take, isMine, isEmail, bridged: Bridge.here, get live () { return Vault.open } }
+  return { inside: { Keri, Vault, Sealed, Card, Join, Mail }, start, open, begin, close, forget, hold: getHold, view: k => k === 'mail' ? draw.all() : k === 'people' ? peopleView() : meView(), go, take, isMine, isEmail, bridged: Bridge.here, program: { raw: Bridge.raw, key: Bridge.key, version: Bridge.version }, get live () { return Vault.open } }
 })()
 return App
 })(Vault)
+
+/* ---------------------------------------------------------------------------
+   Moving a vault between the two addresses of the program on a computer.
+   Up to version 2.1 it was at 127.0.0.1. Now it has a name, and a browser keeps the storage of each apart.
+   The page at the old address hands the vault to the program, still encrypted, and the page at the new one takes it from there.
+   Nothing is deleted at the old address until somebody asks for it there.
+--------------------------------------------------------------------------- */
+const Move = (() => {
+  const { b64u } = Keri, FLAG = 'dsociety-moved', port = location.port ? ':' + location.port : ''
+  const name = 'apps.dsociety.localhost' + port, plain = '127.0.0.1' + port, old = Post.bridged && location.hostname === '127.0.0.1'
+  // These lead every such name to this computer. Safari leaves that to macOS, and a page cannot tell whether it is a version that does.
+  const known = /(Chrome|Firefox)\//.test(navigator.userAgent)
+  const came = () => { try { return performance.getEntriesByType('navigation')[0].type } catch { return '' } }
+  const ask = async (op, args) => (await Post.program.raw(op, args)).json()
+  const api = {
+    name, plain, old,
+    // Offered at the old address, where the browser is sure to find the new one. Somebody who comes back with the back button is left alone.
+    offer: old && known, get back () { return came() === 'back_forward' },
+    get done () { try { return !!localStorage.getItem(FLAG) } catch { return false } },
+    mark (on) { try { on ? localStorage.setItem(FLAG, '1') : localStorage.removeItem(FLAG) } catch {} },
+    // Opens the new address, and lets the browser in there if it was let in here.
+    async go (path) { let pass = ''; if (await Post.program.key()) { try { pass = '#' + (await ask('pass')).pass } catch {} } location.replace('http://' + name + path + pass) },
+    async send (packs, tick) {
+      if (!await Post.program.key()) throw new Error('This browser was not let in at this address. Run  node dsociety-apps.mjs link  and open what it prints, with 127.0.0.1 in place of the name. Then try again.')
+      // Each one goes with its length in front.
+      const all = new Uint8Array(packs.reduce((n, p) => n + 4 + p.length, 0)); let at = 0
+      for (const p of packs) { new DataView(all.buffer).setUint32(at, p.length); all.set(p, at + 4); at += 4 + p.length }
+      const N = 4e6; for (let i = 0; i < all.length; i += N) { await ask('hand', { part: b64u(all.subarray(i, i + N)), first: i === 0, last: i + N >= all.length }); tick(Math.min(1, (i + N) / all.length)) }
+    },
+    // What is on its way to this address, or nothing.
+    async waiting () {
+      if (!Post.bridged || old || !await Post.program.key()) return []
+      try {
+        const { size } = await ask('waiting'); if (!size) return []
+        const all = new Uint8Array(size), packs = []; for (let i = 0; i < size;) { const b = new Uint8Array(await (await Post.program.raw('take', { from: i })).arrayBuffer()); if (!b.length) return []; all.set(b, i); i += b.length }
+        for (let at = 0; at < size;) { const n = new DataView(all.buffer).getUint32(at); packs.push(all.subarray(at + 4, at + 4 + n)); at += 4 + n }
+        return packs.map(bytes => ({ kind: Vault.kindOf(bytes), bytes })).filter(p => p.kind)
+      } catch { return [] }
+    },
+    arrived: () => ask('handed').catch(() => {})
+  }
+  return api
+})()
 
 /* ---------------------------------------------------------------------------
    Shell: the first screen, the vault, locking, the list of files, people, this device, and sealing. Shared by all the apps.
@@ -7560,7 +7637,48 @@ const Shell = (() => {
 
   const show = id => { for (const k of ['gate', 'home', 'edit']) $(k).hidden = k !== id; place = id; tint() }
   let olds = {}                   // vaults of the separate apps that are in this browser
-  const gate = async () => { show('gate'); if (await Vault.exists()) return gateUnlock(); olds = await Vault.olds(); const k = ['doc', 'sheet', 'mail'].find(k => olds[k]); k ? gateBring(k) : gateCreate() }
+  let staying = false
+  const gate = async () => {
+    show('gate'); const has = await Vault.exists(); if (!has) olds = await Vault.olds(); const k = !has && ['doc', 'sheet', 'mail'].find(k => olds[k])
+    if (Move.offer && !staying) {
+      if (has || k) return Move.done ? gateMoved() : gateMove()
+      if (!Move.back) { $('gatehead').textContent = 'One moment'; $('gatemsg').textContent = 'Opening ' + Move.name + '.'; return Move.go(location.pathname) }
+    }
+    if (has) return gateUnlock()
+    const sent = await Move.waiting(); if (sent.length) return gateArrive(sent)
+    k ? gateBring(k) : gateCreate()
+  }
+  // --- the program's old address, and its new one ---
+  const stay = () => link('Stay at this address', () => { staying = true; gate().catch(fail) })
+  const gateMove = () => gateForm('This app has a new address', 'It is now at ' + Move.name + '. Your vault can go there in one step. It stays encrypted, and keeps its passphrase.', [], 'Move my vault there', async tick => {
+    if (await Vault.oldInUse('mail')) throw new Error('Mail is open in another tab. Close it there first.')
+    await Move.send(await Vault.packs(), tick); Move.mark(true); await Move.go(location.pathname)
+  }, stay())
+  const gateMoved = () => gateForm('Your vault has moved', 'Open it at ' + Move.name + '. The copy here is from before the move, so do not go on using it.', [], 'Open the new address', () => Move.go(location.pathname), [
+    link('Erase the copy here', () => eraseHere().catch(fail)), link('Use it here instead', () => { Move.mark(false); staying = true; gate().catch(fail) })])
+  const eraseHere = async () => {
+    const t = h('input', { id: 'w-word', autocomplete: 'off', autocapitalize: 'none' })
+    if (await formBox('Erase the copy here?', [h('p', {}, 'Do this once you have opened your vault at ' + Move.name + '. What you find there stays. This deletes what is stored for ' + Move.plain + ', and cannot be undone.'), field('Type erase to confirm', t)], 'Erase the copy', async () => { if (t.value.trim().toLowerCase() !== 'erase') throw new Error('Type the word erase.'); if (await Vault.oldInUse('mail')) throw new Error('Mail is open in another tab. Close it there first.'); await Vault.eraseAll(); Move.mark(false); return true })) await gate()
+  }
+  const gateArrive = sent => {
+    const own = sent.find(p => p.kind === 'own'), first = own || sent[0]
+    gateForm('Your vault is here', 'It came from ' + Move.plain + ', and is still encrypted. Enter its passphrase to open it at this address.', [pass('g-pass', 'Passphrase', 'current-password')], 'Open it', async tick => {
+      const p = $('g-pass').value
+      if (own) await Vault.restore(own.bytes, p, tick); else await Bring.found(await Vault.readOld(first.kind, first.bytes, p, x => tick(x / 2)), p, x => tick(.5 + x / 2))
+      await Move.arrived(); enter(first.kind === 'mail' ? 'mail' : undefined)
+      await ask(done => h('div', { class: 'stack' }, h('h2', {}, 'Your vault has moved'), h('p', {}, 'Bookmark this page. If you installed the app from ' + Move.plain + ', install it again from here and remove the old one.'),
+        h('p', { class: 'muted' }, 'The copy at ' + Move.plain + ' is still there. Open that address once more to erase it.'), h('div', { class: 'row end' }, btn('Done', null, () => done(1), 'go'))))
+      // An older vault that came along, unless it was already in this one.
+      for (const s of sent) if (s !== first && Vault.markOf(s.bytes) !== Vault.state.brought[s.kind]) await bringIn(s.kind, s.bytes)
+    }, link('Start with a new vault instead', gateCreate))
+    $('g-pass').focus({ preventScroll: true })
+  }
+  // A vault that comes to an address where there is one already is added to it.
+  const arrivals = async () => {
+    const sent = await Move.waiting(); let left = 0
+    for (const s of sent) { if (!Vault.open) return; if (s.kind !== 'own' && Vault.markOf(s.bytes) === Vault.state.brought[s.kind]) continue; if (!await bringIn(s.kind, s.bytes)) left++ }
+    if (sent.length && !left) await Move.arrived()
+  }
   const gateCreate = () => {
     const name = h('input', { id: 'g-name', maxlength: 60, required: true, autocomplete: 'off', placeholder: 'Ana, laptop' }), p1 = pass('g-new', 'Passphrase, 14 characters or more', 'new-password'), p2 = pass('g-again', 'Same passphrase again', 'new-password')
     const shown = h('p', { class: 'mono', hidden: true })
@@ -7601,7 +7719,7 @@ const Shell = (() => {
 
   // --- locking ---
   let idle = Date.now()
-  const enter = kind => { idle = Date.now(); $('gateform').replaceChildren(); tab = 'files'; door = ''; if (kind === 'mail') goApp('mail'); show('home'); if (Post.bridged && app !== 'mail') mailBehind(); home(); Vault.olds().then(o => { olds = o; if (Vault.open && !cur && app !== 'mail') home() }).catch(() => {}) }
+  const enter = kind => { idle = Date.now(); $('gateform').replaceChildren(); tab = 'files'; door = ''; if (kind === 'mail') goApp('mail'); show('home'); if (Post.bridged && app !== 'mail') mailBehind(); home(); if (Post.bridged) arrivals().catch(fail); Vault.olds().then(o => { olds = o; if (Vault.open && !cur && app !== 'mail') home() }).catch(() => {}) }
   const shut = () => { openDialogs.forEach(f => f()); openDialogs.clear(); document.querySelectorAll('[popover]').forEach(p => p.remove()) }
   const clear = () => { door = ''; $('view').replaceChildren(); $('toast').hidden = true; $('toast').textContent = ''; show('gate') }
   const lock = async (msg, everywhere) => { if (!Vault.open) return; shut(); await closeEditor(); await Post.close(); await settled(); Vault.lock(everywhere); clear(); gateUnlock(msg) }
@@ -7860,18 +7978,20 @@ const Shell = (() => {
         : fromFile ? 'Stop using ' + o.name + ' now. If both copies sign, their key logs conflict and people will refuse what you send.' : kind === 'mail' ? 'The old vault is still in this browser. Open a message or two here, then erase the old one from the notice under Files in Docs, Sheets or Markdown.' : 'The old vault is still in this browser. Open a file or two here, then erase the old one from the notice under Files. Do not seal in ' + o.name + ' again.'),
       h('div', { class: 'row end' }, btn('Done', null, () => done(1), 'go'))))
   }
-  const bringIn = async kind => {
+  // given: a vault that came from the program's other address. Otherwise kind is an old vault in this browser, or nothing for a file.
+  const bringIn = async (kind, given) => {
     const o = kind && Vault.OLD[kind], f = !kind && h('input', { type: 'file', id: 'b-file', required: true }), p = pass('b-pass', o ? o.name + ' passphrase' : 'Its passphrase', 'current-password'), bar = progress()
-    const r = await formBox(o ? 'Bring in ' + o.name : 'Bring in another vault', [h('p', { class: 'muted' }, kind === 'mail' ? 'Its identity, people and messages are copied into this vault. The old one is not changed.' : o ? 'Its files and people are copied into this vault. The old one is not changed.' : 'Choose a backup of a vault from another browser or device, or one saved by an earlier, separate version of Docs, Sheets or Mail. What is in it is added to this vault.'), f && field('Backup file', f), p, bar.el], 'Bring it in', async () => {
-      let bytes = null, k = kind
-      if (f) { bytes = await readFile(f.files[0]); k = Vault.kindOf(bytes); if (!k) throw new Error('That is not a backup this app can read.') }
+    const r = await formBox(given ? 'Bring in the vault from ' + Move.plain : o ? 'Bring in ' + o.name : 'Bring in another vault', [h('p', { class: 'muted' }, given && !o ? 'It is still encrypted. What is in it is added to the vault at this address.' : kind === 'mail' ? 'Its identity, people and messages are copied into this vault. The old one is not changed.' : o ? 'Its files and people are copied into this vault. The old one is not changed.' : 'Choose a backup of a vault from another browser or device, or one saved by an earlier, separate version of Docs, Sheets or Mail. What is in it is added to this vault.'), f && field('Backup file', f), p, bar.el], 'Bring it in', async () => {
+      let bytes = given || null, k = kind
+      if (given) { /* it is already here */ } else if (f) { bytes = await readFile(f.files[0]); k = Vault.kindOf(bytes); if (!k) throw new Error('That is not a backup this app can read.') }
       else if (await Vault.oldInUse(k)) throw new Error(o.name + ' is open in another tab. Close it there first.')
       const old = k === 'own' ? await Vault.readOwn(bytes, $('b-pass').value, bar.set) : await Vault.readOld(k, bytes, $('b-pass').value, bar.set), post = k === 'mail' || !!old.mail
       // Mail is closed here while its records change, and must not be open anywhere else.
       if (post) { if (Post.live) await Post.close(); if (!await Post.hold()) throw new Error('Mail is open in another tab. Close it there first.') }
       try { return { k, got: await serial(() => Bring.merge(old)) } } finally { if (post) await Post.close(); door = '' }
     })
-    if (r) await brought(r.k, r.got, !kind); else if (app === 'mail') home()
+    if (r) await brought(r.k, r.got, !kind || !!given); else if (app === 'mail') home()
+    return !!r
   }
   const eraseOld = async kind => {
     const o = Vault.OLD[kind]
@@ -7930,6 +8050,12 @@ const Shell = (() => {
     if (await formBox('Erase this vault?', [h('p', {}, 'This deletes your identities, every file and every message in this browser. Without a backup, nobody can recover them. Mail on a server is not touched.'), field('Type erase to confirm', t)], 'Erase everything', async () => { if (t.value.trim().toLowerCase() !== 'erase') throw new Error('Type the word erase.'); if (Post.live) await Post.close(); await serial(() => Vault.wipe()); Post.forget(); return true })) { clear(); await gate() }
   }
 
+  // The page stays as it was when the program is replaced, so it looks now and then whether that has happened.
+  const newer = async () => {
+    if ($('newer')) return; const v = await Post.program.version(); if (!v || v === document.documentElement.dataset.version || $('newer')) return
+    document.body.append(h('div', { id: 'newer', role: 'status' }, h('p', {}, 'dSociety Connect was updated.'), btn('Reload', 'rotate-cw', () => lock().then(() => location.reload()).catch(fail), 'go')))
+  }
+
   // ======================= start =======================
   const start = async () => {
     $('lock').append(icon('lock')); $('lock').onclick = () => lock(undefined, true).catch(fail)
@@ -7940,6 +8066,7 @@ const Shell = (() => {
     addEventListener('popstate', () => { const k = atPath(); if (k && place !== 'edit') { goApp(k); if (place === 'home') home() } })
     addEventListener('dragover', e => e.preventDefault()); addEventListener('drop', e => { if (!e.target.closest || !e.target.closest('.ProseMirror')) e.preventDefault() })
     if (!window.isSecureContext || !crypto.subtle) { $('gatemsg').textContent = 'This page needs a secure address (https), dSociety Connect or a local file to use the browser’s encryption. Open it that way.'; return }
+    if (Post.bridged) { addEventListener('hashchange', newer); document.addEventListener('visibilitychange', () => { if (!document.hidden) newer() }); setInterval(newer, 5 * 60000); newer() }
     await Vault.init(); await gate()
   }
 

@@ -7,10 +7,10 @@ permalink: /apps/
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ho1K6Pt4A2A4dmHentORe6aOkYNTBs4vH56sfUOyJA0='; style-src 'sha256-Vpc2G8IxxpAGol5KJvdV+z0r/ITf/YDGYCy0Px3bNoI='; font-src data:; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types dsociety-offline">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ho1K6Pt4A2A4dmHentORe6aOkYNTBs4vH56sfUOyJA0='; style-src 'sha256-PNKuHYeGuAg5coRonrrfuRAabidIraq8qB+jERnZRc0='; font-src data:; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types dsociety-offline">
 <meta name="referrer" content="no-referrer">
 <title>dSociety Apps</title>
-<meta name="description" content="Encrypted editors for Word, Excel and Markdown files, with one vault and one identity. No account and no server.">
+<meta name="description" content="Encrypted editors for Word, Excel and Markdown files, and email that only people you have checked can read. No account.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
@@ -297,12 +297,12 @@ h1 {
   gap: clamp(28px, 5vw, 60px);
   align-items: center;
 }
-.trio {
-  --w:clamp(132px,16vw,172px);
+.cells {
+  --w:clamp(132px,15vw,164px);
   --g:8px;
   position: relative;
   width: calc(var(--w)*2 + var(--g));
-  height: calc(var(--w)*2.0208 + var(--g)*.866);
+  height: calc(var(--w)*2.8868 + var(--g)*1.732);
 }
 .hx {
   position: absolute;
@@ -321,12 +321,19 @@ h1 {
   text-decoration: none;
   transition: filter .2s;
 }
-.hx:nth-child(2) {
-  left: calc(var(--w) + var(--g));
+.hx:nth-child(1) {
+  left: calc((var(--w) + var(--g))/2);
+}
+.hx:nth-child(2),
+.hx:nth-child(3) {
+  top: calc((var(--w) + var(--g))*.866);
 }
 .hx:nth-child(3) {
+  left: calc(var(--w) + var(--g));
+}
+.hx:nth-child(4) {
   left: calc((var(--w) + var(--g))/2);
-  top: calc(var(--w)*.866 + var(--g)*.866);
+  top: calc((var(--w) + var(--g))*1.732);
 }
 .hx svg.i {
   width: 34px;
@@ -395,6 +402,19 @@ h1 {
 .topic p:last-child {
   font-size: 15px;
   line-height: 1.6;
+}
+.topic p a {
+  position: relative;
+  z-index: 1;
+  color: var(--ci);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+.aside {
+  margin-top: clamp(26px, 3.6vw, 40px);
+  max-width: 78ch;
+  font-size: 15px;
+  color: var(--muted);
 }
 .lab {
   overflow: hidden;
@@ -473,6 +493,45 @@ summary svg.i {
 details[open] summary svg.i {
   transform: rotate(180deg);
 }
+.steps {
+  padding-inline-start: 1.5em;
+  display: grid;
+  gap: 9px;
+}
+.steps .act {
+  display: inline-flex;
+  margin-inline-start: 6px;
+  vertical-align: middle;
+}
+.steps .go {
+  min-height: 40px;
+  padding: 6px 18px;
+  font-size: 14px;
+  text-decoration: none;
+}
+.steps a:not(.go),
+.fine a {
+  color: var(--ci);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+code {
+  font: .88em var(--mono);
+  background: var(--raise);
+  color: var(--ink);
+  padding: .2em .5em;
+  border-radius: 7px;
+  display: inline-block;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.fine {
+  font-size: 13px;
+  color: var(--muted);
+}
+.lab + .lab {
+  margin-top: 22px;
+}
 details ol {
   padding-inline-start: 1.5em;
   display: grid;
@@ -546,8 +605,8 @@ ol li::marker {
   .topics {
     width: 100%;
   }
-  .trio {
-    --w:clamp(128px,40vw,168px);
+  .cells {
+    --w:clamp(120px,37vw,164px);
   }
 }
 .installed .site-nav,
@@ -571,14 +630,16 @@ ol li::marker {
 <main class="lp"><svg class="fan" viewBox="0 0 338 296" aria-hidden="true"><polygon points="52.0,-71.4 74.9,-58.2 74.9,-31.8 52.0,-18.6 29.1,-31.8 29.1,-58.2" fill="rgb(147,76,141)" fill-opacity="0.065"/><polygon points="104.0,-71.4 126.9,-58.2 126.9,-31.8 104.0,-18.6 81.1,-31.8 81.1,-58.2" fill="rgb(148,76,140)" fill-opacity="0.108"/><polygon points="156.0,-71.4 178.9,-58.2 178.9,-31.8 156.0,-18.6 133.1,-31.8 133.1,-58.2" fill="rgb(149,76,139)" fill-opacity="0.174"/><polygon points="208.0,-71.4 230.9,-58.2 230.9,-31.8 208.0,-18.6 185.1,-31.8 185.1,-58.2" fill="rgb(151,75,137)" fill-opacity="0.256"/><polygon points="260.0,-71.4 282.9,-58.2 282.9,-31.8 260.0,-18.6 237.1,-31.8 237.1,-58.2" fill="rgb(155,74,135)" fill-opacity="0.349"/><polygon points="312.0,-71.4 334.9,-58.2 334.9,-31.8 312.0,-18.6 289.1,-31.8 289.1,-58.2" fill="rgb(162,72,129)" fill-opacity="0.435"/><polygon points="364.0,-71.4 386.9,-58.2 386.9,-31.8 364.0,-18.6 341.1,-31.8 341.1,-58.2" fill="rgb(184,66,111)" fill-opacity="0.435"/><polygon points="416.0,-71.4 438.9,-58.2 438.9,-31.8 416.0,-18.6 393.1,-31.8 393.1,-58.2" fill="rgb(234,133,57)" fill-opacity="0.349"/><polygon points="26.0,-26.4 48.9,-13.2 48.9,13.2 26.0,26.4 3.1,13.2 3.1,-13.2" fill="rgb(156,74,134)" fill-opacity="0.054"/><polygon points="78.0,-26.4 100.9,-13.2 100.9,13.2 78.0,26.4 55.1,13.2 55.1,-13.2" fill="rgb(158,73,132)" fill-opacity="0.087"/><polygon points="130.0,-26.4 152.9,-13.2 152.9,13.2 130.0,26.4 107.1,13.2 107.1,-13.2" fill="rgb(161,72,129)" fill-opacity="0.145"/><polygon points="182.0,-26.4 204.9,-13.2 204.9,13.2 182.0,26.4 159.1,13.2 159.1,-13.2" fill="rgb(166,71,125)" fill-opacity="0.223"/><polygon points="234.0,-26.4 256.9,-13.2 256.9,13.2 234.0,26.4 211.1,13.2 211.1,-13.2" fill="rgb(173,69,120)" fill-opacity="0.321"/><polygon points="286.0,-26.4 308.9,-13.2 308.9,13.2 286.0,26.4 263.1,13.2 263.1,-13.2" fill="rgb(184,66,110)" fill-opacity="0.435"/><polygon points="338.0,-26.4 360.9,-13.2 360.9,13.2 338.0,26.4 315.1,13.2 315.1,-13.2" fill="rgb(199,73,94)" fill-opacity="0.565"/><polygon points="390.0,-26.4 412.9,-13.2 412.9,13.2 390.0,26.4 367.1,13.2 367.1,-13.2" fill="rgb(219,98,62)" fill-opacity="0.435"/><polygon points="52.0,18.6 74.9,31.8 74.9,58.2 52.0,71.4 29.1,58.2 29.1,31.8" fill="rgb(167,71,125)" fill-opacity="0.065"/><polygon points="104.0,18.6 126.9,31.8 126.9,58.2 104.0,71.4 81.1,58.2 81.1,31.8" fill="rgb(171,70,121)" fill-opacity="0.108"/><polygon points="156.0,18.6 178.9,31.8 178.9,58.2 156.0,71.4 133.1,58.2 133.1,31.8" fill="rgb(177,68,117)" fill-opacity="0.174"/><polygon points="208.0,18.6 230.9,31.8 230.9,58.2 208.0,71.4 185.1,58.2 185.1,31.8" fill="rgb(185,66,110)" fill-opacity="0.256"/><polygon points="260.0,18.6 282.9,31.8 282.9,58.2 260.0,71.4 237.1,58.2 237.1,31.8" fill="rgb(194,66,101)" fill-opacity="0.349"/><polygon points="312.0,18.6 334.9,31.8 334.9,58.2 312.0,71.4 289.1,58.2 289.1,31.8" fill="rgb(202,77,88)" fill-opacity="0.435"/><polygon points="364.0,18.6 386.9,31.8 386.9,58.2 364.0,71.4 341.1,58.2 341.1,31.8" fill="rgb(215,93,69)" fill-opacity="0.435"/><polygon points="416.0,18.6 438.9,31.8 438.9,58.2 416.0,71.4 393.1,58.2 393.1,31.8" fill="rgb(231,114,43)" fill-opacity="0.349"/><polygon points="26.0,63.6 48.9,76.9 48.9,103.3 26.0,116.5 3.1,103.3 3.1,76.9" fill="rgb(174,69,119)" fill-opacity="0.050"/><polygon points="78.0,63.6 100.9,76.9 100.9,103.3 78.0,116.5 55.1,103.3 55.1,76.9" fill="rgb(179,68,115)" fill-opacity="0.074"/><polygon points="130.0,63.6 152.9,76.9 152.9,103.3 130.0,116.5 107.1,103.3 107.1,76.9" fill="rgb(185,66,110)" fill-opacity="0.122"/><polygon points="182.0,63.6 204.9,76.9 204.9,103.3 182.0,116.5 159.1,103.3 159.1,76.9" fill="rgb(192,64,104)" fill-opacity="0.185"/><polygon points="234.0,63.6 256.9,76.9 256.9,103.3 234.0,116.5 211.1,103.3 211.1,76.9" fill="rgb(197,70,96)" fill-opacity="0.256"/><polygon points="286.0,63.6 308.9,76.9 308.9,103.3 286.0,116.5 263.1,103.3 263.1,76.9" fill="rgb(204,79,86)" fill-opacity="0.321"/><polygon points="338.0,63.6 360.9,76.9 360.9,103.3 338.0,116.5 315.1,103.3 315.1,76.9" fill="rgb(213,91,72)" fill-opacity="0.349"/><polygon points="390.0,63.6 412.9,76.9 412.9,103.3 390.0,116.5 367.1,103.3 367.1,76.9" fill="rgb(224,105,54)" fill-opacity="0.321"/><polygon points="52.0,108.7 74.9,121.9 74.9,148.3 52.0,161.5 29.1,148.3 29.1,121.9" fill="rgb(185,66,110)" fill-opacity="0.052"/><polygon points="104.0,108.7 126.9,121.9 126.9,148.3 104.0,161.5 81.1,148.3 81.1,121.9" fill="rgb(191,64,105)" fill-opacity="0.078"/><polygon points="156.0,108.7 178.9,121.9 178.9,148.3 156.0,161.5 133.1,148.3 133.1,121.9" fill="rgb(195,68,100)" fill-opacity="0.122"/><polygon points="208.0,108.7 230.9,121.9 230.9,148.3 208.0,161.5 185.1,148.3 185.1,121.9" fill="rgb(199,73,93)" fill-opacity="0.174"/><polygon points="260.0,108.7 282.9,121.9 282.9,148.3 260.0,161.5 237.1,148.3 237.1,121.9" fill="rgb(205,80,84)" fill-opacity="0.223"/><polygon points="312.0,108.7 334.9,121.9 334.9,148.3 312.0,161.5 289.1,148.3 289.1,121.9" fill="rgb(212,89,73)" fill-opacity="0.256"/><polygon points="364.0,108.7 386.9,121.9 386.9,148.3 364.0,161.5 341.1,148.3 341.1,121.9" fill="rgb(221,100,60)" fill-opacity="0.256"/><polygon points="416.0,108.7 438.9,121.9 438.9,148.3 416.0,161.5 393.1,148.3 393.1,121.9" fill="rgb(230,113,45)" fill-opacity="0.223"/><polygon points="78.0,153.7 100.9,166.9 100.9,193.3 78.0,206.5 55.1,193.3 55.1,166.9" fill="rgb(193,66,102)" fill-opacity="0.052"/><polygon points="130.0,153.7 152.9,166.9 152.9,193.3 130.0,206.5 107.1,193.3 107.1,166.9" fill="rgb(197,70,97)" fill-opacity="0.074"/><polygon points="182.0,153.7 204.9,166.9 204.9,193.3 182.0,206.5 159.1,193.3 159.1,166.9" fill="rgb(201,75,91)" fill-opacity="0.108"/><polygon points="234.0,153.7 256.9,166.9 256.9,193.3 234.0,206.5 211.1,193.3 211.1,166.9" fill="rgb(205,81,83)" fill-opacity="0.145"/><polygon points="286.0,153.7 308.9,166.9 308.9,193.3 286.0,206.5 263.1,193.3 263.1,166.9" fill="rgb(211,89,74)" fill-opacity="0.174"/><polygon points="338.0,153.7 360.9,166.9 360.9,193.3 338.0,206.5 315.1,193.3 315.1,166.9" fill="rgb(218,97,63)" fill-opacity="0.185"/><polygon points="390.0,153.7 412.9,166.9 412.9,193.3 390.0,206.5 367.1,193.3 367.1,166.9" fill="rgb(226,107,51)" fill-opacity="0.174"/><polygon points="104.0,198.7 126.9,212.0 126.9,238.4 104.0,251.6 81.1,238.4 81.1,212.0" fill="rgb(198,72,95)" fill-opacity="0.050"/><polygon points="156.0,198.7 178.9,212.0 178.9,238.4 156.0,251.6 133.1,238.4 133.1,212.0" fill="rgb(202,76,89)" fill-opacity="0.065"/><polygon points="208.0,198.7 230.9,212.0 230.9,238.4 208.0,251.6 185.1,238.4 185.1,212.0" fill="rgb(206,82,82)" fill-opacity="0.087"/><polygon points="260.0,198.7 282.9,212.0 282.9,238.4 260.0,251.6 237.1,238.4 237.1,212.0" fill="rgb(211,88,75)" fill-opacity="0.108"/><polygon points="312.0,198.7 334.9,212.0 334.9,238.4 312.0,251.6 289.1,238.4 289.1,212.0" fill="rgb(217,95,66)" fill-opacity="0.122"/><polygon points="364.0,198.7 386.9,212.0 386.9,238.4 364.0,251.6 341.1,238.4 341.1,212.0" fill="rgb(223,104,56)" fill-opacity="0.122"/><polygon points="416.0,198.7 438.9,212.0 438.9,238.4 416.0,251.6 393.1,238.4 393.1,212.0" fill="rgb(230,112,46)" fill-opacity="0.108"/><polygon points="182.0,243.8 204.9,257.0 204.9,283.4 182.0,296.6 159.1,283.4 159.1,257.0" fill="rgb(206,82,82)" fill-opacity="0.054"/><polygon points="234.0,243.8 256.9,257.0 256.9,283.4 234.0,296.6 211.1,283.4 211.1,257.0" fill="rgb(211,88,75)" fill-opacity="0.065"/><polygon points="286.0,243.8 308.9,257.0 308.9,283.4 286.0,296.6 263.1,283.4 263.1,257.0" fill="rgb(216,94,68)" fill-opacity="0.074"/><polygon points="338.0,243.8 360.9,257.0 360.9,283.4 338.0,296.6 315.1,283.4 315.1,257.0" fill="rgb(221,101,59)" fill-opacity="0.078"/><polygon points="390.0,243.8 412.9,257.0 412.9,283.4 390.0,296.6 367.1,283.4 367.1,257.0" fill="rgb(227,108,50)" fill-opacity="0.074"/><polygon points="260.0,288.8 282.9,302.0 282.9,328.4 260.0,341.6 237.1,328.4 237.1,302.0" fill="rgb(215,93,69)" fill-opacity="0.050"/><polygon points="312.0,288.8 334.9,302.0 334.9,328.4 312.0,341.6 289.1,328.4 289.1,302.0" fill="rgb(219,99,62)" fill-opacity="0.052"/><polygon points="364.0,288.8 386.9,302.0 386.9,328.4 364.0,341.6 341.1,328.4 341.1,302.0" fill="rgb(224,105,54)" fill-opacity="0.052"/><polygon points="416.0,288.8 438.9,302.0 438.9,328.4 416.0,341.6 393.1,328.4 393.1,302.0" fill="rgb(229,112,46)" fill-opacity="0.050"/></svg>
 <section class="lp-hero"><p class="crumb"><a href="https://www.dsociety.io/">dSociety</a></p>
 <div class="lp-title"><span class="cell c2" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1" /><rect width="7" height="7" x="14" y="3" rx="1" /><rect width="7" height="7" x="14" y="14" rx="1" /><rect width="7" height="7" x="3" y="14" rx="1" /></svg></span><h1>Apps</h1></div>
-<p class="lede">Editors for Word, Excel and Markdown files that keep everything encrypted in your browser. One vault and one identity work across all three, with no account and no server.</p></section>
+<p class="lede">Editors for Word, Excel and Markdown files, and email that only people you have checked can read. Everything stays encrypted in your browser, under an identity you hold. There is no account to create.</p></section>
 <div class="hub">
-<nav class="trio" aria-label="Apps"><a class="hx c2" href="docs/"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg><b>Docs</b></a><a class="hx c5" href="sheets/"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M8 13h2" /><path d="M14 13h2" /><path d="M8 17h2" /><path d="M14 17h2" /></svg><b>Sheets</b></a><a class="hx c4" href="text/"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 12.5 8 15l2 2.5" /><path d="m14 12.5 2 2.5-2 2.5" /></svg><b>Markdown</b></a></nav>
+<nav class="cells" aria-label="Apps"><a class="hx c2" href="docs/"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg><b>Docs</b></a><a class="hx c5" href="sheets/"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M8 13h2" /><path d="M14 13h2" /><path d="M8 17h2" /><path d="M14 17h2" /></svg><b>Sheets</b></a><a class="hx c4" href="text/"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 12.5 8 15l2 2.5" /><path d="m14 12.5 2 2.5-2 2.5" /></svg><b>Markdown</b></a><a class="hx c3" href="mail/"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg><b>Mail</b></a></nav>
 <div class="topics">
 <article class="topic c2"><p class="role">Word · .docx</p><h2><a href="docs/">Docs</a></h2><p>Write and edit Word documents. Seal a version to sign it, and share it with people you have checked.</p></article>
 <article class="topic c5"><p class="role">Excel · .xlsx .csv</p><h2><a href="sheets/">Sheets</a></h2><p>Edit workbooks with formulas and more than one sheet, sealed and shared the same way.</p></article>
 <article class="topic c4"><p class="role">Plain text · .md .txt</p><h2><a href="text/">Markdown</a></h2><p>Write Markdown beside a live preview, or edit any other plain text file.</p></article>
+<article class="topic c3"><p class="role">Sealed email</p><h2><a href="mail/">Mail</a></h2><p>Write messages that only the people you choose can open. They travel as files, or <a href="#mailbox">through your mailbox</a>.</p></article>
 </div></div>
+<p class="aside">Docs, Sheets and Markdown share one vault and one identity. Mail has a vault and an identity of its own, because each sealed message carries its sender’s key log, and the log of the other three shows how many files you have sealed.</p>
 <section class="lab c2" id="install"><h2>Keep it on your device</h2>
 <p>Installed, dSociety has its own icon and window, and opens without a connection.</p>
 <p class="act"><button type="button" class="go" id="go" hidden><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg>Install dSociety</button><span id="said" role="status"></span></p>
@@ -590,9 +651,17 @@ ol li::marker {
 <details id="h-mac"><summary>Safari on a Mac<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><ol><li>Open the <b>File</b> menu and select <b>Add to Dock</b>. This needs macOS Sonoma or later.</li><li>Select <b>Add</b>.</li><li>Open dSociety from the Dock, and create or restore your vault there.</li></ol></details>
 <details id="h-firefox"><summary>Firefox<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><ol><li>On Windows, select the web apps icon in the address bar, then <b>Add to taskbar</b>.</li></ol><p>On a Mac or Linux, Firefox cannot install sites. Use one of the other browsers, or a bookmark.</p></details>
 </div></section>
+<section class="lab c3" id="mailbox"><h2>Connect Mail to a mailbox</h2>
+<p>A web page cannot speak to a mail server. A small program on your computer can, and it opens the same app, connected. The program sees your mailbox password, but never the keys of your identity or what a sealed message says.</p>
+<ol class="steps"><li>Install <a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js</a>, version 20 or later.</li><li>Download the program. It is one file. <span class="act"><a class="go" id="get" href="dsociety-mail.mjs" download><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg>dsociety-mail.mjs</a></span></li><li>Open a terminal in the folder you saved it in, and run <code>node dsociety-mail.mjs</code></li><li>Open the link it prints, and create your vault there. It is separate from any vault on this site.</li><li>Under <b>This device</b>, connect a mailbox or join a mail server.</li></ol>
+<div class="how">
+<details><summary>Which mailboxes work<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>Any that offers IMAP and SMTP with a password or an app password, such as Gmail, iCloud, Fastmail and Yahoo. Use an app password made for this, not your main one. Microsoft mailboxes, and some work accounts, only accept their own sign-in page, which Mail does not support yet.</p></details>
+<details><summary>Run a mail server for your group<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>The same file can hold sealed mail for a group, so nobody needs an email account or a domain. It cannot read what it holds. Run it on a computer that stays on:</p><p><code>node dsociety-mail.mjs server</code></p><p>It prints an address to give to your members. Each of them chooses <b>Join a mail server</b> and sends you a join code. Add them with <code>node dsociety-mail.mjs server add</code> followed by the code, and type the fingerprint they read to you.</p></details>
+</div>
+<p class="fine"><a href="licences.txt">Licences</a> of the software inside these apps.</p></section>
 <section class="note" id="vaults"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg><div><h3>Which vault an installed app uses</h3><ul>
 <li><b>Chrome and Edge:</b> the same vault as the browser you installed it from.</li>
-<li><b>iPhone, iPad and Safari on a Mac:</b> a vault of its own, empty at first. Install before you create one. If you already have a vault in the browser, open <b>This device</b> and save a backup, restore it in the installed app, then erase the one in the browser. One identity should sign from one place at a time.</li>
+<li><b>iPhone, iPad and Safari on a Mac:</b> a vault of its own, empty at first. Install before you create one. If you already have a vault in the browser, open <b>This device</b> and save a backup, restore it in the installed app, then erase the one in the browser. One identity should sign from one place at a time. Mail’s vault moves the same way, with a backup of its own.</li>
 <li><b>Before you remove an installed app,</b> save a backup. Its vault can go with it.</li></ul></div></section>
 </main>
 <footer class="site-foot"><p class="brand"><svg viewBox="-52 -52 104 104" aria-hidden="true"><polygon points="0,0 -43.3,-25 0,-50" fill="#f0c870"/><polygon points="0,0 0,-50 43.3,-25" fill="#e8732a"/><polygon points="0,0 43.3,-25 43.3,25" fill="#c04068"/><polygon points="0,0 43.3,25 0,50" fill="#6858b0"/><polygon points="0,0 0,50 -43.3,25" fill="#4a90b8"/><polygon points="0,0 -43.3,25 -43.3,-25" fill="#8ab0c8"/><circle r="6" fill="#fff"/></svg><span>dSOCIETY</span></p><p class="f-tag">Decentralise · Rehumanise</p><p>Supported by the <a href="https://selfdriven.foundation">selfdriven Foundation</a> — Help Communities Self-Actuate</p></footer>

@@ -7,7 +7,7 @@ permalink: /apps/mail/
 <html lang="en-AU" data-app="mail">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4Zt41ID1EMRSqtvbT+jznWEookUCBNWJ1pocGz4t6Xg=' 'sha256-XCDKvLPySKjWTDzId2fPHLW5vWDA8IVZHE8y3F7CZMs='; style-src 'sha256-mz6mPzABL/fSid5uZNkwr0u2vxPdBkcwK8cDAcUHxjY='; font-src data:; img-src blob: data: 'self'; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types pdoc-xml psheet-xml pmail-inert ProseMirrorClipboard dsociety-offline">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4Zt41ID1EMRSqtvbT+jznWEookUCBNWJ1pocGz4t6Xg=' 'sha256-OAssa8/Hm3QtK44+l6B2Oi9teTOdvIQUe1P01WfGZMQ='; style-src 'sha256-mz6mPzABL/fSid5uZNkwr0u2vxPdBkcwK8cDAcUHxjY='; font-src data:; img-src blob: data: 'self'; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types pdoc-xml psheet-xml pmail-inert ProseMirrorClipboard dsociety-offline">
 <meta name="referrer" content="no-referrer">
 <title>dSociety Mail</title>
 <meta name="description" content="Email that only people you have checked can read. Every message is sealed before it leaves, and signed with an identity you hold.">
@@ -2900,6 +2900,33 @@ const Offline = (() => {
 })()
 
 /* ---------------------------------------------------------------------------
+   The names written into vaults, backups, files, messages and cards. Encryption and
+   fingerprints are bound to them, so a new name is a new format, and the old one stays readable.
+--------------------------------------------------------------------------- */
+const Names = {
+  vault: 'apps-dsociety-vault/1', backup: 'apps-dsociety-backup/1', card: 'apps-dsociety-card/1', mailCard: 'apps-dsociety-mail-card/1',
+  doc: 'apps-dsociety-doc/1', sheet: 'apps-dsociety-sheet/1', text: 'apps-dsociety-text/1', mail: 'apps-dsociety-mail/1',
+  routes: { 'apps-dsociety-mail/1': '/apps-dsociety/mail', 'apps-dsociety-mail-card/1': '/apps-dsociety/card' },
+  print: 'apps-dsociety fingerprint ', mailPrint: 'apps-dsociety-mail fingerprint ',
+  // What a content key is wrapped under, for a format of now or of before.
+  key: v => Object.hasOwn(Before.keys, v) ? Before.keys[v] : v + ' content key',
+  // The name a file starts with, or ''.
+  of: u8 => (/^\{"v":"([\w\/-]{1,40})"/.exec(new TextDecoder().decode(u8.subarray(0, 60))) || [])[1] || ''
+}
+// Up to version 2.3 the names were these. What was made then is signed and encrypted with them, so they are needed to open it.
+// They are for reading. Nothing is written with them, and they are nowhere else.
+const Before = {
+  vault: 'postern-vault/1',
+  backup: 'postern-backup/1',
+  stores: { doc: 'postern-docs', sheet: 'postern-sheets', mail: 'postern-mail' },
+  keys: { 'pdoc/1': 'postern-docs/1 content key', 'psheet/1': 'postern-sheets/1 content key', 'ptext/1': 'postern-text/1 content key', 'pmail/1': 'postern-mail/1 content key' },
+  routes: { 'pmail/1': '/postern/mail', 'pmail-card/1': '/postern/card' },
+  prints: ['postern-docs fingerprint ', 'postern-sheets fingerprint '],
+  mailPrint: 'postern-mail fingerprint ',
+  server: 'postern-mail-server'
+}
+
+/* ---------------------------------------------------------------------------
    KERI: CESR primitives and a single-signature key event log (KEL).
    Primitives (Ed25519, BLAKE3) come from @noble; this file is encoding and
    rules only. Events are KERI 1.0 JSON and parse in keripy unchanged.
@@ -3073,16 +3100,15 @@ const Keri = (() => {
   const CROCK = '0123456789ABCDEFGHJKMNPQRSTVWXYZ'
   const base32 = u8 => { let bits = 0, n = 0, s = ''; for (const b of u8) { n = (n << 8) | b; bits += 8; while (bits >= 5) { s += CROCK[(n >> (bits - 5)) & 31]; bits -= 5 } n &= (1 << bits) - 1 } return s }
   const group = s => s.match(/.{4}/g).join('-')
-  // These labels are part of what people compare, so they never change.
-  // An earlier, separate version of Sheets used a label of its own. What someone reads out from that app is still accepted when typed in.
-  const printOf = (label, aid) => base32(blake3(enc.encode(label + aid)).subarray(0, 10)), LABEL = 'postern-docs fingerprint ', OLD_LABEL = 'postern-sheets fingerprint '
-  const fingerprint = aid => group(printOf(LABEL, aid))
+  // The label is part of what people compare. It changed in version 2.4, so what someone reads out from an app that is not updated yet is still accepted when typed in.
+  const printOf = (label, aid) => base32(blake3(enc.encode(label + aid)).subarray(0, 10))
+  const fingerprint = aid => group(printOf(Names.print, aid)), fingerprintBefore = aid => group(printOf(Before.prints[0], aid))
   const readFingerprint = s => s.toUpperCase().replace(/[^0-9A-Z]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1')
-  const heard = (typed, aid) => { const t = enc.encode(readFingerprint(typed)); return [LABEL, OLD_LABEL].some(l => same(t, enc.encode(printOf(l, aid)))) }
+  const heard = (typed, aid) => { const t = enc.encode(readFingerprint(typed)); return [Names.print, ...Before.prints].some(l => same(t, enc.encode(printOf(l, aid)))) }
   const suggestPassphrase = () => group(base32(crypto.getRandomValues(new Uint8Array(15)))).toLowerCase()
 
   return { b64u, unb64u, same, qb64, raw32, CODE, digest, said, incept, rotate, interact, sign, toStream, fromStream, verify, compare, anchoredAt,
-    fingerprint, heard, suggestPassphrase, newSeed, publicOf, kemPublic, nextDigest, enc, dec }
+    fingerprint, fingerprintBefore, heard, suggestPassphrase, newSeed, publicOf, kemPublic, nextDigest, enc, dec }
 })()
 
 /* ---------------------------------------------------------------------------
@@ -3104,12 +3130,14 @@ const Keri = (() => {
 const Vault = (() => {
   const { enc, dec, b64u, unb64u, same } = Keri
   const KDF = { m: 65536, t: 3, p: 4 }            // RFC 9106, second recommended option: 64 MiB
-  const DB = 'dsociety-vault', HEADER = 'postern-vault/1', BACKUP = 'postern-backup/1'          // bound into every vault and backup, so they never change
+  const DB = 'dsociety-vault', HEADER = Names.vault, BACKUP = Names.backup
+  // The header's name is a label beside the wrapped key and not part of the encryption, so a vault from before takes the new one as it is.
+  const named = h => h && h.v === Before.vault ? { ...h, v: HEADER } : h
   // Earlier, separate versions, whose backups can be brought in.
   const OLD = {
-    doc: { name: 'Docs (earlier version)', db: 'postern-docs', header: 'pdoc-vault/1', backup: 'pdoc-backup/1', tag: 'Docs' },
-    sheet: { name: 'Sheets (earlier version)', db: 'postern-sheets', header: 'psheet-vault/1', backup: 'psheet-backup/1', tag: 'Sheets' },
-    mail: { name: 'Mail (earlier version)', db: 'postern-mail', header: 'pmail-vault/1', backup: 'pmail-backup/1', tag: 'Mail' }
+    doc: { name: 'Docs (earlier version)', db: Before.stores.doc, header: 'pdoc-vault/1', backup: 'pdoc-backup/1', tag: 'Docs' },
+    sheet: { name: 'Sheets (earlier version)', db: Before.stores.sheet, header: 'psheet-vault/1', backup: 'psheet-backup/1', tag: 'Sheets' },
+    mail: { name: 'Mail (earlier version)', db: Before.stores.mail, header: 'pmail-vault/1', backup: 'pmail-backup/1', tag: 'Mail' }
   }
   const rand = n => crypto.getRandomValues(new Uint8Array(n))
 
@@ -3218,14 +3246,14 @@ const Vault = (() => {
     for (const [k, box] of records) if (k.startsWith('d:')) { const rec = await open(k, box, key); docs.push(rec); seen.push([rec.id, { key: k, box }]) }
     vk = key; header = h; state = { ...me, docs }; rows.clear(); for (const [id, r] of seen) rows.set(id, r)
   }
-  const pack = (v, all) => { const records = {}; for (const [k, box] of all) if (k !== 'header') records[k] = b64u(box); return enc.encode(JSON.stringify({ v, header: all.get('header'), records })) }
+  const pack = (v, all) => { const records = {}; for (const [k, box] of all) if (k !== 'header') records[k] = b64u(box); return enc.encode(JSON.stringify({ v, header: named(all.get('header')), records })) }
   // A backup as its header and records, once its shape has been checked. Nothing in it is believed until it has been decrypted.
   const unpack = bytes => {
     let f; try { f = JSON.parse(dec.decode(bytes)) } catch { f = null }
-    if (!f || f.v !== BACKUP || !f.records || typeof f.records !== 'object' || !f.header || typeof f.header.id !== 'string') throw new Error('That is not a backup this app can read.')
+    if (!f || (f.v !== BACKUP && f.v !== Before.backup) || !f.records || typeof f.records !== 'object' || !f.header || typeof f.header.id !== 'string') throw new Error('That is not a backup this app can read.')
     const names = Object.keys(f.records); if (names.some(k => !/^(me|secrets|[bd]:[\w-]{22}|m:state|m:secrets|m:b:[\w-]{22})$/.test(k))) throw new Error('The backup holds a record this app did not write.')
     if (!names.includes('me') || !names.includes('secrets') || names.includes('m:state') !== names.includes('m:secrets')) throw new Error('The backup is incomplete.')
-    return { header: f.header, records: new Map(names.map(k => [k, unb64u(f.records[k])])) }
+    return { header: named(f.header), records: new Map(names.map(k => [k, unb64u(f.records[k])])) }
   }
   const matches = (kel, secrets) => { const who = Keri.verify(Keri.fromStream(kel)); if (!Object.hasOwn(secrets.kem, who.kem) || Keri.publicOf(unb64u(secrets.sign)) !== who.k) throw new Error('That vault’s keys do not match its key log.'); return who.i }
   const rowFor = id => rows.get(id) || { key: 'd:' + b64u(rand(16)), box: undefined }
@@ -3242,18 +3270,19 @@ const Vault = (() => {
       const secrets = { sign: b64u(sign), next: b64u(next), kem: { [Keri.kemPublic(kem)]: b64u(kem) } }
       ;[sign, next, kem].forEach(k => k.fill(0)); return { kel: Keri.toStream(kel), secrets }
     },
-    async create (pass, label, tick, lockMinutes = 10) { const { kel, secrets } = api.identity(); await api.found(pass, { label, kel, lockMinutes, untold: true }, secrets, tick) },
+    async create (pass, label, tick, lockMinutes = 10) { const { kel, secrets } = api.identity(); await api.found(pass, { label, kel, lockMinutes, untold: true, prints: 2 }, secrets, tick) },
     // A new vault around an identity. Refused if a vault is already here.
-    async found (pass, { label, kel, lockMinutes, untold = false }, secrets, tick) {
+    async found (pass, { label, kel, lockMinutes, untold = false, prints }, secrets, tick) {
       const raw = rand(32), h = await makeHeader(pass, raw, b64u(rand(16)), tick), key = await aesKey(raw); raw.fill(0)
-      const me = { v: 1, label, kel, contacts: [], past: [], lockMinutes, backedUp: null, brought: {}, untold }          // untold: nobody has been given this identity's card or a file signed by it
+      const me = { v: 1, label, kel, contacts: [], past: [], lockMinutes, backedUp: null, brought: {}, untold, prints }          // untold: nobody has been given this identity's card or a file signed by it. prints: 2 if its fingerprint has never read any other way
       const puts = [['header', h], await seal('me', me, key), await seal('secrets', secrets, key)]
       if (!await swap([['header', undefined]], puts)) throw new Error('A vault was made here in another tab. Reload this page to open it.')
       await begin(key, h, new Map(puts))
       if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {})
     },
     async unlock (pass, tick) {
-      const h = (await grab(['header']))[0], raw = await openHeader(pass, h, tick), key = await aesKey(raw); raw.fill(0)
+      const h = (await grab(['header']))[0], raw = await openHeader(pass, named(h), tick), key = await aesKey(raw); raw.fill(0)
+      if (h.v !== HEADER) await swap([['header', h]], [['header', named(h)]])          // if another tab wrote first, it is done next time
       const records = await core(); if (!records.get('header') || records.get('header').id !== h.id) throw new Error('This vault was erased or replaced in another tab.')
       await begin(key, records.get('header'), records)
     },
@@ -3331,7 +3360,7 @@ const Vault = (() => {
 
     changePassphrase: (oldPass, newPass, tick) => inTurn(async () => {
       const [h] = await grab(['header']); mine(h)
-      const raw = await openHeader(oldPass, h, f => tick(f / 2)), next = await makeHeader(newPass, raw, h.id, f => tick(.5 + f / 2)); raw.fill(0)
+      const raw = await openHeader(oldPass, named(h), f => tick(f / 2)), next = await makeHeader(newPass, raw, h.id, f => tick(.5 + f / 2)); raw.fill(0)
       if (!await swap([['header', h]], [['header', next]])) throw new Error('The passphrase was just changed in another tab.')
       header = next
     }),
@@ -3349,7 +3378,7 @@ const Vault = (() => {
     // Tells an old vault by its backup, the way olds() does by its records.
     markOf: bytes => Keri.digest(unb64u(JSON.parse(dec.decode(bytes)).records.state)),
     // What kind of backup a file is: 'own', 'doc', 'sheet' or null.
-    kindOf (bytes) { const s = new TextDecoder().decode(bytes.subarray(0, 40)); if (s.startsWith('{"v":"' + BACKUP + '"')) return 'own'; return Object.keys(OLD).find(k => s.startsWith('{"v":"' + OLD[k].backup + '"')) || null },
+    kindOf (bytes) { const s = new TextDecoder().decode(bytes.subarray(0, 40)); if ([BACKUP, Before.backup].some(v => s.startsWith('{"v":"' + v + '"'))) return 'own'; return Object.keys(OLD).find(k => s.startsWith('{"v":"' + OLD[k].backup + '"')) || null },
     async restore (bytes, pass, tick) {
       const f = unpack(bytes), raw = await openHeader(pass, f.header, tick), key = await aesKey(raw); raw.fill(0)
       for (const [k, box] of f.records) await aesOpen(key, k, box)       // proves each record is intact before anything is written
@@ -3439,19 +3468,15 @@ const Vault = (() => {
 --------------------------------------------------------------------------- */
 const Sealed = (() => {
   const { enc, dec, b64u, unb64u } = Keri
-  // The names are bound into the encryption of every sealed file, so they never change.
-  const KINDS = {
-    doc: { v: 'pdoc/1', info: enc.encode('postern-docs/1 content key') },
-    sheet: { v: 'psheet/1', info: enc.encode('postern-sheets/1 content key') },
-    text: { v: 'ptext/1', info: enc.encode('postern-text/1 content key') }
-  }
-  for (const k of Object.values(KINDS)) k.magic = enc.encode('{"v":"' + k.v + '",')
+  // Written under the first name, read under either.
+  const KINDS = { doc: [Names.doc, 'pdoc/1'], sheet: [Names.sheet, 'psheet/1'], text: [Names.text, 'ptext/1'] }
+  const info = v => enc.encode(Names.key(v))
   const SUITE = 'DHKEM-X25519-HKDF-SHA256.HKDF-SHA256.A256GCM'
   const hpke = new V.CipherSuite({ kem: new V.DhkemX25519HkdfSha256(), kdf: new V.HkdfSha256(), aead: new V.Aes256Gcm() })
   const MAN = ['v', 'd', 'i', 'doc', 'n', 'p', 'dt', 'suite', 'iv', 'ct', 'to'], TO = ['i', 'k', 'ek', 'wk']
   const buf = u8 => u8.buffer.slice(u8.byteOffset, u8.byteOffset + u8.byteLength)
   // 'doc', 'sheet', 'text', or undefined when it is not a sealed file.
-  const kindOf = u8 => Object.keys(KINDS).find(k => { const m = KINDS[k].magic; return u8.length > m.length && Keri.same(u8.subarray(0, m.length), m) })
+  const kindOf = u8 => { const v = Names.of(u8); return Object.keys(KINDS).find(k => KINDS[k].includes(v)) }
   const bind = (m, to = '') => enc.encode(JSON.stringify([m.v, m.i, m.doc, m.n, m.p, m.dt, to]))
 
   // Padme padding, 4 KiB at least: the length gives away the size to within about 12%.
@@ -3474,13 +3499,13 @@ const Sealed = (() => {
 
   // Encrypts and builds the manifest. It carries no authority until its digest is anchored in the author's log.
   const make = async ({ kind, author, doc, n, prior, meta, body, recipients }) => {
-    const m = { v: KINDS[kind].v, d: '', i: author, doc, n, p: prior || '', dt: new Date().toISOString(), suite: SUITE, iv: '', ct: '', to: [] }
+    const m = { v: KINDS[kind][0], d: '', i: author, doc, n, p: prior || '', dt: new Date().toISOString(), suite: SUITE, iv: '', ct: '', to: [] }
     const ck = Vault.rand(32), iv = Vault.rand(12), key = await Vault.aesKey(ck)
     const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: bind(m) }, key, pack(meta, body)))
     m.iv = b64u(iv); m.ct = Keri.digest(ct)
     for (const r of recipients) {
       const pk = await hpke.kem.deserializePublicKey(buf(Keri.raw32('C', r.kem)))
-      const s = await hpke.seal({ recipientPublicKey: pk, info: buf(KINDS[kind].info) }, buf(ck), buf(bind(m, r.aid)))
+      const s = await hpke.seal({ recipientPublicKey: pk, info: buf(info(m.v)) }, buf(ck), buf(bind(m, r.aid)))
       m.to.push({ i: r.aid, k: r.kem, ek: b64u(new Uint8Array(s.enc)), wk: b64u(new Uint8Array(s.ct)) })
     }
     ck.fill(0)
@@ -3495,7 +3520,7 @@ const Sealed = (() => {
     const kind = kindOf(u8); if (!kind) throw new Error('Not a sealed file.')
     let h; try { h = JSON.parse(dec.decode(u8)) } catch { throw new Error('The sealed file is cut short or malformed.') }
     const m = h && h.m, str = x => typeof x === 'string'
-    const shape = m && Object.keys(m).join() === MAN.join() && m.v === KINDS[kind].v && m.suite === SUITE &&
+    const shape = m && Object.keys(m).join() === MAN.join() && m.v === h.v && m.suite === SUITE &&
       [m.d, m.i, m.doc, m.p, m.dt, m.iv, m.ct].every(str) && /^[\w-]{22}$/.test(m.doc) && Number.isInteger(m.n) && m.n > 0 && !isNaN(Date.parse(m.dt)) &&
       Array.isArray(m.to) && m.to.length > 0 && m.to.length <= 256 && m.to.every(t => t && Object.keys(t).join() === TO.join() && TO.every(k => str(t[k])))
     if (!shape || !str(h.kel) || !str(h.ct)) throw new Error('The sealed file is malformed.')
@@ -3510,12 +3535,12 @@ const Sealed = (() => {
   }
 
   // Decrypts with whichever of our identities and X25519 keys the content key was wrapped to.
-  const open = async ({ kind, m, ct }, aids, kemSecrets) => {
+  const open = async ({ m, ct }, aids, kemSecrets) => {
     const t = m.to.find(x => aids.includes(x.i) && Object.hasOwn(kemSecrets, x.k))
     if (!t) throw new Error('This file is not sealed to you.')
     const sk = await hpke.kem.importKey('raw', buf(unb64u(kemSecrets[t.k])), false)
     let ck
-    try { ck = new Uint8Array(await hpke.open({ recipientKey: sk, enc: buf(unb64u(t.ek)), info: buf(KINDS[kind].info) }, buf(unb64u(t.wk)), buf(bind(m, t.i)))) } catch { throw new Error('The content key could not be unwrapped.') }
+    try { ck = new Uint8Array(await hpke.open({ recipientKey: sk, enc: buf(unb64u(t.ek)), info: buf(info(m.v)) }, buf(unb64u(t.wk)), buf(bind(m, t.i)))) } catch { throw new Error('The content key could not be unwrapped.') }
     const key = await Vault.aesKey(ck); ck.fill(0)
     let plain
     try { plain = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64u(m.iv), additionalData: bind(m) }, key, ct)) } catch { throw new Error('Decryption failed. The file does not match its manifest.') }
@@ -3604,7 +3629,7 @@ const Bring = (() => {
         let secrets = { ...sec, kem: { ...old.secrets.kem, ...sec.kem } }
         if (old.aid === mine) { me.untold = !!(me.untold && old.state.untold); if (longer(me.kel, old.state.kel, 'your identity')) { me.kel = old.state.kel; secrets = { ...old.secrets, kem: secrets.kem } } }
         // Nobody has seen the identity made here, so the other one takes its place.
-        else if (own && me.untold) { me.kel = old.state.kel; me.label = old.state.label; me.untold = !!old.state.untold; secrets = { ...old.secrets, kem: secrets.kem }; first = true }
+        else if (own && me.untold) { me.kel = old.state.kel; me.label = old.state.label; me.untold = !!old.state.untold; me.prints = old.state.prints; secrets = { ...old.secrets, kem: secrets.kem }; first = true }
         else if (!own || !old.state.untold) {
           const p = me.past.find(p => p.aid === old.aid)
           if (!p) me.past.push({ aid: old.aid, label: old.state.label, kel: old.state.kel, from: o.name, added: new Date().toISOString() })
@@ -6590,41 +6615,45 @@ const Keri = (() => {
   const CROCK = '0123456789ABCDEFGHJKMNPQRSTVWXYZ'
   const base32 = u8 => { let bits = 0, n = 0, s = ''; for (const b of u8) { n = (n << 8) | b; bits += 8; while (bits >= 5) { s += CROCK[(n >> (bits - 5)) & 31]; bits -= 5 } n &= (1 << bits) - 1 } return s }
   const group = s => s.match(/.{4}/g).join('-')
-  const fingerprint = aid => group(base32(blake3(enc.encode('postern-mail fingerprint ' + aid)).subarray(0, 10)))
   const printOf = bytes => group(base32(blake3(bytes).subarray(0, 10)))
+  const fingerprint = aid => printOf(enc.encode(Names.mailPrint + aid)), fingerprintBefore = aid => printOf(enc.encode(Before.mailPrint + aid))
   const readFingerprint = s => s.toUpperCase().replace(/[^0-9A-Z]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1')
+  // What someone typed is this identity's fingerprint, as it reads now or as an app from before version 2.4 shows it.
+  const heard = (typed, aid) => { const t = enc.encode(readFingerprint(typed)); return [fingerprint, fingerprintBefore].some(f => same(t, enc.encode(f(aid).replace(/-/g, '')))) }
   const suggestPassphrase = () => group(base32(crypto.getRandomValues(new Uint8Array(15)))).toLowerCase()
 
   return { b64u, unb64u, same, qb64, raw32, CODE, digest, incept, rotate, sign, toStream, fromStream, verify, compare, exn, attach, checkExn, stamp,
-    fingerprint, printOf, readFingerprint, suggestPassphrase, newSeed, publicOf, kemPublic, nextDigest, enc, dec }
+    fingerprint, fingerprintBefore, heard, printOf, readFingerprint, suggestPassphrase, newSeed, publicOf, kemPublic, nextDigest, enc, dec }
 })()
 
 /* ---------------------------------------------------------------------------
    Joining a mail server, which is this same program run with "server". Two short texts, each passed on by a person:
-     pmail://host:port/<server key>    the server's address, and the key that proves it is that server
-     pmj1-<...>                        a join code: identity, connection key, name, checksum
+     dsociety-mail://host:port/<server key>    the server's address, and the key that proves it is that server
+     dsj1-<...>                                a join code: identity, connection key, name, checksum
    Both hold public keys only. Whoever runs the server adds the code after hearing its fingerprint.
 --------------------------------------------------------------------------- */
 const Join = (() => {
   const { enc, dec, b64u, unb64u } = Keri
   const join = (...parts) => { const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0)); let at = 0; for (const p of parts) { out.set(p, at); at += p.length } return out }
-  const check = body => V.blake3(join(enc.encode('postern-mail join check'), body)).subarray(0, 4)
+  const check = body => V.blake3(join(enc.encode('apps-dsociety-mail join check'), body)).subarray(0, 4)
   // Printable names only: they end up on the operator's terminal.
   const tidy = s => String(s).normalize('NFC').replace(/[^\p{L}\p{N} .,'()_-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 40)
-  const print = body => Keri.printOf(join(enc.encode('postern-mail join '), body))
-  const make = (aid, pub, name) => { const body = join(Keri.raw32('E', aid), pub, enc.encode(tidy(name))); return { code: 'pmj1-' + b64u(join(body, check(body))), print: print(body) } }
+  const print = body => Keri.printOf(join(enc.encode('apps-dsociety-mail join '), body))
+  const make = (aid, pub, name) => { const body = join(Keri.raw32('E', aid), pub, enc.encode(tidy(name))); return { code: 'dsj1-' + b64u(join(body, check(body))), print: print(body) } }
   const read = code => {
-    const m = /^pmj1-([\w-]{91,400})$/.exec(String(code).trim()); let all; try { all = unb64u(m[1]) } catch { throw new Error('That is not a join code.') }
+    if (/^\s*pmj1-/.test(code)) throw new Error('That join code is from an app older than version 2.4. Ask them to update it, then send a new code.')
+    const m = /^dsj1-([\w-]{91,400})$/.exec(String(code).trim()); let all; try { all = unb64u(m[1]) } catch { throw new Error('That is not a join code.') }
     const body = all.subarray(0, -4); if (!Keri.same(check(body), all.subarray(-4))) throw new Error('That join code was cut short or changed. Copy it again.')
     return { aid: Keri.qb64('E', body.subarray(0, 32)), pub: b64u(body.subarray(32, 64)), name: tidy(dec.decode(body.subarray(64))), print: print(body) }
   }
-  const address = (host, port, key) => `pmail://${host}:${port}/${key}`
+  const address = (host, port, key) => `dsociety-mail://${host}:${port}/${key}`
+  // An address that was printed before version 2.4 starts with pmail:// and is as good.
   const readAddress = s => {
-    const m = /^pmail:\/\/([A-Za-z0-9](?:[A-Za-z0-9.-]{0,251}[A-Za-z0-9])?):(\d{1,5})\/([\w-]{43})$/.exec(String(s).trim())
-    if (!m || +m[2] < 1 || +m[2] > 65535) throw new Error('That is not a mail server address. It starts with pmail:// and is printed when the server starts.')
+    const m = /^(?:dsociety-mail|pmail):\/\/([A-Za-z0-9](?:[A-Za-z0-9.-]{0,251}[A-Za-z0-9])?):(\d{1,5})\/([\w-]{43})$/.exec(String(s).trim())
+    if (!m || +m[2] < 1 || +m[2] > 65535) throw new Error('That is not a mail server address. It starts with dsociety-mail:// and is printed when the server starts.')
     return { host: m[1], port: +m[2], key: m[3] }
   }
-  const serverPrint = key => Keri.printOf(join(enc.encode('postern-mail server '), unb64u(key)))
+  const serverPrint = key => Keri.printOf(join(enc.encode('apps-dsociety-mail server '), unb64u(key)))
   return { make, read, address, readAddress, serverPrint, tidy }
 })()
 
@@ -6657,7 +6686,7 @@ const Vault = (() => {
     },
     async create (label) {
       const { kel, secrets } = Shared.identity()
-      const s = { v: 1, label, addr: '', kel, contacts: [], msgs: [], seen: [], todo: [], sync: null, account: null, untold: true }
+      const s = { v: 1, label, addr: '', kel, contacts: [], msgs: [], seen: [], todo: [], sync: null, account: null, untold: true, prints: 2 }
       await store.write([await seal('state', s), await seal('secrets', secrets)]); state = s
     },
     forget () { state = null },
@@ -6690,14 +6719,15 @@ const Vault = (() => {
 --------------------------------------------------------------------------- */
 const Sealed = (() => {
   const { enc, dec, b64u, unb64u } = Keri
-  const MAGIC = enc.encode('{"v":"pmail/1",'), ROUTE = '/postern/mail'
+  // Written as the first, read as either. The route is signed, and says which it is.
+  const ROUTES = { [Names.mail]: Names.routes[Names.mail], 'pmail/1': Before.routes['pmail/1'] }, nameOf = m => Object.keys(ROUTES).find(v => ROUTES[v] === m.r)
   const SUITE = 'DHKEM-X25519-HKDF-SHA256.HKDF-SHA256.A256GCM'
-  const INFO = enc.encode('postern-mail/1 content key')
+  const info = v => enc.encode(Names.key(v))
   const MAX = 40e6
   const hpke = new V.CipherSuite({ kem: new V.DhkemX25519HkdfSha256(), kdf: new V.HkdfSha256(), aead: new V.Aes256Gcm() })
   const buf = u8 => u8.buffer.slice(u8.byteOffset, u8.byteOffset + u8.byteLength)
-  const isMagic = u8 => u8.length > MAGIC.length && Keri.same(u8.subarray(0, MAGIC.length), MAGIC)
-  const bind = (from, dt, to = '') => enc.encode(JSON.stringify(['pmail/1', from, dt, to]))
+  const isMagic = u8 => Object.hasOwn(ROUTES, Names.of(u8))
+  const bind = (v, from, dt, to = '') => enc.encode(JSON.stringify([v, from, dt, to]))
 
   // Padme padding, 4 KiB at least: the length gives away the size to within about 12%.
   const padded = n => {
@@ -6730,18 +6760,18 @@ const Sealed = (() => {
 
   // sign(message) returns the CESR attachment. Private keys stay with the caller.
   const make = async ({ me, kelStream, sign, meta, files, recipients }) => {
-    const dt = Keri.stamp(), ck = Vault.rand(32), iv = Vault.rand(12), key = await Vault.aesKey(ck)
+    const v = Names.mail, dt = Keri.stamp(), ck = Vault.rand(32), iv = Vault.rand(12), key = await Vault.aesKey(ck)
     const body = { ...meta, files: files.map(f => ({ name: f.name, type: f.type, size: f.bytes.length })) }
-    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: bind(me, dt) }, key, pack(body, files.map(f => f.bytes))))
+    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: bind(v, me, dt) }, key, pack(body, files.map(f => f.bytes))))
     const to = []
     for (const r of recipients) {
       const pk = await hpke.kem.deserializePublicKey(buf(Keri.raw32('C', r.kem)))
-      const s = await hpke.seal({ recipientPublicKey: pk, info: buf(INFO) }, buf(ck), buf(bind(me, dt, r.aid)))
+      const s = await hpke.seal({ recipientPublicKey: pk, info: buf(info(v)) }, buf(ck), buf(bind(v, me, dt, r.aid)))
       to.push({ i: r.aid, k: r.kem, ek: b64u(new Uint8Array(s.enc)), wk: b64u(new Uint8Array(s.ct)) })
     }
     ck.fill(0)
-    const m = Keri.exn(me, ROUTE, { suite: SUITE, iv: b64u(iv), ct: Keri.digest(ct), to }, dt)
-    const bytes = enc.encode(JSON.stringify({ v: 'pmail/1', m, sig: await sign(m), kel: kelStream, ct: b64u(ct) }))
+    const m = Keri.exn(me, ROUTES[v], { suite: SUITE, iv: b64u(iv), ct: Keri.digest(ct), to }, dt)
+    const bytes = enc.encode(JSON.stringify({ v, m, sig: await sign(m), kel: kelStream, ct: b64u(ct) }))
     if (bytes.length > MAX) throw new Error('That message is too large to send.')
     return { d: m.d, dt, bytes }
   }
@@ -6753,7 +6783,7 @@ const Sealed = (() => {
     let h; try { h = JSON.parse(dec.decode(u8)) } catch { throw new Error('The sealed message is cut short or malformed.') }
     const str = x => typeof x === 'string', a = h && h.m && h.m.a
     if (Object.keys(h).join() !== 'v,m,sig,kel,ct' || !str(h.kel) || !str(h.ct) || !a) throw new Error('The sealed message is malformed.')
-    const kel = Keri.fromStream(h.kel), st = Keri.verify(kel), sn = Keri.checkExn(kel, st, h.m, h.sig, ROUTE)
+    const kel = Keri.fromStream(h.kel), st = Keri.verify(kel), sn = Keri.checkExn(kel, st, h.m, h.sig, ROUTES[h.v])
     const ok = Object.keys(a).join() === 'suite,iv,ct,to' && a.suite === SUITE && str(a.iv) && str(a.ct) && Array.isArray(a.to) && a.to.length > 0 && a.to.length <= 256 &&
       a.to.every(t => t && Object.keys(t).join() === 'i,k,ek,wk' && Object.values(t).every(str))
     if (!ok) throw new Error('The sealed message is malformed.')
@@ -6764,14 +6794,14 @@ const Sealed = (() => {
 
   // Decrypts with whichever of our X25519 keys the content key was wrapped to.
   const open = async ({ m, ct }, aid, kemSecrets) => {
-    const t = m.a.to.find(x => x.i === aid && Object.hasOwn(kemSecrets, x.k))
+    const v = nameOf(m), t = m.a.to.find(x => x.i === aid && Object.hasOwn(kemSecrets, x.k))
     if (!t) throw new Error('This message is not sealed to you.')
     const sk = await hpke.kem.importKey('raw', buf(unb64u(kemSecrets[t.k])), false)
     let ck
-    try { ck = new Uint8Array(await hpke.open({ recipientKey: sk, enc: buf(unb64u(t.ek)), info: buf(INFO) }, buf(unb64u(t.wk)), buf(bind(m.i, m.dt, aid)))) } catch { throw new Error('The content key could not be unwrapped.') }
+    try { ck = new Uint8Array(await hpke.open({ recipientKey: sk, enc: buf(unb64u(t.ek)), info: buf(info(v)) }, buf(unb64u(t.wk)), buf(bind(v, m.i, m.dt, aid)))) } catch { throw new Error('The content key could not be unwrapped.') }
     const key = await Vault.aesKey(ck); ck.fill(0)
     let plain
-    try { plain = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64u(m.a.iv), additionalData: bind(m.i, m.dt) }, key, ct)) } catch { throw new Error('Decryption failed. The content does not match the message.') }
+    try { plain = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64u(m.a.iv), additionalData: bind(v, m.i, m.dt) }, key, ct)) } catch { throw new Error('Decryption failed. The content does not match the message.') }
     return unpack(plain)
   }
   return { isMagic, make, read, open, padded }
@@ -6783,16 +6813,17 @@ const Sealed = (() => {
    A card proves nothing about who holds it. Reading the fingerprint aloud does that.
 --------------------------------------------------------------------------- */
 const Card = (() => {
-  const { enc, dec } = Keri, MAGIC = enc.encode('{"v":"pmail-card/1",'), ROUTE = '/postern/card'
-  const isMagic = u8 => u8.length > MAGIC.length && Keri.same(u8.subarray(0, MAGIC.length), MAGIC)
-  const make = async (me, kelStream, label, addr, sign) => { const m = Keri.exn(me, ROUTE, { label, addr }, Keri.stamp()); return JSON.stringify({ v: 'pmail-card/1', m, sig: await sign(m), kel: kelStream }) }
+  const { dec } = Keri, ROUTES = { [Names.mailCard]: Names.routes[Names.mailCard], 'pmail-card/1': Before.routes['pmail-card/1'] }
+  const isMagic = u8 => Object.hasOwn(ROUTES, Names.of(u8))
+  const make = async (me, kelStream, label, addr, sign) => { const v = Names.mailCard, m = Keri.exn(me, ROUTES[v], { label, addr }, Keri.stamp()); return JSON.stringify({ v, m, sig: await sign(m), kel: kelStream }) }
   // What to say about files of the editors, which have identities of their own.
-  const other = u8 => { const m = /^\{"v":"p(doc|sheet|text)(-card)?\/1"/.exec(new TextDecoder().decode(u8.subarray(0, 32))); return m ? m[2] ? 'That is a card for Docs, Sheets and Markdown. Mail has an identity of its own, so ask for their Mail card.' : 'That is a sealed file from Docs, Sheets or Markdown.' : '' }
+  const why = v => [Names.card, 'pdoc-card/1', 'psheet-card/1'].includes(v) ? 'That is a card for Docs, Sheets and Text. Mail has an identity of its own, so ask for their Mail card.' : [Names.doc, Names.sheet, Names.text, 'pdoc/1', 'psheet/1', 'ptext/1'].includes(v) ? 'That is a sealed file from Docs, Sheets or Text.' : ''
+  const other = u8 => why(Names.of(u8))
   const read = text => {
     let c; try { c = JSON.parse(text) } catch { c = null }
-    if (c && /^p(doc|sheet)-card\/1$/.test(c.v)) throw new Error(other(enc.encode('{"v":"' + c.v + '"')))
-    if (!c || c.v !== 'pmail-card/1' || typeof c.kel !== 'string' || !c.m || !c.m.a || typeof c.m.a.label !== 'string' || typeof c.m.a.addr !== 'string') throw new Error('That is not a Mail card.')
-    const kel = Keri.fromStream(c.kel), st = Keri.verify(kel), sn = Keri.checkExn(kel, st, c.m, c.sig, ROUTE)
+    if (c && why(c.v)) throw new Error(why(c.v))
+    if (!c || typeof c.v !== 'string' || !Object.hasOwn(ROUTES, c.v) || typeof c.kel !== 'string' || !c.m || !c.m.a || typeof c.m.a.label !== 'string' || typeof c.m.a.addr !== 'string') throw new Error('That is not a Mail card.')
+    const kel = Keri.fromStream(c.kel), st = Keri.verify(kel), sn = Keri.checkExn(kel, st, c.m, c.sig, ROUTES[c.v])
     if (sn !== st.s) throw new Error('That card was signed with a key its owner has replaced. Ask for a new one.')
     return { kel, st, dt: c.m.dt, label: c.m.a.label.slice(0, 60), addr: Mail.isAddress(c.m.a.addr) ? c.m.a.addr : '' }
   }
@@ -6912,7 +6943,7 @@ const App = (() => {
   const told = async () => { const s = S(); if (s.untold) { s.untold = false; await commit([], [], s) } }
 
   // ======================= the bridge: raw messages in and out =======================
-  // Present only when the page was served by dSociety Connect, the program on this computer. Nothing else is ever contacted.
+  // Present only when the page was served by dSociety Node, the program on this computer. Nothing else is ever contacted.
   const Bridge = (() => {
     const here = document.documentElement.dataset.bridge === 'on'
     // A link holds a pass that works once. The key it brings back is kept, so that the plain address works from then on.
@@ -6925,7 +6956,7 @@ const App = (() => {
     const version = () => fetch('/version').then(r => r.ok ? r.text() : '').catch(() => '')
     const raw = async (op, args = {}) => {
       let r; await let_in
-      try { r = await post(op, args, { 'X-DSociety-Key': key() }) } catch { const e = new Error('dSociety Connect is not answering. Check that it is running, then run: node dsociety-apps.mjs open' + (location.port === '8025' ? '' : ' --port ' + location.port)); e.gone = true; throw e }
+      try { r = await post(op, args, { 'X-DSociety-Key': key() }) } catch { const e = new Error('dSociety Node is not answering. Check that it is running, then run: node dsociety-node.mjs open' + (location.port === '8025' ? '' : ' --port ' + location.port)); e.gone = true; throw e }
       if (r.ok) return r
       const e = new Error((await r.json().catch(() => ({}))).error || 'The program could not do that.'); throw e
     }
@@ -7313,14 +7344,13 @@ const App = (() => {
         s.contacts.length ? h('div', { class: 'list' }, s.contacts.map(c => h('div', { class: 'item' }, hex(c.revoked ? 'user-x' : 'fingerprint', c.revoked && 'c0'), h('div', { class: 'grow', css: { padding: '8px 0' } }, h('b', { css: { overflowWrap: 'anywhere' } }, c.label), h('div', { class: 'small muted', css: { overflowWrap: 'anywhere' } }, c.revoked ? 'Revoked. Their mail is held.' : c.addr || 'No email address'), !c.revoked && h('div', { class: 'small dim' }, Keri.fingerprint(c.aid))),
           c.sample ? btn('Remove', null, () => unsample().catch(fail)) : [ib('Edit ' + c.label, 'pencil', () => editPerson(c)), h('button', { type: 'button', class: 'b', onclick: async () => { c.revoked = !c.revoked; await commit().catch(fail); view() } }, c.revoked ? 'Reinstate' : 'Revoke')]))) : h('p', { class: 'dim' }, 'Nobody yet.'),
         h('div', { class: 'row' }, btn('Enrol someone', 'plus', () => enrol().catch(fail), 'go'))),
-      h('section', {}, h('h3', {}, 'Your card'), h('p', { class: 'muted' }, 'Send your card any way you like. Then read this fingerprint to them in person or on a call you trust. The card alone proves nothing. Mail has its own identity, so this is not the card or fingerprint you use in Docs, Sheets and Markdown.'), h('div', { class: 'fp' }, Keri.fingerprint(me.i)), h('p', { class: 'small muted' }, addr ? 'Your card gives your address as ' + addr + '.' : onPost() ? 'Your card has no email address. On a mail server you joined it does not need one.' : 'Your card has no email address yet. Add one under This device.'),
+      h('section', {}, h('h3', {}, 'Your card'), h('p', { class: 'muted' }, 'Send your card any way you like. Then read this fingerprint to them in person or on a call you trust. The card alone proves nothing. Mail has its own identity, so this is not the card or fingerprint you use in Docs, Sheets and Text.'), h('div', { class: 'fp' }, Keri.fingerprint(me.i)), h('p', { class: 'small muted' }, addr ? 'Your card gives your address as ' + addr + '.' : onPost() ? 'Your card has no email address. On a mail server you joined it does not need one.' : 'Your card has no email address yet. Add one under This device.'),
         h('div', { class: 'row' }, btn('Copy card', 'copy', async () => copy(await myCard(), 'Card')), btn('Save card', 'download', async () => { try { await saveFile(safeName(s.label) + ' card.json', enc.encode(await myCard())) } catch (e) { fail(e) } }), btn('Email card', 'send', async () => { const i = h('input', { id: 'i-addr', type: 'email', required: true, autocomplete: 'off' }), a = await formBox('Email your card', [field('Their email address', i)], 'Next', async () => { if (!Mail.isAddress(i.value.trim())) throw new Error('That is not an email address.'); return i.value.trim() }); if (a) invite(a).catch(fail) }))))]
   }
   const editPerson = async c => {
     const l = h('input', { id: 'p-label', required: true, maxlength: 60, value: c.label, autocomplete: 'off' }), a = h('input', { id: 'p-addr', type: 'email', value: c.addr, autocomplete: 'off' })
     if (await formBox('Edit ' + c.label, [field('What you call them', l), field('Email address', a)], 'Save', async () => { const x = a.value.trim(); if (x && !Mail.isAddress(x)) throw new Error('That is not an email address.'); c.label = l.value.trim(); c.addr = x; await commit(); return true })) view()
   }
-  const typed = (fp, aid) => Keri.same(enc.encode(Keri.readFingerprint(fp)), enc.encode(Keri.fingerprint(aid).replace(/-/g, '')))
   // The one way in: a person types the fingerprint they heard. A card or a message can start this, never finish it.
   const admit = async ({ kel, st, label, addr, dt }, title, lead) => {
     const s = S(), aid = st.i
@@ -7328,7 +7358,7 @@ const App = (() => {
     const l = h('input', { id: 'e-label', required: true, maxlength: 60, value: label || '', autocomplete: 'off' }), a = h('input', { id: 'e-addr', type: 'email', value: addr || '', autocomplete: 'off' }), fp = h('input', { id: 'e-fp', required: true, autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', placeholder: 'XXXX-XXXX-XXXX-XXXX' })
     const ok = await formBox(title, [h('p', {}, lead + 'Call them, or ask in person. Have them read the fingerprint on their People page, and type what you hear.'), field('What you call them', l), field('Their email address', a), field('Fingerprint they read to you', fp)], 'Enrol', async () => {
       const x = a.value.trim(); if (x && !Mail.isAddress(x)) throw new Error('That is not an email address.')
-      if (!typed(fp.value, aid)) throw new Error('That does not match. If you typed exactly what they read, this is not their identity. Do not enrol it.')
+      if (!Keri.heard(fp.value, aid)) throw new Error('That does not match. If you typed exactly what they read, this is not their identity. Do not enrol it.')
       s.contacts.push({ aid, label: l.value.trim(), addr: x, kel: Keri.toStream(kel), cardDt: dt || '', added: new Date().toISOString(), revoked: false }); await commit(); return true
     })
     if (ok) { const first = await retryHeld(aid); toast(contact(aid).label + ' is enrolled.'); if (!at('mail')) view(); else if (first) { box = first.box; await openMsg(first.id) } else draw.all() }
@@ -7414,7 +7444,7 @@ const App = (() => {
     })) { box = 'in'; await go('mail'); sync() }
   }
   const joinServer = async () => {
-    const old = S().account, inp = h('input', { id: 'j-addr', required: true, autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false', placeholder: 'pmail://', value: old && old.kind === 'post' ? Join.address(old.host, old.port, old.key) : '' })
+    const old = S().account, inp = h('input', { id: 'j-addr', required: true, autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false', placeholder: 'dsociety-mail://', value: old && old.kind === 'post' ? Join.address(old.host, old.port, old.key) : '' })
     const at = await formBox('Join a mail server', [h('p', {}, 'Ask whoever runs the server for its address. It was printed when they started it.'), field('Server address', inp)], 'Next', async () => Join.readAddress(inp.value)); if (!at) return
     const s = S(), secrets = await Vault.withSecrets(k => k), mail = secrets.mail; secrets.post ||= Keri.b64u(Keri.newSeed()); delete secrets.mail
     if (mail) { s.sync = null; s.todo = []; s.msgs.forEach(m => { m.uid = 0 }) }
@@ -7439,13 +7469,13 @@ const App = (() => {
     const s = S(), kel = myKel(), me = Keri.verify(kel)
     const addr = h('input', { id: 'd-addr', type: 'email', value: s.addr, autocomplete: 'off', placeholder: 'you@example.com', onchange: async e => { const x = e.target.value.trim(); if (x && !Mail.isAddress(x)) { fail(new Error('That is not an email address.')); return } s.addr = x; await commit().catch(fail); toast('Saved.') } })
     return [title('This device', 'key-round', 'Your mailbox, your Mail identity and your vault. Everything is encrypted in this browser.'), h('div', { class: 'cols' },
-      h('section', {}, h('h3', {}, 'Mailbox'), !Bridge.here ? [h('p', { class: 'muted' }, 'A web page cannot speak to a mail server, so here sealed messages travel as files. To send and receive through a mailbox, run dSociety Connect on a computer. It opens these same apps, with Mail connected. ', h('a', { href: host.howTo('mailbox'), target: '_blank', rel: 'noopener' }, 'How to set it up')),
+      h('section', {}, h('h3', {}, 'Mailbox'), !Bridge.here ? [h('p', { class: 'muted' }, 'A web page cannot speak to a mail server, so here sealed messages travel as files. To send and receive through a mailbox, run dSociety Node on a computer. It opens these same apps, with Mail connected. ', h('a', { href: host.howTo('mailbox'), target: '_blank', rel: 'noopener' }, 'How to set it up')),
           h('p', { class: 'small muted' }, 'It has a vault of its own, for all four apps. To carry on there, save a backup below, restore it there, then erase this vault, so that each identity lives in one place.'), field('Address to put on your card', addr)]
         : s.account && s.account.kind === 'post' ? [h('p', { class: 'mono' }, 'Mail server at ' + s.account.host), h('p', { class: 'small muted' }, (s.account.ready ? 'Connected. It holds sealed mail for you until this app collects it.' : 'Waiting to be let in.') + ' Server fingerprint ' + Join.serverPrint(s.account.key) + '.'), h('div', { class: 'row' }, !s.account.ready && btn('Show my join code', 'key-round', () => joinCode().catch(fail), 'go'), btn('Change address', 'pencil', () => joinServer().catch(fail)), btn('Leave', 'plug', () => leaveServer().catch(fail)))]
         : s.account ? [h('p', { class: 'mono' }, s.account.addr), h('p', { class: 'small muted' }, s.account.imapHost + ' and ' + s.account.smtpHost + ', both over TLS.'), h('div', { class: 'row' }, btn('Change', 'pencil', () => connectBox().catch(fail)), btn('Disconnect', 'plug', () => disconnect().catch(fail)))]
           : [h('p', { class: 'muted' }, 'You or someone you know can run a mail server with this same program. It needs no email account, and carries sealed mail between its members.'), h('div', { class: 'row' }, btn('Join a mail server', 'key-round', () => joinServer().catch(fail), 'go')),
             h('p', { class: 'muted' }, 'Or use an email account that offers IMAP and SMTP. The provider carries the mail, but cannot read what you seal.'), h('div', { class: 'row' }, btn('Connect a mailbox', 'plug', () => connectBox().catch(fail)))]),
-      h('section', {}, h('h3', {}, 'Mail identity'), h('p', { class: 'muted' }, 'Mail signs with an identity of its own, so its fingerprint is not the one you use for files.'), h('div', { class: 'fp' }, Keri.fingerprint(me.i)), h('p', { class: 'mono muted small' }, me.i),
+      h('section', {}, h('h3', {}, 'Mail identity'), h('p', { class: 'muted' }, 'Mail signs with an identity of its own, so its fingerprint is not the one you use for files.'), h('div', { class: 'fp' }, Keri.fingerprint(me.i)), s.prints !== 2 && h('p', { class: 'small muted' }, 'Up to version 2.3 it read ' + Keri.fingerprintBefore(me.i) + '. It is the same identity.'), h('p', { class: 'mono muted small' }, me.i),
         h('div', { class: 'row' }, btn('Rotate keys', 'rotate-cw', rotate), btn('Save key log', 'download', () => told().then(() => saveFile('Key event log.txt', enc.encode(s.kel))).catch(fail))),
         h('div', { class: 'kel', tabindex: 0 }, [...kel].reverse().map(({ ked }) => h('div', {}, h('span', { class: 'dim' }, parseInt(ked.s, 16)), h('span', {}, ked.t === 'icp' ? 'Created' : 'Rotated'), h('code', { title: ked.d }, ked.d))))),
       host.vault(h('div', { class: 'row' }, btn('Erase Mail only', 'trash-2', () => erase().catch(fail), 'warn'))),
@@ -7545,7 +7575,7 @@ const Move = (() => {
     // Opens the new address, and lets the browser in there if it was let in here.
     async go (path) { let pass = ''; if (await Post.program.key()) { try { pass = '#' + (await ask('pass')).pass } catch {} } location.replace('http://' + name + path + pass) },
     async send (packs, tick) {
-      if (!await Post.program.key()) throw new Error('This browser was not let in at this address. Run  node dsociety-apps.mjs link  and open what it prints, with 127.0.0.1 in place of the name. Then try again.')
+      if (!await Post.program.key()) throw new Error('This browser was not let in at this address. Run  node dsociety-node.mjs link  and open what it prints, with 127.0.0.1 in place of the name. Then try again.')
       // Each one goes with its length in front.
       const all = new Uint8Array(packs.reduce((n, p) => n + 4 + p.length, 0)); let at = 0
       for (const p of packs) { new DataView(all.buffer).setUint32(at, p.length); all.set(p, at + 4); at += 4 + p.length }
@@ -7598,12 +7628,12 @@ const Shell = (() => {
   }
 
   // ======================= four apps =======================
-  // Docs, Sheets, Markdown and Mail are four pages of one site, so they share this browser's vault. Each page carries all four, so going from one to another needs no second unlock.
+  // Docs, Sheets, Text and Mail are four pages of one site, so they share this browser's vault. Each page carries all four, so going from one to another needs no second unlock.
   const SHARE = ' Sign them with an identity you hold, and share them with people you have checked.'
   const APPS = {
     docs: { name: 'Docs', icon: 'file-text', sector: 'c2', turn: -60, kinds: ['doc'], what: 'Documents', who: 'their authors', files: 'Word files, encrypted in this browser.', none: 'Open a .docx', lede: 'Edit Word files that stay encrypted in this browser.' + SHARE },
     sheets: { name: 'Sheets', icon: 'file-spreadsheet', sector: 'c5', turn: 120, kinds: ['sheet'], what: 'Spreadsheets', who: 'their makers', files: 'Excel files, encrypted in this browser.', none: 'Open an .xlsx or .csv', lede: 'Edit Excel files that stay encrypted in this browser.' + SHARE },
-    text: { name: 'Markdown', icon: 'file-code', sector: 'c4', turn: 60, kinds: ['text'], what: 'Plain text', who: 'its writers', files: 'Markdown and other plain text files, encrypted in this browser.', none: 'Open a .md, .txt or other plain text file', lede: 'Edit Markdown and other plain text files that stay encrypted in this browser.' + SHARE },
+    text: { name: 'Text', icon: 'file-code', sector: 'c4', turn: 60, kinds: ['text'], what: 'Plain text', who: 'its writers', files: 'Markdown and other plain text files, encrypted in this browser.', none: 'Open a .md, .txt or other plain text file', lede: 'Edit Markdown and other plain text files that stay encrypted in this browser.' + SHARE },
     mail: { name: 'Mail', icon: 'mail', sector: 'c3', turn: 0, kinds: [], what: 'Email', how: 'read only by', who: 'people you know', files: 'Sealed messages, encrypted in this browser.', lede: 'Every message is sealed before it leaves, and signed with an identity you hold. Mail that arrives is sorted by whether its sender was proven.' }
   }
   const appOf = kind => Object.keys(APPS).find(k => APPS[k].kinds.includes(kind)), KIND = { doc: 'c2', text: 'c4', sheet: 'c5' }
@@ -7682,7 +7712,7 @@ const Shell = (() => {
   const gateCreate = () => {
     const name = h('input', { id: 'g-name', maxlength: 60, required: true, autocomplete: 'off', placeholder: 'Ana, laptop' }), p1 = pass('g-new', 'Passphrase, 14 characters or more', 'new-password'), p2 = pass('g-again', 'Same passphrase again', 'new-password')
     const shown = h('p', { class: 'mono', hidden: true })
-    gateForm('Create your vault', 'This makes one encrypted vault, shared by Docs, Sheets, Markdown and Mail in this browser. There is no account and no reset, so keep the passphrase.',
+    gateForm('Create your vault', 'This makes one encrypted vault, shared by Docs, Sheets, Text and Mail in this browser. There is no account and no reset, so keep the passphrase.',
       [navigator.standalone === false && install() && h('p', { class: 'tip' }, 'On an iPhone or iPad, add dSociety to your Home Screen first, and create the vault there. The installed app has a vault of its own, and Safari can delete this one after seven days of use without a visit. ', h('a', { href: install() }, 'How to install')),
         field('Name for this person and device', name), p1, p2,
         link('Suggest a strong one', () => { const s = Keri.suggestPassphrase(); $('g-new').value = $('g-again').value = s; shown.textContent = 'Write this down: ' + s; shown.hidden = false; drawBloom() }), shown],
@@ -7706,7 +7736,7 @@ const Shell = (() => {
   // The old app's vault is in this same browser.
   const gateBring = kind => {
     const o = Vault.OLD[kind]
-    gateForm(kind === 'mail' ? 'Bring in your mail' : 'Bring in ' + o.name, kind === 'mail' ? 'All four apps now share one vault. Mail has an older one in this browser. Bring it in to keep its identity, people and messages. The passphrase stays the same, and opens Docs, Sheets and Markdown too.' : `${o.name} has a vault in this browser. Bring it in to keep its identity, people and files, with the same passphrase. The old vault is not changed.`, [pass('g-pass', kind === 'mail' ? 'Your Mail passphrase' : o.name + ' passphrase', 'current-password')], 'Bring it in', async tick => {
+    gateForm(kind === 'mail' ? 'Bring in your mail' : 'Bring in ' + o.name, kind === 'mail' ? 'All four apps now share one vault. Mail has an older one in this browser. Bring it in to keep its identity, people and messages. The passphrase stays the same, and opens Docs, Sheets and Text too.' : `${o.name} has a vault in this browser. Bring it in to keep its identity, people and files, with the same passphrase. The old vault is not changed.`, [pass('g-pass', kind === 'mail' ? 'Your Mail passphrase' : o.name + ' passphrase', 'current-password')], 'Bring it in', async tick => {
       if (await Vault.oldInUse(kind)) throw new Error(o.name + ' is open in another tab. Close it there first.')
       const p = $('g-pass').value, got = await Bring.found(await Vault.readOld(kind, null, p, x => tick(x / 2)), p, x => tick(.5 + x / 2)); enter(kind); await brought(kind, got)
     }, [link('Start with a new identity instead', gateCreate), link('Restore a backup', gateRestore)])
@@ -7778,7 +7808,7 @@ const Shell = (() => {
 
   const filesView = () => {
     const s = Vault.state, a = APPS[app], every = [...s.docs].sort((a, b) => b.updated.localeCompare(a.updated)), docs = every.filter(d => !editors[d.kind] || appOf(d.kind) === app), others = Object.keys(APPS).filter(k => k !== app).map(k => [k, every.filter(d => editors[d.kind] && appOf(d.kind) === k).length]).filter(x => x[1])
-    const make = { doc: () => btn('New document', 'file-text', () => createDoc('doc', 'Untitled', editors.doc.blank()).catch(fail)), sheet: () => btn('New sheet', 'file-spreadsheet', () => createDoc('sheet', 'Untitled', editors.sheet.blank()).catch(fail)), text: () => btn('New Markdown', 'file-code', () => createDoc('text', 'Untitled', editors.text.blank(), { ext: 'md' }).catch(fail)) }
+    const make = { doc: () => btn('New document', 'file-text', () => createDoc('doc', 'Untitled', editors.doc.blank()).catch(fail)), sheet: () => btn('New sheet', 'file-spreadsheet', () => createDoc('sheet', 'Untitled', editors.sheet.blank()).catch(fail)), text: () => btn('New text', 'file-code', () => createDoc('text', 'Untitled', editors.text.blank(), { ext: 'md' }).catch(fail)) }
     const tryOne = { doc: () => btn('Try a sample charter', 'file-text', () => createDoc('doc', 'Community charter (sample)', editors.doc.sample()).catch(fail)), sheet: () => btn('Try a sample budget', 'file-spreadsheet', () => createDoc('sheet', 'Community budget (sample)', editors.sheet.sample()).catch(fail)), text: () => btn('Try a sample runbook', 'file-code', () => createDoc('text', 'Enrolling a member (sample)', editors.text.sample(), { ext: 'md' }).catch(fail)) }
     const actions = h('div', { class: 'row' }, btn('Open a file', 'folder-open', openAny, 'go'), a.kinds.map(k => make[k]()))
     const bk = every.length > 0 && (!s.backedUp || every.some(d => d.updated > s.backedUp))
@@ -7820,8 +7850,8 @@ const Shell = (() => {
     if (!await confirmBox('Delete this ' + WORD[d.kind] + '?', `“${d.title}” and its ${d.versions.length} sealed version${d.versions.length === 1 ? '' : 's'} will be deleted from this browser. This cannot be undone. Files you already sent are not affected.`, 'Delete')) return
     try { if (!await Vault.hold(d.id)) throw new Error('“' + d.title + '” is open in another tab. Close it there first.'); try { await serial(() => Vault.drop(d)) } finally { Vault.release(d.id) } } catch (e) { fail(e) } home()
   }
-  const MAILCARD = 'That is a Mail card. Files are sealed to another identity, so ask for their card from Docs, Sheets or Markdown.'
-  const isCard = u8 => /^\{"v":"p(doc|sheet)-card\/1"/.test(new TextDecoder().decode(u8.subarray(0, 26)))
+  const MAILCARD = 'That is a Mail card. Files are sealed to another identity, so ask for their card from Docs, Sheets or Text.'
+  const CARDS = [Names.card, 'pdoc-card/1', 'psheet-card/1'], isCard = u8 => CARDS.includes(Names.of(u8))
   const isZip = u8 => u8[0] === 0x50 && u8[1] === 0x4B
   const openAny = async () => {
     try {
@@ -7854,7 +7884,7 @@ const Shell = (() => {
     } else if (s.past.some(p => p.aid === a)) await updateLog(a, r.kel)
     else {
       let c = s.contacts.find(c => c.aid === a)
-      if (!c) { if (!await enrol(JSON.stringify({ v: 'pdoc-card/1', label: '', kel: Keri.toStream(r.kel) }), true)) return; c = Vault.state.contacts.find(c => c.aid === a); if (!c) return }
+      if (!c) { if (!await enrol(JSON.stringify({ v: Names.card, label: '', kel: Keri.toStream(r.kel) }), true)) return; c = Vault.state.contacts.find(c => c.aid === a); if (!c) return }
       if (c.revoked) throw new Error('Refused: you have revoked ' + c.label + '.')
       await updateLog(a, r.kel)
     }
@@ -7912,7 +7942,7 @@ const Shell = (() => {
 
   // ======================= people =======================
   const told = async () => { if (Vault.state.untold) await serial(() => Vault.update(me => { me.untold = false })) }           // until then, another vault's identity can take its place
-  const myCard = () => { const k = myKel(), st = Keri.verify(k); return JSON.stringify({ v: 'pdoc-card/1', label: Vault.state.label, kel: Keri.toStream(k.slice(0, st.est + 1)) }) }
+  const myCard = () => { const k = myKel(), st = Keri.verify(k); return JSON.stringify({ v: Names.card, label: Vault.state.label, kel: Keri.toStream(k.slice(0, st.est + 1)) }) }
   const copy = async (text, what) => { try { await navigator.clipboard.writeText(text); toast(what + ' copied.') } catch { await ask(done => h('div', { class: 'stack' }, h('h2', {}, what), h('div', { class: 'f' }, h('textarea', { readonly: true, rows: 6 }, text)), h('div', { class: 'row end' }, btn('Done', null, () => done(1), 'go')))) } }
   const revoke = async c => { try { await serial(() => Vault.update(me => { const x = me.contacts.find(x => x.aid === c.aid); x.revoked = !c.revoked })) } catch (e) { fail(e) } home() }
   const peopleView = () => {
@@ -7927,8 +7957,8 @@ const Shell = (() => {
   }
   const parseCard = text => {
     let c; try { c = JSON.parse(text) } catch { throw new Error('That is not a card.') }
-    if (c && c.v === 'pmail-card/1') throw new Error(MAILCARD)
-    if (!c || !['pdoc-card/1', 'psheet-card/1'].includes(c.v) || typeof c.kel !== 'string') throw new Error('That is not a card.')
+    if (c && [Names.mailCard, 'pmail-card/1'].includes(c.v)) throw new Error(MAILCARD)
+    if (!c || !CARDS.includes(c.v) || typeof c.kel !== 'string') throw new Error('That is not a card.')
     const kel = Keri.fromStream(c.kel), st = Keri.verify(kel); return { kel, st, label: String(c.label || '').slice(0, 60) }
   }
   const enrol = async (text, fromFile) => {
@@ -7975,7 +8005,7 @@ const Shell = (() => {
         : h('p', {}, got.first ? 'Its identity is now the identity of this vault, for every kind of file. People who enrolled you there need do nothing.' : 'This vault already has an identity. The one from ' + (own ? 'the other vault' : o.name) + ' can still open files sealed to it, but no longer signs. Send your card to the people you shared with there.'),
       got.notes.map(t => h('p', { class: 'err' }, t)),
       h('p', { class: 'muted' }, own ? 'Stop using the vault this came from, and erase it once you have looked around here. If both copies sign, their key logs conflict and people will refuse your files and hold your messages.'
-        : fromFile ? 'Stop using ' + o.name + ' now. If both copies sign, their key logs conflict and people will refuse what you send.' : kind === 'mail' ? 'The old vault is still in this browser. Open a message or two here, then erase the old one from the notice under Files in Docs, Sheets or Markdown.' : 'The old vault is still in this browser. Open a file or two here, then erase the old one from the notice under Files. Do not seal in ' + o.name + ' again.'),
+        : fromFile ? 'Stop using ' + o.name + ' now. If both copies sign, their key logs conflict and people will refuse what you send.' : kind === 'mail' ? 'The old vault is still in this browser. Open a message or two here, then erase the old one from the notice under Files in Docs, Sheets or Text.' : 'The old vault is still in this browser. Open a file or two here, then erase the old one from the notice under Files. Do not seal in ' + o.name + ' again.'),
       h('div', { class: 'row end' }, btn('Done', null, () => done(1), 'go'))))
   }
   // given: a vault that came from the program's other address. Otherwise kind is an old vault in this browser, or nothing for a file.
@@ -8012,7 +8042,7 @@ const Shell = (() => {
   // The same for every app: how the vault locks, its backup, its passphrase.
   const vaultPart = more => {
     const s = Vault.state, mins = h('select', { id: 'd-lock', onchange: async e => { const v = +e.target.value; await serial(() => Vault.update(me => { me.lockMinutes = v })).catch(fail) } }, [2, 5, 10, 30, 60].map(m => h('option', { value: m, selected: m === s.lockMinutes }, m + ' minutes')))
-    return h('section', {}, h('h3', {}, 'Vault'), h('p', { class: 'muted' }, 'Docs, Sheets, Markdown and Mail share this vault. One passphrase opens it, and one backup holds all of it.'), field('Lock after', mins),
+    return h('section', {}, h('h3', {}, 'Vault'), h('p', { class: 'muted' }, 'Docs, Sheets, Text and Mail share this vault. One passphrase opens it, and one backup holds all of it.'), field('Lock after', mins),
       h('div', { class: 'row' }, btn('Save a backup', 'download', backup), btn('Change passphrase', 'key-round', changePass)), h('p', { class: 'small muted' }, s.backedUp ? 'Last backup ' + when(s.backedUp) + '.' : 'No backup yet. Browsers can clear stored data, and nobody else has a copy.'),
       install() && h('p', { class: 'small muted' }, 'dSociety can be installed, to open from its own icon' + (Post.bridged ? '. ' : ' and without a connection. '), h('a', { href: install(), target: '_blank', rel: 'noopener' }, 'How to install')),
       h('div', { class: 'row' }, btn('Bring in another vault', 'folder-open', () => bringIn().catch(fail)), btn('Erase this vault', 'trash-2', wipe, 'warn')), more)
@@ -8020,7 +8050,7 @@ const Shell = (() => {
   const meView = () => {
     const s = Vault.state, kel = myKel(), me = Keri.verify(kel)
     return [title('This device', 'key-round', 'Your identity for files, your keys and your vault, all held in this browser.'), h('div', { class: 'cols' },
-      h('section', {}, h('h3', {}, 'Identity'), h('div', { class: 'fp' }, Keri.fingerprint(me.i)), h('p', { class: 'mono muted small' }, me.i),
+      h('section', {}, h('h3', {}, 'Identity'), h('div', { class: 'fp' }, Keri.fingerprint(me.i)), s.prints !== 2 && h('p', { class: 'small muted' }, 'Up to version 2.3 it read ' + Keri.fingerprintBefore(me.i) + '. It is the same identity.'), h('p', { class: 'mono muted small' }, me.i),
         h('div', { class: 'row' }, btn('Rotate keys', 'rotate-cw', rotate), btn('Copy identifier', 'copy', () => copy(me.i, 'Identifier'))),
         s.past.length > 0 && [h('h3', {}, 'Earlier identities'), h('p', { class: 'muted' }, 'These open files that were sealed to them. They no longer sign.'), h('ul', { class: 'plain muted' }, s.past.map(p => h('li', {}, p.label + ', ' + cameFrom(p) + ', ' + cut(p.aid))))]),
       h('section', {}, h('h3', {}, 'Key event log'), h('p', { class: 'muted' }, 'Signed, and chained by digest. Each sealed version of a file is anchored here.'),
@@ -8053,7 +8083,7 @@ const Shell = (() => {
   // The page stays as it was when the program is replaced, so it looks now and then whether that has happened.
   const newer = async () => {
     if ($('newer')) return; const v = await Post.program.version(); if (!v || v === document.documentElement.dataset.version || $('newer')) return
-    document.body.append(h('div', { id: 'newer', role: 'status' }, h('p', {}, 'dSociety Connect was updated.'), btn('Reload', 'rotate-cw', () => lock().then(() => location.reload()).catch(fail), 'go')))
+    document.body.append(h('div', { id: 'newer', role: 'status' }, h('p', {}, 'dSociety Node was updated.'), btn('Reload', 'rotate-cw', () => lock().then(() => location.reload()).catch(fail), 'go')))
   }
 
   // ======================= start =======================
@@ -8065,7 +8095,7 @@ const Shell = (() => {
     goApp(app); show('gate'); $('bloom').classList.add('go'); gateSize.observe($('gate')); gateSize.observe($('door')); document.fonts && document.fonts.ready.then(drawBloom); setTimeout(() => $('bloom').classList.remove('go'), 1800)
     addEventListener('popstate', () => { const k = atPath(); if (k && place !== 'edit') { goApp(k); if (place === 'home') home() } })
     addEventListener('dragover', e => e.preventDefault()); addEventListener('drop', e => { if (!e.target.closest || !e.target.closest('.ProseMirror')) e.preventDefault() })
-    if (!window.isSecureContext || !crypto.subtle) { $('gatemsg').textContent = 'This page needs a secure address (https), dSociety Connect or a local file to use the browser’s encryption. Open it that way.'; return }
+    if (!window.isSecureContext || !crypto.subtle) { $('gatemsg').textContent = 'This page needs a secure address (https), dSociety Node or a local file to use the browser’s encryption. Open it that way.'; return }
     if (Post.bridged) { addEventListener('hashchange', newer); document.addEventListener('visibilitychange', () => { if (!document.hidden) newer() }); setInterval(newer, 5 * 60000); newer() }
     await Vault.init(); await gate()
   }

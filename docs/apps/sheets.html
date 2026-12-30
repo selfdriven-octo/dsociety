@@ -7,7 +7,7 @@ permalink: /apps/sheets/
 <html lang="en-AU" data-app="sheets">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4Zt41ID1EMRSqtvbT+jznWEookUCBNWJ1pocGz4t6Xg=' 'sha256-nv7hhcggBy4WF0MEL32llqQuPYTQwMnWL5DptZXUt1Q='; style-src 'sha256-tg7VLrr/P6nmC3/9pS353WuKz6oz4lEvp3sTy8os19I='; font-src data:; img-src blob: data: 'self'; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types pdoc-xml psheet-xml pmail-inert ProseMirrorClipboard dsociety-offline">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4Zt41ID1EMRSqtvbT+jznWEookUCBNWJ1pocGz4t6Xg=' 'sha256-YxF29f2oYzGshZKaMvdSlYP+5DlCBI7XcIrU7HNUthI='; style-src 'sha256-tg7VLrr/P6nmC3/9pS353WuKz6oz4lEvp3sTy8os19I='; font-src data:; img-src blob: data: 'self'; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types pdoc-xml psheet-xml pmail-inert ProseMirrorClipboard dsociety-offline">
 <meta name="referrer" content="no-referrer">
 <title>dSociety Sheets</title>
 <meta name="description" content="Edit Excel files that stay encrypted in your browser. Sign them with an identity you hold, and share them with people you have checked.">
@@ -6880,7 +6880,7 @@ const App = (() => {
   const told = async () => { const s = S(); if (s.untold) { s.untold = false; await commit([], [], s) } }
 
   // ======================= the bridge: raw messages in and out =======================
-  // Present only when the page was served by the dSociety Mail program on this computer. Nothing else is ever contacted.
+  // Present only when the page was served by dSociety Connect, the program on this computer. Nothing else is ever contacted.
   const Bridge = (() => {
     const here = document.documentElement.dataset.bridge === 'on'
     // A link holds a pass that works once. The key it brings back is kept, so that the plain address works from then on.
@@ -6891,7 +6891,7 @@ const App = (() => {
     if (here) { enter(); addEventListener('hashchange', enter) }
     const raw = async (op, args = {}) => {
       let r; await let_in
-      try { r = await post(op, args, { 'X-DSociety-Key': key() }) } catch { const e = new Error('The dSociety Mail program is not answering. Check that it is running, then run: node dsociety-mail.mjs open' + (location.port === '8025' ? '' : ' --port ' + location.port)); e.gone = true; throw e }
+      try { r = await post(op, args, { 'X-DSociety-Key': key() }) } catch { const e = new Error('dSociety Connect is not answering. Check that it is running, then run: node dsociety-connect.mjs open' + (location.port === '8025' ? '' : ' --port ' + location.port)); e.gone = true; throw e }
       if (r.ok) return r
       const e = new Error((await r.json().catch(() => ({}))).error || 'The program could not do that.'); throw e
     }
@@ -7405,8 +7405,8 @@ const App = (() => {
     const s = S(), kel = myKel(), me = Keri.verify(kel)
     const addr = h('input', { id: 'd-addr', type: 'email', value: s.addr, autocomplete: 'off', placeholder: 'you@example.com', onchange: async e => { const x = e.target.value.trim(); if (x && !Mail.isAddress(x)) { fail(new Error('That is not an email address.')); return } s.addr = x; await commit().catch(fail); toast('Saved.') } })
     return [title('This device', 'key-round', 'Your mailbox, your Mail identity and your vault. Everything is encrypted in this browser.'), h('div', { class: 'cols' },
-      h('section', {}, h('h3', {}, 'Mailbox'), !Bridge.here ? [h('p', { class: 'muted' }, 'A web page cannot speak to a mail server, so here sealed messages travel as files. To send and receive through a mailbox, run the dSociety Mail program on a computer. It opens these same apps, with Mail connected. ', h('a', { href: host.howTo('mailbox'), target: '_blank', rel: 'noopener' }, 'How to set it up')),
-          h('p', { class: 'small muted' }, 'The program has a vault of its own, for all four apps. To carry on there, save a backup below, restore it there, then erase this vault, so that each identity lives in one place.'), field('Address to put on your card', addr)]
+      h('section', {}, h('h3', {}, 'Mailbox'), !Bridge.here ? [h('p', { class: 'muted' }, 'A web page cannot speak to a mail server, so here sealed messages travel as files. To send and receive through a mailbox, run dSociety Connect on a computer. It opens these same apps, with Mail connected. ', h('a', { href: host.howTo('mailbox'), target: '_blank', rel: 'noopener' }, 'How to set it up')),
+          h('p', { class: 'small muted' }, 'It has a vault of its own, for all four apps. To carry on there, save a backup below, restore it there, then erase this vault, so that each identity lives in one place.'), field('Address to put on your card', addr)]
         : s.account && s.account.kind === 'post' ? [h('p', { class: 'mono' }, 'Mail server at ' + s.account.host), h('p', { class: 'small muted' }, (s.account.ready ? 'Connected. It holds sealed mail for you until this app collects it.' : 'Waiting to be let in.') + ' Server fingerprint ' + Join.serverPrint(s.account.key) + '.'), h('div', { class: 'row' }, !s.account.ready && btn('Show my join code', 'key-round', () => joinCode().catch(fail), 'go'), btn('Change address', 'pencil', () => joinServer().catch(fail)), btn('Leave', 'plug', () => leaveServer().catch(fail)))]
         : s.account ? [h('p', { class: 'mono' }, s.account.addr), h('p', { class: 'small muted' }, s.account.imapHost + ' and ' + s.account.smtpHost + ', both over TLS.'), h('div', { class: 'row' }, btn('Change', 'pencil', () => connectBox().catch(fail)), btn('Disconnect', 'plug', () => disconnect().catch(fail)))]
           : [h('p', { class: 'muted' }, 'You or someone you know can run a mail server with this same program. It needs no email account, and carries sealed mail between its members.'), h('div', { class: 'row' }, btn('Join a mail server', 'key-round', () => joinServer().catch(fail), 'go')),
@@ -7939,7 +7939,7 @@ const Shell = (() => {
     goApp(app); show('gate'); $('bloom').classList.add('go'); gateSize.observe($('gate')); gateSize.observe($('door')); document.fonts && document.fonts.ready.then(drawBloom); setTimeout(() => $('bloom').classList.remove('go'), 1800)
     addEventListener('popstate', () => { const k = atPath(); if (k && place !== 'edit') { goApp(k); if (place === 'home') home() } })
     addEventListener('dragover', e => e.preventDefault()); addEventListener('drop', e => { if (!e.target.closest || !e.target.closest('.ProseMirror')) e.preventDefault() })
-    if (!window.isSecureContext || !crypto.subtle) { $('gatemsg').textContent = 'This page needs a secure address (https), the dSociety Mail program or a local file to use the browser’s encryption. Open it that way.'; return }
+    if (!window.isSecureContext || !crypto.subtle) { $('gatemsg').textContent = 'This page needs a secure address (https), dSociety Connect or a local file to use the browser’s encryption. Open it that way.'; return }
     await Vault.init(); await gate()
   }
 

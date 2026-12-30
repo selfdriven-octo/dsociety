@@ -1,0 +1,256 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  dSociety Node on one small Amazon Linux 2023 instance, at an https address of your own. Caddy holds the certificate.
+  No SSH: you reach the instance through Session Manager.
+
+# aws cloudformation deploy --stack-name dsociety-node --template-file dsociety-node.yaml --capabilities CAPABILITY_IAM --parameter-overrides \
+#   HostName=node.example.org HostedZoneId=Z123 VpcId=vpc-123 SubnetId=subnet-123 \
+#   ImageId=$(aws ssm get-parameter --name /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-arm64 --query Parameter.Value --output text)
+#
+# Then, on the instance (see the ConnectCommand output):  sudo dsociety link
+
+Parameters:
+  HostName:
+    Type: String
+    Description: The name to use it at, such as node.example.org
+    AllowedPattern: '^(?=.{4,253}$)[a-z0-9-]+(\.[a-z0-9-]+)+$'
+  HostedZoneId:
+    Type: String
+    Default: ''
+    Description: The Route 53 zone that holds the name. Leave empty to point the name at the address in the outputs yourself.
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+  SubnetId:
+    Type: AWS::EC2::Subnet::Id
+    Description: A public subnet of that VPC, with a route to an internet gateway
+  ImageId:
+    Type: AWS::EC2::Image::Id
+    Description: Amazon Linux 2023 for arm64. A later change of this replaces the instance and all that is on it, so keep it on updates.
+  InstanceType:
+    Type: String
+    Default: t4g.micro
+    AllowedValues: [t4g.micro, t4g.small]
+  MailServer:
+    Type: String
+    Default: 'no'
+    AllowedValues: ['yes', 'no']
+    Description: Also run a dSociety mail server, for a group that wants sealed mail without email accounts. Opens TCP port 51820.
+  ProgramUrl:
+    Type: String
+    Default: https://www.dsociety.io/apps/dsociety-node.mjs
+    Description: Needs version 2.6.0 or later there
+  ProgramSha256:
+    Type: String
+    Default: ''
+    AllowedPattern: '^([0-9a-f]{64})?$'
+    Description: If given, the download must have this SHA-256
+
+Conditions:
+  HasZone: !Not [!Equals [!Ref HostedZoneId, '']]
+  HasMail: !Equals [!Ref MailServer, 'yes']
+
+Resources:
+  Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: ec2.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Sub arn:${AWS::Partition}:iam::aws:policy/AmazonSSMManagedInstanceCore
+  Profile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles: [!Ref Role]
+
+  Door:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: dSociety Node - https, and the mail server if there is one
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: 0.0.0.0/0, Description: https }
+  MailDoor:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasMail
+    Properties:
+      GroupId: !GetAtt Door.GroupId
+      IpProtocol: tcp
+      FromPort: 51820
+      ToPort: 51820
+      CidrIp: 0.0.0.0/0
+      Description: dSociety mail server
+
+  # The address is in place before the instance starts, so nothing it downloads is cut off by a change of address.
+  Card:
+    Type: AWS::EC2::NetworkInterface
+    Properties:
+      SubnetId: !Ref SubnetId
+      GroupSet: [!GetAtt Door.GroupId]
+  Address:
+    Type: AWS::EC2::EIP
+    Properties:
+      Domain: vpc
+  AddressOnCard:
+    Type: AWS::EC2::EIPAssociation
+    Properties:
+      AllocationId: !GetAtt Address.AllocationId
+      NetworkInterfaceId: !Ref Card
+  Name:
+    Type: AWS::Route53::RecordSet
+    Condition: HasZone
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Ref HostName
+      Type: A
+      TTL: '300'
+      ResourceRecords: [!Ref Address]
+
+  Instance:
+    Type: AWS::EC2::Instance
+    DependsOn: AddressOnCard
+    Properties:
+      ImageId: !Ref ImageId
+      InstanceType: !Ref InstanceType
+      IamInstanceProfile: !Ref Profile
+      NetworkInterfaces:
+        - { DeviceIndex: '0', NetworkInterfaceId: !Ref Card }
+      MetadataOptions: { HttpTokens: required, HttpPutResponseHopLimit: 1 }
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs: { VolumeType: gp3, VolumeSize: 8, Encrypted: true }
+      Tags:
+        - { Key: Name, Value: !Sub 'dsociety-node ${HostName}' }
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          set -euo pipefail
+          HOST='${HostName}' MAIL='${MailServer}' FROM='${ProgramUrl}' SUM='${ProgramSha256}'
+          CADDY=2.11.6
+          CADDYSUM=bd228ea44b6b95720a0c2d7b62886e99cb4a0b05356fe6e058c4a155618c913377b18e686839ae7fcc6c2c05aea2d549fa91f25aa3ef8d43cdead117259577ed
+
+          dnf -y install nodejs24 tar gzip
+          for u in dsociety caddy; do id "$u" >/dev/null 2>&1 || useradd --system --home-dir "/var/lib/$u" --shell /sbin/nologin "$u"; done
+          install -d /opt/dsociety /etc/caddy
+
+          curl -fsSL --retry 5 -o /tmp/caddy.tgz "https://github.com/caddyserver/caddy/releases/download/v$CADDY/caddy_$CADDY""_linux_arm64.tar.gz"
+          echo "$CADDYSUM  /tmp/caddy.tgz" | sha512sum -c -
+          tar -xzf /tmp/caddy.tgz -C /usr/local/bin caddy
+
+          # sudo dsociety link, sudo dsociety server add <join code>, and so on
+          cat > /usr/local/bin/dsociety <<'END'
+          #!/bin/bash
+          cd /var/lib/dsociety && exec runuser -u dsociety -- env HOME=/var/lib/dsociety /usr/bin/node-24 /opt/dsociety/dsociety-node.mjs "$@"
+          END
+          # sudo dsociety-update [sha256]
+          cat > /usr/local/bin/dsociety-update <<END
+          #!/bin/bash
+          set -euo pipefail
+          curl -fsSL --retry 5 -o /opt/dsociety/new.mjs '$FROM'
+          if [ \$# -gt 0 ] && [ -n "\$1" ]; then echo "\$1  /opt/dsociety/new.mjs" | sha256sum -c -; fi
+          chmod 644 /opt/dsociety/new.mjs && mv /opt/dsociety/new.mjs /opt/dsociety/dsociety-node.mjs
+          for u in dsociety-node dsociety-mail-server; do if systemctl is-active -q \$u; then systemctl restart \$u; fi; done
+          END
+          chmod 755 /usr/local/bin/dsociety /usr/local/bin/dsociety-update
+          /usr/local/bin/dsociety-update "$SUM"
+
+          SAFE='User=dsociety
+          Environment=HOME=/var/lib/dsociety
+          WorkingDirectory=/var/lib/dsociety
+          StateDirectory=dsociety
+          StateDirectoryMode=0700
+          UMask=0077
+          Restart=always
+          RestartSec=5
+          NoNewPrivileges=yes
+          CapabilityBoundingSet=
+          ProtectSystem=strict
+          ProtectHome=yes
+          PrivateTmp=yes
+          PrivateDevices=yes
+          ProtectKernelTunables=yes
+          ProtectKernelModules=yes
+          ProtectControlGroups=yes
+          RestrictSUIDSGID=yes
+          RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK'
+
+          cat > /etc/systemd/system/dsociety-node.service <<END
+          [Unit]
+          Description=dSociety Node
+          After=network-online.target
+          Wants=network-online.target
+          [Service]
+          ExecStart=/usr/bin/node-24 /opt/dsociety/dsociety-node.mjs --url https://$HOST
+          $SAFE
+          [Install]
+          WantedBy=multi-user.target
+          END
+          cat > /etc/systemd/system/dsociety-mail-server.service <<END
+          [Unit]
+          Description=dSociety mail server
+          After=network-online.target
+          Wants=network-online.target
+          [Service]
+          ExecStart=/usr/bin/node-24 /opt/dsociety/dsociety-node.mjs server --public $HOST --port 51820
+          $SAFE
+          [Install]
+          WantedBy=multi-user.target
+          END
+
+          # Port 80 stays shut: the certificate is asked for over 443.
+          cat > /etc/caddy/Caddyfile <<END
+          {
+          	admin off
+          	auto_https disable_redirects
+          	servers {
+          		protocols h1 h2
+          	}
+          }
+          $HOST {
+          	tls {
+          		issuer acme {
+          			disable_http_challenge
+          		}
+          	}
+          	reverse_proxy 127.0.0.1:8025
+          }
+          END
+          cat > /etc/systemd/system/caddy.service <<'END'
+          [Unit]
+          Description=Caddy
+          After=network-online.target
+          Wants=network-online.target
+          [Service]
+          User=caddy
+          Environment=HOME=/var/lib/caddy XDG_DATA_HOME=/var/lib/caddy XDG_CONFIG_HOME=/var/lib/caddy
+          StateDirectory=caddy
+          StateDirectoryMode=0700
+          ExecStart=/usr/local/bin/caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
+          Restart=always
+          RestartSec=5
+          AmbientCapabilities=CAP_NET_BIND_SERVICE
+          CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+          NoNewPrivileges=yes
+          ProtectSystem=strict
+          ProtectHome=yes
+          PrivateTmp=yes
+          [Install]
+          WantedBy=multi-user.target
+          END
+
+          systemctl daemon-reload
+          systemctl enable --now dsociety-node caddy
+          if [ "$MAIL" = yes ]; then systemctl enable --now dsociety-mail-server; fi
+
+Outputs:
+  Url:
+    Value: !Sub https://${HostName}/
+  PublicAddress:
+    Description: Point the name here, if you gave no hosted zone
+    Value: !Ref Address
+  ConnectCommand:
+    Description: Then run  sudo dsociety link
+    Value: !Sub aws ssm start-session --target ${Instance} --region ${AWS::Region}

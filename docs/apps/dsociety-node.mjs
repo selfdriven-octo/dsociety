@@ -5559,24 +5559,24 @@ var require_sodium = __commonJS({
     var crypto11 = __require("node:crypto");
     var { x25519: x255193 } = (init_ed25519(), __toCommonJS(ed25519_exports));
     var { blake2b: blake2b2 } = (init_blake2(), __toCommonJS(blake2_exports));
-    var TAG = 16;
+    var TAG2 = 16;
     var hash = (out, parts) => {
       const h = blake2b2.create({ dkLen: out.length });
       for (const p of parts) h.update(p);
       out.set(h.digest());
     };
     module.exports = {
-      crypto_aead_chacha20poly1305_ietf_ABYTES: TAG,
+      crypto_aead_chacha20poly1305_ietf_ABYTES: TAG2,
       crypto_aead_chacha20poly1305_ietf_NPUBBYTES: 12,
       crypto_aead_chacha20poly1305_ietf_encrypt(c, m, ad, nsec, nonce, key2) {
-        const e = crypto11.createCipheriv("chacha20-poly1305", key2, nonce, { authTagLength: TAG });
+        const e = crypto11.createCipheriv("chacha20-poly1305", key2, nonce, { authTagLength: TAG2 });
         e.setAAD(ad, { plaintextLength: m.length });
         c.set(e.update(m));
         e.final();
         c.set(e.getAuthTag(), m.length);
       },
       crypto_aead_chacha20poly1305_ietf_decrypt(m, nsec, c, ad, nonce, key2) {
-        const n = c.length - TAG, d = crypto11.createDecipheriv("chacha20-poly1305", key2, nonce, { authTagLength: TAG });
+        const n = c.length - TAG2, d = crypto11.createDecipheriv("chacha20-poly1305", key2, nonce, { authTagLength: TAG2 });
         d.setAAD(ad, { plaintextLength: n });
         d.setAuthTag(c.subarray(n));
         const p = d.update(c.subarray(0, n));
@@ -14740,14 +14740,14 @@ var init_core = __esm({
         if (!ok) throw new Error("The signature is not valid.");
         return at;
       };
-      const CROCK = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+      const CROCK2 = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
       const base32 = (u82) => {
         let bits = 0, n = 0, s = "";
         for (const b of u82) {
           n = n << 8 | b;
           bits += 8;
           while (bits >= 5) {
-            s += CROCK[n >> bits - 5 & 31];
+            s += CROCK2[n >> bits - 5 & 31];
             bits -= 5;
           }
           n &= (1 << bits) - 1;
@@ -15046,9 +15046,9 @@ var init_post = __esm({
       }
       // The number doubles as the arrival time in milliseconds.
       put(aids, bytes) {
-        const boxes = aids.map((a) => this.box(a)), n = this.last = Math.max(this.last + 1, Date.now()), done = [];
+        const boxes2 = aids.map((a) => this.box(a)), n = this.last = Math.max(this.last + 1, Date.now()), done = [];
         try {
-          for (const b of boxes) {
+          for (const b of boxes2) {
             writeSafe(this.file(b, n), bytes);
             done.push(b);
           }
@@ -15056,7 +15056,7 @@ var init_post = __esm({
           for (const b of done) fs.rmSync(this.file(b, n), { force: true });
           throw e;
         }
-        for (const b of boxes) b.items.push({ n, size: bytes.length });
+        for (const b of boxes2) b.items.push({ n, size: bytes.length });
       }
       get(aid, n) {
         const b = this.box(aid);
@@ -17887,11 +17887,11 @@ var require_transport = __commonJS({
     function hasPreloadFlags() {
       const execArgv = process.execArgv;
       for (let i = 0; i < execArgv.length; i++) {
-        const arg2 = execArgv[i];
-        if (arg2 === "--import" || arg2 === "--require" || arg2 === "-r") {
+        const arg = execArgv[i];
+        if (arg === "--import" || arg === "--require" || arg === "-r") {
           return true;
         }
-        if (arg2.startsWith("--import=") || arg2.startsWith("--require=") || arg2.startsWith("-r=")) {
+        if (arg.startsWith("--import=") || arg.startsWith("--require=") || arg.startsWith("-r=")) {
           return true;
         }
       }
@@ -25762,9 +25762,9 @@ var require_socksclient = __commonJS({
         this.onClose = () => this.onCloseHandler();
         this.onError = (err) => this.onErrorHandler(err);
         this.onConnect = () => this.onConnectHandler();
-        const timer2 = setTimeout(() => this.onEstablishedTimeout(), this.options.timeout || constants_1.DEFAULT_TIMEOUT);
-        if (timer2.unref && typeof timer2.unref === "function") {
-          timer2.unref();
+        const timer = setTimeout(() => this.onEstablishedTimeout(), this.options.timeout || constants_1.DEFAULT_TIMEOUT);
+        if (timer.unref && typeof timer.unref === "function") {
+          timer.unref();
         }
         if (existingSocket) {
           this.socket = existingSocket;
@@ -37819,16 +37819,16 @@ function guardedReject(error2) {
   promise.catch(noop);
   return promise;
 }
-function clearTimer(timer2) {
-  if (timer2) {
-    clearTimeout(timer2);
+function clearTimer(timer) {
+  if (timer) {
+    clearTimeout(timer);
   }
 }
-function unrefTimer(timer2) {
-  if (timer2 && typeof timer2.unref === "function") {
-    timer2.unref();
+function unrefTimer(timer) {
+  if (timer && typeof timer.unref === "function") {
+    timer.unref();
   }
-  return timer2;
+  return timer;
 }
 function logConnectionError(connection, msg, err) {
   let routine = !!err && CONNECTION_GONE_CODES.has(err.code) && !err.reason;
@@ -38878,16 +38878,16 @@ var init_connection_deadline = __esm({
        */
       async race(promise) {
         this.check();
-        let timer2 = null;
+        let timer = null;
         try {
           return await Promise.race([
             promise,
             new Promise((_resolve, reject) => {
-              timer2 = setTimeout(() => reject(this.error()), this.remaining());
+              timer = setTimeout(() => reject(this.error()), this.remaining());
             })
           ]);
         } finally {
-          clearTimer(timer2);
+          clearTimer(timer);
         }
       }
     };
@@ -38962,7 +38962,7 @@ var init_proxy_connection = __esm({
       let socket = null;
       return await new Promise((resolve2, reject) => {
         let settled = false;
-        let timer2 = null;
+        let timer = null;
         let headers = "";
         const onSocketData = (chunk) => {
           let searchFrom = Math.max(0, headers.length - 3);
@@ -38989,8 +38989,8 @@ var init_proxy_connection = __esm({
           succeed();
         };
         const cleanup = () => {
-          clearTimer(timer2);
-          timer2 = null;
+          clearTimer(timer);
+          timer = null;
           if (socket) {
             socket.removeListener("connect", onConnected);
             socket.removeListener("data", onSocketData);
@@ -39017,7 +39017,7 @@ var init_proxy_connection = __esm({
         function onEarlyClose() {
           fail2(proxyError("Proxy closed the connection before the tunnel was established", "EPROXY"));
         }
-        timer2 = setTimeout(() => fail2(deadline.error()), remaining);
+        timer = setTimeout(() => fail2(deadline.error()), remaining);
         let connectOptions = { host: proxyHost, port: proxyPort };
         if (secureProxy) {
           if (!net3.isIP(proxyHost)) {
@@ -45818,7 +45818,7 @@ async function logout(connection) {
     return false;
   }
   let response;
-  let timer2 = setTimeout(() => connection.close(), LOGOUT_TIMEOUT);
+  let timer = setTimeout(() => connection.close(), LOGOUT_TIMEOUT);
   try {
     response = await connection.exec("LOGOUT");
     return true;
@@ -45829,7 +45829,7 @@ async function logout(connection) {
     connection.log.warn({ err, cid: connection.id });
     return false;
   } finally {
-    clearTimer(timer2);
+    clearTimer(timer);
     connection.state = connection.states.LOGOUT;
     if (response && typeof response.next === "function") {
       response.next();
@@ -48380,8 +48380,8 @@ function buildReturnClause(returnOptions) {
   return items.length ? [{ type: "ATOM", value: "RETURN" }, items] : [];
 }
 function onlyPartial(returnOptions) {
-  const option = returnOptions && returnOptions.length === 1 ? returnOptions[0] : void 0;
-  return option && typeof option === "object" && typeof option.partial === "string" ? option.partial : false;
+  const option2 = returnOptions && returnOptions.length === 1 ? returnOptions[0] : void 0;
+  return option2 && typeof option2 === "object" && typeof option2.partial === "string" ? option2.partial : false;
 }
 async function searchFailed(connection, err) {
   await reportCommandError(connection, err);
@@ -49297,12 +49297,12 @@ async function runIdle(connection) {
     }
   }
 }
-async function pollOnce(connection, session2) {
+async function pollOnce(connection, session) {
   let path5 = connection.mailbox && connection.mailbox.path;
   switch (connection.missingIdleCommand) {
     case "SELECT":
       connection.log.debug({ msg: `Running SELECT to detect changes in folder`, cid: connection.id });
-      await connection.runInternal("SELECT", path5, { readOnly: session2.selectCommand.command === "EXAMINE" });
+      await connection.runInternal("SELECT", path5, { readOnly: session.selectCommand.command === "EXAMINE" });
       break;
     case "STATUS": {
       connection.log.debug({ msg: `Running STATUS to detect changes in folder`, cid: connection.id });
@@ -49319,7 +49319,7 @@ async function pollOnce(connection, session2) {
       }
       if (polled && connection.mailbox === polled && status2.uidValidity && polled.uidValidity && status2.uidValidity !== polled.uidValidity) {
         connection.log.info({ msg: "UIDVALIDITY changed, selecting the mailbox again", path: path5, cid: connection.id });
-        await connection.runInternal("SELECT", path5, { readOnly: session2.selectCommand.command === "EXAMINE" });
+        await connection.runInternal("SELECT", path5, { readOnly: session.selectCommand.command === "EXAMINE" });
       }
       break;
     }
@@ -49335,7 +49335,7 @@ async function runPollingFallback(connection, maxIdleTime) {
   if (!connection.currentSelectCommand) {
     return;
   }
-  let session2 = {
+  let session = {
     cancelled: false,
     timer: null,
     preCheck: null,
@@ -49346,29 +49346,29 @@ async function runPollingFallback(connection, maxIdleTime) {
   try {
     await new Promise((resolve2) => {
       const cancel = () => {
-        if (session2.cancelled) {
+        if (session.cancelled) {
           return;
         }
-        session2.cancelled = true;
-        clearTimer(session2.timer);
-        session2.timer = null;
+        session.cancelled = true;
+        clearTimer(session.timer);
+        session.timer = null;
         resolve2();
       };
-      session2.preCheck = async () => {
+      session.preCheck = async () => {
         connection.log.debug({ msg: `Breaking NOOP loop`, cid: connection.id });
         cancel();
       };
-      connection.preCheck = session2.preCheck;
+      connection.preCheck = session.preCheck;
       const runPoll = () => {
-        if (session2.cancelled) {
+        if (session.cancelled) {
           return;
         }
         if (!connection.socket || connection.socket.destroyed || !getSelectedMailbox(connection)) {
           return cancel();
         }
-        pollOnce(connection, session2).then(() => {
+        pollOnce(connection, session).then(() => {
           connection._lastPollAt = Date.now();
-          if (session2.cancelled) {
+          if (session.cancelled) {
             return;
           }
           scheduleNextPoll(interval);
@@ -49378,8 +49378,8 @@ async function runPollingFallback(connection, maxIdleTime) {
         });
       };
       function scheduleNextPoll(delay) {
-        session2.timer = setTimeout(runPoll, delay);
-        unrefTimer(session2.timer);
+        session.timer = setTimeout(runPoll, delay);
+        unrefTimer(session.timer);
       }
       connection.log.debug({ msg: `Initiated NOOP loop`, cid: connection.id });
       let sinceLastPoll = Math.max(0, Date.now() - (connection._lastPollAt || 0));
@@ -49390,11 +49390,11 @@ async function runPollingFallback(connection, maxIdleTime) {
       }
     });
   } finally {
-    session2.cancelled = true;
-    clearTimer(session2.timer);
-    session2.timer = null;
+    session.cancelled = true;
+    clearTimer(session.timer);
+    session.timer = null;
     releaseIdling();
-    if (connection.preCheck === session2.preCheck) {
+    if (connection.preCheck === session.preCheck) {
       connection.preCheck = false;
     }
   }
@@ -60811,9 +60811,9 @@ function httpProxyClient(proxyUrl, destinationPort, destinationHost, tlsOptions,
   const timeout = Number(tlsOptions.timeout) || httpProxyClient.timeout || 30 * 1e3;
   let socket;
   let finished3 = false;
-  let timer2;
+  let timer;
   const cleanup = () => {
-    clearTimeout(timer2);
+    clearTimeout(timer);
     socket.removeListener("data", onSocketData);
     socket.removeListener("error", fail2);
     socket.removeListener("close", onEarlyClose);
@@ -60898,7 +60898,7 @@ function httpProxyClient(proxyUrl, destinationPort, destinationHost, tlsOptions,
     );
     socket.on("data", onSocketData);
   });
-  timer2 = setTimeout(() => {
+  timer = setTimeout(() => {
     const err = new Error("Proxy socket timed out");
     err.code = ETIMEDOUT;
     fail2(err);
@@ -62258,17 +62258,17 @@ var init_smtp_connection = __esm({
             }
             this._responseActions.push((str) => {
               lastResponse = str;
-              let codes = str.match(/^(\d+)(?:\s(\d+\.\d+\.\d+))?\s/);
+              let codes2 = str.match(/^(\d+)(?:\s(\d+\.\d+\.\d+))?\s/);
               let data = {
                 command: cmd,
                 response: str
               };
-              if (codes) {
-                data.status = Number(codes[1]) || 0;
-                if (codes[2]) {
-                  data.code = codes[2];
+              if (codes2) {
+                data.status = Number(codes2[1]) || 0;
+                if (codes2[2]) {
+                  data.code = codes2[2];
                 }
-                data.text = str.substr(codes[0].length);
+                data.text = str.substr(codes2[0].length);
               } else {
                 data.text = str;
                 data.status = 0;
@@ -66582,10 +66582,10 @@ var app_default;
 var init_app = __esm({
   "build/mail/app.html"() {
     app_default = `<!DOCTYPE html>
-<html lang="en-AU" data-app="mail" data-bridge="on" data-version="2.5.0">
+<html lang="en-AU" data-app="mail" data-bridge="on" data-version="2.6.0">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4Zt41ID1EMRSqtvbT+jznWEookUCBNWJ1pocGz4t6Xg=' 'sha256-OAssa8/Hm3QtK44+l6B2Oi9teTOdvIQUe1P01WfGZMQ='; style-src 'sha256-mz6mPzABL/fSid5uZNkwr0u2vxPdBkcwK8cDAcUHxjY='; font-src data:; img-src blob: data: 'self'; connect-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types pdoc-xml psheet-xml pmail-inert ProseMirrorClipboard">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4Zt41ID1EMRSqtvbT+jznWEookUCBNWJ1pocGz4t6Xg=' 'sha256-tA3bPXpG/3IA3Zaser1+vUWpz4vFeXC5rSEzE4wxwFk='; style-src 'sha256-mz6mPzABL/fSid5uZNkwr0u2vxPdBkcwK8cDAcUHxjY='; font-src data:; img-src blob: data: 'self'; connect-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types pdoc-xml psheet-xml pmail-inert ProseMirrorClipboard">
 <meta name="referrer" content="no-referrer">
 <title>dSociety Apps</title>
 <meta name="description" content="Email that only people you have checked can read. Every message is sealed before it leaves, and signed with an identity you hold.">
@@ -69463,7 +69463,7 @@ var V=(()=>{var T2=Object.create;var Ti=Object.defineProperty;var O2=Object.getO
 </script>
 <script>
 'use strict';
-const ICONS = {"arrow-down-a-z":[["path",{"d":"m3 16 4 4 4-4"}],["path",{"d":"M7 20V4"}],["path",{"d":"M20 8h-5"}],["path",{"d":"M15 10V6.5a2.5 2.5 0 0 1 5 0V10"}],["path",{"d":"M15 14h5l-5 6h5"}]],"arrow-down-z-a":[["path",{"d":"m3 16 4 4 4-4"}],["path",{"d":"M7 4v16"}],["path",{"d":"M15 4h5l-5 6h5"}],["path",{"d":"M15 20v-3.5a2.5 2.5 0 0 1 5 0V20"}],["path",{"d":"M20 18h-5"}]],"arrow-left":[["path",{"d":"m12 19-7-7 7-7"}],["path",{"d":"M19 12H5"}]],"arrow-right":[["path",{"d":"M5 12h14"}],["path",{"d":"m12 5 7 7-7 7"}]],"baseline":[["path",{"d":"M4 20h16"}],["path",{"d":"m6 16 6-12 6 12"}],["path",{"d":"M8 12h8"}]],"between-horizontal-end":[["rect",{"width":"13","height":"7","x":"3","y":"3","rx":"1"}],["path",{"d":"m22 15-3-3 3-3"}],["rect",{"width":"13","height":"7","x":"3","y":"14","rx":"1"}]],"between-horizontal-start":[["rect",{"width":"13","height":"7","x":"8","y":"3","rx":"1"}],["path",{"d":"m2 9 3 3-3 3"}],["rect",{"width":"13","height":"7","x":"8","y":"14","rx":"1"}]],"between-vertical-end":[["rect",{"width":"7","height":"13","x":"3","y":"3","rx":"1"}],["path",{"d":"m9 22 3-3 3 3"}],["rect",{"width":"7","height":"13","x":"14","y":"3","rx":"1"}]],"between-vertical-start":[["rect",{"width":"7","height":"13","x":"3","y":"8","rx":"1"}],["path",{"d":"m15 2-3 3-3-3"}],["rect",{"width":"7","height":"13","x":"14","y":"8","rx":"1"}]],"bold":[["path",{"d":"M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8"}]],"boxes":[["path",{"d":"M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3z"}],["path",{"d":"m7 16.5-4.74-2.85"}],["path",{"d":"m7 16.5 5-3"}],["path",{"d":"M7 16.5v5.17"}],["path",{"d":"M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z"}],["path",{"d":"m17 16.5-5-3"}],["path",{"d":"m17 16.5 4.74-2.85"}],["path",{"d":"M17 16.5v5.17"}],["path",{"d":"M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0z"}],["path",{"d":"M12 8 7.26 5.15"}],["path",{"d":"m12 8 4.74-2.85"}],["path",{"d":"M12 13.5V8"}]],"check":[["path",{"d":"M20 6 9 17l-5-5"}]],"chevron-down":[["path",{"d":"m6 9 6 6 6-6"}]],"chevron-right":[["path",{"d":"m9 18 6-6-6-6"}]],"chevron-up":[["path",{"d":"m18 15-6-6-6 6"}]],"clipboard-list":[["rect",{"width":"8","height":"4","x":"8","y":"2","rx":"1","ry":"1"}],["path",{"d":"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"}],["path",{"d":"M12 11h4"}],["path",{"d":"M12 16h4"}],["path",{"d":"M8 11h.01"}],["path",{"d":"M8 16h.01"}]],"clipboard-paste":[["path",{"d":"M12 14h8"}],["path",{"d":"M16 4h2a2 2 0 0 1 2 2v2.37"}],["path",{"d":"m17 17 3-3-3-3"}],["path",{"d":"M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37"}],["rect",{"x":"8","y":"2","width":"8","height":"4","rx":"1"}]],"code":[["path",{"d":"m16 18 6-6-6-6"}],["path",{"d":"m8 6-6 6 6 6"}]],"columns":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M12 3v18"}]],"columns-2":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M12 3v18"}]],"copy":[["rect",{"width":"14","height":"14","x":"8","y":"8","rx":"2","ry":"2"}],["path",{"d":"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"}]],"crosshair":[["circle",{"cx":"12","cy":"12","r":"10"}],["line",{"x1":"22","x2":"18","y1":"12","y2":"12"}],["line",{"x1":"6","x2":"2","y1":"12","y2":"12"}],["line",{"x1":"12","x2":"12","y1":"6","y2":"2"}],["line",{"x1":"12","x2":"12","y1":"22","y2":"18"}]],"decimals-arrow-left":[["path",{"d":"m13 21-3-3 3-3"}],["path",{"d":"M20 18H10"}],["path",{"d":"M3 11h.01"}],["rect",{"x":"6","y":"3","width":"5","height":"8","rx":"2.5"}]],"decimals-arrow-right":[["path",{"d":"M10 18h10"}],["path",{"d":"m17 21 3-3-3-3"}],["path",{"d":"M3 11h.01"}],["rect",{"x":"15","y":"3","width":"5","height":"8","rx":"2.5"}],["rect",{"x":"6","y":"3","width":"5","height":"8","rx":"2.5"}]],"diff":[["path",{"d":"M12 3v14"}],["path",{"d":"M5 10h14"}],["path",{"d":"M5 21h14"}]],"download":[["path",{"d":"M12 15V3"}],["path",{"d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}],["path",{"d":"m7 10 5 5 5-5"}]],"edit":[["path",{"d":"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"}],["path",{"d":"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"}]],"ellipsis":[["circle",{"cx":"12","cy":"12","r":"1"}],["circle",{"cx":"19","cy":"12","r":"1"}],["circle",{"cx":"5","cy":"12","r":"1"}]],"equal":[["line",{"x1":"5","x2":"19","y1":"9","y2":"9"}],["line",{"x1":"5","x2":"19","y1":"15","y2":"15"}]],"eraser":[["path",{"d":"M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21"}],["path",{"d":"m5.082 11.09 8.828 8.828"}]],"eye":[["path",{"d":"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"}],["circle",{"cx":"12","cy":"12","r":"3"}]],"eye-off":[["path",{"d":"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49"}],["path",{"d":"M14.084 14.158a3 3 0 0 1-4.242-4.242"}],["path",{"d":"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"}],["path",{"d":"m2 2 20 20"}]],"fan":[["path",{"d":"M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618z"}],["path",{"d":"M12 12v.01"}]],"fence":[["path",{"d":"M4 3 2 5v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z"}],["path",{"d":"M6 8h4"}],["path",{"d":"M6 18h4"}],["path",{"d":"m12 3-2 2v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z"}],["path",{"d":"M14 8h4"}],["path",{"d":"M14 18h4"}],["path",{"d":"m20 3-2 2v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z"}]],"file":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}]],"file-code":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M10 12.5 8 15l2 2.5"}],["path",{"d":"m14 12.5 2 2.5-2 2.5"}]],"file-down":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M12 18v-6"}],["path",{"d":"m9 15 3 3 3-3"}]],"file-lock-2":[["path",{"d":"M4 9.8V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M9 17v-2a2 2 0 0 0-4 0v2"}],["rect",{"width":"8","height":"5","x":"3","y":"17","rx":"1"}]],"file-pen-line":[["path",{"d":"M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"}],["path",{"d":"M14.487 7.858A1 1 0 0 1 14 7V2"}],["path",{"d":"M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"}],["path",{"d":"M8 18h1"}]],"file-spreadsheet":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M8 13h2"}],["path",{"d":"M14 13h2"}],["path",{"d":"M8 17h2"}],["path",{"d":"M14 17h2"}]],"file-text":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M10 9H8"}],["path",{"d":"M16 13H8"}],["path",{"d":"M16 17H8"}]],"files":[["path",{"d":"M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"}],["path",{"d":"M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"}],["path",{"d":"M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"}]],"fingerprint":[["path",{"d":"M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"}],["path",{"d":"M14 13.12c0 2.38 0 6.38-1 8.88"}],["path",{"d":"M17.29 21.02c.12-.6.43-2.3.5-3.02"}],["path",{"d":"M2 12a10 10 0 0 1 18-6"}],["path",{"d":"M2 16h.01"}],["path",{"d":"M21.8 16c.2-2 .131-5.354 0-6"}],["path",{"d":"M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"}],["path",{"d":"M8.65 22c.21-.66.45-1.32.57-2"}],["path",{"d":"M9 6.8a6 6 0 0 1 9 5.2v2"}]],"focus":[["circle",{"cx":"12","cy":"12","r":"3"}],["path",{"d":"M3 7V5a2 2 0 0 1 2-2h2"}],["path",{"d":"M17 3h2a2 2 0 0 1 2 2v2"}],["path",{"d":"M21 17v2a2 2 0 0 1-2 2h-2"}],["path",{"d":"M7 21H5a2 2 0 0 1-2-2v-2"}]],"folder-open":[["path",{"d":"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"}]],"form":[["path",{"d":"M4 14h6"}],["path",{"d":"M4 2h10"}],["rect",{"x":"4","y":"18","width":"16","height":"4","rx":"1"}],["rect",{"x":"4","y":"6","width":"16","height":"4","rx":"1"}]],"forward":[["path",{"d":"m15 17 5-5-5-5"}],["path",{"d":"M4 18v-2a4 4 0 0 1 4-4h12"}]],"grid":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9h18"}],["path",{"d":"M3 15h18"}],["path",{"d":"M9 3v18"}],["path",{"d":"M15 3v18"}]],"grid-2x2":[["path",{"d":"M12 3v18"}],["path",{"d":"M3 12h18"}],["rect",{"x":"3","y":"3","width":"18","height":"18","rx":"2"}]],"grid-3x3":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9h18"}],["path",{"d":"M3 15h18"}],["path",{"d":"M9 3v18"}],["path",{"d":"M15 3v18"}]],"heading":[["path",{"d":"M18 20V4"}],["path",{"d":"M6 12h12"}],["path",{"d":"M6 20V4"}]],"highlighter":[["path",{"d":"m9 11-6 6v3h9l3-3"}],["path",{"d":"m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"}]],"history":[["path",{"d":"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"}],["path",{"d":"M3 3v5h5"}],["path",{"d":"M12 7v5l4 2"}]],"home":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"}]],"image":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2","ry":"2"}],["circle",{"cx":"9","cy":"9","r":"2"}],["path",{"d":"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"}]],"inbox":[["polyline",{"points":"22 12 16 12 14 15 10 15 8 12 2 12"}],["path",{"d":"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"}]],"italic":[["line",{"x1":"19","x2":"10","y1":"4","y2":"4"}],["line",{"x1":"14","x2":"5","y1":"20","y2":"20"}],["line",{"x1":"15","x2":"9","y1":"4","y2":"20"}]],"key-round":[["path",{"d":"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"}],["circle",{"cx":"16.5","cy":"7.5","r":".5","fill":"currentColor"}]],"link":[["path",{"d":"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"}],["path",{"d":"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"}],["path",{"d":"m9 15 6-6"}]],"list":[["path",{"d":"M3 5h.01"}],["path",{"d":"M3 12h.01"}],["path",{"d":"M3 19h.01"}],["path",{"d":"M8 5h13"}],["path",{"d":"M8 12h13"}],["path",{"d":"M8 19h13"}]],"list-checks":[["path",{"d":"M13 5h8"}],["path",{"d":"M13 12h8"}],["path",{"d":"M13 19h8"}],["path",{"d":"m3 17 2 2 4-4"}],["path",{"d":"m3 7 2 2 4-4"}]],"list-indent-decrease":[["path",{"d":"M21 5H11"}],["path",{"d":"M21 12H11"}],["path",{"d":"M21 19H11"}],["path",{"d":"m7 8-4 4 4 4"}]],"list-indent-increase":[["path",{"d":"M21 5H11"}],["path",{"d":"M21 12H11"}],["path",{"d":"M21 19H11"}],["path",{"d":"m3 8 4 4-4 4"}]],"list-ordered":[["path",{"d":"M11 5h10"}],["path",{"d":"M11 12h10"}],["path",{"d":"M11 19h10"}],["path",{"d":"M4 4h1v5"}],["path",{"d":"M4 9h2"}],["path",{"d":"M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02"}]],"lock":[["rect",{"width":"18","height":"11","x":"3","y":"11","rx":"2","ry":"2"}],["path",{"d":"M7 11V7a5 5 0 0 1 10 0v4"}]],"lock-keyhole":[["circle",{"cx":"12","cy":"16","r":"1"}],["rect",{"x":"3","y":"10","width":"18","height":"12","rx":"2"}],["path",{"d":"M7 10V7a5 5 0 0 1 10 0v3"}]],"mail":[["path",{"d":"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"}],["rect",{"x":"2","y":"4","width":"20","height":"16","rx":"2"}]],"mailbox":[["path",{"d":"M22 17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.5C2 7 4 5 6.5 5H18c2.2 0 4 1.8 4 4z"}],["polyline",{"points":"15,9 18,9 18,11"}],["path",{"d":"M6.5 5C9 5 11 7 11 9.5V17a2 2 0 0 1-2 2"}],["line",{"x1":"6","x2":"7","y1":"10","y2":"10"}]],"menu":[["path",{"d":"M4 5h16"}],["path",{"d":"M4 12h16"}],["path",{"d":"M4 19h16"}]],"merge":[["path",{"d":"m8 6 4-4 4 4"}],["path",{"d":"M12 2v10.3a4 4 0 0 1-1.172 2.872L4 22"}],["path",{"d":"m20 22-5-5"}]],"minus":[["path",{"d":"M5 12h14"}]],"mouse":[["rect",{"x":"5","y":"2","width":"14","height":"20","rx":"7"}],["path",{"d":"M12 6v4"}]],"move-horizontal":[["path",{"d":"m18 8 4 4-4 4"}],["path",{"d":"M2 12h20"}],["path",{"d":"m6 8-4 4 4 4"}]],"move-vertical":[["path",{"d":"M12 2v20"}],["path",{"d":"m8 18 4 4 4-4"}],["path",{"d":"m8 6 4-4 4 4"}]],"option":[["path",{"d":"M14 3h7"}],["path",{"d":"M3 3h5.28a1 1 0 0 1 .948.684l5.544 16.632a1 1 0 0 0 .949.684H21"}]],"paint-bucket":[["path",{"d":"M11 7 6 2"}],["path",{"d":"M18.992 12H2.041"}],["path",{"d":"M21.145 18.38A3.34 3.34 0 0 1 20 16.5a3.3 3.3 0 0 1-1.145 1.88c-.575.46-.855 1.02-.855 1.595A2 2 0 0 0 20 22a2 2 0 0 0 2-2.025c0-.58-.285-1.13-.855-1.595"}],["path",{"d":"m8.5 4.5 2.148-2.148a1.205 1.205 0 0 1 1.704 0l7.296 7.296a1.205 1.205 0 0 1 0 1.704l-7.592 7.592a3.615 3.615 0 0 1-5.112 0l-3.888-3.888a3.615 3.615 0 0 1 0-5.112L5.67 7.33"}]],"panel-bottom":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 15h18"}]],"panel-left":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M9 3v18"}]],"panel-right":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M15 3v18"}]],"panel-top":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9h18"}]],"paperclip":[["path",{"d":"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"}]],"pencil":[["path",{"d":"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"}],["path",{"d":"m15 5 4 4"}]],"percent":[["line",{"x1":"19","x2":"5","y1":"5","y2":"19"}],["circle",{"cx":"6.5","cy":"6.5","r":"2.5"}],["circle",{"cx":"17.5","cy":"17.5","r":"2.5"}]],"person":[["path",{"d":"M12 8v6"}],["path",{"d":"m15 21-.578-1.734A26.6 26.6 0 0 0 12 14a26.6 26.6 0 0 0-2.422 5.266L9 21"}],["path",{"d":"M7 13s2.415-5 5-5 5 5 5 5"}],["circle",{"cx":"12","cy":"4","r":"1","fill":"currentColor"}]],"pin":[["path",{"d":"M12 17v5"}],["path",{"d":"M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"}]],"pin-off":[["path",{"d":"M12 17v5"}],["path",{"d":"M15 9.34V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H7.89"}],["path",{"d":"m2 2 20 20"}],["path",{"d":"M9 9v1.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h11"}]],"plane":[["path",{"d":"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2"}]],"plug":[["path",{"d":"M12 22v-5"}],["path",{"d":"M15 8V2"}],["path",{"d":"M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"}],["path",{"d":"M9 8V2"}]],"plus":[["path",{"d":"M5 12h14"}],["path",{"d":"M12 5v14"}]],"quote":[["path",{"d":"M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"}],["path",{"d":"M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"}]],"redo":[["path",{"d":"M21 7v6h-6"}],["path",{"d":"M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"}]],"redo-2":[["path",{"d":"m15 14 5-5-5-5"}],["path",{"d":"M20 9H9.5A5.5 5.5 0 0 0 4 14.5 5.5 5.5 0 0 0 9.5 20H13"}]],"reply":[["path",{"d":"M20 18v-2a4 4 0 0 0-4-4H4"}],["path",{"d":"m9 17-5-5 5-5"}]],"reply-all":[["path",{"d":"m12 17-5-5 5-5"}],["path",{"d":"M22 18v-2a4 4 0 0 0-4-4H7"}],["path",{"d":"m7 17-5-5 5-5"}]],"rotate-cw":[["path",{"d":"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"}],["path",{"d":"M21 3v5h-5"}]],"rows":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 12h18"}]],"rows-3":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M21 9H3"}],["path",{"d":"M21 15H3"}]],"save":[["path",{"d":"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"}],["path",{"d":"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"}],["path",{"d":"M7 3v4a1 1 0 0 0 1 1h7"}]],"scissors":[["circle",{"cx":"6","cy":"6","r":"3"}],["path",{"d":"M8.12 8.12 12 12"}],["path",{"d":"M20 4 8.12 15.88"}],["circle",{"cx":"6","cy":"18","r":"3"}],["path",{"d":"M14.8 14.8 20 20"}]],"scroll":[["path",{"d":"M19 17V5a2 2 0 0 0-2-2H4"}],["path",{"d":"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"}]],"search":[["path",{"d":"m21 21-4.34-4.34"}],["circle",{"cx":"11","cy":"11","r":"8"}]],"section":[["path",{"d":"M16 5a4 3 0 0 0-8 0c0 4 8 3 8 7a4 3 0 0 1-8 0"}],["path",{"d":"M8 19a4 3 0 0 0 8 0c0-4-8-3-8-7a4 3 0 0 1 8 0"}]],"send":[["path",{"d":"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"}],["path",{"d":"M20.7 3.3 9.34 14.66"}]],"separator-horizontal":[["path",{"d":"m16 16-4 4-4-4"}],["path",{"d":"M3 12h18"}],["path",{"d":"m8 8 4-4 4 4"}]],"share":[["path",{"d":"M12 2v13"}],["path",{"d":"m16 6-4-4-4 4"}],["path",{"d":"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"}]],"sheet":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2","ry":"2"}],["line",{"x1":"3","x2":"21","y1":"9","y2":"9"}],["line",{"x1":"3","x2":"21","y1":"15","y2":"15"}],["line",{"x1":"9","x2":"9","y1":"9","y2":"21"}],["line",{"x1":"15","x2":"15","y1":"9","y2":"21"}]],"shield-alert":[["path",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],["path",{"d":"M12 8v4"}],["path",{"d":"M12 16h.01"}]],"shield-check":[["path",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],["path",{"d":"m9 12 2 2 4-4"}]],"sigma":[["path",{"d":"M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2"}]],"split":[["path",{"d":"M16 3h5v5"}],["path",{"d":"M8 3H3v5"}],["path",{"d":"M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"}],["path",{"d":"m15 9 6-6"}]],"square":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}]],"square-code":[["path",{"d":"m10 9-3 3 3 3"}],["path",{"d":"m14 15 3-3-3-3"}],["rect",{"x":"3","y":"3","width":"18","height":"18","rx":"2"}]],"square-pen":[["path",{"d":"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"}],["path",{"d":"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"}]],"stamp":[["path",{"d":"M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13"}],["path",{"d":"M20 15.5a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1z"}],["path",{"d":"M5 22h14"}]],"strikethrough":[["path",{"d":"M16 4H9a3 3 0 0 0-2.83 4"}],["path",{"d":"M14 12a4 4 0 0 1 0 8H6"}],["line",{"x1":"4","x2":"20","y1":"12","y2":"12"}]],"stroke-width":[["path",{"d":"M3.25 3h17.5"}],["rect",{"x":"3","y":"7","width":"18","height":"4","rx":"1"}],["rect",{"x":"3","y":"15","width":"18","height":"6","rx":"1"}]],"summary":[["path",{"d":"M15 4H7"}],["path",{"d":"m18 16 3 3-3 3"}],["path",{"d":"M3 4v13a2 2 0 0 0 2 2h16"}],["path",{"d":"M7 14h7"}],["path",{"d":"M7 9h12"}]],"table":[["path",{"d":"M12 3v18"}],["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9h18"}],["path",{"d":"M3 15h18"}]],"table-cells-merge":[["path",{"d":"M12 21v-6"}],["path",{"d":"M12 9V3"}],["path",{"d":"M3 15h18"}],["path",{"d":"M3 9h18"}],["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}]],"text":[["path",{"d":"M21 5H3"}],["path",{"d":"M15 12H3"}],["path",{"d":"M17 19H3"}]],"text-align-center":[["path",{"d":"M21 5H3"}],["path",{"d":"M17 12H7"}],["path",{"d":"M19 19H5"}]],"text-align-end":[["path",{"d":"M21 5H3"}],["path",{"d":"M21 12H9"}],["path",{"d":"M21 19H7"}]],"text-align-justify":[["path",{"d":"M3 5h18"}],["path",{"d":"M3 12h18"}],["path",{"d":"M3 19h18"}]],"text-align-start":[["path",{"d":"M21 5H3"}],["path",{"d":"M15 12H3"}],["path",{"d":"M17 19H3"}]],"text-quote":[["path",{"d":"M17 5H3"}],["path",{"d":"M21 12H8"}],["path",{"d":"M21 19H8"}],["path",{"d":"M3 12v7"}]],"trash":[["path",{"d":"M10 11v6"}],["path",{"d":"M14 11v6"}],["path",{"d":"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"}],["path",{"d":"M3 6h18"}],["path",{"d":"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"}]],"trash-2":[["path",{"d":"M10 11v6"}],["path",{"d":"M14 11v6"}],["path",{"d":"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"}],["path",{"d":"M3 6h18"}],["path",{"d":"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"}]],"triangle-alert":[["path",{"d":"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"}],["path",{"d":"M12 9v4"}],["path",{"d":"M12 17h.01"}]],"type":[["path",{"d":"M12 4v16"}],["path",{"d":"M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"}],["path",{"d":"M9 20h6"}]],"underline":[["path",{"d":"M6 4v6a6 6 0 0 0 12 0V4"}],["line",{"x1":"4","x2":"20","y1":"20","y2":"20"}]],"undo":[["path",{"d":"M3 7v6h6"}],["path",{"d":"M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"}]],"undo-2":[["path",{"d":"M9 14 4 9l5-5"}],["path",{"d":"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"}]],"upload":[["path",{"d":"M12 3v12"}],["path",{"d":"m17 8-5-5-5 5"}],["path",{"d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}]],"user-x":[["path",{"d":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"}],["circle",{"cx":"9","cy":"7","r":"4"}],["line",{"x1":"17","x2":"22","y1":"8","y2":"13"}],["line",{"x1":"22","x2":"17","y1":"8","y2":"13"}]],"users":[["path",{"d":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"}],["path",{"d":"M16 3.128a4 4 0 0 1 0 7.744"}],["path",{"d":"M22 21v-2a4 4 0 0 0-3-3.87"}],["circle",{"cx":"9","cy":"7","r":"4"}]],"view":[["path",{"d":"M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2"}],["path",{"d":"M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2"}],["circle",{"cx":"12","cy":"12","r":"1"}],["path",{"d":"M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"}]],"wrap-text":[["path",{"d":"m16 16-3 3 3 3"}],["path",{"d":"M3 12h14.5a1 1 0 0 1 0 7H13"}],["path",{"d":"M3 19h6"}],["path",{"d":"M3 5h18"}]],"x":[["path",{"d":"M18 6 6 18"}],["path",{"d":"m6 6 12 12"}]]}
+const ICONS = {"arrow-down-a-z":[["path",{"d":"m3 16 4 4 4-4"}],["path",{"d":"M7 20V4"}],["path",{"d":"M20 8h-5"}],["path",{"d":"M15 10V6.5a2.5 2.5 0 0 1 5 0V10"}],["path",{"d":"M15 14h5l-5 6h5"}]],"arrow-down-z-a":[["path",{"d":"m3 16 4 4 4-4"}],["path",{"d":"M7 4v16"}],["path",{"d":"M15 4h5l-5 6h5"}],["path",{"d":"M15 20v-3.5a2.5 2.5 0 0 1 5 0V20"}],["path",{"d":"M20 18h-5"}]],"arrow-left":[["path",{"d":"m12 19-7-7 7-7"}],["path",{"d":"M19 12H5"}]],"arrow-right":[["path",{"d":"M5 12h14"}],["path",{"d":"m12 5 7 7-7 7"}]],"baseline":[["path",{"d":"M4 20h16"}],["path",{"d":"m6 16 6-12 6 12"}],["path",{"d":"M8 12h8"}]],"between-horizontal-end":[["rect",{"width":"13","height":"7","x":"3","y":"3","rx":"1"}],["path",{"d":"m22 15-3-3 3-3"}],["rect",{"width":"13","height":"7","x":"3","y":"14","rx":"1"}]],"between-horizontal-start":[["rect",{"width":"13","height":"7","x":"8","y":"3","rx":"1"}],["path",{"d":"m2 9 3 3-3 3"}],["rect",{"width":"13","height":"7","x":"8","y":"14","rx":"1"}]],"between-vertical-end":[["rect",{"width":"7","height":"13","x":"3","y":"3","rx":"1"}],["path",{"d":"m9 22 3-3 3 3"}],["rect",{"width":"7","height":"13","x":"14","y":"3","rx":"1"}]],"between-vertical-start":[["rect",{"width":"7","height":"13","x":"3","y":"8","rx":"1"}],["path",{"d":"m15 2-3 3-3-3"}],["rect",{"width":"7","height":"13","x":"14","y":"8","rx":"1"}]],"bold":[["path",{"d":"M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8"}]],"boxes":[["path",{"d":"M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3z"}],["path",{"d":"m7 16.5-4.74-2.85"}],["path",{"d":"m7 16.5 5-3"}],["path",{"d":"M7 16.5v5.17"}],["path",{"d":"M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z"}],["path",{"d":"m17 16.5-5-3"}],["path",{"d":"m17 16.5 4.74-2.85"}],["path",{"d":"M17 16.5v5.17"}],["path",{"d":"M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0z"}],["path",{"d":"M12 8 7.26 5.15"}],["path",{"d":"m12 8 4.74-2.85"}],["path",{"d":"M12 13.5V8"}]],"check":[["path",{"d":"M20 6 9 17l-5-5"}]],"chevron-down":[["path",{"d":"m6 9 6 6 6-6"}]],"chevron-right":[["path",{"d":"m9 18 6-6-6-6"}]],"chevron-up":[["path",{"d":"m18 15-6-6-6 6"}]],"clipboard-list":[["rect",{"width":"8","height":"4","x":"8","y":"2","rx":"1","ry":"1"}],["path",{"d":"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"}],["path",{"d":"M12 11h4"}],["path",{"d":"M12 16h4"}],["path",{"d":"M8 11h.01"}],["path",{"d":"M8 16h.01"}]],"clipboard-paste":[["path",{"d":"M12 14h8"}],["path",{"d":"M16 4h2a2 2 0 0 1 2 2v2.37"}],["path",{"d":"m17 17 3-3-3-3"}],["path",{"d":"M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37"}],["rect",{"x":"8","y":"2","width":"8","height":"4","rx":"1"}]],"code":[["path",{"d":"m16 18 6-6-6-6"}],["path",{"d":"m8 6-6 6 6 6"}]],"columns":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M12 3v18"}]],"columns-2":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M12 3v18"}]],"copy":[["rect",{"width":"14","height":"14","x":"8","y":"8","rx":"2","ry":"2"}],["path",{"d":"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"}]],"crosshair":[["circle",{"cx":"12","cy":"12","r":"10"}],["line",{"x1":"22","x2":"18","y1":"12","y2":"12"}],["line",{"x1":"6","x2":"2","y1":"12","y2":"12"}],["line",{"x1":"12","x2":"12","y1":"6","y2":"2"}],["line",{"x1":"12","x2":"12","y1":"22","y2":"18"}]],"decimals-arrow-left":[["path",{"d":"m13 21-3-3 3-3"}],["path",{"d":"M20 18H10"}],["path",{"d":"M3 11h.01"}],["rect",{"x":"6","y":"3","width":"5","height":"8","rx":"2.5"}]],"decimals-arrow-right":[["path",{"d":"M10 18h10"}],["path",{"d":"m17 21 3-3-3-3"}],["path",{"d":"M3 11h.01"}],["rect",{"x":"15","y":"3","width":"5","height":"8","rx":"2.5"}],["rect",{"x":"6","y":"3","width":"5","height":"8","rx":"2.5"}]],"diff":[["path",{"d":"M12 3v14"}],["path",{"d":"M5 10h14"}],["path",{"d":"M5 21h14"}]],"download":[["path",{"d":"M12 15V3"}],["path",{"d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}],["path",{"d":"m7 10 5 5 5-5"}]],"edit":[["path",{"d":"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"}],["path",{"d":"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"}]],"ellipsis":[["circle",{"cx":"12","cy":"12","r":"1"}],["circle",{"cx":"19","cy":"12","r":"1"}],["circle",{"cx":"5","cy":"12","r":"1"}]],"equal":[["line",{"x1":"5","x2":"19","y1":"9","y2":"9"}],["line",{"x1":"5","x2":"19","y1":"15","y2":"15"}]],"eraser":[["path",{"d":"M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21"}],["path",{"d":"m5.082 11.09 8.828 8.828"}]],"eye":[["path",{"d":"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"}],["circle",{"cx":"12","cy":"12","r":"3"}]],"eye-off":[["path",{"d":"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49"}],["path",{"d":"M14.084 14.158a3 3 0 0 1-4.242-4.242"}],["path",{"d":"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"}],["path",{"d":"m2 2 20 20"}]],"fan":[["path",{"d":"M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618z"}],["path",{"d":"M12 12v.01"}]],"fence":[["path",{"d":"M4 3 2 5v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z"}],["path",{"d":"M6 8h4"}],["path",{"d":"M6 18h4"}],["path",{"d":"m12 3-2 2v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z"}],["path",{"d":"M14 8h4"}],["path",{"d":"M14 18h4"}],["path",{"d":"m20 3-2 2v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z"}]],"file":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}]],"file-code":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M10 12.5 8 15l2 2.5"}],["path",{"d":"m14 12.5 2 2.5-2 2.5"}]],"file-down":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M12 18v-6"}],["path",{"d":"m9 15 3 3 3-3"}]],"file-lock-2":[["path",{"d":"M4 9.8V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M9 17v-2a2 2 0 0 0-4 0v2"}],["rect",{"width":"8","height":"5","x":"3","y":"17","rx":"1"}]],"file-pen-line":[["path",{"d":"M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"}],["path",{"d":"M14.487 7.858A1 1 0 0 1 14 7V2"}],["path",{"d":"M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"}],["path",{"d":"M8 18h1"}]],"file-spreadsheet":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M8 13h2"}],["path",{"d":"M14 13h2"}],["path",{"d":"M8 17h2"}],["path",{"d":"M14 17h2"}]],"file-text":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M10 9H8"}],["path",{"d":"M16 13H8"}],["path",{"d":"M16 17H8"}]],"files":[["path",{"d":"M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"}],["path",{"d":"M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"}],["path",{"d":"M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"}]],"fingerprint":[["path",{"d":"M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"}],["path",{"d":"M14 13.12c0 2.38 0 6.38-1 8.88"}],["path",{"d":"M17.29 21.02c.12-.6.43-2.3.5-3.02"}],["path",{"d":"M2 12a10 10 0 0 1 18-6"}],["path",{"d":"M2 16h.01"}],["path",{"d":"M21.8 16c.2-2 .131-5.354 0-6"}],["path",{"d":"M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"}],["path",{"d":"M8.65 22c.21-.66.45-1.32.57-2"}],["path",{"d":"M9 6.8a6 6 0 0 1 9 5.2v2"}]],"focus":[["circle",{"cx":"12","cy":"12","r":"3"}],["path",{"d":"M3 7V5a2 2 0 0 1 2-2h2"}],["path",{"d":"M17 3h2a2 2 0 0 1 2 2v2"}],["path",{"d":"M21 17v2a2 2 0 0 1-2 2h-2"}],["path",{"d":"M7 21H5a2 2 0 0 1-2-2v-2"}]],"folder-open":[["path",{"d":"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"}]],"form":[["path",{"d":"M4 14h6"}],["path",{"d":"M4 2h10"}],["rect",{"x":"4","y":"18","width":"16","height":"4","rx":"1"}],["rect",{"x":"4","y":"6","width":"16","height":"4","rx":"1"}]],"forward":[["path",{"d":"m15 17 5-5-5-5"}],["path",{"d":"M4 18v-2a4 4 0 0 1 4-4h12"}]],"grid":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9h18"}],["path",{"d":"M3 15h18"}],["path",{"d":"M9 3v18"}],["path",{"d":"M15 3v18"}]],"grid-2x2":[["path",{"d":"M12 3v18"}],["path",{"d":"M3 12h18"}],["rect",{"x":"3","y":"3","width":"18","height":"18","rx":"2"}]],"grid-3x3":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9h18"}],["path",{"d":"M3 15h18"}],["path",{"d":"M9 3v18"}],["path",{"d":"M15 3v18"}]],"heading":[["path",{"d":"M18 20V4"}],["path",{"d":"M6 12h12"}],["path",{"d":"M6 20V4"}]],"highlighter":[["path",{"d":"m9 11-6 6v3h9l3-3"}],["path",{"d":"m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"}]],"history":[["path",{"d":"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"}],["path",{"d":"M3 3v5h5"}],["path",{"d":"M12 7v5l4 2"}]],"home":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"}]],"image":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2","ry":"2"}],["circle",{"cx":"9","cy":"9","r":"2"}],["path",{"d":"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"}]],"inbox":[["polyline",{"points":"22 12 16 12 14 15 10 15 8 12 2 12"}],["path",{"d":"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"}]],"italic":[["line",{"x1":"19","x2":"10","y1":"4","y2":"4"}],["line",{"x1":"14","x2":"5","y1":"20","y2":"20"}],["line",{"x1":"15","x2":"9","y1":"4","y2":"20"}]],"key-round":[["path",{"d":"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"}],["circle",{"cx":"16.5","cy":"7.5","r":".5","fill":"currentColor"}]],"link":[["path",{"d":"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"}],["path",{"d":"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"}],["path",{"d":"m9 15 6-6"}]],"list":[["path",{"d":"M3 5h.01"}],["path",{"d":"M3 12h.01"}],["path",{"d":"M3 19h.01"}],["path",{"d":"M8 5h13"}],["path",{"d":"M8 12h13"}],["path",{"d":"M8 19h13"}]],"list-checks":[["path",{"d":"M13 5h8"}],["path",{"d":"M13 12h8"}],["path",{"d":"M13 19h8"}],["path",{"d":"m3 17 2 2 4-4"}],["path",{"d":"m3 7 2 2 4-4"}]],"list-indent-decrease":[["path",{"d":"M21 5H11"}],["path",{"d":"M21 12H11"}],["path",{"d":"M21 19H11"}],["path",{"d":"m7 8-4 4 4 4"}]],"list-indent-increase":[["path",{"d":"M21 5H11"}],["path",{"d":"M21 12H11"}],["path",{"d":"M21 19H11"}],["path",{"d":"m3 8 4 4-4 4"}]],"list-ordered":[["path",{"d":"M11 5h10"}],["path",{"d":"M11 12h10"}],["path",{"d":"M11 19h10"}],["path",{"d":"M4 4h1v5"}],["path",{"d":"M4 9h2"}],["path",{"d":"M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02"}]],"lock":[["rect",{"width":"18","height":"11","x":"3","y":"11","rx":"2","ry":"2"}],["path",{"d":"M7 11V7a5 5 0 0 1 10 0v4"}]],"lock-keyhole":[["circle",{"cx":"12","cy":"16","r":"1"}],["rect",{"x":"3","y":"10","width":"18","height":"12","rx":"2"}],["path",{"d":"M7 10V7a5 5 0 0 1 10 0v3"}]],"mail":[["path",{"d":"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"}],["rect",{"x":"2","y":"4","width":"20","height":"16","rx":"2"}]],"mailbox":[["path",{"d":"M22 17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.5C2 7 4 5 6.5 5H18c2.2 0 4 1.8 4 4z"}],["polyline",{"points":"15,9 18,9 18,11"}],["path",{"d":"M6.5 5C9 5 11 7 11 9.5V17a2 2 0 0 1-2 2"}],["line",{"x1":"6","x2":"7","y1":"10","y2":"10"}]],"menu":[["path",{"d":"M4 5h16"}],["path",{"d":"M4 12h16"}],["path",{"d":"M4 19h16"}]],"merge":[["path",{"d":"m8 6 4-4 4 4"}],["path",{"d":"M12 2v10.3a4 4 0 0 1-1.172 2.872L4 22"}],["path",{"d":"m20 22-5-5"}]],"minus":[["path",{"d":"M5 12h14"}]],"mouse":[["rect",{"x":"5","y":"2","width":"14","height":"20","rx":"7"}],["path",{"d":"M12 6v4"}]],"move-horizontal":[["path",{"d":"m18 8 4 4-4 4"}],["path",{"d":"M2 12h20"}],["path",{"d":"m6 8-4 4 4 4"}]],"move-vertical":[["path",{"d":"M12 2v20"}],["path",{"d":"m8 18 4 4 4-4"}],["path",{"d":"m8 6 4-4 4 4"}]],"option":[["path",{"d":"M14 3h7"}],["path",{"d":"M3 3h5.28a1 1 0 0 1 .948.684l5.544 16.632a1 1 0 0 0 .949.684H21"}]],"paint-bucket":[["path",{"d":"M11 7 6 2"}],["path",{"d":"M18.992 12H2.041"}],["path",{"d":"M21.145 18.38A3.34 3.34 0 0 1 20 16.5a3.3 3.3 0 0 1-1.145 1.88c-.575.46-.855 1.02-.855 1.595A2 2 0 0 0 20 22a2 2 0 0 0 2-2.025c0-.58-.285-1.13-.855-1.595"}],["path",{"d":"m8.5 4.5 2.148-2.148a1.205 1.205 0 0 1 1.704 0l7.296 7.296a1.205 1.205 0 0 1 0 1.704l-7.592 7.592a3.615 3.615 0 0 1-5.112 0l-3.888-3.888a3.615 3.615 0 0 1 0-5.112L5.67 7.33"}]],"panel-bottom":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 15h18"}]],"panel-left":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M9 3v18"}]],"panel-right":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M15 3v18"}]],"panel-top":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9h18"}]],"paperclip":[["path",{"d":"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"}]],"pencil":[["path",{"d":"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"}],["path",{"d":"m15 5 4 4"}]],"percent":[["line",{"x1":"19","x2":"5","y1":"5","y2":"19"}],["circle",{"cx":"6.5","cy":"6.5","r":"2.5"}],["circle",{"cx":"17.5","cy":"17.5","r":"2.5"}]],"person":[["path",{"d":"M12 8v6"}],["path",{"d":"m15 21-.578-1.734A26.6 26.6 0 0 0 12 14a26.6 26.6 0 0 0-2.422 5.266L9 21"}],["path",{"d":"M7 13s2.415-5 5-5 5 5 5 5"}],["circle",{"cx":"12","cy":"4","r":"1","fill":"currentColor"}]],"phone":[["path",{"d":"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"}]],"pin":[["path",{"d":"M12 17v5"}],["path",{"d":"M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"}]],"pin-off":[["path",{"d":"M12 17v5"}],["path",{"d":"M15 9.34V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H7.89"}],["path",{"d":"m2 2 20 20"}],["path",{"d":"M9 9v1.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h11"}]],"plane":[["path",{"d":"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2"}]],"plug":[["path",{"d":"M12 22v-5"}],["path",{"d":"M15 8V2"}],["path",{"d":"M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"}],["path",{"d":"M9 8V2"}]],"plus":[["path",{"d":"M5 12h14"}],["path",{"d":"M12 5v14"}]],"quote":[["path",{"d":"M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"}],["path",{"d":"M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"}]],"redo":[["path",{"d":"M21 7v6h-6"}],["path",{"d":"M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"}]],"redo-2":[["path",{"d":"m15 14 5-5-5-5"}],["path",{"d":"M20 9H9.5A5.5 5.5 0 0 0 4 14.5 5.5 5.5 0 0 0 9.5 20H13"}]],"reply":[["path",{"d":"M20 18v-2a4 4 0 0 0-4-4H4"}],["path",{"d":"m9 17-5-5 5-5"}]],"reply-all":[["path",{"d":"m12 17-5-5 5-5"}],["path",{"d":"M22 18v-2a4 4 0 0 0-4-4H7"}],["path",{"d":"m7 17-5-5 5-5"}]],"rotate-cw":[["path",{"d":"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"}],["path",{"d":"M21 3v5h-5"}]],"rows":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 12h18"}]],"rows-3":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M21 9H3"}],["path",{"d":"M21 15H3"}]],"save":[["path",{"d":"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"}],["path",{"d":"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"}],["path",{"d":"M7 3v4a1 1 0 0 0 1 1h7"}]],"scissors":[["circle",{"cx":"6","cy":"6","r":"3"}],["path",{"d":"M8.12 8.12 12 12"}],["path",{"d":"M20 4 8.12 15.88"}],["circle",{"cx":"6","cy":"18","r":"3"}],["path",{"d":"M14.8 14.8 20 20"}]],"scroll":[["path",{"d":"M19 17V5a2 2 0 0 0-2-2H4"}],["path",{"d":"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"}]],"search":[["path",{"d":"m21 21-4.34-4.34"}],["circle",{"cx":"11","cy":"11","r":"8"}]],"section":[["path",{"d":"M16 5a4 3 0 0 0-8 0c0 4 8 3 8 7a4 3 0 0 1-8 0"}],["path",{"d":"M8 19a4 3 0 0 0 8 0c0-4-8-3-8-7a4 3 0 0 1 8 0"}]],"send":[["path",{"d":"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"}],["path",{"d":"M20.7 3.3 9.34 14.66"}]],"separator-horizontal":[["path",{"d":"m16 16-4 4-4-4"}],["path",{"d":"M3 12h18"}],["path",{"d":"m8 8 4-4 4 4"}]],"share":[["path",{"d":"M12 2v13"}],["path",{"d":"m16 6-4-4-4 4"}],["path",{"d":"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"}]],"sheet":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2","ry":"2"}],["line",{"x1":"3","x2":"21","y1":"9","y2":"9"}],["line",{"x1":"3","x2":"21","y1":"15","y2":"15"}],["line",{"x1":"9","x2":"9","y1":"9","y2":"21"}],["line",{"x1":"15","x2":"15","y1":"9","y2":"21"}]],"shield-alert":[["path",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],["path",{"d":"M12 8v4"}],["path",{"d":"M12 16h.01"}]],"shield-check":[["path",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],["path",{"d":"m9 12 2 2 4-4"}]],"sigma":[["path",{"d":"M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2"}]],"smartphone":[["rect",{"x":"6","y":"2","width":"12","height":"20","rx":"2","ry":"2"}],["path",{"d":"M12 18h.01"}]],"split":[["path",{"d":"M16 3h5v5"}],["path",{"d":"M8 3H3v5"}],["path",{"d":"M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"}],["path",{"d":"m15 9 6-6"}]],"square":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}]],"square-code":[["path",{"d":"m10 9-3 3 3 3"}],["path",{"d":"m14 15 3-3-3-3"}],["rect",{"x":"3","y":"3","width":"18","height":"18","rx":"2"}]],"square-pen":[["path",{"d":"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"}],["path",{"d":"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"}]],"stamp":[["path",{"d":"M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13"}],["path",{"d":"M20 15.5a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1z"}],["path",{"d":"M5 22h14"}]],"strikethrough":[["path",{"d":"M16 4H9a3 3 0 0 0-2.83 4"}],["path",{"d":"M14 12a4 4 0 0 1 0 8H6"}],["line",{"x1":"4","x2":"20","y1":"12","y2":"12"}]],"stroke-width":[["path",{"d":"M3.25 3h17.5"}],["rect",{"x":"3","y":"7","width":"18","height":"4","rx":"1"}],["rect",{"x":"3","y":"15","width":"18","height":"6","rx":"1"}]],"summary":[["path",{"d":"M15 4H7"}],["path",{"d":"m18 16 3 3-3 3"}],["path",{"d":"M3 4v13a2 2 0 0 0 2 2h16"}],["path",{"d":"M7 14h7"}],["path",{"d":"M7 9h12"}]],"table":[["path",{"d":"M12 3v18"}],["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9h18"}],["path",{"d":"M3 15h18"}]],"table-cells-merge":[["path",{"d":"M12 21v-6"}],["path",{"d":"M12 9V3"}],["path",{"d":"M3 15h18"}],["path",{"d":"M3 9h18"}],["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}]],"text":[["path",{"d":"M21 5H3"}],["path",{"d":"M15 12H3"}],["path",{"d":"M17 19H3"}]],"text-align-center":[["path",{"d":"M21 5H3"}],["path",{"d":"M17 12H7"}],["path",{"d":"M19 19H5"}]],"text-align-end":[["path",{"d":"M21 5H3"}],["path",{"d":"M21 12H9"}],["path",{"d":"M21 19H7"}]],"text-align-justify":[["path",{"d":"M3 5h18"}],["path",{"d":"M3 12h18"}],["path",{"d":"M3 19h18"}]],"text-align-start":[["path",{"d":"M21 5H3"}],["path",{"d":"M15 12H3"}],["path",{"d":"M17 19H3"}]],"text-quote":[["path",{"d":"M17 5H3"}],["path",{"d":"M21 12H8"}],["path",{"d":"M21 19H8"}],["path",{"d":"M3 12v7"}]],"trash":[["path",{"d":"M10 11v6"}],["path",{"d":"M14 11v6"}],["path",{"d":"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"}],["path",{"d":"M3 6h18"}],["path",{"d":"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"}]],"trash-2":[["path",{"d":"M10 11v6"}],["path",{"d":"M14 11v6"}],["path",{"d":"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"}],["path",{"d":"M3 6h18"}],["path",{"d":"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"}]],"triangle-alert":[["path",{"d":"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"}],["path",{"d":"M12 9v4"}],["path",{"d":"M12 17h.01"}]],"type":[["path",{"d":"M12 4v16"}],["path",{"d":"M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"}],["path",{"d":"M9 20h6"}]],"underline":[["path",{"d":"M6 4v6a6 6 0 0 0 12 0V4"}],["line",{"x1":"4","x2":"20","y1":"20","y2":"20"}]],"undo":[["path",{"d":"M3 7v6h6"}],["path",{"d":"M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"}]],"undo-2":[["path",{"d":"M9 14 4 9l5-5"}],["path",{"d":"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"}]],"upload":[["path",{"d":"M12 3v12"}],["path",{"d":"m17 8-5-5-5 5"}],["path",{"d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}]],"user-x":[["path",{"d":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"}],["circle",{"cx":"9","cy":"7","r":"4"}],["line",{"x1":"17","x2":"22","y1":"8","y2":"13"}],["line",{"x1":"22","x2":"17","y1":"8","y2":"13"}]],"users":[["path",{"d":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"}],["path",{"d":"M16 3.128a4 4 0 0 1 0 7.744"}],["path",{"d":"M22 21v-2a4 4 0 0 0-3-3.87"}],["circle",{"cx":"9","cy":"7","r":"4"}]],"view":[["path",{"d":"M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2"}],["path",{"d":"M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2"}],["circle",{"cx":"12","cy":"12","r":"1"}],["path",{"d":"M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"}]],"wrap-text":[["path",{"d":"m16 16-3 3 3 3"}],["path",{"d":"M3 12h14.5a1 1 0 0 1 0 7H13"}],["path",{"d":"M3 19h6"}],["path",{"d":"M3 5h18"}]],"x":[["path",{"d":"M18 6 6 18"}],["path",{"d":"m6 6 12 12"}]]}
 // Keeps a copy of the apps in this browser, so they open without a connection. The work is done by sw.js.
 // The page itself may connect to nothing. This one address is all that the trusted-types policy lets through.
 const Offline = (() => {
@@ -73521,22 +73521,32 @@ const App = (() => {
   const told = async () => { const s = S(); if (s.untold) { s.untold = false; await commit([], [], s) } }
 
   // ======================= the bridge: raw messages in and out =======================
-  // Present only when the page was served by dSociety Node, the program on this computer. Nothing else is ever contacted.
+  // Present only when the page was served by dSociety Node, on this computer or at an address of yours. Nothing else is ever contacted.
   const Bridge = (() => {
-    const here = document.documentElement.dataset.bridge === 'on'
+    const here = document.documentElement.dataset.bridge === 'on', far = here && !/^(127\\.0\\.0\\.1|localhost|apps\\.dsociety\\.localhost)$/.test(location.hostname)
     // A link holds a pass that works once. The key it brings back is kept, so that the plain address works from then on.
-    const post = (op, args, more) => fetch('/api/' + op, { method: 'POST', headers: { 'Content-Type': 'application/json', ...more }, body: JSON.stringify(args) }), KEPT = 'dsociety-mail-key'
-    let mine = '', let_in = Promise.resolve()
+    const post = (op, args, more) => fetch('/api/' + op, { method: 'POST', headers: { 'Content-Type': 'application/json', ...more }, body: JSON.stringify(args) }), KEPT = 'dsociety-mail-key', page = Keri.b64u(Vault.rand(16))          // page: which mailbox session is this page's
+    let mine = '', let_in = Promise.resolve(), refused = false
     const key = () => { try { return localStorage.getItem(KEPT) || mine } catch { return mine } }
-    const enter = () => { const pass = location.hash.slice(1); if (pass.length < 20) return; history.replaceState(null, '', location.pathname); let_in = post('enter', { pass }).then(r => r.json()).then(r => { if (/^[\\w-]{43}$/.test(r.key)) { mine = r.key; try { localStorage.setItem(KEPT, mine) } catch {} } }).catch(() => {}) }
+    const enter = () => { const pass = location.hash.slice(1); if (pass.length < 20) return; history.replaceState(null, '', location.pathname); let_in = post('enter', { pass }).then(r => r.json()).then(r => { if (take(r.key) && Vault.open) { net.note = ''; view(); if (S().account) sync() } }).catch(() => {}) }
+    const take = k => { if (!/^[\\w-]{43}$/.test(k)) return false; mine = k; refused = false; try { localStorage.setItem(KEPT, k) } catch {} return true }
+    // The same with a code, typed in by a person. Links open in the browser, and an app on a Home Screen has a storage of its own.
+    const code = async c => { let r; try { r = await (await post('enter', { code: c })).json() } catch { r = {} } if (!take(r.key)) throw new Error(await version() ? 'That code was not accepted. Each one works once, within 10 minutes. Ask for a new one.' : (await lost()).message) }
     if (here) { enter(); addEventListener('hashchange', enter) }
     // Which version of the program is running, or '' when it is not there or too old to say.
     const version = () => fetch('/version').then(r => r.ok ? r.text() : '').catch(() => '')
     const raw = async (op, args = {}) => {
-      let r; await let_in
-      try { r = await post(op, args, { 'X-DSociety-Key': key() }) } catch { const e = new Error('dSociety Node is not answering. Check that it is running, then run: node dsociety-node.mjs open' + (location.port === '8025' ? '' : ' --port ' + location.port)); e.gone = true; throw e }
-      if (r.ok) return r
+      let r = null; await let_in
+      try { r = await post(op, args, { 'X-DSociety-Key': key(), 'X-DSociety-Page': page }) } catch {}
+      // It says nothing to a browser it does not know. What passes requests on to it, at an address of yours, makes an error of its own out of that.
+      if (!r || (r.status >= 502 && r.status <= 504)) throw await lost()
+      if (r.ok) { refused = false; return r }
       const e = new Error((await r.json().catch(() => ({}))).error || 'The program could not do that.'); throw e
+    }
+    const lost = async () => {
+      refused = !!await version(); const at = location.port === '8025' ? '' : ' --port ' + location.port
+      const e = new Error(refused ? 'dSociety Node does not know this browser.' : far ? 'dSociety Node is not answering at ' + location.host + '. Check that it is running there.' : 'dSociety Node is not answering. Check that it is running, then run: node dsociety-node.mjs open' + at)
+      e.gone = true; return e
     }
     const account = pass => { const a = S().account; return { imapHost: a.imapHost, imapPort: a.imapPort, smtpHost: a.smtpHost, smtpPort: a.smtpPort, user: a.user, pass } }
     const silent = 'Your mail server did not answer. It stays silent to anyone it does not know, so check that your join code was added, and that this computer\u2019s clock is right.'
@@ -73547,7 +73557,7 @@ const App = (() => {
     }
     // The bridge forgets the password when idle, so a dropped session is set up again once.
     const call = async (op, args) => { try { return await raw(op, args) } catch (e) { if (e.message !== 'not connected') throw e; await connect(); return raw(op, args) } }
-    return { here, raw, connect, version, key: async () => { await let_in; return key() }, json: async (op, args) => (await call(op, args)).json(), bytes: async (op, args) => new Uint8Array(await (await call(op, args)).arrayBuffer()) }
+    return { here, far, raw, connect, version, code, get stranger () { return here && (refused || !key()) }, key: async () => { await let_in; return key() }, json: async (op, args) => (await call(op, args)).json(), bytes: async (op, args) => new Uint8Array(await (await call(op, args)).arrayBuffer()) }
   })()
   const online = () => Bridge.here && !!S().account
   const onPost = () => online() && S().account.kind === 'post', onEmail = () => online() && S().account.kind !== 'post'
@@ -73665,6 +73675,7 @@ const App = (() => {
     const el = $('link'), s = S(); if (!s) return
     const act = (t, fn) => h('button', { type: 'button', onclick: fn }, t)
     if (!Bridge.here) el.replaceChildren(h('span', {}, 'No mailbox on this page. Messages travel as files.'), act('Open file', () => host.openAny()))
+    else if (Bridge.stranger) el.replaceChildren(h('span', {}, 'dSociety Node does not know this browser.'), act('Let it in', () => letIn().catch(fail)))
     else if (!s.account) el.replaceChildren(h('span', {}, 'No mailbox connected.'), act('Connect', () => go('me')))
     else el.replaceChildren(h('span', {}, net.note || (s.account.addr || s.account.host) + (net.at ? ', checked ' + day(net.at) : '')), act(net.busy ? '' : 'Check now', () => sync()))
   }
@@ -74021,6 +74032,18 @@ const App = (() => {
       s.account = a; s.addr = x; await commit([await Vault.sealSecrets(secrets)]); return true
     })) { box = 'in'; await go('mail'); sync() }
   }
+  const letIn = async () => {
+    const c = h('input', { id: 'l-code', required: true, autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', placeholder: 'XXXX-XXXX-XXXX-XXXX' })
+    if (!await formBox('Let this browser in', [h('p', {}, 'Use another device that is in already: in Mail, open This device, then Let in another device. Or run this ' + (Bridge.far ? 'on the computer that runs dSociety Node:' : 'in a terminal:')), h('p', { class: 'mono small' }, 'node dsociety-node.mjs link'), h('p', {}, 'Either one gives you a code.'), field('Code', c)], 'Let it in', async () => { await Bridge.code(c.value); return true })) return
+    toast('This browser is in.'); net.note = ''; view(); if (S().account) sync()
+  }
+  const letOther = async () => {
+    const { code, url } = await (await Bridge.raw('code')).json(), at = url || location.origin
+    await ask(done => h('div', { class: 'stack' }, h('h2', {}, 'Let in another device'), h('p', {}, 'Open this address there. On an iPhone or iPad, use Safari, add the page to the Home Screen and go on from its icon.'), h('p', { class: 'mono', css: { overflowWrap: 'anywhere', userSelect: 'all' } }, at + '/'),
+      !url && h('p', { class: 'small muted' }, 'That address works only in browsers on this computer. ', h('a', { href: host.howTo('phone'), target: '_blank', rel: 'noopener' }, 'How to reach it from a phone')),
+      h('p', {}, 'Create or restore a vault there. In Mail, open This device, choose Let this browser in, and enter:'), h('div', { class: 'fp', id: 'l-out' }, code), h('p', { class: 'small muted' }, 'It works once, within 10 minutes. The other device has a vault of its own. If you restore a backup of this one there, both have your identities: then seal files, and rotate keys, on one of them only.' + (onPost() ? ' On a mail server like yours, each message goes to one of them, not both, so use Mail on one only.' : '')),
+      h('div', { class: 'row end' }, btn('Done', null, () => done(1), 'go'))))
+  }
   const joinServer = async () => {
     const old = S().account, inp = h('input', { id: 'j-addr', required: true, autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false', placeholder: 'dsociety-mail://', value: old && old.kind === 'post' ? Join.address(old.host, old.port, old.key) : '' })
     const at = await formBox('Join a mail server', [h('p', {}, 'Ask whoever runs the server for its address. It was printed when they started it.'), field('Server address', inp)], 'Next', async () => Join.readAddress(inp.value)); if (!at) return
@@ -74047,12 +74070,14 @@ const App = (() => {
     const s = S(), kel = myKel(), me = Keri.verify(kel)
     const addr = h('input', { id: 'd-addr', type: 'email', value: s.addr, autocomplete: 'off', placeholder: 'you@example.com', onchange: async e => { const x = e.target.value.trim(); if (x && !Mail.isAddress(x)) { fail(new Error('That is not an email address.')); return } s.addr = x; await commit().catch(fail); toast('Saved.') } })
     return [title('This device', 'key-round', 'Your mailbox, your Mail identity and your vault. Everything is encrypted in this browser.'), h('div', { class: 'cols' },
-      h('section', {}, h('h3', {}, 'Mailbox'), !Bridge.here ? [h('p', { class: 'muted' }, 'A web page cannot speak to a mail server, so here sealed messages travel as files. To send and receive through a mailbox, run dSociety Node on a computer. It opens these same apps, with Mail connected. ', h('a', { href: host.howTo('mailbox'), target: '_blank', rel: 'noopener' }, 'How to set it up')),
+      h('section', {}, h('h3', {}, 'Mailbox'), !Bridge.here ? [h('p', { class: 'muted' }, 'A web page cannot speak to a mail server, so here sealed messages travel as files. To send and receive through a mailbox, run dSociety Node on a computer. Your phone can use it from there too. It opens these same apps, with Mail connected. ', h('a', { href: host.howTo('mailbox'), target: '_blank', rel: 'noopener' }, 'How to set it up')),
           h('p', { class: 'small muted' }, 'It has a vault of its own, for all four apps. To carry on there, save a backup below, restore it there, then erase this vault, so that each identity lives in one place.'), field('Address to put on your card', addr)]
+        : Bridge.stranger ? [h('p', { class: 'muted' }, 'dSociety Node' + (Bridge.far ? ' at ' + location.host : '') + ' does not know this browser yet. Until you let it in, Mail cannot use a mailbox here.'), h('div', { class: 'row' }, btn('Let this browser in', 'key-round', () => letIn().catch(fail), 'go')), field('Address to put on your card', addr)]
         : s.account && s.account.kind === 'post' ? [h('p', { class: 'mono' }, 'Mail server at ' + s.account.host), h('p', { class: 'small muted' }, (s.account.ready ? 'Connected. It holds sealed mail for you until this app collects it.' : 'Waiting to be let in.') + ' Server fingerprint ' + Join.serverPrint(s.account.key) + '.'), h('div', { class: 'row' }, !s.account.ready && btn('Show my join code', 'key-round', () => joinCode().catch(fail), 'go'), btn('Change address', 'pencil', () => joinServer().catch(fail)), btn('Leave', 'plug', () => leaveServer().catch(fail)))]
         : s.account ? [h('p', { class: 'mono' }, s.account.addr), h('p', { class: 'small muted' }, s.account.imapHost + ' and ' + s.account.smtpHost + ', both over TLS.'), h('div', { class: 'row' }, btn('Change', 'pencil', () => connectBox().catch(fail)), btn('Disconnect', 'plug', () => disconnect().catch(fail)))]
           : [h('p', { class: 'muted' }, 'You or someone you know can run a mail server with this same program. It needs no email account, and carries sealed mail between its members.'), h('div', { class: 'row' }, btn('Join a mail server', 'key-round', () => joinServer().catch(fail), 'go')),
-            h('p', { class: 'muted' }, 'Or use an email account that offers IMAP and SMTP. The provider carries the mail, but cannot read what you seal.'), h('div', { class: 'row' }, btn('Connect a mailbox', 'plug', () => connectBox().catch(fail)))]),
+            h('p', { class: 'muted' }, 'Or use an email account that offers IMAP and SMTP. The provider carries the mail, but cannot read what you seal.'), h('div', { class: 'row' }, btn('Connect a mailbox', 'plug', () => connectBox().catch(fail)))],
+        Bridge.here && !Bridge.stranger && h('div', { class: 'row' }, btn('Let in another device', 'smartphone', () => letOther().catch(fail)))),
       h('section', {}, h('h3', {}, 'Mail identity'), h('p', { class: 'muted' }, 'Mail signs with an identity of its own, so its fingerprint is not the one you use for files.'), h('div', { class: 'fp' }, Keri.fingerprint(me.i)), s.prints !== 2 && h('p', { class: 'small muted' }, 'Up to version 2.3 it read ' + Keri.fingerprintBefore(me.i) + '. It is the same identity.'), h('p', { class: 'mono muted small' }, me.i),
         h('div', { class: 'row' }, btn('Rotate keys', 'rotate-cw', rotate), btn('Save key log', 'download', () => told().then(() => saveFile('Key event log.txt', enc.encode(s.kel))).catch(fail))),
         h('div', { class: 'kel', tabindex: 0 }, [...kel].reverse().map(({ ked }) => h('div', {}, h('span', { class: 'dim' }, parseInt(ked.s, 16)), h('span', {}, ked.t === 'icp' ? 'Created' : 'Rotated'), h('code', { title: ked.d }, ked.d))))),
@@ -74064,6 +74089,7 @@ const App = (() => {
         'Attachments you save. The saved copy is a plain file.',
         'Old messages, if someone copies your vault and learns the passphrase. They can open what was sealed to you.',
         'A stolen key, until the people you write to have seen your rotation. There are no witnesses watching the log.',
+        Bridge.far && 'The computer at ' + location.host + '. Whoever controls it could change this page to catch your passphrase, and could use the mailbox while it is connected.',
         !Bridge.here && 'The rest of this site. A bad script on any page at the same address could delete this vault, or put up a copy of this page to catch your passphrase.'
       ].filter(Boolean).map(t => h('li', {}, t))), h('p', { class: 'small dim' }, 'The libraries are audited or widely used. This app itself has not had an independent audit.')))]
   }
@@ -74126,7 +74152,7 @@ const App = (() => {
   // Takes a file that belongs to Mail: a sealed message, a card, or a saved email.
   const isMine = u8 => Card.isMagic(u8) || Sealed.isMagic(u8), isEmail = u8 => /^[\\w-]+:[^\\n]*\\r?\\n/.test(new TextDecoder().decode(u8.subarray(0, 400)))
   // inside: for the tests, which forge and tamper.
-  return { inside: { Keri, Vault, Sealed, Card, Join, Mail }, start, open, begin, close, forget, hold: getHold, view: k => k === 'mail' ? draw.all() : k === 'people' ? peopleView() : meView(), go, take, isMine, isEmail, bridged: Bridge.here, program: { raw: Bridge.raw, key: Bridge.key, version: Bridge.version }, get live () { return Vault.open } }
+  return { inside: { Keri, Vault, Sealed, Card, Join, Mail }, start, open, begin, close, forget, hold: getHold, view: k => k === 'mail' ? draw.all() : k === 'people' ? peopleView() : meView(), go, take, isMine, isEmail, bridged: Bridge.here, program: { far: Bridge.far, raw: Bridge.raw, key: Bridge.key, version: Bridge.version }, get live () { return Vault.open } }
 })()
 return App
 })(Vault)
@@ -74161,7 +74187,7 @@ const Move = (() => {
     },
     // What is on its way to this address, or nothing.
     async waiting () {
-      if (!Post.bridged || old || !await Post.program.key()) return []
+      if (!Post.bridged || Post.program.far || old || !await Post.program.key()) return []
       try {
         const { size } = await ask('waiting'); if (!size) return []
         const all = new Uint8Array(size), packs = []; for (let i = 0; i < size;) { const b = new Uint8Array(await (await Post.program.raw('take', { from: i })).arrayBuffer()); if (!b.length) return []; all.set(b, i); i += b.length }
@@ -74642,6 +74668,7 @@ const Shell = (() => {
         'How much you seal. Your key log goes with every sealed file, so whoever gets one can count all your sealed versions, of every file.',
         'A version already sent. Revoking someone or rotating keys does not take it back.',
         'A stolen key, until the people you share with have seen your rotation. There are no witnesses watching the log.',
+        Post.program.far && 'The computer at ' + location.host + '. Whoever controls it could change this page to catch your passphrase.',
         !Post.bridged && 'The rest of this site. A bad script on any page at the same address could delete this vault, or put up a copy of this page to catch your passphrase.'
       ].filter(Boolean).map(t => h('li', {}, t))), h('p', { class: 'small dim' }, 'The libraries are audited or widely used. This app itself has not had an independent audit.')))]
   }
@@ -75515,7 +75542,7 @@ Shell.start().catch(Shell.fail)
 var app_default2;
 var init_app2 = __esm({
   "build/mail/app.csp"() {
-    app_default2 = "default-src 'none'; script-src 'sha256-4Zt41ID1EMRSqtvbT+jznWEookUCBNWJ1pocGz4t6Xg=' 'sha256-OAssa8/Hm3QtK44+l6B2Oi9teTOdvIQUe1P01WfGZMQ='; style-src 'sha256-mz6mPzABL/fSid5uZNkwr0u2vxPdBkcwK8cDAcUHxjY='; font-src data:; img-src blob: data: 'self'; connect-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types pdoc-xml psheet-xml pmail-inert ProseMirrorClipboard";
+    app_default2 = "default-src 'none'; script-src 'sha256-4Zt41ID1EMRSqtvbT+jznWEookUCBNWJ1pocGz4t6Xg=' 'sha256-tA3bPXpG/3IA3Zaser1+vUWpz4vFeXC5rSEzE4wxwFk='; style-src 'sha256-mz6mPzABL/fSid5uZNkwr0u2vxPdBkcwK8cDAcUHxjY='; font-src data:; img-src blob: data: 'self'; connect-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types pdoc-xml psheet-xml pmail-inert ProseMirrorClipboard";
   }
 });
 
@@ -75614,8 +75641,9 @@ import crypto10 from "node:crypto";
 import fs5 from "node:fs";
 import os4 from "node:os";
 import path4 from "node:path";
+import zlib3 from "node:zlib";
 import { spawn as spawn2 } from "node:child_process";
-var args, arg, PORT, COMMAND, NAME, PLAIN, HOSTS, ORIGIN, IDLE, MAX_MAIL, Refused, need, only, int, text, host, address, why, same, DIR, FILE, SAFARI, SELF, AT4, readKey, newKey, last, key, TEN, STARTED, used, sign2, makePass, redeem, PARCEL, parcel, late, unpack, session, post, timer, drop, touch, live, inbox, ask, ids, OPS, BESIDE, HEAD, body, queue, answer, OPTIONS, server, second, SECOND, OLDER, run2, enter, launch, open;
+var args, option, PORT, GIVEN, COMMAND, NAME, PLAIN, HOSTS, ORIGIN, FAR, PLACES, IDLE, MAX_MAIL, Refused, need, only, int, text, host, address, why, same, DIR, FILE, SAFARI, SELF, AT4, readKey, newKey, last, key, TEN, STARTED, used, sign2, makePass, redeem, CROCK, codes, blur, makeCode, redeemCode, PARCEL, parcel, late, unpack, boxes, boxOf, drop, touch, live, inbox, ask, ids, OPS, NEAR, BESIDE, HEAD, TAG, PACKED, FARHEAD, body, answer, OPTIONS, server, second, SECOND, OLDER, run2, say, enter, launch, open;
 var init_bridge = __esm({
   async "src/mail/bridge.mjs"() {
     init_imap_flow();
@@ -75626,17 +75654,23 @@ var init_bridge = __esm({
     init_icons();
     init_channel();
     args = process.argv.slice(2);
-    arg = args.indexOf("--port");
-    PORT = arg >= 0 ? Number(args.splice(arg, 2)[1]) : 8025;
+    option = (name3) => {
+      const i = args.indexOf("--" + name3);
+      return i < 0 ? void 0 : args.splice(i, 2)[1] || "";
+    };
+    PORT = Number(option("port") ?? 8025);
+    GIVEN = option("url");
     COMMAND = args.shift() || "run";
     if (args.length || !["run", "open", "link", "new-key"].includes(COMMAND)) {
       console.error(`Use one of these. Add --port and a number if yours is not 8025.
 
   node dsociety-node.mjs            run the apps on this computer
   node dsociety-node.mjs open       open them in your browser, while it is running
-  node dsociety-node.mjs link       print a link to open, instead
+  node dsociety-node.mjs link       print a link and a code, to let in another browser or device
   node dsociety-node.mjs new-key    shut out every browser that was let in
-  node dsociety-node.mjs server     run a mail server for a group`);
+  node dsociety-node.mjs server     run a mail server for a group
+
+To use it from other devices, start it with --url and an https address that leads to it. How: https://www.dsociety.io/apps/#phone`);
       process.exit(1);
     }
     if (!Number.isInteger(PORT) || PORT < 1024 || PORT > 65535) {
@@ -75647,6 +75681,22 @@ var init_bridge = __esm({
     PLAIN = "127.0.0.1";
     HOSTS = [NAME, PLAIN].map((n) => n + ":" + PORT);
     ORIGIN = "http://" + HOSTS[0];
+    FAR = (() => {
+      if (GIVEN === void 0) return null;
+      const stop = (why2) => {
+        console.error(why2);
+        process.exit(1);
+      };
+      if (COMMAND !== "run") stop("--url goes with the command that starts the program. The others ask the running program for it.");
+      try {
+        const u = new URL(GIVEN);
+        if (u.protocol === "https:" && u.href === u.origin + "/" && /^(?=.{4,253}$)[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(u.hostname)) return { host: u.host, origin: u.origin };
+      } catch {
+      }
+      stop("Use --url with an https address and nothing after the name, such as --url https://node.example.org");
+    })();
+    PLACES = new Map(HOSTS.map((h) => [h, "http://" + h]));
+    if (FAR) PLACES.set(FAR.host, FAR.origin);
     IDLE = 15 * 6e4;
     MAX_MAIL = 4e7;
     Refused = class extends Error {
@@ -75724,6 +75774,21 @@ var init_bridge = __esm({
       used.set(m[1], at);
       return true;
     };
+    CROCK = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+    codes = /* @__PURE__ */ new Map();
+    blur = (c) => crypto10.createHash("sha256").update(c).digest("hex");
+    makeCode = () => {
+      const c = [...crypto10.randomBytes(16)].map((b) => CROCK[b & 31]).join(""), now = Date.now();
+      for (const [k, v] of codes) if (v.till < now || codes.size > 50) codes.delete(k);
+      codes.set(blur(c), { till: now + TEN, key: key() });
+      return c.match(/.{4}/g).join("-");
+    };
+    redeemCode = (given) => {
+      if (typeof given !== "string" || given.length > 60) return false;
+      const h = blur(given.toUpperCase().replace(/[^0-9A-Z]/g, "").replace(/O/g, "0").replace(/[IL]/g, "1")), c = codes.get(h);
+      codes.delete(h);
+      return !!c && c.till > Date.now() && same(c.key, key());
+    };
     PARCEL = 512e6;
     parcel = null;
     late = null;
@@ -75731,15 +75796,27 @@ var init_bridge = __esm({
       clearTimeout(late);
       parcel = null;
     };
-    session = null;
-    post = null;
-    timer = null;
-    drop = () => {
-      clearTimeout(timer);
-      if (post) post.sock.destroy();
-      post = null;
-      const s = session;
-      session = null;
+    boxes = /* @__PURE__ */ new Map();
+    boxOf = (id2) => {
+      let b = boxes.get(id2);
+      if (b) boxes.delete(id2);
+      else b = { session: null, post: null, timer: null, queue: Promise.resolve(), busy: 0 };
+      boxes.set(id2, b);
+      for (const [k, o] of boxes) {
+        if (boxes.size <= 24) break;
+        if (o !== b && !o.busy) {
+          drop(o);
+          boxes.delete(k);
+        }
+      }
+      return b;
+    };
+    drop = (b) => {
+      clearTimeout(b.timer);
+      if (b.post) b.post.sock.destroy();
+      b.post = null;
+      const s = b.session;
+      b.session = null;
       if (s) {
         try {
           s.smtp.close();
@@ -75753,21 +75830,21 @@ var init_bridge = __esm({
         });
       }
     };
-    touch = () => {
-      clearTimeout(timer);
-      timer = setTimeout(drop, IDLE);
-      timer.unref();
+    touch = (b) => {
+      clearTimeout(b.timer);
+      b.timer = setTimeout(drop, IDLE, b);
+      b.timer.unref();
     };
-    live = () => {
-      if (!session || !session.imap.usable) {
-        drop();
+    live = (b) => {
+      if (!b.session || !b.session.imap.usable) {
+        drop(b);
         throw new Refused("not connected");
       }
-      touch();
-      return session;
+      touch(b);
+      return b.session;
     };
-    inbox = async (fn) => {
-      const s = live(), lock = await s.imap.getMailboxLock("INBOX");
+    inbox = async (b, fn) => {
+      const s = live(b), lock = await s.imap.getMailboxLock("INBOX");
       try {
         return await fn(s.imap, s);
       } catch (e) {
@@ -75776,13 +75853,13 @@ var init_bridge = __esm({
         lock.release();
       }
     };
-    ask = async (head, body2, max = 65536) => {
-      if (!post || post.sock.destroyed) {
-        drop();
+    ask = async (b, head, body2, max = 65536) => {
+      if (!b.post || b.post.sock.destroyed) {
+        drop(b);
         throw new Refused("not connected");
       }
-      touch();
-      const mine = post, slow = setTimeout(() => mine.sock.destroy(), 12e4);
+      touch(b);
+      const mine = b.post, slow = setTimeout(() => mine.sock.destroy(), 12e4);
       try {
         await mine.send(head, body2);
         const r = await mine.receive(() => max);
@@ -75790,7 +75867,7 @@ var init_bridge = __esm({
         return r;
       } catch (e) {
         if (e instanceof Refused) throw e;
-        drop();
+        if (b.post === mine) drop(b);
         throw new Refused("not connected");
       } finally {
         clearTimeout(slow);
@@ -75798,47 +75875,47 @@ var init_bridge = __esm({
     };
     ids = (v) => (Array.isArray(v) ? v : []).filter((x) => typeof x === "string" && /^E[\w-]{43}$/.test(x)).slice(0, 256);
     OPS = {
-      async postopen(a) {
+      async postopen(a, b) {
         only(a, ["host", "port", "key", "seed"]);
         const c = { host: host(a.host), port: int(a.port, 1, 65535), key: text(a.key, 43), seed: text(a.seed, 43) };
         need(/^[\w-]{43}$/.test(c.key) && /^[\w-]{43}$/.test(c.seed), "Bad request");
-        drop();
+        drop(b);
         try {
-          post = await dial(c);
+          b.post = await dial(c);
         } catch (e) {
           throw new Refused(e.code === "SILENT" ? "silent" : why(e, c.host));
         }
-        touch();
+        touch(b);
         return { ok: true };
       },
-      async postlist(a) {
+      async postlist(a, b) {
         only(a, []);
-        const { head } = await ask({ op: "list" });
+        const { head } = await ask(b, { op: "list" });
         return { items: (Array.isArray(head.items) ? head.items : []).filter((i) => i && Number.isSafeInteger(i.n) && Number.isSafeInteger(i.size)).slice(0, 500).map((i) => ({ n: i.n, size: i.size })) };
       },
-      async postget(a) {
+      async postget(a, b) {
         only(a, ["n"]);
-        return (await ask({ op: "get", id: int(a.n, 1, 1e15) }, void 0, 2e7)).body;
+        return (await ask(b, { op: "get", id: int(a.n, 1, 1e15) }, void 0, 2e7)).body;
       },
-      async postdrop(a) {
+      async postdrop(a, b) {
         only(a, ["n"]);
-        await ask({ op: "drop", id: int(a.n, 1, 1e15) });
+        await ask(b, { op: "drop", id: int(a.n, 1, 1e15) });
         return { ok: true };
       },
-      async postput(a) {
+      async postput(a, b) {
         only(a, ["raw"]);
         need(typeof a.raw === "string", "Bad request");
         const raw = Buffer.from(a.raw, "base64url");
         need(raw.length > 0 && raw.length <= 2e7, "That message is too large.");
-        const { head } = await ask({ op: "put" }, raw).catch((e) => {
+        const { head } = await ask(b, { op: "put" }, raw).catch((e) => {
           throw /Not a sealed message/.test(e.message) ? new Refused("This mail server runs a version before 2.4, which does not know messages from this one. Ask whoever runs it to update the program. Nothing was sent.") : e;
         });
         return { ok: head.ok === true, missing: ids(head.missing), full: ids(head.full) };
       },
-      async connect(a) {
+      async connect(a, b) {
         only(a, ["imapHost", "imapPort", "smtpHost", "smtpPort", "user", "pass"]);
         const c = { imapHost: host(a.imapHost), imapPort: int(a.imapPort, 1, 65535), smtpHost: host(a.smtpHost), smtpPort: int(a.smtpPort, 1, 65535), user: text(a.user, 320), pass: text(a.pass, 1024) };
-        drop();
+        drop(b);
         const tls5 = { minVersion: "TLSv1.2", rejectUnauthorized: true }, plainStart = c.imapPort === 143;
         const imap = new ImapFlow({ host: c.imapHost, port: c.imapPort, secure: !plainStart, ...plainStart ? { doSTARTTLS: true } : {}, auth: { user: c.user, pass: c.pass }, logger: false, disableAutoIdle: true, tls: tls5, connectionTimeout: 2e4, greetingTimeout: 15e3, socketTimeout: IDLE + 6e4 });
         imap.on("error", () => {
@@ -75863,17 +75940,17 @@ var init_bridge = __esm({
         }
         let trash = null;
         try {
-          trash = (await imap.list()).find((b) => b.specialUse === "\\Trash")?.path || null;
+          trash = (await imap.list()).find((b2) => b2.specialUse === "\\Trash")?.path || null;
         } catch {
         }
-        session = { imap, smtp, trash, imapHost: c.imapHost, smtpHost: c.smtpHost };
-        touch();
+        b.session = { imap, smtp, trash, imapHost: c.imapHost, smtpHost: c.smtpHost };
+        touch(b);
         return { ok: true };
       },
-      async list(a) {
+      async list(a, b) {
         only(a, ["after", "before", "limit"]);
         const after = int(a.after ?? 0, 0, 2 ** 32), before = int(a.before ?? 0, 0, 2 ** 32), limit2 = int(a.limit ?? 100, 1, 500);
-        return inbox(async (imap) => {
+        return inbox(b, async (imap) => {
           await imap.noop();
           const validity = String(imap.mailbox.uidValidity), out = { validity, more: false, items: [] };
           if (!imap.mailbox.exists || before === 1) return out;
@@ -75886,36 +75963,36 @@ var init_bridge = __esm({
           return out;
         });
       },
-      async fetch(a) {
+      async fetch(a, b) {
         only(a, ["uid"]);
         const uid = int(a.uid, 1, 2 ** 32);
-        return inbox(async (imap) => {
+        return inbox(b, async (imap) => {
           const m = await imap.fetchOne(String(uid), { source: { maxLength: MAX_MAIL } }, { uid: true });
           need(m && m.source, "gone");
           return m.source;
         });
       },
-      async seen(a) {
+      async seen(a, b) {
         only(a, ["uid"]);
         const uid = int(a.uid, 1, 2 ** 32);
-        return inbox(async (imap) => {
+        return inbox(b, async (imap) => {
           await imap.messageFlagsAdd(String(uid), ["\\Seen"], { uid: true });
           return { ok: true };
         });
       },
-      async trash(a) {
+      async trash(a, b) {
         only(a, ["uid"]);
         const uid = int(a.uid, 1, 2 ** 32);
-        return inbox(async (imap, s) => {
+        return inbox(b, async (imap, s) => {
           if (!s.trash) return { ok: false };
           await imap.messageMove(String(uid), s.trash, { uid: true });
           return { ok: true };
         });
       },
-      async send(a) {
+      async send(a, b) {
         only(a, ["from", "to", "raw"]);
         need(Array.isArray(a.to) && a.to.length > 0 && a.to.length <= 256 && typeof a.raw === "string", "Bad request");
-        const envelope = { from: address(a.from), to: a.to.map(address) }, raw = Buffer.from(a.raw, "base64url"), s = live();
+        const envelope = { from: address(a.from), to: a.to.map(address) }, raw = Buffer.from(a.raw, "base64url"), s = live(b);
         need(raw.length > 0 && raw.length <= MAX_MAIL, "That message is too large.");
         try {
           const r = await s.smtp.sendMail({ envelope, raw });
@@ -75924,10 +76001,14 @@ var init_bridge = __esm({
           throw new Refused(why(e, s.smtpHost));
         }
       },
-      async bye(a) {
+      async bye(a, b) {
         only(a, []);
-        drop();
+        drop(b);
         return { ok: true };
+      },
+      async code(a) {
+        only(a, []);
+        return { code: makeCode(), url: FAR ? FAR.origin : "" };
       },
       async pass(a) {
         only(a, []);
@@ -75971,8 +76052,12 @@ var init_bridge = __esm({
         return { ok: true };
       }
     };
-    BESIDE = ["pass", "hand", "waiting", "take", "handed"];
+    NEAR = ["pass", "hand", "waiting", "take", "handed"];
+    BESIDE = ["code", ...NEAR];
     HEAD = { "Content-Security-Policy": app_default2.trim() + "; frame-ancestors 'none'", "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer", "Cross-Origin-Opener-Policy": "same-origin", "Cross-Origin-Resource-Policy": "same-origin", "Cross-Origin-Embedder-Policy": "require-corp", "Permissions-Policy": "camera=(), microphone=(), geolocation=()", "Cache-Control": "no-store" };
+    TAG = crypto10.createHash("sha256").update(app_default + app_default2).digest("hex").slice(0, 32);
+    PACKED = FAR && zlib3.gzipSync(app_default, { level: 9 });
+    FARHEAD = { ...HEAD, "Strict-Transport-Security": "max-age=31536000" };
     body = (req, max) => new Promise((res, rej) => {
       const parts = [];
       let n = 0;
@@ -75986,7 +76071,6 @@ var init_bridge = __esm({
       req.on("end", () => res(Buffer.concat(parts)));
       req.on("error", rej);
     });
-    queue = Promise.resolve();
     answer = async (req, res) => {
       const silence = () => req.socket.destroy();
       const app = req.method === "GET" && /^\/(?:(?:docs|sheets|text|mail)\/?)?$/.test(req.url);
@@ -75994,37 +76078,50 @@ var init_bridge = __esm({
         res.writeHead(302, { Location: (/(Chrome|Firefox)\//.test(req.headers["user-agent"]) ? ORIGIN : "http://" + HOSTS[1]) + req.url });
         return res.end();
       }
-      if (!HOSTS.includes(req.headers.host)) return silence();
+      const origin = PLACES.get(req.headers.host), far = !!FAR && origin === FAR.origin, HEADS = far ? FARHEAD : HEAD;
+      if (!origin) return silence();
+      if (app && far) {
+        const h = { ...HEADS, "Cache-Control": "no-cache", ETag: `"${TAG}"`, Vary: "Accept-Encoding" };
+        if (String(req.headers["if-none-match"]).includes(TAG)) {
+          res.writeHead(304, h);
+          return res.end();
+        }
+        const zip = /\bgzip\b/.test(req.headers["accept-encoding"]);
+        res.writeHead(200, { ...h, "Content-Type": "text/html; charset=utf-8", ...zip ? { "Content-Encoding": "gzip" } : {} });
+        return res.end(zip ? PACKED : app_default);
+      }
       if (app) {
         res.writeHead(200, { ...HEAD, "Content-Type": "text/html; charset=utf-8" });
         return res.end(app_default);
       }
       if (req.method === "GET" && req.url === "/manifest.webmanifest") {
-        res.writeHead(200, { ...HEAD, "Content-Type": "application/manifest+json" });
+        res.writeHead(200, { ...HEADS, "Content-Type": "application/manifest+json" });
         return res.end(app_default3);
       }
       if (req.method === "GET" && Object.hasOwn(icons_default, req.url)) {
-        res.writeHead(200, { ...HEAD, "Content-Type": "image/png" });
+        res.writeHead(200, { ...HEADS, "Content-Type": "image/png" });
         return res.end(icons_default[req.url]);
       }
       if (req.method === "GET" && req.url === "/version") {
-        res.writeHead(200, { ...HEAD, "Content-Type": "text/plain" });
-        return res.end("2.5.0");
+        res.writeHead(200, { ...HEADS, "Content-Type": "text/plain" });
+        return res.end("2.6.0");
       }
       const op = /^\/api\/([a-z]+)$/.exec(req.url)?.[1];
-      if (req.method !== "POST" || !op || req.headers.origin !== "http://" + req.headers.host || req.headers["content-type"] !== "application/json") return silence();
+      if (req.method !== "POST" || !op || req.headers.origin !== origin || req.headers["content-type"] !== "application/json") return silence();
       if (op === "enter") {
         let a = null;
         try {
           a = JSON.parse((await body(req, 1024)).toString("utf8"));
         } catch {
         }
-        if (!redeem(a?.pass)) return silence();
-        res.writeHead(200, { ...HEAD, "Content-Type": "application/json" });
-        return res.end(JSON.stringify({ key: key(), version: "2.5.0" }));
+        if (!redeem(a?.pass) && !redeemCode(a?.code)) return silence();
+        res.writeHead(200, { ...HEADS, "Content-Type": "application/json" });
+        return res.end(JSON.stringify({ key: key(), version: "2.6.0", url: FAR ? FAR.origin : "" }));
       }
-      if (!Object.hasOwn(OPS, op) || !same(req.headers["x-dsociety-key"], key())) return silence();
+      if (!Object.hasOwn(OPS, op) || far && NEAR.includes(op) || !same(req.headers["x-dsociety-key"], key())) return silence();
+      const id2 = req.headers["x-dsociety-page"] || "", b = boxOf(/^[\w-]{22}$/.test(id2) ? id2 : "");
       let out, status2 = 200;
+      b.busy++;
       try {
         const raw = await body(req, /^(send|postput)$/.test(op) ? MAX_MAIL * 1.4 : op === "hand" ? 8e6 : 16384);
         let args2;
@@ -76033,29 +76130,31 @@ var init_bridge = __esm({
         } catch {
           throw new Refused("Bad request");
         }
-        const run3 = BESIDE.includes(op) ? OPS[op](args2) : queue.then(() => OPS[op](args2));
-        if (!BESIDE.includes(op)) queue = run3.catch(() => {
+        const run3 = BESIDE.includes(op) ? OPS[op](args2, b) : b.queue.then(() => OPS[op](args2, b));
+        if (!BESIDE.includes(op)) b.queue = run3.catch(() => {
         });
         out = await run3;
       } catch (e) {
         if (res.destroyed) return;
         status2 = 400;
         out = { error: e instanceof Refused ? e.message : "The program could not do that." };
+      } finally {
+        b.busy--;
       }
       const bin = Buffer.isBuffer(out);
-      res.writeHead(status2, { ...HEAD, "Content-Type": bin ? "application/octet-stream" : "application/json" });
+      res.writeHead(status2, { ...HEADS, "Content-Type": bin ? "application/octet-stream" : "application/json" });
       res.end(bin ? out : JSON.stringify(out));
     };
-    OPTIONS = { maxHeaderSize: 8192, headersTimeout: 1e4, requestTimeout: 3e5 };
+    OPTIONS = { maxHeaderSize: 8192, headersTimeout: 1e4, requestTimeout: 3e5, ...FAR ? { keepAliveTimeout: 15e4 } : {} };
     server = http2.createServer(OPTIONS, answer);
     second = http2.createServer(OPTIONS, answer);
     SECOND = "::1";
-    OLDER = (v) => `Another version of this program (${v || "older than 2.2"}) is running on port ${PORT}. This file is ${"2.5.0"}. Stop that one, then start this one.
+    OLDER = (v, url) => `Another version of this program (${v || "older than 2.2"}) is running on port ${PORT}. This file is ${"2.6.0"}. Stop that one, then start this one.
 
 If pm2 runs it, find its name with  pm2 list  and then, in this folder:
 
   pm2 delete <its name>
-  pm2 start ${SELF.slice(5)} --name dsociety${AT4 && " --" + AT4}
+  pm2 start ${SELF.slice(5)} --name dsociety${AT4 || url ? " --" + AT4 + (url ? " --url " + url : "") : ""}
   pm2 save`;
     run2 = () => {
       let lasts = true;
@@ -76075,37 +76174,38 @@ If pm2 runs it, find its name with  pm2 list  and then, in this folder:
       server.on("error", async (e) => {
         if (e.code !== "EADDRINUSE") return stop(e.message);
         const there = await enter(makePass(key())), ours = there && there.key && same(there.key, key());
-        stop(ours && there.version !== "2.5.0" ? OLDER(there.version) : `Port ${PORT} is in use. dSociety Node may already be running: try  ${SELF} open${AT4}
+        stop(ours && there.version !== "2.6.0" ? OLDER(there.version, FAR?.origin) : `Port ${PORT} is in use. dSociety Node may already be running: try  ${SELF} open${AT4}
 Your vault belongs to the port it was made on, so close the other program before you try another port.`);
       });
-      const ready = () => console.log(process.stdout.isTTY || !lasts ? `dSociety Node is running on this computer only.
+      const far = FAR ? `
+Other devices reach it at ${FAR.origin}/ once your proxy leads there. To let one in, run  ${SELF} link${AT4}` : "";
+      const ready = () => console.log(process.stdout.isTTY || !lasts ? `dSociety Node is running on this computer${FAR ? "" : " only"}.
 
   Open  ${ORIGIN}/#${makePass(last)}
 
 That link works once, within 10 minutes. The browser you open it in is then remembered, so bookmark ${ORIGIN}/
 ${SAFARI}
-For another link, run  ${SELF} open${AT4}
-Stop this program with Ctrl+C.` : `dSociety Node is running on this computer only, at ${ORIGIN}/
-To let a browser in, run  ${SELF} open${AT4}`);
+For another link, run  ${SELF} open${AT4}${far && "\n" + far + "\n"}
+Stop this program with Ctrl+C.` : `dSociety Node is running on this computer${FAR ? "" : " only"}, at ${ORIGIN}/
+To let a browser in, run  ${SELF} open${AT4}${far}`);
       second.on("error", (e) => e.code === "EADDRINUSE" ? stop(`Another program has port ${PORT} at this computer's second address, ${SECOND}. Close it first, because a browser could take it for this one.`) : ready());
       server.listen(PORT, PLAIN, () => second.listen(PORT, SECOND, ready));
       for (const s of ["SIGINT", "SIGTERM"]) process.on(s, () => {
-        drop();
+        for (const b of boxes.values()) drop(b);
         server.close();
         second.close();
         setTimeout(() => process.exit(0), 300);
       });
     };
-    enter = (pass) => new Promise((done) => {
-      const r = http2.request({ host: PLAIN, port: PORT, path: "/api/enter", method: "POST", timeout: 5e3, headers: { Host: HOSTS[1], Origin: "http://" + HOSTS[1], "Content-Type": "application/json" } }, (m) => {
+    say = (op, args2, more = {}) => new Promise((done) => {
+      const r = http2.request({ host: PLAIN, port: PORT, path: "/api/" + op, method: "POST", timeout: 5e3, headers: { Host: HOSTS[1], Origin: "http://" + HOSTS[1], "Content-Type": "application/json", ...more } }, (m) => {
         let b = "";
         m.on("data", (d) => {
           if (b.length < 1e3) b += d;
         });
         m.on("end", () => {
           try {
-            const r2 = JSON.parse(b);
-            done({ key: String(r2.key || ""), version: String(r2.version || "").replace(/[^\w.-]/g, "").slice(0, 20) });
+            done(JSON.parse(b) || {});
           } catch {
             done({});
           }
@@ -76113,8 +76213,12 @@ To let a browser in, run  ${SELF} open${AT4}`);
       });
       r.on("timeout", () => r.destroy());
       r.on("error", (e) => done(e.code === "ECONNREFUSED" ? null : {}));
-      r.end(JSON.stringify({ pass }));
+      r.end(JSON.stringify(args2));
     });
+    enter = async (pass) => {
+      const r = await say("enter", { pass });
+      return r && { key: String(r.key || ""), version: String(r.version || "").replace(/[^\w.-]/g, "").slice(0, 20), url: /^https:\/\/[a-z0-9.:-]{4,260}$/.test(r.url) ? r.url : "" };
+    };
     launch = (url) => {
       const [cmd, list3] = process.platform === "darwin" ? ["open", [url]] : process.platform === "win32" ? ["cmd", ["/c", "start", '""', url]] : ["xdg-open", [url]];
       const c = spawn2(cmd, list3, { stdio: "ignore", detached: true, windowsVerbatimArguments: true, windowsHide: true });
@@ -76130,9 +76234,26 @@ To let a browser in, run  ${SELF} open${AT4}`);
       const got = await enter(makePass(k || "none"));
       if (got === null) stop(`dSociety Node is not running on port ${PORT}. Start it with  ${SELF}${AT4}`);
       if (!k || got.key !== k) stop(`Something answers on port ${PORT}, but not to the key in ${FILE}. It may be an older version, or one that another user started. Restart it from this account, then try again.`);
-      if (got.version !== "2.5.0") stop(OLDER(got.version));
+      if (got.version !== "2.6.0") stop(OLDER(got.version, got.url));
       const url = ORIGIN + "/#" + makePass(k);
-      if (show2) return console.log(url);
+      if (show2) {
+        const { code } = await say("code", {}, { "X-DSociety-Key": k });
+        return console.log(`Open this in the browser you want to let in${got.url ? `, on this computer:
+
+  ${url}
+
+or on another device:
+
+  ${got.url}/#${makePass(k)}` : `:
+
+  ${url}`}
+
+An app on a Home Screen or in the Dock needs a code instead. Enter it there, in Mail, under This device:
+
+  ${/^[0-9A-Z-]{19}$/.test(code) ? code : "There is none. Try again."}
+
+Each works once, within 10 minutes.`);
+      }
       launch(url);
       console.log(`Opening the dSociety apps in your default browser.
 

@@ -1,7 +1,7 @@
 /* dSociety Docs, Sheets, Text and Mail: an offline copy.
    With a connection, pages come from the site, so an update is never held back. Without one, or if the site is slow or broken, they come from the copy.
    The copy is taken as one set, because the pages share a vault. It holds the pages themselves and nothing that anybody writes in them. */
-const CACHE = 'dsociety-apps-6c2730d36515739a'
+const CACHE = 'dsociety-apps-04317eb310524852'
 const PAGES = ["./","./docs/","./sheets/","./text/","./mail/"], FILES = [...PAGES, ...["./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png"]]
 const base = new URL('./', self.location)
 const keyOf = address => {

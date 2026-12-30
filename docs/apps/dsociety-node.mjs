@@ -15100,7 +15100,7 @@ var init_post = __esm({
         return this.list;
       }
     };
-    run = async ({ dir, port, host: host2, shown, custom }) => {
+    run = async ({ dir, port, host: host2, shown: shown2, custom }) => {
       const me = loadKey(dir, true), key2 = Buffer.from(me.publicKey).toString("base64url"), store2 = new Store(dir), roster = new Roster(dir), live2 = /* @__PURE__ */ new Map(), seenFile = files(dir).seen;
       let seen = {};
       try {
@@ -15211,13 +15211,13 @@ var init_post = __esm({
       server2.maxConnections = LIMIT.sockets;
       server2.on("error", (e) => die(e.code === "EADDRINUSE" ? `Port ${port} is in use. The mail server may already be running.` : e.message));
       server2.listen(port, host2, () => {
-        const nets = Object.values(os.networkInterfaces()).flat().filter((a) => a.family === "IPv4" && !a.internal).map((a) => a.address), names2 = shown ? [shown] : nets.length ? nets : ["127.0.0.1"];
+        const nets = Object.values(os.networkInterfaces()).flat().filter((a) => a.family === "IPv4" && !a.internal).map((a) => a.address), names2 = shown2 ? [shown2] : nets.length ? nets : ["127.0.0.1"];
         console.log(`dSociety mail server is running on TCP port ${port}, for ${plural(members().filter((m) => !m.revoked).length)}.
 
 Give people this address:
 
 ${names2.map((h) => "  " + Join.address(h, port, key2)).join("\n")}
-${shown ? "" : "\nThat works on this network. For people elsewhere, open the port and start with --public <name or address>.\n"}
+${shown2 ? "" : "\nThat works on this network. For people elsewhere, open the port and start with --public <name or address>.\n"}
 Server fingerprint  ${Join.serverPrint(key2)}
 
 They send you a join code. Add it from another window:
@@ -66582,10 +66582,10 @@ var app_default;
 var init_app = __esm({
   "build/mail/app.html"() {
     app_default = `<!DOCTYPE html>
-<html lang="en-AU" data-app="mail" data-bridge="on" data-version="2.6.0">
+<html lang="en-AU" data-app="mail" data-bridge="on" data-version="2.7.0">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4Zt41ID1EMRSqtvbT+jznWEookUCBNWJ1pocGz4t6Xg=' 'sha256-tA3bPXpG/3IA3Zaser1+vUWpz4vFeXC5rSEzE4wxwFk='; style-src 'sha256-mz6mPzABL/fSid5uZNkwr0u2vxPdBkcwK8cDAcUHxjY='; font-src data:; img-src blob: data: 'self'; connect-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types pdoc-xml psheet-xml pmail-inert ProseMirrorClipboard">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4Zt41ID1EMRSqtvbT+jznWEookUCBNWJ1pocGz4t6Xg=' 'sha256-+PAwMrfSlmk40eAIByMoo9i7pbgAOtFw1+/8FUCJcIU='; style-src 'sha256-xLY6fQdU8KdefmXqmAhUUtBzEA5LoUkq4kqcYpuRFVQ='; font-src data:; img-src blob: data: 'self'; connect-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types pdoc-xml psheet-xml pmail-inert ProseMirrorClipboard">
 <meta name="referrer" content="no-referrer">
 <title>dSociety Apps</title>
 <meta name="description" content="Email that only people you have checked can read. Every message is sealed before it leaves, and signed with an identity you hold.">
@@ -68097,6 +68097,124 @@ dialog .row.end {
 .doc .page.busy {
   opacity: .5;
 }
+.doc .grips {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.doc .grips > div {
+  position: absolute;
+}
+.doc .gx {
+  width: 11px;
+  cursor: col-resize;
+}
+.doc .gy {
+  height: 11px;
+  cursor: row-resize;
+}
+.doc .gx::before,
+.doc .gy::before {
+  content: "";
+  position: absolute;
+  background: #e8732a;
+  opacity: 0;
+}
+.doc .gx::before {
+  inset: 0 4px;
+}
+.doc .gy::before {
+  inset: 4px 0;
+}
+.doc .gx:hover::before,
+.doc .gy:hover::before {
+  opacity: .85;
+}
+.doc .grips i {
+  position: absolute;
+  display: none;
+  touch-action: none;
+  pointer-events: auto;
+}
+.doc .grips.on i {
+  display: block;
+}
+.doc .grips i::before {
+  content: "";
+  position: absolute;
+  background: #e8732a;
+  border: 1.5px solid #fff;
+  border-radius: 5px;
+  box-shadow: 0 1px 3px rgb(23 19 29/.35);
+}
+.doc .gx i {
+  left: -9px;
+  top: -19px;
+  width: 29px;
+  height: 22px;
+}
+.doc .gx i::before {
+  left: 10px;
+  top: 5px;
+  width: 9px;
+  height: 14px;
+}
+.doc .gy i {
+  left: -19px;
+  top: -9px;
+  width: 22px;
+  height: 29px;
+}
+.doc .gy i::before {
+  left: 5px;
+  top: 10px;
+  width: 14px;
+  height: 9px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .doc .gx,
+  .doc .gy {
+    pointer-events: auto;
+    touch-action: none;
+  }
+}
+.doc .grips.busy .gx,
+.doc .grips.busy .gy {
+  visibility: hidden;
+}
+.doc .guide {
+  width: 0;
+  border-left: 2px solid #c7501a;
+  z-index: 2;
+}
+.doc .guide.h {
+  width: auto;
+  height: 0;
+  border-left: 0;
+  border-top: 2px solid #c7501a;
+}
+.doc .guide b {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #1d1528;
+  color: #fff;
+  font: 600 12.5px/1.5 var(--sans);
+  white-space: pre;
+}
+.two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: end;
+}
+.two .pick {
+  margin-bottom: 4px;
+}
 .sheet #edit {
   height: 100%;
   display: grid;
@@ -69463,7 +69581,7 @@ var V=(()=>{var T2=Object.create;var Ti=Object.defineProperty;var O2=Object.getO
 </script>
 <script>
 'use strict';
-const ICONS = {"arrow-down-a-z":[["path",{"d":"m3 16 4 4 4-4"}],["path",{"d":"M7 20V4"}],["path",{"d":"M20 8h-5"}],["path",{"d":"M15 10V6.5a2.5 2.5 0 0 1 5 0V10"}],["path",{"d":"M15 14h5l-5 6h5"}]],"arrow-down-z-a":[["path",{"d":"m3 16 4 4 4-4"}],["path",{"d":"M7 4v16"}],["path",{"d":"M15 4h5l-5 6h5"}],["path",{"d":"M15 20v-3.5a2.5 2.5 0 0 1 5 0V20"}],["path",{"d":"M20 18h-5"}]],"arrow-left":[["path",{"d":"m12 19-7-7 7-7"}],["path",{"d":"M19 12H5"}]],"arrow-right":[["path",{"d":"M5 12h14"}],["path",{"d":"m12 5 7 7-7 7"}]],"baseline":[["path",{"d":"M4 20h16"}],["path",{"d":"m6 16 6-12 6 12"}],["path",{"d":"M8 12h8"}]],"between-horizontal-end":[["rect",{"width":"13","height":"7","x":"3","y":"3","rx":"1"}],["path",{"d":"m22 15-3-3 3-3"}],["rect",{"width":"13","height":"7","x":"3","y":"14","rx":"1"}]],"between-horizontal-start":[["rect",{"width":"13","height":"7","x":"8","y":"3","rx":"1"}],["path",{"d":"m2 9 3 3-3 3"}],["rect",{"width":"13","height":"7","x":"8","y":"14","rx":"1"}]],"between-vertical-end":[["rect",{"width":"7","height":"13","x":"3","y":"3","rx":"1"}],["path",{"d":"m9 22 3-3 3 3"}],["rect",{"width":"7","height":"13","x":"14","y":"3","rx":"1"}]],"between-vertical-start":[["rect",{"width":"7","height":"13","x":"3","y":"8","rx":"1"}],["path",{"d":"m15 2-3 3-3-3"}],["rect",{"width":"7","height":"13","x":"14","y":"8","rx":"1"}]],"bold":[["path",{"d":"M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8"}]],"boxes":[["path",{"d":"M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3z"}],["path",{"d":"m7 16.5-4.74-2.85"}],["path",{"d":"m7 16.5 5-3"}],["path",{"d":"M7 16.5v5.17"}],["path",{"d":"M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z"}],["path",{"d":"m17 16.5-5-3"}],["path",{"d":"m17 16.5 4.74-2.85"}],["path",{"d":"M17 16.5v5.17"}],["path",{"d":"M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0z"}],["path",{"d":"M12 8 7.26 5.15"}],["path",{"d":"m12 8 4.74-2.85"}],["path",{"d":"M12 13.5V8"}]],"check":[["path",{"d":"M20 6 9 17l-5-5"}]],"chevron-down":[["path",{"d":"m6 9 6 6 6-6"}]],"chevron-right":[["path",{"d":"m9 18 6-6-6-6"}]],"chevron-up":[["path",{"d":"m18 15-6-6-6 6"}]],"clipboard-list":[["rect",{"width":"8","height":"4","x":"8","y":"2","rx":"1","ry":"1"}],["path",{"d":"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"}],["path",{"d":"M12 11h4"}],["path",{"d":"M12 16h4"}],["path",{"d":"M8 11h.01"}],["path",{"d":"M8 16h.01"}]],"clipboard-paste":[["path",{"d":"M12 14h8"}],["path",{"d":"M16 4h2a2 2 0 0 1 2 2v2.37"}],["path",{"d":"m17 17 3-3-3-3"}],["path",{"d":"M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37"}],["rect",{"x":"8","y":"2","width":"8","height":"4","rx":"1"}]],"code":[["path",{"d":"m16 18 6-6-6-6"}],["path",{"d":"m8 6-6 6 6 6"}]],"columns":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M12 3v18"}]],"columns-2":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M12 3v18"}]],"copy":[["rect",{"width":"14","height":"14","x":"8","y":"8","rx":"2","ry":"2"}],["path",{"d":"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"}]],"crosshair":[["circle",{"cx":"12","cy":"12","r":"10"}],["line",{"x1":"22","x2":"18","y1":"12","y2":"12"}],["line",{"x1":"6","x2":"2","y1":"12","y2":"12"}],["line",{"x1":"12","x2":"12","y1":"6","y2":"2"}],["line",{"x1":"12","x2":"12","y1":"22","y2":"18"}]],"decimals-arrow-left":[["path",{"d":"m13 21-3-3 3-3"}],["path",{"d":"M20 18H10"}],["path",{"d":"M3 11h.01"}],["rect",{"x":"6","y":"3","width":"5","height":"8","rx":"2.5"}]],"decimals-arrow-right":[["path",{"d":"M10 18h10"}],["path",{"d":"m17 21 3-3-3-3"}],["path",{"d":"M3 11h.01"}],["rect",{"x":"15","y":"3","width":"5","height":"8","rx":"2.5"}],["rect",{"x":"6","y":"3","width":"5","height":"8","rx":"2.5"}]],"diff":[["path",{"d":"M12 3v14"}],["path",{"d":"M5 10h14"}],["path",{"d":"M5 21h14"}]],"download":[["path",{"d":"M12 15V3"}],["path",{"d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}],["path",{"d":"m7 10 5 5 5-5"}]],"edit":[["path",{"d":"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"}],["path",{"d":"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"}]],"ellipsis":[["circle",{"cx":"12","cy":"12","r":"1"}],["circle",{"cx":"19","cy":"12","r":"1"}],["circle",{"cx":"5","cy":"12","r":"1"}]],"equal":[["line",{"x1":"5","x2":"19","y1":"9","y2":"9"}],["line",{"x1":"5","x2":"19","y1":"15","y2":"15"}]],"eraser":[["path",{"d":"M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21"}],["path",{"d":"m5.082 11.09 8.828 8.828"}]],"eye":[["path",{"d":"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"}],["circle",{"cx":"12","cy":"12","r":"3"}]],"eye-off":[["path",{"d":"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49"}],["path",{"d":"M14.084 14.158a3 3 0 0 1-4.242-4.242"}],["path",{"d":"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"}],["path",{"d":"m2 2 20 20"}]],"fan":[["path",{"d":"M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618z"}],["path",{"d":"M12 12v.01"}]],"fence":[["path",{"d":"M4 3 2 5v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z"}],["path",{"d":"M6 8h4"}],["path",{"d":"M6 18h4"}],["path",{"d":"m12 3-2 2v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z"}],["path",{"d":"M14 8h4"}],["path",{"d":"M14 18h4"}],["path",{"d":"m20 3-2 2v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z"}]],"file":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}]],"file-code":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M10 12.5 8 15l2 2.5"}],["path",{"d":"m14 12.5 2 2.5-2 2.5"}]],"file-down":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M12 18v-6"}],["path",{"d":"m9 15 3 3 3-3"}]],"file-lock-2":[["path",{"d":"M4 9.8V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M9 17v-2a2 2 0 0 0-4 0v2"}],["rect",{"width":"8","height":"5","x":"3","y":"17","rx":"1"}]],"file-pen-line":[["path",{"d":"M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"}],["path",{"d":"M14.487 7.858A1 1 0 0 1 14 7V2"}],["path",{"d":"M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"}],["path",{"d":"M8 18h1"}]],"file-spreadsheet":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M8 13h2"}],["path",{"d":"M14 13h2"}],["path",{"d":"M8 17h2"}],["path",{"d":"M14 17h2"}]],"file-text":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M10 9H8"}],["path",{"d":"M16 13H8"}],["path",{"d":"M16 17H8"}]],"files":[["path",{"d":"M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"}],["path",{"d":"M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"}],["path",{"d":"M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"}]],"fingerprint":[["path",{"d":"M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"}],["path",{"d":"M14 13.12c0 2.38 0 6.38-1 8.88"}],["path",{"d":"M17.29 21.02c.12-.6.43-2.3.5-3.02"}],["path",{"d":"M2 12a10 10 0 0 1 18-6"}],["path",{"d":"M2 16h.01"}],["path",{"d":"M21.8 16c.2-2 .131-5.354 0-6"}],["path",{"d":"M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"}],["path",{"d":"M8.65 22c.21-.66.45-1.32.57-2"}],["path",{"d":"M9 6.8a6 6 0 0 1 9 5.2v2"}]],"focus":[["circle",{"cx":"12","cy":"12","r":"3"}],["path",{"d":"M3 7V5a2 2 0 0 1 2-2h2"}],["path",{"d":"M17 3h2a2 2 0 0 1 2 2v2"}],["path",{"d":"M21 17v2a2 2 0 0 1-2 2h-2"}],["path",{"d":"M7 21H5a2 2 0 0 1-2-2v-2"}]],"folder-open":[["path",{"d":"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"}]],"form":[["path",{"d":"M4 14h6"}],["path",{"d":"M4 2h10"}],["rect",{"x":"4","y":"18","width":"16","height":"4","rx":"1"}],["rect",{"x":"4","y":"6","width":"16","height":"4","rx":"1"}]],"forward":[["path",{"d":"m15 17 5-5-5-5"}],["path",{"d":"M4 18v-2a4 4 0 0 1 4-4h12"}]],"grid":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9h18"}],["path",{"d":"M3 15h18"}],["path",{"d":"M9 3v18"}],["path",{"d":"M15 3v18"}]],"grid-2x2":[["path",{"d":"M12 3v18"}],["path",{"d":"M3 12h18"}],["rect",{"x":"3","y":"3","width":"18","height":"18","rx":"2"}]],"grid-3x3":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9h18"}],["path",{"d":"M3 15h18"}],["path",{"d":"M9 3v18"}],["path",{"d":"M15 3v18"}]],"heading":[["path",{"d":"M18 20V4"}],["path",{"d":"M6 12h12"}],["path",{"d":"M6 20V4"}]],"highlighter":[["path",{"d":"m9 11-6 6v3h9l3-3"}],["path",{"d":"m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"}]],"history":[["path",{"d":"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"}],["path",{"d":"M3 3v5h5"}],["path",{"d":"M12 7v5l4 2"}]],"home":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"}]],"image":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2","ry":"2"}],["circle",{"cx":"9","cy":"9","r":"2"}],["path",{"d":"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"}]],"inbox":[["polyline",{"points":"22 12 16 12 14 15 10 15 8 12 2 12"}],["path",{"d":"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"}]],"italic":[["line",{"x1":"19","x2":"10","y1":"4","y2":"4"}],["line",{"x1":"14","x2":"5","y1":"20","y2":"20"}],["line",{"x1":"15","x2":"9","y1":"4","y2":"20"}]],"key-round":[["path",{"d":"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"}],["circle",{"cx":"16.5","cy":"7.5","r":".5","fill":"currentColor"}]],"link":[["path",{"d":"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"}],["path",{"d":"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"}],["path",{"d":"m9 15 6-6"}]],"list":[["path",{"d":"M3 5h.01"}],["path",{"d":"M3 12h.01"}],["path",{"d":"M3 19h.01"}],["path",{"d":"M8 5h13"}],["path",{"d":"M8 12h13"}],["path",{"d":"M8 19h13"}]],"list-checks":[["path",{"d":"M13 5h8"}],["path",{"d":"M13 12h8"}],["path",{"d":"M13 19h8"}],["path",{"d":"m3 17 2 2 4-4"}],["path",{"d":"m3 7 2 2 4-4"}]],"list-indent-decrease":[["path",{"d":"M21 5H11"}],["path",{"d":"M21 12H11"}],["path",{"d":"M21 19H11"}],["path",{"d":"m7 8-4 4 4 4"}]],"list-indent-increase":[["path",{"d":"M21 5H11"}],["path",{"d":"M21 12H11"}],["path",{"d":"M21 19H11"}],["path",{"d":"m3 8 4 4-4 4"}]],"list-ordered":[["path",{"d":"M11 5h10"}],["path",{"d":"M11 12h10"}],["path",{"d":"M11 19h10"}],["path",{"d":"M4 4h1v5"}],["path",{"d":"M4 9h2"}],["path",{"d":"M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02"}]],"lock":[["rect",{"width":"18","height":"11","x":"3","y":"11","rx":"2","ry":"2"}],["path",{"d":"M7 11V7a5 5 0 0 1 10 0v4"}]],"lock-keyhole":[["circle",{"cx":"12","cy":"16","r":"1"}],["rect",{"x":"3","y":"10","width":"18","height":"12","rx":"2"}],["path",{"d":"M7 10V7a5 5 0 0 1 10 0v3"}]],"mail":[["path",{"d":"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"}],["rect",{"x":"2","y":"4","width":"20","height":"16","rx":"2"}]],"mailbox":[["path",{"d":"M22 17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.5C2 7 4 5 6.5 5H18c2.2 0 4 1.8 4 4z"}],["polyline",{"points":"15,9 18,9 18,11"}],["path",{"d":"M6.5 5C9 5 11 7 11 9.5V17a2 2 0 0 1-2 2"}],["line",{"x1":"6","x2":"7","y1":"10","y2":"10"}]],"menu":[["path",{"d":"M4 5h16"}],["path",{"d":"M4 12h16"}],["path",{"d":"M4 19h16"}]],"merge":[["path",{"d":"m8 6 4-4 4 4"}],["path",{"d":"M12 2v10.3a4 4 0 0 1-1.172 2.872L4 22"}],["path",{"d":"m20 22-5-5"}]],"minus":[["path",{"d":"M5 12h14"}]],"mouse":[["rect",{"x":"5","y":"2","width":"14","height":"20","rx":"7"}],["path",{"d":"M12 6v4"}]],"move-horizontal":[["path",{"d":"m18 8 4 4-4 4"}],["path",{"d":"M2 12h20"}],["path",{"d":"m6 8-4 4 4 4"}]],"move-vertical":[["path",{"d":"M12 2v20"}],["path",{"d":"m8 18 4 4 4-4"}],["path",{"d":"m8 6 4-4 4 4"}]],"option":[["path",{"d":"M14 3h7"}],["path",{"d":"M3 3h5.28a1 1 0 0 1 .948.684l5.544 16.632a1 1 0 0 0 .949.684H21"}]],"paint-bucket":[["path",{"d":"M11 7 6 2"}],["path",{"d":"M18.992 12H2.041"}],["path",{"d":"M21.145 18.38A3.34 3.34 0 0 1 20 16.5a3.3 3.3 0 0 1-1.145 1.88c-.575.46-.855 1.02-.855 1.595A2 2 0 0 0 20 22a2 2 0 0 0 2-2.025c0-.58-.285-1.13-.855-1.595"}],["path",{"d":"m8.5 4.5 2.148-2.148a1.205 1.205 0 0 1 1.704 0l7.296 7.296a1.205 1.205 0 0 1 0 1.704l-7.592 7.592a3.615 3.615 0 0 1-5.112 0l-3.888-3.888a3.615 3.615 0 0 1 0-5.112L5.67 7.33"}]],"panel-bottom":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 15h18"}]],"panel-left":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M9 3v18"}]],"panel-right":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M15 3v18"}]],"panel-top":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9h18"}]],"paperclip":[["path",{"d":"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"}]],"pencil":[["path",{"d":"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"}],["path",{"d":"m15 5 4 4"}]],"percent":[["line",{"x1":"19","x2":"5","y1":"5","y2":"19"}],["circle",{"cx":"6.5","cy":"6.5","r":"2.5"}],["circle",{"cx":"17.5","cy":"17.5","r":"2.5"}]],"person":[["path",{"d":"M12 8v6"}],["path",{"d":"m15 21-.578-1.734A26.6 26.6 0 0 0 12 14a26.6 26.6 0 0 0-2.422 5.266L9 21"}],["path",{"d":"M7 13s2.415-5 5-5 5 5 5 5"}],["circle",{"cx":"12","cy":"4","r":"1","fill":"currentColor"}]],"phone":[["path",{"d":"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"}]],"pin":[["path",{"d":"M12 17v5"}],["path",{"d":"M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"}]],"pin-off":[["path",{"d":"M12 17v5"}],["path",{"d":"M15 9.34V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H7.89"}],["path",{"d":"m2 2 20 20"}],["path",{"d":"M9 9v1.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h11"}]],"plane":[["path",{"d":"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2"}]],"plug":[["path",{"d":"M12 22v-5"}],["path",{"d":"M15 8V2"}],["path",{"d":"M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"}],["path",{"d":"M9 8V2"}]],"plus":[["path",{"d":"M5 12h14"}],["path",{"d":"M12 5v14"}]],"quote":[["path",{"d":"M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"}],["path",{"d":"M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"}]],"redo":[["path",{"d":"M21 7v6h-6"}],["path",{"d":"M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"}]],"redo-2":[["path",{"d":"m15 14 5-5-5-5"}],["path",{"d":"M20 9H9.5A5.5 5.5 0 0 0 4 14.5 5.5 5.5 0 0 0 9.5 20H13"}]],"reply":[["path",{"d":"M20 18v-2a4 4 0 0 0-4-4H4"}],["path",{"d":"m9 17-5-5 5-5"}]],"reply-all":[["path",{"d":"m12 17-5-5 5-5"}],["path",{"d":"M22 18v-2a4 4 0 0 0-4-4H7"}],["path",{"d":"m7 17-5-5 5-5"}]],"rotate-cw":[["path",{"d":"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"}],["path",{"d":"M21 3v5h-5"}]],"rows":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 12h18"}]],"rows-3":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M21 9H3"}],["path",{"d":"M21 15H3"}]],"save":[["path",{"d":"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"}],["path",{"d":"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"}],["path",{"d":"M7 3v4a1 1 0 0 0 1 1h7"}]],"scissors":[["circle",{"cx":"6","cy":"6","r":"3"}],["path",{"d":"M8.12 8.12 12 12"}],["path",{"d":"M20 4 8.12 15.88"}],["circle",{"cx":"6","cy":"18","r":"3"}],["path",{"d":"M14.8 14.8 20 20"}]],"scroll":[["path",{"d":"M19 17V5a2 2 0 0 0-2-2H4"}],["path",{"d":"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"}]],"search":[["path",{"d":"m21 21-4.34-4.34"}],["circle",{"cx":"11","cy":"11","r":"8"}]],"section":[["path",{"d":"M16 5a4 3 0 0 0-8 0c0 4 8 3 8 7a4 3 0 0 1-8 0"}],["path",{"d":"M8 19a4 3 0 0 0 8 0c0-4-8-3-8-7a4 3 0 0 1 8 0"}]],"send":[["path",{"d":"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"}],["path",{"d":"M20.7 3.3 9.34 14.66"}]],"separator-horizontal":[["path",{"d":"m16 16-4 4-4-4"}],["path",{"d":"M3 12h18"}],["path",{"d":"m8 8 4-4 4 4"}]],"share":[["path",{"d":"M12 2v13"}],["path",{"d":"m16 6-4-4-4 4"}],["path",{"d":"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"}]],"sheet":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2","ry":"2"}],["line",{"x1":"3","x2":"21","y1":"9","y2":"9"}],["line",{"x1":"3","x2":"21","y1":"15","y2":"15"}],["line",{"x1":"9","x2":"9","y1":"9","y2":"21"}],["line",{"x1":"15","x2":"15","y1":"9","y2":"21"}]],"shield-alert":[["path",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],["path",{"d":"M12 8v4"}],["path",{"d":"M12 16h.01"}]],"shield-check":[["path",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],["path",{"d":"m9 12 2 2 4-4"}]],"sigma":[["path",{"d":"M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2"}]],"smartphone":[["rect",{"x":"6","y":"2","width":"12","height":"20","rx":"2","ry":"2"}],["path",{"d":"M12 18h.01"}]],"split":[["path",{"d":"M16 3h5v5"}],["path",{"d":"M8 3H3v5"}],["path",{"d":"M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"}],["path",{"d":"m15 9 6-6"}]],"square":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}]],"square-code":[["path",{"d":"m10 9-3 3 3 3"}],["path",{"d":"m14 15 3-3-3-3"}],["rect",{"x":"3","y":"3","width":"18","height":"18","rx":"2"}]],"square-pen":[["path",{"d":"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"}],["path",{"d":"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"}]],"stamp":[["path",{"d":"M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13"}],["path",{"d":"M20 15.5a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1z"}],["path",{"d":"M5 22h14"}]],"strikethrough":[["path",{"d":"M16 4H9a3 3 0 0 0-2.83 4"}],["path",{"d":"M14 12a4 4 0 0 1 0 8H6"}],["line",{"x1":"4","x2":"20","y1":"12","y2":"12"}]],"stroke-width":[["path",{"d":"M3.25 3h17.5"}],["rect",{"x":"3","y":"7","width":"18","height":"4","rx":"1"}],["rect",{"x":"3","y":"15","width":"18","height":"6","rx":"1"}]],"summary":[["path",{"d":"M15 4H7"}],["path",{"d":"m18 16 3 3-3 3"}],["path",{"d":"M3 4v13a2 2 0 0 0 2 2h16"}],["path",{"d":"M7 14h7"}],["path",{"d":"M7 9h12"}]],"table":[["path",{"d":"M12 3v18"}],["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9h18"}],["path",{"d":"M3 15h18"}]],"table-cells-merge":[["path",{"d":"M12 21v-6"}],["path",{"d":"M12 9V3"}],["path",{"d":"M3 15h18"}],["path",{"d":"M3 9h18"}],["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}]],"text":[["path",{"d":"M21 5H3"}],["path",{"d":"M15 12H3"}],["path",{"d":"M17 19H3"}]],"text-align-center":[["path",{"d":"M21 5H3"}],["path",{"d":"M17 12H7"}],["path",{"d":"M19 19H5"}]],"text-align-end":[["path",{"d":"M21 5H3"}],["path",{"d":"M21 12H9"}],["path",{"d":"M21 19H7"}]],"text-align-justify":[["path",{"d":"M3 5h18"}],["path",{"d":"M3 12h18"}],["path",{"d":"M3 19h18"}]],"text-align-start":[["path",{"d":"M21 5H3"}],["path",{"d":"M15 12H3"}],["path",{"d":"M17 19H3"}]],"text-quote":[["path",{"d":"M17 5H3"}],["path",{"d":"M21 12H8"}],["path",{"d":"M21 19H8"}],["path",{"d":"M3 12v7"}]],"trash":[["path",{"d":"M10 11v6"}],["path",{"d":"M14 11v6"}],["path",{"d":"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"}],["path",{"d":"M3 6h18"}],["path",{"d":"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"}]],"trash-2":[["path",{"d":"M10 11v6"}],["path",{"d":"M14 11v6"}],["path",{"d":"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"}],["path",{"d":"M3 6h18"}],["path",{"d":"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"}]],"triangle-alert":[["path",{"d":"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"}],["path",{"d":"M12 9v4"}],["path",{"d":"M12 17h.01"}]],"type":[["path",{"d":"M12 4v16"}],["path",{"d":"M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"}],["path",{"d":"M9 20h6"}]],"underline":[["path",{"d":"M6 4v6a6 6 0 0 0 12 0V4"}],["line",{"x1":"4","x2":"20","y1":"20","y2":"20"}]],"undo":[["path",{"d":"M3 7v6h6"}],["path",{"d":"M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"}]],"undo-2":[["path",{"d":"M9 14 4 9l5-5"}],["path",{"d":"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"}]],"upload":[["path",{"d":"M12 3v12"}],["path",{"d":"m17 8-5-5-5 5"}],["path",{"d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}]],"user-x":[["path",{"d":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"}],["circle",{"cx":"9","cy":"7","r":"4"}],["line",{"x1":"17","x2":"22","y1":"8","y2":"13"}],["line",{"x1":"22","x2":"17","y1":"8","y2":"13"}]],"users":[["path",{"d":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"}],["path",{"d":"M16 3.128a4 4 0 0 1 0 7.744"}],["path",{"d":"M22 21v-2a4 4 0 0 0-3-3.87"}],["circle",{"cx":"9","cy":"7","r":"4"}]],"view":[["path",{"d":"M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2"}],["path",{"d":"M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2"}],["circle",{"cx":"12","cy":"12","r":"1"}],["path",{"d":"M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"}]],"wrap-text":[["path",{"d":"m16 16-3 3 3 3"}],["path",{"d":"M3 12h14.5a1 1 0 0 1 0 7H13"}],["path",{"d":"M3 19h6"}],["path",{"d":"M3 5h18"}]],"x":[["path",{"d":"M18 6 6 18"}],["path",{"d":"m6 6 12 12"}]]}
+const ICONS = {"arrow-down-a-z":[["path",{"d":"m3 16 4 4 4-4"}],["path",{"d":"M7 20V4"}],["path",{"d":"M20 8h-5"}],["path",{"d":"M15 10V6.5a2.5 2.5 0 0 1 5 0V10"}],["path",{"d":"M15 14h5l-5 6h5"}]],"arrow-down-z-a":[["path",{"d":"m3 16 4 4 4-4"}],["path",{"d":"M7 4v16"}],["path",{"d":"M15 4h5l-5 6h5"}],["path",{"d":"M15 20v-3.5a2.5 2.5 0 0 1 5 0V20"}],["path",{"d":"M20 18h-5"}]],"arrow-left":[["path",{"d":"m12 19-7-7 7-7"}],["path",{"d":"M19 12H5"}]],"arrow-right":[["path",{"d":"M5 12h14"}],["path",{"d":"m12 5 7 7-7 7"}]],"baseline":[["path",{"d":"M4 20h16"}],["path",{"d":"m6 16 6-12 6 12"}],["path",{"d":"M8 12h8"}]],"between-horizontal-end":[["rect",{"width":"13","height":"7","x":"3","y":"3","rx":"1"}],["path",{"d":"m22 15-3-3 3-3"}],["rect",{"width":"13","height":"7","x":"3","y":"14","rx":"1"}]],"between-horizontal-start":[["rect",{"width":"13","height":"7","x":"8","y":"3","rx":"1"}],["path",{"d":"m2 9 3 3-3 3"}],["rect",{"width":"13","height":"7","x":"8","y":"14","rx":"1"}]],"between-vertical-end":[["rect",{"width":"7","height":"13","x":"3","y":"3","rx":"1"}],["path",{"d":"m9 22 3-3 3 3"}],["rect",{"width":"7","height":"13","x":"14","y":"3","rx":"1"}]],"between-vertical-start":[["rect",{"width":"7","height":"13","x":"3","y":"8","rx":"1"}],["path",{"d":"m15 2-3 3-3-3"}],["rect",{"width":"7","height":"13","x":"14","y":"8","rx":"1"}]],"bold":[["path",{"d":"M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8"}]],"boxes":[["path",{"d":"M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3z"}],["path",{"d":"m7 16.5-4.74-2.85"}],["path",{"d":"m7 16.5 5-3"}],["path",{"d":"M7 16.5v5.17"}],["path",{"d":"M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z"}],["path",{"d":"m17 16.5-5-3"}],["path",{"d":"m17 16.5 4.74-2.85"}],["path",{"d":"M17 16.5v5.17"}],["path",{"d":"M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0z"}],["path",{"d":"M12 8 7.26 5.15"}],["path",{"d":"m12 8 4.74-2.85"}],["path",{"d":"M12 13.5V8"}]],"check":[["path",{"d":"M20 6 9 17l-5-5"}]],"chevron-down":[["path",{"d":"m6 9 6 6 6-6"}]],"chevron-right":[["path",{"d":"m9 18 6-6-6-6"}]],"chevron-up":[["path",{"d":"m18 15-6-6-6 6"}]],"clipboard-list":[["rect",{"width":"8","height":"4","x":"8","y":"2","rx":"1","ry":"1"}],["path",{"d":"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"}],["path",{"d":"M12 11h4"}],["path",{"d":"M12 16h4"}],["path",{"d":"M8 11h.01"}],["path",{"d":"M8 16h.01"}]],"clipboard-paste":[["path",{"d":"M12 14h8"}],["path",{"d":"M16 4h2a2 2 0 0 1 2 2v2.37"}],["path",{"d":"m17 17 3-3-3-3"}],["path",{"d":"M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37"}],["rect",{"x":"8","y":"2","width":"8","height":"4","rx":"1"}]],"code":[["path",{"d":"m16 18 6-6-6-6"}],["path",{"d":"m8 6-6 6 6 6"}]],"columns":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M12 3v18"}]],"columns-2":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M12 3v18"}]],"columns-3":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M9 3v18"}],["path",{"d":"M15 3v18"}]],"copy":[["rect",{"width":"14","height":"14","x":"8","y":"8","rx":"2","ry":"2"}],["path",{"d":"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"}]],"crosshair":[["circle",{"cx":"12","cy":"12","r":"10"}],["line",{"x1":"22","x2":"18","y1":"12","y2":"12"}],["line",{"x1":"6","x2":"2","y1":"12","y2":"12"}],["line",{"x1":"12","x2":"12","y1":"6","y2":"2"}],["line",{"x1":"12","x2":"12","y1":"22","y2":"18"}]],"decimals-arrow-left":[["path",{"d":"m13 21-3-3 3-3"}],["path",{"d":"M20 18H10"}],["path",{"d":"M3 11h.01"}],["rect",{"x":"6","y":"3","width":"5","height":"8","rx":"2.5"}]],"decimals-arrow-right":[["path",{"d":"M10 18h10"}],["path",{"d":"m17 21 3-3-3-3"}],["path",{"d":"M3 11h.01"}],["rect",{"x":"15","y":"3","width":"5","height":"8","rx":"2.5"}],["rect",{"x":"6","y":"3","width":"5","height":"8","rx":"2.5"}]],"diff":[["path",{"d":"M12 3v14"}],["path",{"d":"M5 10h14"}],["path",{"d":"M5 21h14"}]],"download":[["path",{"d":"M12 15V3"}],["path",{"d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}],["path",{"d":"m7 10 5 5 5-5"}]],"edit":[["path",{"d":"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"}],["path",{"d":"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"}]],"ellipsis":[["circle",{"cx":"12","cy":"12","r":"1"}],["circle",{"cx":"19","cy":"12","r":"1"}],["circle",{"cx":"5","cy":"12","r":"1"}]],"equal":[["line",{"x1":"5","x2":"19","y1":"9","y2":"9"}],["line",{"x1":"5","x2":"19","y1":"15","y2":"15"}]],"eraser":[["path",{"d":"M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21"}],["path",{"d":"m5.082 11.09 8.828 8.828"}]],"eye":[["path",{"d":"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"}],["circle",{"cx":"12","cy":"12","r":"3"}]],"eye-off":[["path",{"d":"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49"}],["path",{"d":"M14.084 14.158a3 3 0 0 1-4.242-4.242"}],["path",{"d":"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"}],["path",{"d":"m2 2 20 20"}]],"fan":[["path",{"d":"M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618z"}],["path",{"d":"M12 12v.01"}]],"fence":[["path",{"d":"M4 3 2 5v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z"}],["path",{"d":"M6 8h4"}],["path",{"d":"M6 18h4"}],["path",{"d":"m12 3-2 2v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z"}],["path",{"d":"M14 8h4"}],["path",{"d":"M14 18h4"}],["path",{"d":"m20 3-2 2v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z"}]],"file":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}]],"file-code":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M10 12.5 8 15l2 2.5"}],["path",{"d":"m14 12.5 2 2.5-2 2.5"}]],"file-down":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M12 18v-6"}],["path",{"d":"m9 15 3 3 3-3"}]],"file-lock-2":[["path",{"d":"M4 9.8V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M9 17v-2a2 2 0 0 0-4 0v2"}],["rect",{"width":"8","height":"5","x":"3","y":"17","rx":"1"}]],"file-pen-line":[["path",{"d":"M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"}],["path",{"d":"M14.487 7.858A1 1 0 0 1 14 7V2"}],["path",{"d":"M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"}],["path",{"d":"M8 18h1"}]],"file-spreadsheet":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M8 13h2"}],["path",{"d":"M14 13h2"}],["path",{"d":"M8 17h2"}],["path",{"d":"M14 17h2"}]],"file-text":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M10 9H8"}],["path",{"d":"M16 13H8"}],["path",{"d":"M16 17H8"}]],"files":[["path",{"d":"M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"}],["path",{"d":"M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"}],["path",{"d":"M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"}]],"fingerprint":[["path",{"d":"M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"}],["path",{"d":"M14 13.12c0 2.38 0 6.38-1 8.88"}],["path",{"d":"M17.29 21.02c.12-.6.43-2.3.5-3.02"}],["path",{"d":"M2 12a10 10 0 0 1 18-6"}],["path",{"d":"M2 16h.01"}],["path",{"d":"M21.8 16c.2-2 .131-5.354 0-6"}],["path",{"d":"M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"}],["path",{"d":"M8.65 22c.21-.66.45-1.32.57-2"}],["path",{"d":"M9 6.8a6 6 0 0 1 9 5.2v2"}]],"focus":[["circle",{"cx":"12","cy":"12","r":"3"}],["path",{"d":"M3 7V5a2 2 0 0 1 2-2h2"}],["path",{"d":"M17 3h2a2 2 0 0 1 2 2v2"}],["path",{"d":"M21 17v2a2 2 0 0 1-2 2h-2"}],["path",{"d":"M7 21H5a2 2 0 0 1-2-2v-2"}]],"folder-open":[["path",{"d":"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"}]],"form":[["path",{"d":"M4 14h6"}],["path",{"d":"M4 2h10"}],["rect",{"x":"4","y":"18","width":"16","height":"4","rx":"1"}],["rect",{"x":"4","y":"6","width":"16","height":"4","rx":"1"}]],"forward":[["path",{"d":"m15 17 5-5-5-5"}],["path",{"d":"M4 18v-2a4 4 0 0 1 4-4h12"}]],"grid":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9h18"}],["path",{"d":"M3 15h18"}],["path",{"d":"M9 3v18"}],["path",{"d":"M15 3v18"}]],"grid-2x2":[["path",{"d":"M12 3v18"}],["path",{"d":"M3 12h18"}],["rect",{"x":"3","y":"3","width":"18","height":"18","rx":"2"}]],"grid-3x3":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9h18"}],["path",{"d":"M3 15h18"}],["path",{"d":"M9 3v18"}],["path",{"d":"M15 3v18"}]],"heading":[["path",{"d":"M18 20V4"}],["path",{"d":"M6 12h12"}],["path",{"d":"M6 20V4"}]],"highlighter":[["path",{"d":"m9 11-6 6v3h9l3-3"}],["path",{"d":"m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"}]],"history":[["path",{"d":"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"}],["path",{"d":"M3 3v5h5"}],["path",{"d":"M12 7v5l4 2"}]],"home":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"}]],"image":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2","ry":"2"}],["circle",{"cx":"9","cy":"9","r":"2"}],["path",{"d":"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"}]],"import":[["path",{"d":"M12 3v12"}],["path",{"d":"m8 11 4 4 4-4"}],["path",{"d":"M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4"}]],"inbox":[["polyline",{"points":"22 12 16 12 14 15 10 15 8 12 2 12"}],["path",{"d":"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"}]],"italic":[["line",{"x1":"19","x2":"10","y1":"4","y2":"4"}],["line",{"x1":"14","x2":"5","y1":"20","y2":"20"}],["line",{"x1":"15","x2":"9","y1":"4","y2":"20"}]],"key-round":[["path",{"d":"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"}],["circle",{"cx":"16.5","cy":"7.5","r":".5","fill":"currentColor"}]],"link":[["path",{"d":"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"}],["path",{"d":"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"}],["path",{"d":"m9 15 6-6"}]],"list":[["path",{"d":"M3 5h.01"}],["path",{"d":"M3 12h.01"}],["path",{"d":"M3 19h.01"}],["path",{"d":"M8 5h13"}],["path",{"d":"M8 12h13"}],["path",{"d":"M8 19h13"}]],"list-checks":[["path",{"d":"M13 5h8"}],["path",{"d":"M13 12h8"}],["path",{"d":"M13 19h8"}],["path",{"d":"m3 17 2 2 4-4"}],["path",{"d":"m3 7 2 2 4-4"}]],"list-indent-decrease":[["path",{"d":"M21 5H11"}],["path",{"d":"M21 12H11"}],["path",{"d":"M21 19H11"}],["path",{"d":"m7 8-4 4 4 4"}]],"list-indent-increase":[["path",{"d":"M21 5H11"}],["path",{"d":"M21 12H11"}],["path",{"d":"M21 19H11"}],["path",{"d":"m3 8 4 4-4 4"}]],"list-ordered":[["path",{"d":"M11 5h10"}],["path",{"d":"M11 12h10"}],["path",{"d":"M11 19h10"}],["path",{"d":"M4 4h1v5"}],["path",{"d":"M4 9h2"}],["path",{"d":"M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02"}]],"lock":[["rect",{"width":"18","height":"11","x":"3","y":"11","rx":"2","ry":"2"}],["path",{"d":"M7 11V7a5 5 0 0 1 10 0v4"}]],"lock-keyhole":[["circle",{"cx":"12","cy":"16","r":"1"}],["rect",{"x":"3","y":"10","width":"18","height":"12","rx":"2"}],["path",{"d":"M7 10V7a5 5 0 0 1 10 0v3"}]],"mail":[["path",{"d":"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"}],["rect",{"x":"2","y":"4","width":"20","height":"16","rx":"2"}]],"mailbox":[["path",{"d":"M22 17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.5C2 7 4 5 6.5 5H18c2.2 0 4 1.8 4 4z"}],["polyline",{"points":"15,9 18,9 18,11"}],["path",{"d":"M6.5 5C9 5 11 7 11 9.5V17a2 2 0 0 1-2 2"}],["line",{"x1":"6","x2":"7","y1":"10","y2":"10"}]],"menu":[["path",{"d":"M4 5h16"}],["path",{"d":"M4 12h16"}],["path",{"d":"M4 19h16"}]],"merge":[["path",{"d":"m8 6 4-4 4 4"}],["path",{"d":"M12 2v10.3a4 4 0 0 1-1.172 2.872L4 22"}],["path",{"d":"m20 22-5-5"}]],"minus":[["path",{"d":"M5 12h14"}]],"mouse":[["rect",{"x":"5","y":"2","width":"14","height":"20","rx":"7"}],["path",{"d":"M12 6v4"}]],"move-horizontal":[["path",{"d":"m18 8 4 4-4 4"}],["path",{"d":"M2 12h20"}],["path",{"d":"m6 8-4 4 4 4"}]],"move-vertical":[["path",{"d":"M12 2v20"}],["path",{"d":"m8 18 4 4 4-4"}],["path",{"d":"m8 6 4-4 4 4"}]],"option":[["path",{"d":"M14 3h7"}],["path",{"d":"M3 3h5.28a1 1 0 0 1 .948.684l5.544 16.632a1 1 0 0 0 .949.684H21"}]],"paint-bucket":[["path",{"d":"M11 7 6 2"}],["path",{"d":"M18.992 12H2.041"}],["path",{"d":"M21.145 18.38A3.34 3.34 0 0 1 20 16.5a3.3 3.3 0 0 1-1.145 1.88c-.575.46-.855 1.02-.855 1.595A2 2 0 0 0 20 22a2 2 0 0 0 2-2.025c0-.58-.285-1.13-.855-1.595"}],["path",{"d":"m8.5 4.5 2.148-2.148a1.205 1.205 0 0 1 1.704 0l7.296 7.296a1.205 1.205 0 0 1 0 1.704l-7.592 7.592a3.615 3.615 0 0 1-5.112 0l-3.888-3.888a3.615 3.615 0 0 1 0-5.112L5.67 7.33"}]],"panel-bottom":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 15h18"}]],"panel-left":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M9 3v18"}]],"panel-right":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M15 3v18"}]],"panel-top":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9h18"}]],"paperclip":[["path",{"d":"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"}]],"pencil":[["path",{"d":"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"}],["path",{"d":"m15 5 4 4"}]],"percent":[["line",{"x1":"19","x2":"5","y1":"5","y2":"19"}],["circle",{"cx":"6.5","cy":"6.5","r":"2.5"}],["circle",{"cx":"17.5","cy":"17.5","r":"2.5"}]],"person":[["path",{"d":"M12 8v6"}],["path",{"d":"m15 21-.578-1.734A26.6 26.6 0 0 0 12 14a26.6 26.6 0 0 0-2.422 5.266L9 21"}],["path",{"d":"M7 13s2.415-5 5-5 5 5 5 5"}],["circle",{"cx":"12","cy":"4","r":"1","fill":"currentColor"}]],"phone":[["path",{"d":"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"}]],"pin":[["path",{"d":"M12 17v5"}],["path",{"d":"M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"}]],"pin-off":[["path",{"d":"M12 17v5"}],["path",{"d":"M15 9.34V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H7.89"}],["path",{"d":"m2 2 20 20"}],["path",{"d":"M9 9v1.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h11"}]],"plane":[["path",{"d":"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2"}]],"plug":[["path",{"d":"M12 22v-5"}],["path",{"d":"M15 8V2"}],["path",{"d":"M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"}],["path",{"d":"M9 8V2"}]],"plus":[["path",{"d":"M5 12h14"}],["path",{"d":"M12 5v14"}]],"quote":[["path",{"d":"M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"}],["path",{"d":"M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"}]],"redo":[["path",{"d":"M21 7v6h-6"}],["path",{"d":"M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"}]],"redo-2":[["path",{"d":"m15 14 5-5-5-5"}],["path",{"d":"M20 9H9.5A5.5 5.5 0 0 0 4 14.5 5.5 5.5 0 0 0 9.5 20H13"}]],"reply":[["path",{"d":"M20 18v-2a4 4 0 0 0-4-4H4"}],["path",{"d":"m9 17-5-5 5-5"}]],"reply-all":[["path",{"d":"m12 17-5-5 5-5"}],["path",{"d":"M22 18v-2a4 4 0 0 0-4-4H7"}],["path",{"d":"m7 17-5-5 5-5"}]],"rotate-cw":[["path",{"d":"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"}],["path",{"d":"M21 3v5h-5"}]],"rows":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 12h18"}]],"rows-3":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M21 9H3"}],["path",{"d":"M21 15H3"}]],"ruler":[["path",{"d":"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"}],["path",{"d":"m14.5 12.5 2-2"}],["path",{"d":"m11.5 9.5 2-2"}],["path",{"d":"m8.5 6.5 2-2"}],["path",{"d":"m17.5 15.5 2-2"}]],"save":[["path",{"d":"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"}],["path",{"d":"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"}],["path",{"d":"M7 3v4a1 1 0 0 0 1 1h7"}]],"scissors":[["circle",{"cx":"6","cy":"6","r":"3"}],["path",{"d":"M8.12 8.12 12 12"}],["path",{"d":"M20 4 8.12 15.88"}],["circle",{"cx":"6","cy":"18","r":"3"}],["path",{"d":"M14.8 14.8 20 20"}]],"scroll":[["path",{"d":"M19 17V5a2 2 0 0 0-2-2H4"}],["path",{"d":"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"}]],"search":[["path",{"d":"m21 21-4.34-4.34"}],["circle",{"cx":"11","cy":"11","r":"8"}]],"section":[["path",{"d":"M16 5a4 3 0 0 0-8 0c0 4 8 3 8 7a4 3 0 0 1-8 0"}],["path",{"d":"M8 19a4 3 0 0 0 8 0c0-4-8-3-8-7a4 3 0 0 1 8 0"}]],"send":[["path",{"d":"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"}],["path",{"d":"M20.7 3.3 9.34 14.66"}]],"separator-horizontal":[["path",{"d":"m16 16-4 4-4-4"}],["path",{"d":"M3 12h18"}],["path",{"d":"m8 8 4-4 4 4"}]],"share":[["path",{"d":"M12 2v13"}],["path",{"d":"m16 6-4-4-4 4"}],["path",{"d":"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"}]],"sheet":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2","ry":"2"}],["line",{"x1":"3","x2":"21","y1":"9","y2":"9"}],["line",{"x1":"3","x2":"21","y1":"15","y2":"15"}],["line",{"x1":"9","x2":"9","y1":"9","y2":"21"}],["line",{"x1":"15","x2":"15","y1":"9","y2":"21"}]],"shield-alert":[["path",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],["path",{"d":"M12 8v4"}],["path",{"d":"M12 16h.01"}]],"shield-check":[["path",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],["path",{"d":"m9 12 2 2 4-4"}]],"sigma":[["path",{"d":"M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2"}]],"smartphone":[["rect",{"x":"6","y":"2","width":"12","height":"20","rx":"2","ry":"2"}],["path",{"d":"M12 18h.01"}]],"split":[["path",{"d":"M16 3h5v5"}],["path",{"d":"M8 3H3v5"}],["path",{"d":"M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"}],["path",{"d":"m15 9 6-6"}]],"square":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}]],"square-code":[["path",{"d":"m10 9-3 3 3 3"}],["path",{"d":"m14 15 3-3-3-3"}],["rect",{"x":"3","y":"3","width":"18","height":"18","rx":"2"}]],"square-pen":[["path",{"d":"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"}],["path",{"d":"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"}]],"stamp":[["path",{"d":"M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13"}],["path",{"d":"M20 15.5a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1z"}],["path",{"d":"M5 22h14"}]],"strikethrough":[["path",{"d":"M16 4H9a3 3 0 0 0-2.83 4"}],["path",{"d":"M14 12a4 4 0 0 1 0 8H6"}],["line",{"x1":"4","x2":"20","y1":"12","y2":"12"}]],"stroke-width":[["path",{"d":"M3.25 3h17.5"}],["rect",{"x":"3","y":"7","width":"18","height":"4","rx":"1"}],["rect",{"x":"3","y":"15","width":"18","height":"6","rx":"1"}]],"summary":[["path",{"d":"M15 4H7"}],["path",{"d":"m18 16 3 3-3 3"}],["path",{"d":"M3 4v13a2 2 0 0 0 2 2h16"}],["path",{"d":"M7 14h7"}],["path",{"d":"M7 9h12"}]],"table":[["path",{"d":"M12 3v18"}],["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9h18"}],["path",{"d":"M3 15h18"}]],"table-cells-merge":[["path",{"d":"M12 21v-6"}],["path",{"d":"M12 9V3"}],["path",{"d":"M3 15h18"}],["path",{"d":"M3 9h18"}],["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}]],"text":[["path",{"d":"M21 5H3"}],["path",{"d":"M15 12H3"}],["path",{"d":"M17 19H3"}]],"text-align-center":[["path",{"d":"M21 5H3"}],["path",{"d":"M17 12H7"}],["path",{"d":"M19 19H5"}]],"text-align-end":[["path",{"d":"M21 5H3"}],["path",{"d":"M21 12H9"}],["path",{"d":"M21 19H7"}]],"text-align-justify":[["path",{"d":"M3 5h18"}],["path",{"d":"M3 12h18"}],["path",{"d":"M3 19h18"}]],"text-align-start":[["path",{"d":"M21 5H3"}],["path",{"d":"M15 12H3"}],["path",{"d":"M17 19H3"}]],"text-quote":[["path",{"d":"M17 5H3"}],["path",{"d":"M21 12H8"}],["path",{"d":"M21 19H8"}],["path",{"d":"M3 12v7"}]],"trash":[["path",{"d":"M10 11v6"}],["path",{"d":"M14 11v6"}],["path",{"d":"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"}],["path",{"d":"M3 6h18"}],["path",{"d":"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"}]],"trash-2":[["path",{"d":"M10 11v6"}],["path",{"d":"M14 11v6"}],["path",{"d":"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"}],["path",{"d":"M3 6h18"}],["path",{"d":"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"}]],"triangle-alert":[["path",{"d":"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"}],["path",{"d":"M12 9v4"}],["path",{"d":"M12 17h.01"}]],"type":[["path",{"d":"M12 4v16"}],["path",{"d":"M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"}],["path",{"d":"M9 20h6"}]],"underline":[["path",{"d":"M6 4v6a6 6 0 0 0 12 0V4"}],["line",{"x1":"4","x2":"20","y1":"20","y2":"20"}]],"undo":[["path",{"d":"M3 7v6h6"}],["path",{"d":"M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"}]],"undo-2":[["path",{"d":"M9 14 4 9l5-5"}],["path",{"d":"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"}]],"upload":[["path",{"d":"M12 3v12"}],["path",{"d":"m17 8-5-5-5 5"}],["path",{"d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}]],"user-x":[["path",{"d":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"}],["circle",{"cx":"9","cy":"7","r":"4"}],["line",{"x1":"17","x2":"22","y1":"8","y2":"13"}],["line",{"x1":"22","x2":"17","y1":"8","y2":"13"}]],"users":[["path",{"d":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"}],["path",{"d":"M16 3.128a4 4 0 0 1 0 7.744"}],["path",{"d":"M22 21v-2a4 4 0 0 0-3-3.87"}],["circle",{"cx":"9","cy":"7","r":"4"}]],"view":[["path",{"d":"M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2"}],["path",{"d":"M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2"}],["circle",{"cx":"12","cy":"12","r":"1"}],["path",{"d":"M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"}]],"wrap-text":[["path",{"d":"m16 16-3 3 3 3"}],["path",{"d":"M3 12h14.5a1 1 0 0 1 0 7H13"}],["path",{"d":"M3 19h6"}],["path",{"d":"M3 5h18"}]],"x":[["path",{"d":"M18 6 6 18"}],["path",{"d":"m6 6 12 12"}]]}
 // Keeps a copy of the apps in this browser, so they open without a connection. The work is done by sw.js.
 // The page itself may connect to nothing. This one address is all that the trusted-types policy lets through.
 const Offline = (() => {
@@ -70273,6 +70391,7 @@ const Docx = (() => {
   const XMLNS = 'http://www.w3.org/XML/1998/namespace'
   const REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/'
   const enc = new TextEncoder()
+  const MAXH = 31680          // 22 inches, the highest row Word allows
   const LIMIT = { entries: 5000, total: 300e6, part: 120e6 }
 
   // --- small XML helpers ---
@@ -70300,6 +70419,8 @@ const Docx = (() => {
 
   const RPR = 'rStyle rFonts b bCs i iCs caps smallCaps strike dstrike outline shadow emboss imprint noProof snapToGrid vanish webHidden color spacing w kern position sz szCs highlight u effect bdr shd fitText vertAlign rtl cs em lang eastAsianLayout specVanish oMath'.split(' ')
   const PPR = 'pStyle keepNext keepLines pageBreakBefore framePr widowControl numPr suppressLineNumbers pBdr shd tabs suppressAutoHyphens kinsoku wordWrap overflowPunct topLinePunct autoSpaceDE autoSpaceDN bidi adjustRightInd snapToGrid spacing ind contextualSpacing mirrorIndents suppressOverlap jc textDirection textAlignment textboxTightWrap outlineLvl divId cnfStyle rPr sectPr pPrChange'.split(' ')
+  const TBLPR = 'tblStyle tblpPr tblOverlap bidiVisual tblStyleRowBandSize tblStyleColBandSize tblW jc tblCellSpacing tblInd tblBorders shd tblLayout tblCellMar tblLook tblCaption tblDescription tblPrChange'.split(' ')
+  const TCPR = 'cnfStyle tcW gridSpan hMerge vMerge tcBorders shd noWrap tcMar textDirection tcFitText vAlign hideMark headers cellIns cellDel cellMerge tcPrChange'.split(' ')
   const sortKids = (e, order) => { const rank = c => { const i = c.namespaceURI === W ? order.indexOf(c.localName) : -1; return i < 0 ? 900 : i }; [...e.children].map((c, i) => [rank(c), i, c]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).forEach(x => e.appendChild(x[2])) }
 
   // --- editor schema ------------------------------------------------------
@@ -70310,6 +70431,11 @@ const Docx = (() => {
   const HL = { yellow: '#fff27a', green: '#8df28d', cyan: '#8ff0f0', magenta: '#ff9cf5', blue: '#9db4ff', red: '#ff9a94', darkYellow: '#d9c65a', lightGray: '#dcdcdc', darkGray: '#b0b0b0', darkGreen: '#7fc48a', darkCyan: '#7cc4c4', darkBlue: '#8f9ad6', darkRed: '#d98c8c', darkMagenta: '#cf8fcf', black: '#555555' }
   const J = JSON.stringify
   const headingOf = n => cur ? cur.headingStyle(n) : null
+  // How many columns a table has, or 0 when its rows do not line up in columns.
+  const columns = t => { let n = 0, even = true; t.forEach((r, _, i) => { let c = 0; r.forEach(x => { c += x.attrs.span }); if (!i) n = c; else if (c !== n) even = false }); return even ? n : 0 }
+  // The width of each column, in twentieths of a point, or null where the table leaves that to its content.
+  const gridOf = t => { const g = t.attrs.grid; return g && g.length === columns(t) ? g : null }
+  const sum = g => g.reduce((a, w) => a + w, 0)
 
   const schema = new Schema({
     nodes: {
@@ -70341,11 +70467,19 @@ const Docx = (() => {
         toDOM: n => ['div', { class: 'ctl', 'data-ref': dref(n.attrs.ref) }, 0]
       },
       table: {
-        content: 'row+', group: 'block', isolating: true, attrs: { ref: { default: null }, lines: { default: true } },
-        parseDOM: [{ tag: 'table', getAttrs: d => ({ ref: refAttr(d), lines: true }) }],
-        toDOM: n => ['div', { class: 'tw' }, ['table', { 'data-ref': dref(n.attrs.ref), class: n.attrs.lines ? 'lined' : 'bare' }, ['tbody', 0]]]
+        content: 'row+', group: 'block', isolating: true, attrs: { ref: { default: null }, lines: { default: true }, grid: { default: null } },
+        parseDOM: [{ tag: 'table', getAttrs: d => { const g = d.getAttribute('data-grid'); return { ref: refAttr(d), lines: true, grid: /^[1-9]\\d{1,4}(,[1-9]\\d{1,4}){0,62}$/.test(g) ? g.split(',').map(Number) : null } } }],
+        // On a narrow screen the columns shrink together, but not below what can be read.
+        toDOM: n => {
+          const g = gridOf(n), t = g && sum(g), a = { 'data-ref': dref(n.attrs.ref), class: n.attrs.lines ? 'lined' : 'bare' }
+          if (!g) return ['div', { class: 'tw' }, ['table', a, ['tbody', 0]]]
+          return ['div', { class: 'tw' }, ['table', { ...a, 'data-grid': g.join(), style: \`table-layout:fixed;width:\${t / 20}pt;max-width:100%;min-width:\${Math.min(t / 15, g.length * 54)}px\` }, ['colgroup', ...g.map(w => ['col', { style: \`width:\${(100 * w / t).toFixed(3)}%\` }])], ['tbody', 0]]]
+        }
       },
-      row: { content: 'cell+', attrs: { ref: { default: null } }, parseDOM: [{ tag: 'tr', getAttrs: d => ({ ref: refAttr(d) }) }], toDOM: n => ['tr', { 'data-ref': dref(n.attrs.ref) }, 0] },
+      row: {   // h: at least this high, in twentieths of a point
+        content: 'cell+', attrs: { ref: { default: null }, h: { default: null } }, parseDOM: [{ tag: 'tr', getAttrs: d => ({ ref: refAttr(d), h: Math.min(MAXH, int(d.getAttribute('data-h'))) || null }) }],
+        toDOM: n => ['tr', { 'data-ref': dref(n.attrs.ref), 'data-h': n.attrs.h, style: n.attrs.h ? 'height:' + n.attrs.h / 20 + 'pt' : null }, 0]
+      },
       cell: {
         content: 'block+', isolating: true, attrs: { ref: { default: null }, span: { default: 1 }, vm: { default: null }, fill: { default: null }, w: { default: null } },
         parseDOM: [{ tag: 'td,th', getAttrs: d => ({ ref: refAttr(d), span: Math.min(60, Math.max(1, d.colSpan || 1)) }) }],
@@ -70539,7 +70673,7 @@ const Docx = (() => {
       const read = (p, r) => {
         const o = {}, sp = kid(p, 'spacing'), ind = kid(p, 'ind'), np = kid(p, 'numPr')
         if (r) { const f = this.fontOf(kid(r, 'rFonts')); if (f) o.font = f; const sz = val(r, 'sz'); if (sz) o.sz = int(sz, 20); for (const k of ['b', 'i', 'strike', 'caps', 'smallCaps']) { const v = flag(r, k); if (v !== null) o[k] = v } const u = val(r, 'u'); if (u) o.u = u !== 'none'; const c = val(r, 'color'); if (c) o.color = hex(c) || 'inherit' }
-        if (p) { const j = val(p, 'jc'); if (j) o.jc = j; if (sp) { for (const [k, a] of [['bef', 'before'], ['aft', 'after'], ['line', 'line']]) if (at(sp, a)) o[k] = int(at(sp, a)); if (at(sp, 'lineRule')) o.rule = at(sp, 'lineRule') } if (ind && (at(ind, 'left') || at(ind, 'start'))) o.left = int(at(ind, 'left') || at(ind, 'start')); if (kid(p, 'contextualSpacing')) o.ctx = flag(p, 'contextualSpacing'); if (np) o.num = { id: val(np, 'numId') || null, lvl: int(val(np, 'ilvl')) } }
+        if (p) { const j = val(p, 'jc'); if (j) o.jc = j; if (sp) { for (const [k, a] of [['bef', 'before'], ['aft', 'after'], ['line', 'line']]) if (at(sp, a)) o[k] = int(at(sp, a)); if (at(sp, 'lineRule')) o.rule = at(sp, 'lineRule') } if (ind && (at(ind, 'left') || at(ind, 'start'))) o.left = int(at(ind, 'left') || at(ind, 'start')); if (kid(p, 'contextualSpacing')) o.ctx = flag(p, 'contextualSpacing'); const fill = hex(at(kid(p, 'shd'), 'fill')), under = kid(kid(p, 'pBdr'), 'bottom'); if (fill) o.bg = fill; if (under) o.under = /^(nil|none)$/.test(at(under, 'val')) ? null : [Math.min(6, Math.max(.5, int(at(under, 'sz'), 4) / 8)), hex(at(under, 'color')) || 'currentColor']; if (np) o.num = { id: val(np, 'numId') || null, lvl: int(val(np, 'ilvl')) } }
         return o
       }
       const root = this.stylesXml && this.stylesXml.documentElement, dd = kid(root, 'docDefaults')
@@ -70580,7 +70714,7 @@ const Docx = (() => {
       for (const s of this.styles.values()) {
         if (s.type === 'paragraph') {
           const o = this.look(s.id), lh = o.line ? (o.rule === 'exact' || o.rule === 'atLeast' ? o.line / 20 + 'pt' : (o.line / 240 * 1.17).toFixed(3)) : 1.17
-          css.push(\`.page .ps\${s.i}{\${[...decl(o), 'margin:' + (o.bef || 0) / 20 + 'pt 0 ' + (o.aft || 0) / 20 + 'pt ' + (o.num ? 0 : o.left || 0) / 20 + 'pt', 'line-height:' + lh, 'text-align:' + ({ both: 'justify', center: 'center', right: 'right', end: 'right' }[o.jc] || 'left')].join(';')}}\`)
+          css.push(\`.page .ps\${s.i}{\${[...decl(o), 'margin:' + (o.bef || 0) / 20 + 'pt 0 ' + (o.aft || 0) / 20 + 'pt ' + (o.num ? 0 : o.left || 0) / 20 + 'pt', 'line-height:' + lh, 'text-align:' + ({ both: 'justify', center: 'center', right: 'right', end: 'right' }[o.jc] || 'left'), ...(o.bg ? ['background:' + o.bg] : []), ...(o.under ? [\`border-bottom:\${o.under[0]}pt solid \${o.under[1]}\`] : [])].join(';')}}\`)
           if (o.ctx) css.push(\`.page .ps\${s.i}+.ps\${s.i}{margin-top:0}.page .ps\${s.i}:has(+.ps\${s.i}){margin-bottom:0}\`)
         } else if (s.type === 'character') {
           const o = Object.assign({}, ...this.chain(s.id).map(x => x.own)), d = []
@@ -70623,7 +70757,7 @@ const Docx = (() => {
         const c = count[key] = count[key] || []
         c[n.lvl] = c[n.lvl] == null ? l.start : c[n.lvl] + 1; c.length = n.lvl + 1
         const label = l.fmt === 'bullet' ? (BULLET[l.text] || (/^[\\uE000-\\uF8FF]/.test(l.text) ? '\u2022' : l.text)) : l.text.replace(/%(\\d)/g, (_, d) => { const li = this.level({ id: n.id, lvl: d - 1 }), v = c[d - 1] ?? (li ? li.start : 1); return ((li && FMT[li.fmt]) || String)(v) })
-        out.push({ pos, end: pos + node.nodeSize, label, left: l.left, sym: SYMBOLIC[n.id] ? n.id + (n.id === 'number' ? inst : '') : null })
+        out.push({ pos, end: pos + node.nodeSize, label, left: l.left, at: c[n.lvl], bullet: l.fmt === 'bullet', plain: /^%\\d[.)]?$/.test(l.text), sym: SYMBOLIC[n.id] ? n.id + (n.id === 'number' ? inst : '') : null })
         return false
       })
       return out
@@ -70673,12 +70807,14 @@ const Docx = (() => {
           cells.push(N.cell.create({ ref: this.ref([c]), span: Math.max(1, Math.min(60, int(val(pr, 'gridSpan'), 1))), vm: vm ? at(vm, 'val') || 'continue' : null, fill: hex(at(kid(pr, 'shd'), 'fill')), w: at(w, 'type') === 'dxa' ? int(at(w, 'w')) || null : null }, this.blocks([...c.children].filter(x => !is(x, 'tcPr')))))
         }
         if (!cells.length) return null
-        rows.push(N.row.create({ ref: this.ref([r]) }, cells))
+        rows.push(N.row.create({ ref: this.ref([r]), h: Math.min(MAXH, int(at(kid(kid(r, 'trPr'), 'trHeight'), 'val'))) || null }, cells))
       }
       if (!rows.length) return null
       const pr = kid(e, 'tblPr'), st = this.styles.get(val(pr, 'tblStyle')), b = kid(pr, 'tblBorders')
       const lines = b ? [...b.children].some(x => !['nil', 'none'].includes(at(x, 'val'))) : !!st && !st.def
-      const ref = this.ref([e]), t = N.table.create({ ref, lines }, rows)
+      // Only a table with a fixed layout says how wide its columns are. In others the numbers are what some program worked out last.
+      const g = at(kid(pr, 'tblLayout'), 'type') === 'fixed' ? kids(kid(e, 'tblGrid'), 'gridCol').map(c => int(at(c, 'w'))) : null, grid = g && g.length && g.every(w => w >= 100 && w < 32000) ? g : null
+      const ref = this.ref([e]), bare = N.table.create({ ref, lines, grid }, rows), t = grid && !gridOf(bare) ? N.table.create({ ref, lines }, rows) : bare
       this.tables.set(ref, t)
       return t
     }
@@ -70795,6 +70931,11 @@ const Docx = (() => {
       files[this.main] = print(x)
       files[relsPath(this.main)] = this.files[relsPath(this.main)] && !this.relsDirty ? this.files[relsPath(this.main)] : print(this.rels)
       if (this.numDirty) files[this.numPart] = print(this.numXml)
+      if (this.newNotes) {
+        const H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\\n', line = (id, n) => \`<w:footnote w:type="\${n}" w:id="\${id}"><w:p><w:pPr><w:spacing w:before="0" w:after="0"/></w:pPr><w:r><w:\${n}/></w:r></w:p></w:footnote>\`
+        files['word/footnotes.xml'] = enc.encode(H + \`<w:footnotes xmlns:w="\${W}" xmlns:r="\${R}">\${line(-1, 'separator')}\${line(0, 'continuationSeparator')}\${this.newNotes.list.join('')}</w:footnotes>\`)
+        if (this.newNotes.links.length) files['word/_rels/footnotes.xml.rels'] = enc.encode(H + \`<Relationships xmlns="\${PR}">\${this.newNotes.links.map((u, i) => \`<Relationship Id="rId\${i + 1}" Type="\${REL}hyperlink" Target="\${esc(u)}" TargetMode="External"/>\`).join('')}</Relationships>\`)
+      }
       if (this.ctNew) { const c = parse(files['[Content_Types].xml'], 'Content types'); this.applyTypes(c); files['[Content_Types].xml'] = print(c) }
       if (stripPersonal) this.anonymise(files)
       this.S = null
@@ -70831,14 +70972,27 @@ const Docx = (() => {
       }
       const usable = (this.page.w - this.page.l - this.page.r) * 20, total = grid ? kids(grid, 'gridCol').reduce((a, c) => a + int(at(c, 'w')), 0) || 0 : 0
       const width = Math.round((total || usable) / cols), resize = !!src && !same
-      if (grid && same) t.appendChild(this.copy(grid)); else { const g = this.el('tblGrid'); for (let i = 0; i < cols; i++) g.appendChild(this.el('gridCol', { w: String(width) })); t.appendChild(g) }
+      const mine = gridOf(n), set = mine && !(orig && same && J(orig.attrs.grid) === J(mine))          // set: the widths were changed here
+      if (set) {
+        const p = kid(t, 'tblPr'), w = kid(p, 'tblW') || p.appendChild(this.el('tblW')), l = kid(p, 'tblLayout') || p.appendChild(this.el('tblLayout'))
+        w.setAttributeNS(W, 'w:w', String(sum(mine))); w.setAttributeNS(W, 'w:type', 'dxa'); l.setAttributeNS(W, 'w:type', 'fixed'); sortKids(p, TBLPR)
+        const g = this.el('tblGrid'); for (const w of mine) g.appendChild(this.el('gridCol', { w: String(w) })); t.appendChild(g)
+      } else if (grid && same) t.appendChild(this.copy(grid)); else { const g = this.el('tblGrid'); for (let i = 0; i < cols; i++) g.appendChild(this.el('gridCol', { w: String(width) })); t.appendChild(g) }
       n.forEach(r => {
         const rs = r.attrs.ref != null ? this.refs[r.attrs.ref][0] : null, tr = rs ? this.copy(rs, false) : this.el('tr')
         if (rs && this.dup('row' + r.attrs.ref)) for (const a of [...tr.attributes]) if (/paraId|textId/.test(a.localName)) tr.removeAttributeNode(a)
         for (const k of ['tblPrEx', 'trPr']) if (kid(rs, k)) tr.appendChild(this.copy(kid(rs, k)))
+        const high = Math.min(MAXH, int(at(kid(kid(rs, 'trPr'), 'trHeight'), 'val'))) || null
+        if (r.attrs.h !== high) {
+          let tp = kid(tr, 'trPr'); if (!tp) tr.appendChild(tp = this.el('trPr')); for (const x of kids(tp, 'trHeight')) x.remove()
+          if (r.attrs.h) tp.insertBefore(this.el('trHeight', { val: String(r.attrs.h), hRule: 'atLeast' }), tp.firstChild); if (!tp.children.length) tp.remove()
+        }
+        let col = 0
         r.forEach(c => {
           const cs = c.attrs.ref != null ? this.refs[c.attrs.ref][0] : null, tc = cs ? this.copy(cs, false) : this.el('tc'), p0 = kid(cs, 'tcPr'), cp = p0 ? this.copy(p0) : this.el('tcPr')
           if (!p0) cp.appendChild(this.el('tcW', { w: String(width * c.attrs.span), type: 'dxa' })); else if (resize && kid(cp, 'tcW')) { kid(cp, 'tcW').setAttributeNS(W, 'w:w', String(width * c.attrs.span)); kid(cp, 'tcW').setAttributeNS(W, 'w:type', 'dxa') }
+          if (set) { const w = kid(cp, 'tcW') || cp.appendChild(this.el('tcW')); w.setAttributeNS(W, 'w:w', String(sum(mine.slice(col, col + c.attrs.span)))); w.setAttributeNS(W, 'w:type', 'dxa'); sortKids(cp, TCPR) }
+          col += c.attrs.span
           if (c.attrs.vm == null && kid(cp, 'vMerge')) kid(cp, 'vMerge').remove()
           tc.appendChild(cp)
           const inner = this.outBlocks(c); if (!inner.length || inner[inner.length - 1].localName !== 'p') inner.push(this.el('p'))
@@ -70940,8 +71094,17 @@ const Docx = (() => {
     realNum (id) {
       if (!SYMBOLIC[id]) return id
       const key = this.S.lists.shift() || id
-      this.symNum = this.symNum || {}; this.symAbs = this.symAbs || {}
+      this.symNum = this.symNum || {}
       if (this.symNum[key]) return this.symNum[key]
+      return this.symNum[key] = this.addNum(id, 0, id === 'number' ? 1 : null)
+    }
+    // A list of its own, for text that is put together elsewhere: its numbers carry on past whatever stands between its items.
+    newList (kind, lvl, start) {
+      const nid = this.addNum(kind, lvl, kind === 'number' ? start : null), levels = {}; for (let i = 0; i < 9; i++) levels[i] = { ...SYMBOLIC[kind](i), ...(i === lvl ? { start } : {}) }
+      this.nums.set(nid, { key: 'n' + nid, levels }); return nid
+    }
+    addNum (id, lvl, start) {
+      this.symAbs = this.symAbs || {}
       if (!this.numXml) { this.numXml = parse(\`<w:numbering xmlns:w="\${W}"/>\`, 'numbering'); this.link(this.numPart, 'numbering', 'application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml') }
       const root = this.numXml.documentElement, next = (n, k) => String(Math.max(0, ...kids(root, n).map(e => int(at(e, k)))) + 1)
       const make = xml => this.numXml.importNode(parse(\`<w:numbering xmlns:w="\${W}">\${xml}</w:numbering>\`, 'numbering').documentElement.firstElementChild, true)
@@ -70950,11 +71113,36 @@ const Docx = (() => {
         const lv = Array.from({ length: 9 }, (_, i) => { const l = SYMBOLIC[id](i); return \`<w:lvl w:ilvl="\${i}"><w:start w:val="1"/><w:numFmt w:val="\${l.fmt}"/><w:lvlText w:val="\${l.text}"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="\${l.left}" w:hanging="360"/></w:pPr></w:lvl>\` }).join('')
         root.insertBefore(make(\`<w:abstractNum w:abstractNumId="\${aid}"><w:multiLevelType w:val="hybridMultilevel"/>\${lv}</w:abstractNum>\`), last ? last.nextSibling : kids(root, 'num')[0] || null)
       }
-      const nid = next('num', 'numId'), lastNum = kids(root, 'num').pop()
-      const restart = id === 'number' ? '<w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride>' : ''
-      root.insertBefore(make(\`<w:num w:numId="\${nid}"><w:abstractNumId w:val="\${this.symAbs[id]}"/>\${restart}</w:num>\`), lastNum ? lastNum.nextSibling : kids(root, 'numIdMacAtCleanup')[0] || null)
-      this.numDirty = true
-      return this.symNum[key] = nid
+      const nid = this.numLast ? String(+this.numLast[0] + 1) : next('num', 'numId'), lastNum = this.numLast ? this.numLast[1] : kids(root, 'num').pop()
+      const restart = start == null ? '' : \`<w:lvlOverride w:ilvl="\${lvl}"><w:startOverride w:val="\${start}"/></w:lvlOverride>\`
+      const made = root.insertBefore(make(\`<w:num w:numId="\${nid}"><w:abstractNumId w:val="\${this.symAbs[id]}"/>\${restart}</w:num>\`), lastNum ? lastNum.nextSibling : kids(root, 'numIdMacAtCleanup')[0] || null)
+      this.numDirty = true; this.numLast = [nid, made]
+      return nid
+    }
+    // What the footnotes or endnotes say, by number: pieces of text with their marks, and { br } between lines.
+    notes (part, tag) {
+      const f = this.files['word/' + part + '.xml'], rel = this.files['word/_rels/' + part + '.xml.rels'], out = new Map(); if (!f) return out
+      const to = new Map(rel ? [...parse(rel, 'Notes').getElementsByTagNameNS(PR, 'Relationship')].map(r => [r.getAttribute('Id'), r.getAttribute('Target')]) : [])
+      const read = (e, href, runs) => { for (const c of e.children) {
+        if (is(c, 'r')) {
+          const p = kid(c, 'rPr'), v = p && kid(p, 'vertAlign') && at(kid(p, 'vertAlign'), 'val'), fonts = p && kid(p, 'rFonts'), m = new Set()
+          if (p) { for (const [n, k] of [['b', 'b'], ['i', 'i'], ['strike', 's']]) if (flag(p, n)) m.add(k); if (v === 'superscript') m.add('sup'); if (v === 'subscript') m.add('sub'); if (fonts && MONO.test(at(fonts, 'ascii') || '')) m.add('code') }
+          for (const t of c.children) { if (is(t, 't')) runs.push({ t: t.textContent.replace(/\\s/g, ' '), m, href }); else if (is(t, 'tab')) runs.push({ t: ' ', m: new Set(), href: null }); else if (is(t, 'br') || is(t, 'cr')) runs.push({ br: true }) }
+        } else if (is(c, 'hyperlink')) read(c, safeHref(to.get(c.getAttributeNS(R, 'id')) || '') || href, runs)
+        else if (['ins', 'smartTag', 'sdt', 'sdtContent'].some(n => is(c, n))) read(c, href, runs)
+      } }
+      for (const n of kids(parse(f, 'Notes').documentElement, tag)) { const runs = []; all(n, 'p').forEach((p, i) => { if (i) runs.push({ br: true }); read(p, null, runs) }); out.set(at(n, 'id'), runs) }
+      return out
+    }
+    // A footnote for a document that is put together here. Gives what stands for it in the text.
+    newNote (runs) {
+      const F = this.newNotes ||= { list: [], links: [] }, id = F.list.length + 1, link = u => { let i = F.links.indexOf(u); if (i < 0) i = F.links.push(u) - 1; return 'rId' + (i + 1) }
+      if (id === 1) this.link('word/footnotes.xml', 'footnotes', 'application/vnd.openxmlformats-officedocument.wordprocessingml.footnotes+xml')
+      const has = (r, k, x) => r.m && r.m.has(k) ? x : '', small = '<w:sz w:val="20"/>'
+      const one = r => r.br ? '<w:r><w:br/></w:r>' : \`<w:r><w:rPr>\${has(r, 'code', '<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>')}\${has(r, 'b', '<w:b/>')}\${has(r, 'i', '<w:i/>')}\${has(r, 's', '<w:strike/>')}\${r.href ? '<w:color w:val="0563C1"/>' : ''}\${small}\${r.href ? '<w:u w:val="single"/>' : ''}\${has(r, 'sup', '<w:vertAlign w:val="superscript"/>') || has(r, 'sub', '<w:vertAlign w:val="subscript"/>')}</w:rPr><w:t xml:space="preserve">\${esc(r.t)}</w:t></w:r>\`
+      F.list.push(\`<w:footnote w:id="\${id}"><w:p><w:pPr><w:spacing w:before="0" w:after="0"/></w:pPr><w:r><w:rPr>\${small}<w:vertAlign w:val="superscript"/></w:rPr><w:footnoteRef/></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r>\${runs.map(r => r.href ? \`<w:hyperlink r:id="\${link(r.href)}">\${one(r)}</w:hyperlink>\` : one(r)).join('')}</w:p></w:footnote>\`)
+      const mark = parse(\`<w:r xmlns:w="\${W}"><w:rPr><w:vertAlign w:val="superscript"/></w:rPr><w:footnoteReference w:id="\${id}"/></w:r>\`, 'Note').documentElement
+      return N.kept.create({ ref: this.ref([mark]), label: 'Footnote, kept as it is', text: String(id), look: 'note' })
     }
     addImage (bytes, type) {
       const ext = type === 'image/png' ? 'png' : 'jpeg'; let i = 1; while (this.files[\`word/media/pdoc\${i}.\${ext}\`]) i++
@@ -70993,6 +71181,11 @@ const Docx = (() => {
     Heading1: mk('Heading1', 'heading 1', '<w:keepNext/><w:spacing w:before="360" w:after="120"/><w:outlineLvl w:val="0"/>', '<w:b/><w:sz w:val="34"/><w:szCs w:val="34"/>'),
     Heading2: mk('Heading2', 'heading 2', '<w:keepNext/><w:spacing w:before="280" w:after="100"/><w:outlineLvl w:val="1"/>', '<w:b/><w:sz w:val="27"/><w:szCs w:val="27"/>'),
     Heading3: mk('Heading3', 'heading 3', '<w:keepNext/><w:spacing w:before="220" w:after="80"/><w:outlineLvl w:val="2"/>', '<w:b/><w:sz w:val="23"/><w:szCs w:val="23"/>'),
+    Heading4: mk('Heading4', 'heading 4', '<w:keepNext/><w:spacing w:before="200" w:after="60"/><w:outlineLvl w:val="3"/>', '<w:b/>'),
+    Heading5: mk('Heading5', 'heading 5', '<w:keepNext/><w:spacing w:before="180" w:after="60"/><w:outlineLvl w:val="4"/>', '<w:b/><w:i/>'),
+    Heading6: mk('Heading6', 'heading 6', '<w:keepNext/><w:spacing w:before="180" w:after="60"/><w:outlineLvl w:val="5"/>', '<w:i/>'),
+    Code: mk('Code', 'Code', '<w:shd w:val="clear" w:color="auto" w:fill="F4EFE8"/><w:spacing w:before="80" w:after="160" w:line="252" w:lineRule="auto"/>', '<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/><w:sz w:val="19"/><w:szCs w:val="19"/>'),
+    HorizontalRule: mk('HorizontalRule', 'Horizontal Rule', '<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="1" w:color="A89F92"/></w:pBdr><w:spacing w:before="0" w:after="240"/>', '<w:sz w:val="12"/><w:szCs w:val="12"/>'),
     Quote: mk('Quote', 'Quote', '<w:spacing w:before="120" w:after="200"/><w:ind w:left="567" w:right="567"/>', '<w:i/><w:color w:val="404040"/>')
   }
   // A new A4 document
@@ -71006,7 +71199,7 @@ const Docx = (() => {
       'word/document.xml': enc.encode(H + \`<w:document xmlns:w="\${W}" xmlns:r="\${R}"><w:body><w:p/><w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1304" w:bottom="1440" w:left="1304" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>\`)
     })
   }
-  return { Doc, schema, blank, safeHref, HL }
+  return { Doc, schema, blank, safeHref, HL, columns, gridOf, sum, MAXH, mono: f => MONO.test(f || '') }
 })()
 
 
@@ -72731,8 +72924,8 @@ const Text = (() => {
   const LIMIT = 4e6
   // --- bytes ---
   // The text with plain \\n line ends, and what is needed to write it back the way it came.
-  const decode = bytes => {
-    if (bytes.length > LIMIT) throw new Error('That text file is over 4 MB, which is more than this editor handles.')
+  const decode = (bytes, most = LIMIT) => {
+    if (bytes.length > most) throw new Error('That text file is over ' + most / 1e6 + ' MB, which is more than this app handles.')
     const [a, b, c] = bytes, noted = []; let raw, bom = false, same = true
     if ((a === 0xFF && b === 0xFE) || (a === 0xFE && b === 0xFF)) { raw = new TextDecoder(a === 0xFF ? 'utf-16le' : 'utf-16be').decode(bytes); same = false; noted.push({ what: 'Converted from UTF-16 to UTF-8', n: 1 }) }
     else {
@@ -72807,9 +73000,26 @@ const Text = (() => {
   // --- parsed Markdown ---
   // Raw HTML comes out as separate tokens. The preview shows it as text and never as HTML.
   const parser = new V.MarkdownIt({ html: true, linkify: true, typographer: false }); parser.linkify.set({ fuzzyLink: false, fuzzyEmail: false, fuzzyIP: false })
-  const parse = text => {
+  // Notes, [^1] with [^1]: text somewhere below, are read when the caller gives a map to put them in. Otherwise they stay text. Without this the text of a note could be taken for the address of a link, and vanish.
+  const NOTE = /^\\[\\^([^\\]\\s]{1,100})\\]:[ \\t]*(.*)$/, address = parser.block.ruler.__rules__.find(r => r.name === 'reference').fn
+  parser.block.ruler.at('reference', (st, line, end, silent) => st.src.startsWith('[^', st.bMarks[line] + st.tShift[line]) ? false : address(st, line, end, silent))
+  parser.block.ruler.before('reference', 'note', (st, line, end, silent) => {
+    const at = l => st.src.slice(st.bMarks[l] + st.tShift[l], st.eMarks[l]), m = st.env.notes && !st.level && st.sCount[line] < 4 && NOTE.exec(at(line)); if (!m) return false; if (silent) return true
+    const out = [m[2]]; let l = line + 1, gap = 0
+    for (; l < end; l++) {
+      if (st.isEmpty(l)) { gap++; continue }
+      const deep = st.sCount[l] >= 4; if (!deep && (gap || NOTE.test(at(l)) || /^(?:#{1,6}\\s|[-*+]\\s|>|\`\`\`|~~~|\\d{1,9}[.)]\\s)/.test(at(l)))) break
+      for (; gap; gap--) out.push(''); out.push(deep ? st.getLines(l, l + 1, 4, false) : at(l))
+    }
+    if (!st.env.notes.has(m[1])) st.env.notes.set(m[1], out.join('\\n')); st.line = l - gap; return true
+  }, { alt: ['paragraph'] })
+  parser.inline.ruler.before('link', 'note', (st, silent) => {
+    if (!st.env.notes || !st.src.startsWith('[^', st.pos)) return false; const m = /^\\[\\^([^\\]\\s]{1,100})\\]/.exec(st.src.slice(st.pos, st.pos + 104)); if (!m || !st.env.notes.has(m[1])) return false
+    if (!silent) st.push('note', '', 0).meta = m[1]; st.pos += m[0].length; return true
+  })
+  const parse = (text, notes) => {
     const m = /^---[ \\t]*\\n(?:([\\s\\S]*?)\\n)?(?:---|\\.\\.\\.)[ \\t]*(?:\\n|$)/.exec(text), front = m && m[0].length < 20000 ? m[1] || '' : null
-    return { front, skip: front === null ? 0 : (m[0].match(/\\n/g) || []).length, tokens: parser.parse(front === null ? text : text.slice(m[0].length), {}) }
+    return { front, skip: front === null ? 0 : (m[0].match(/\\n/g) || []).length, tokens: parser.parse(front === null ? text : text.slice(m[0].length), notes ? { notes } : {}) }
   }
 
   // --- before sharing ---
@@ -72979,6 +73189,11 @@ const UI = (() => {
   const gateSize = new ResizeObserver(() => { if (!$('gate').hidden) drawBloom() })
   const fan = turn => { const s = document.createElementNS(NS, 'svg'); s.setAttribute('class', 'fan'); s.setAttribute('aria-hidden', 'true'); comb(s, 338, 296, 338, 0, 52, (x, y) => { const d = Math.hypot(x - 338, y) / 330; return d >= 1 ? null : .28 + d * .72 }, turn - 135, 408, -70); return s }
 
+  // A picture drawn again, which drops camera details and location. Large ones are made smaller.
+  const redraw = async blob => {
+    const bmp = await createImageBitmap(blob), k = Math.min(1, 2400 / Math.max(bmp.width, bmp.height)), c = h('canvas'); c.width = Math.max(1, Math.round(bmp.width * k)); c.height = Math.max(1, Math.round(bmp.height * k)); c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height)
+    const type = blob.type === 'image/jpeg' || blob.type === 'image/webp' ? 'image/jpeg' : 'image/png', out = await new Promise(r => c.toBlob(r, type, .9)); return { bytes: new Uint8Array(await out.arrayBuffer()), type, w: bmp.width, h: bmp.height }
+  }
   const progress = () => { const i = h('i'), b = h('div', { class: 'bar', role: 'progressbar', 'aria-label': 'Working' }, i); return { el: b, set: f => { i.style.width = Math.round(f * 100) + '%' } } }
   const pass = (id, label, ac) => field(label, h('input', { type: 'password', id, autocomplete: ac, required: true, maxlength: 200 }))
 
@@ -73003,8 +73218,293 @@ const UI = (() => {
   const leave = (el, first) => el.addEventListener('click', e => { if (el.target || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); first().then(settle).then(() => { location.href = el.href }).catch(fail) })
   const settle = () => queue
 
-  return { $, leave, icon, h, btn, ib, field, when, cut, plural, toast, fail, serial, settled: () => queue, ask, openDialogs, confirmBox, formBox, pickFile, readFile, safeName, saveFile,
+  return { $, leave, redraw, icon, h, btn, ib, field, when, cut, plural, toast, fail, serial, settled: () => queue, ask, openDialogs, confirmBox, formBox, pickFile, readFile, safeName, saveFile,
     drawBloom, gateSize, fan, face: t => { turn = t }, progress, pass, gateForm, link, weak, hex, title, foot }
+})()
+
+/* ---------------------------------------------------------------------------
+   Markdown in and out of documents.
+   In: a Markdown file becomes a new Word document. Nothing is fetched, and no HTML in it is ever used as HTML.
+   Out: the text of a document as Markdown. Every paragraph is read back with the same parser before it is
+   used, and written in a safer way until it reads the same, so a stray * or _ in a document stays what it is.
+   Both ways go through runs: { t: text, m: 'b i s sup sub code' in any mix, href }, { br: true } or { img, alt }.
+--------------------------------------------------------------------------- */
+const MdDoc = (() => {
+  const S = Docx.schema, N = S.nodes, M = S.marks, CODE = 'Courier New'
+  const HTML = { b: 'b', strong: 'b', i: 'i', em: 'i', s: 's', del: 's', strike: 's', sup: 'sup', sub: 'sub', u: 'u', ins: 'u', mark: 'mark', code: 'code', kbd: 'code', tt: 'code' }
+  const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many || one + 's')
+
+  // The inline tokens of one piece of Markdown as runs. left counts what could not come along.
+  const runsOf = (tokens, left = {}) => {
+    const out = [], on = [], miss = k => { left[k] = (left[k] || 0) + 1 }; let href = null, auto = false
+    const text = (t, extra) => { if (!t) return; const m = new Set(on); if (extra) m.add(extra); out.push({ t, m, href, ...(auto ? { auto } : {}) }) }
+    const off = k => { const i = on.lastIndexOf(k); if (i >= 0) on.splice(i, 1) }
+    for (const c of tokens || []) {
+      if (c.type === 'text' || c.type === 'text_special') text(c.content)
+      else if (c.type === 'softbreak') text(' ')
+      else if (c.type === 'hardbreak') out.push({ br: true })
+      else if (c.type === 'code_inline') text(c.content, 'code')
+      else if (c.type === 'strong_open') on.push('b'); else if (c.type === 'strong_close') off('b')
+      else if (c.type === 'em_open') on.push('i'); else if (c.type === 'em_close') off('i')
+      else if (c.type === 's_open') on.push('s'); else if (c.type === 's_close') off('s')
+      else if (c.type === 'link_open') { const u = c.attrGet('href') || '', h = u[0] === '#' ? null : Docx.safeHref(u); if (h) { href = h; auto = c.markup === 'linkify' } else miss('links') }
+      else if (c.type === 'link_close') { href = null; auto = false }
+      else if (c.type === 'image') out.push({ img: c.attrGet('src') || '', alt: c.content || '', href })
+      else if (c.type === 'note') out.push({ note: c.meta })
+      else if (c.type === 'html_inline') {
+        const g = /^<(\\/?)([a-z][a-z0-9]*)\\b[^>]*>$/i.exec(c.content), k = g && HTML[g[2].toLowerCase()]
+        if (g && g[2].toLowerCase() === 'br') out.push({ br: true }); else if (k) g[1] ? off(k) : on.push(k); else miss('html')
+      }
+    }
+    return out
+  }
+
+  // ======================= Markdown to a document =======================
+  const markOf = { b: () => M.b.create(), i: () => M.i.create(), s: () => M.s.create(), u: () => M.u.create(), sup: () => M.vert.create({ to: 'superscript' }), sub: () => M.vert.create({ to: 'subscript' }), mark: () => M.hl.create({ name: 'yellow' }), code: () => M.font.create({ name: CODE }) }
+  // Pictures inside the file, as data. They are redrawn like any other picture that is put in.
+  const pictures = async (tokens, d) => {
+    const got = new Map(), max = (d.page.w - d.page.l - d.page.r) * 4 / 3
+    for (const t of tokens) for (const c of t.children || []) {
+      const src = c.type === 'image' && c.attrGet('src'), m = src && /^data:(image\\/(?:png|jpeg|gif|webp));base64,([A-Za-z0-9+/=\\s]+)$/.exec(src); if (!m || got.has(src) || got.size >= 500) continue
+      try { const p = await UI.redraw(new Blob([Uint8Array.from(atob(m[2]), x => x.charCodeAt(0))], { type: m[1] })), w = Math.min(max, p.w); got.set(src, { part: d.addImage(p.bytes, p.type), w: Math.round(w), h: Math.max(1, Math.round(w * p.h / p.w)) }) } catch { /* named below, like a picture that is somewhere else */ }
+    }
+    return got
+  }
+  // Gives { bytes, left }: the document, and what the Markdown had that a document of this kind does not take.
+  // A line of dashes at the top opens a file's settings only if settings follow. Otherwise it is a line across the page, and what follows is text.
+  const settled = (text, notes) => { const r = Text.parse(text, notes); return r.front && r.front.trim() && !/^(?:[ \\t]*(?:#.*)?\\n)*["'\\w][^\\n]*?:(?:\\s|$)/.test(r.front) ? (notes.clear(), Text.parse('\\n' + text, notes)) : r }
+  const toDocx = async bytes => {
+    const text = Text.decode(bytes, 40e6).text; if (text.length > 4e6 && text.replace(/\\(\\s*data:[^)]*\\)/g, '').length > 4e6) throw new Error('That is over 4 MB of text, which is more than a document here handles.')
+    const notes = new Map(), { front, tokens } = settled(text, notes), left = {}, used = new Set(), d = new Docx.Doc(Docx.blank())
+    try {
+      if (front) left.front = 1
+      const pics = await pictures(tokens, d), out = [], lists = []; let quote = 0, fresh = false, table = null, bullets = null
+      // What a note says, on one or more lines. Pictures in a note are there by name.
+      const says = key => {
+        const out = []; for (const t of Text.parse('\\n' + notes.get(key)).tokens) {
+          const rs = t.type === 'inline' ? runsOf(t.children, left).map(r => r.img != null ? { t: '[Picture: ' + (r.alt || 'no description') + ']', m: new Set(), href: Docx.safeHref(r.img) } : r) : t.type === 'fence' || t.type === 'code_block' ? t.content.replace(/\\n$/, '').split('\\n').flatMap((l, i) => [...(i ? [{ br: true }] : []), { t: l, m: new Set(['code']), href: null }]) : []
+          if (rs.length) out.push(...(out.length ? [{ br: true }] : []), ...rs)
+        }
+        return out
+      }
+      const nodes = (runs, extra = []) => runs.flatMap(r => {
+        if (r.br) return [N.br.create()]
+        if (r.note != null) { used.add(r.note); return [d.newNote(says(r.note))] }
+        const link = r.href ? [M.wrap.create({ kind: 'link', ref: null, href: r.href })] : []
+        if (r.img != null) {
+          const p = pics.get(r.img); if (p) return [N.image.create({ ...p, alt: r.alt.slice(0, 300) }, null, link)]
+          left.pics = (left.pics || 0) + 1; const u = Docx.safeHref(r.img); return [S.text('[Picture: ' + (r.alt || 'no description') + ']', u && u[0] !== '#' ? [M.wrap.create({ kind: 'link', ref: null, href: u })] : link)]
+        }
+        return [S.text(r.t, [...extra, ...[...r.m].map(k => markOf[k]()), ...link].reduce((set, m) => m.addToSet(set), []))]
+      })
+      const inner = () => 720 + 360 * Math.min(8, lists.length - 1)
+      // A paragraph where it stands: the first of a list item, further down in one, in a quotation, or none of these.
+      const put = (attrs, content) => {
+        const a = { ...attrs }, top = lists[lists.length - 1]
+        if (top && fresh) { a.num = { id: top.id, lvl: Math.min(8, lists.length - 1) }; fresh = false } else if (top) a.ind = inner()
+        else if (quote && !a.style) a.style = 'Quote'
+        out.push(N.paragraph.create(a, content && content.length ? content : null))
+      }
+      for (let i = 0; i < tokens.length; i++) {
+        const t = tokens[i]
+        if (table) {
+          if (t.type === 'tr_open') table.push([])
+          else if (t.type === 'th_open' || t.type === 'td_open') {
+            const al = /text-align:(center|right)/.exec(t.attrGet('style') || ''), rs = nodes(runsOf(tokens[i + 1].children, left), t.type === 'th_open' ? [M.b.create()] : [])
+            table[table.length - 1].push(N.cell.create(null, N.paragraph.create({ align: al ? al[1] : null }, rs.length ? rs : null)))
+          } else if (t.type === 'table_close') {
+            if (out.length && out[out.length - 1].type === N.table) out.push(N.paragraph.create())          // Word joins two tables with nothing between them
+            out.push(N.table.create(null, table.map(r => N.row.create(null, r)))); table = null
+          }
+          continue
+        }
+        if (t.type === 'bullet_list_open') lists.push({ id: bullets ||= d.newList('bullet', 0, 1) })
+        else if (t.type === 'ordered_list_open') lists.push({ id: d.newList('number', Math.min(8, lists.length), Math.min(32767, +(t.attrGet('start') ?? 1))) })
+        else if (t.type === 'bullet_list_close' || t.type === 'ordered_list_close') { lists.pop(); fresh = false }
+        else if (t.type === 'list_item_open') fresh = true
+        else if (t.type === 'list_item_close') { if (fresh) put({}) }
+        else if (t.type === 'blockquote_open') quote++; else if (t.type === 'blockquote_close') quote--
+        else if (t.type === 'table_open') table = []
+        else if (t.type === 'heading_open') put({ style: 'Heading' + t.tag[1] }, nodes(runsOf(tokens[i + 1].children, left)))
+        else if (t.type === 'paragraph_open') {
+          const rs = runsOf(tokens[i + 1].children, left), box = fresh && rs[0] && rs[0].t && /^\\[([ xX])\\](?=\\s|$)/.exec(rs[0].t); if (box) rs[0] = { ...rs[0], t: (box[1] === ' ' ? '\u2610' : '\u2611') + rs[0].t.slice(3) }
+          put({}, nodes(rs))
+        }
+        else if (t.type === 'fence' || t.type === 'code_block') put({ style: 'Code' }, t.content.replace(/\\n$/, '').split('\\n').flatMap((l, k) => [...(k ? [N.br.create()] : []), ...(l ? [S.text(l)] : [])]))
+        else if (t.type === 'hr') { fresh = false; out.push(N.paragraph.create({ style: 'HorizontalRule' })) }
+        else if (t.type === 'html_block') {
+          const says = t.content.replace(/<\\!--[\\s\\S]*?(?:-->|$)/g, '').replace(/<(script|style)\\b[\\s\\S]*?(?:<\\/\\1\\s*>|$)/gi, '').replace(/<\\/?[a-z][^>]*>/gi, ' ').split('\\n').map(l => l.replace(/\\s+/g, ' ').trim()).filter(Boolean)
+          left.html = (left.html || 0) + 1; says.forEach(l => put({}, [S.text(l)]))
+        }
+      }
+      for (const k of notes.keys()) if (!used.has(k)) put({}, [S.text('[^' + k + '] '), ...nodes(says(k))])          // a note that nothing leads to
+      const doc = N.doc.create(null, out.length ? out : [N.paragraph.create()]); doc.check()
+      return { bytes: d.build(doc), left }
+    } finally { d.close() }
+  }
+
+  // ======================= a document to Markdown =======================
+  // The marks of a piece of text that Markdown has.
+  const kinds = marks => {
+    const m = new Set(); let href = null
+    for (const x of marks) {
+      const k = x.type.name; if ((k === 'b' || k === 'i' || k === 's') && x.attrs.on) m.add(k); else if (k === 'vert' && /^su/.test(x.attrs.to)) m.add(x.attrs.to === 'subscript' ? 'sub' : 'sup')
+      else if (k === 'font' && Docx.mono(x.attrs.name)) m.add('code'); else if (k === 'wrap' && x.attrs.kind === 'link' && x.attrs.href && x.attrs.href[0] !== '#') href = Docx.safeHref(x.attrs.href)
+    }
+    return { m, href }
+  }
+  const alike = (a, b) => a.href === b.href && a.m.size === b.m.size && [...a.m].every(k => b.m.has(k))
+  // Joins what belongs together, and takes white space out of the ends of what is marked, where Markdown would not see the mark.
+  const tidy = runs => {
+    const parts = runs.flatMap(r => { if (r.t == null || r.m.has('code') || !(r.m.size || r.href)) return [r]; const x = /^(\\s*)([\\s\\S]*?)(\\s*)$/.exec(r.t); return [x[1] && { t: x[1], gap: true }, x[2] && { ...r, t: x[2] }, x[3] && { t: x[3], gap: true }].filter(Boolean) })
+    parts.forEach((r, i) => { if (!r.gap) return; const a = parts.slice(0, i).findLast(x => !x.gap), b = parts.slice(i).find(x => !x.gap); r.m = new Set(a && b && a.t != null && b.t != null ? [...a.m].filter(k => b.m.has(k) && k !== 'code') : []); r.href = a && b && a.href === b.href && a.t != null && b.t != null ? a.href : null })
+    const out = []; for (const r of parts) { const p = out[out.length - 1]; if (p && p.t != null && r.t != null && alike(p, r)) p.t += r.t; else out.push(r.t != null ? { t: r.t, m: r.m, href: r.href || null } : r) }
+    while (out.length && (out[0].br || (out[0].t != null && !out[0].t.trim()))) out.shift(); while (out.length && (out[out.length - 1].br || (out[out.length - 1].t != null && !out[out.length - 1].t.trim()))) out.pop()
+    if (out.length && out[0].t != null && !out[0].m.has('code')) out[0].t = out[0].t.replace(/^\\s+/, ''); const z = out[out.length - 1]; if (z && z.t != null && !z.m.has('code')) z.t = z.t.replace(/\\s+$/, '')
+    out.forEach((r, i) => { if (r.br) { const a = out[i - 1], b = out[i + 1]; if (a && a.t != null && !a.m.has('code')) a.t = a.t.replace(/\\s+$/, ''); if (b && b.t != null && !b.m.has('code')) b.t = b.t.replace(/^\\s+/, '') } })
+    return out.filter(r => r.t !== '')
+  }
+  const PUNCT = /[!-\\/:-@[-\`{-~]/g
+  // Only what would otherwise mean something gets a backslash, so that ordinary text stays readable.
+  const escape = (s, hard, cell, pairs) => {
+    if (hard) return s.replace(PUNCT, '\\\\$&')
+    if (pairs) s = s.replace(pairs, '\\u0000$&')
+    const last = Math.max(s.lastIndexOf(']('), s.lastIndexOf(']['), s.lastIndexOf(']:'))
+    return s.replace(/\\\\(?=[!-\\/:-@[-\`{-~]|$)|[*\`]|~(?=~)|<(?=[a-zA-Z\\/!?])|&(?=#?\\w+;)/g, '\\\\$&').replace(/_/g, (c, i, t) => { const w = x => x !== undefined && /[\\p{L}\\p{N}]/u.test(x), sp = x => x === undefined || /\\s/.test(x); return (w(t[i - 1]) && w(t[i + 1])) || (sp(t[i - 1]) && sp(t[i + 1])) ? c : '\\\\_' })
+      .replace(/[[\\]]/g, (c, i, t) => last >= 0 || c === '[' && t[i + 1] === '^' ? '\\\\' + c : c).replace(/\\|/g, cell ? '\\\\|' : '|').replace(/\\\\?\\0/g, '\\\\')
+  }
+  // Other readers take a bare address up to the next space, backslashes and all. One that would need them, or has signs right behind it, is written so that it ends where it ends.
+  const mute = t => t.replace(/www\\./g, 'www\\\\.').replace(/:(?=\\/\\/)/g, '\\\\:')
+  const spell = (s, cell, pairs, linked, last) => s.split(/((?:https?|ftp):\\/\\/[^\\s<>]+|www\\.[^\\s<>]+)/).map((x, i, all) => {
+    if (!(i % 2)) return escape(x, false, cell, pairs)
+    const u = x.replace(/[^\\p{L}\\p{N}/=&#%+-]+$/u, ''), rest = x.slice(u.length), e = escape(u, false, cell, pairs); if (e === u && !linked && !/&#?\\w+;/.test(x) && (all[i + 1] ? /^\\s/.test(all[i + 1]) : !last) && /^(?:[.,;:?!]*|\\)[.,;:?!]?)$/.test(rest)) return u + rest
+    return (x[0] === 'w' || linked || /[|\\\\]|&#?\\w+$|&#?\\w+;/.test(u) ? mute(e) : '<' + u + '>') + mute(escape(rest, false, cell, pairs))
+  }).join('')
+  const starts = s => s.replace(/^\\[([ xX])\\](?=\\s|$)/, '\\\\[$1]').replace(/^(#{1,6})(?=\\s|$)/, '\\\\$1').replace(/^([-+])(?=\\s|$)/, '\\\\$1').replace(/^(\\d{1,9})([.)])(?=\\s|$)/, '$1\\\\$2').replace(/^>/, '\\\\>').replace(/^(=+)(?=\\s*$)/, '\\\\$1').replace(/^~/, '\\\\~').replace(/^(?=[-|:][-|:\\s]*(?:$|\\|))/, '\\\\')
+  // Two single waves strike out what is between them on GitHub, and two dollar signs make a formula of it.
+  const twos = runs => { const t = runs.map(r => r.t != null && !r.m.has('code') ? r.t : '\\n').join(''), w = (t.match(/~/g) || []).length > 1 || /~/.test(t) && runs.some(r => r.m && r.m.size), d = /\\$(?=\\S)[^$]*\\S\\$/.test(t); return w && d ? /[~$]/g : w ? /~/g : d ? /\\$/g : null }
+  const ticks = (s, least) => '\`'.repeat(Math.max(least, ...(s.match(/\`+/g) || []).map(x => x.length + 1)))
+  const target = u => /[()\\s<>]/.test(u) ? '<' + u.replace(/[<>\\s]/g, encodeURIComponent) + '>' : u
+  const OPEN = { b: '**', i: '*', s: '~~' }, TAG = { b: 'strong', i: 'em', s: 'del', sup: 'sup', sub: 'sub' }, ORDER = ['b', 'i', 's', 'sup', 'sub']
+  // how: hard puts a backslash before every sign, tags uses HTML in place of * and ~, plain leaves the marks out.
+  const write = (runs, where, how) => {
+    let out = '', open = [], href = null; const pairs = twos(runs), start = () => where === 'p' && (!out || out.endsWith('\\n'))
+    const add = s => { if (s[0] === '[' && /(^|[^\\\\])!$/.test(out)) out = out.slice(0, -1) + '\\\\!'; out += s }
+    const sign = (k, close) => how.tags || !OPEN[k] ? (close ? '</' : '<') + TAG[k] + '>' : OPEN[k]
+    const close = keep => { while (open.length > keep) out += sign(open.pop(), true) }
+    let from = 0; const endLink = () => { if (href) { close(0); const label = out.slice(from + 1); out = label === href && /^https?:/.test(href) && !/[<>\\s]/.test(href) ? out.slice(0, from) + '<' + href + '>' : out + '](' + target(href) + ')'; href = null } }
+    runs.forEach((r, i) => {
+      if (r.br) { const nx = runs[i + 1], same = nx && nx.t != null ? nx : null; let n = 0; if (same) while (n < open.length && same.m.has(open[n])) n++; if (!same || same.href !== href) endLink(); close(Math.min(n, open.length)); out += where === 'c' ? '<br>' : where === 'h' ? ' ' : '\\\\\\n'; return }
+      if (r.img != null) { endLink(); close(0); add('![' + escape(r.alt.replace(/\\s+/g, ' ').trim(), true) + '](' + target(r.img) + ')'); return }
+      const m = how.plain ? new Set(r.m.has('code') ? ['code'] : []) : r.m
+      if (r.href !== href) { endLink(); close(0); if (r.href) { from = out.length; add('['); if (out[from] !== '[') from = out.lastIndexOf('['); href = r.href } }
+      // Marks that go on stay open. The one that lasts longest is opened first.
+      let n = 0; while (n < open.length && m.has(open[n])) n++; close(n)
+      const len = k => { let c = 0; for (let j = i; j < runs.length && !runs[j].img && (runs[j].br || (runs[j].m.has(k) && runs[j].href === r.href)); j++) c++; return c }
+      for (const k of ORDER.filter(k => m.has(k) && !open.includes(k)).sort((a, b) => len(b) - len(a) || ORDER.indexOf(a) - ORDER.indexOf(b))) { out += sign(k); open.push(k) }
+      if (m.has('code')) { const t = r.t.replace(/[\\t\\n]/g, ' '), f = ticks(t, 1), pad = /^\`|\`$|^ .* $/.test(t) || !t.trim() ? ' ' : ''; out += f + pad + (where === 'c' ? t.replace(/\\|/g, '\\\\|') : t) + pad + f }
+      else { const at0 = start(), e = r.href && r.t === r.href ? r.t : how.hard || r.href && /[[\\]]/.test(r.t) ? escape(r.t, true) : spell(r.t, where === 'c', pairs, !!r.href, m.size || !!runs[i + 1]); add(at0 && !how.hard ? starts(e) : e) }
+    })
+    endLink(); close(0); return out
+  }
+  // What some Markdown says, as runs, when it stands where it is meant to. Null when it turned into something else.
+  const back = (md, where) => {
+    const { tokens } = Text.parse('\\n' + (where === 'h' ? '# ' + md : where === 'c' ? '| a |\\n| --- |\\n| ' + md + ' |' : md)), at = where === 'c' ? tokens.findLastIndex(t => t.type === 'inline') : 1
+    const ok = where === 'c' ? tokens.filter(t => t.type === 'td_open').length === 1 && tokens[tokens.length - 1].type === 'table_close' : tokens.length === 3 && tokens[0].type === (where === 'h' ? 'heading_open' : 'paragraph_open')
+    return ok ? tidy(runsOf(tokens[at].children)) : null
+  }
+  const said = (runs, bare, where) => JSON.stringify(tidy(runs.map(r => r.br && where === 'h' ? { t: ' ', m: new Set(), href: null } : r.t != null ? { ...r, m: bare ? new Set(r.m.has('code') ? ['code'] : []) : r.m, t: r.m.has('code') ? r.t.replace(/[\\t\\n]/g, ' ') : r.t, href: r.auto || (r.href && r.href.replace(/\\/$/, '') === r.t.replace(/\\/$/, '')) ? null : r.href } : { ...r, m: new Set() })).map(r => r.br ? 'br' : r.img != null ? ['img', r.alt.replace(/\\s+/g, ' ').trim()] : [r.t.replace(/\\s+/g, ' '), [...r.m].sort(), r.href]))
+  // Whether a sign such as \u20AC or an emoji is punctuation is something the readers of Markdown do not agree on, and it decides where bold can end.
+  // GitHub also looks past the waves of ~~ to see what stands next to **.
+  const ODD = /[^\\s\\p{L}\\p{N}*~][*~]*(?:\\*~|~\\*)[*~]*\\S|\\S[*~]*(?:\\*~|~\\*)[*~]*[^\\s\\p{L}\\p{N}*~]|[^\\s*~][*~]+(?![\\x00-\\x7f])\\p{S}|(?![\\x00-\\x7f])\\p{S}[*~]+[^\\s*~]/u
+  const WAYS = [{}, { tags: true }, { hard: true }, { hard: true, tags: true }, { hard: true, plain: true }]
+  const inline = (runs, where, left) => {
+    const rs = tidy(runs); if (!rs.length) return ''
+    for (const how of WAYS) { const md = write(rs, where, how), r = !(how.tags || how.plain) && ODD.test(md) ? null : back(md, where); if (r && said(r, how.plain, where) === said(rs, how.plain, where)) { if (how.plain) left.marks = (left.marks || 0) + 1; return md } }
+    left.marks = (left.marks || 0) + 1; return write(rs, where, WAYS[4])
+  }
+
+  const b64 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 32768) s += String.fromCharCode(...u8.subarray(i, i + 32768)); return btoa(s) }
+  // d is the open document and pm its text as it stands. withPics puts the pictures into the file, as data.
+  const fromDoc = (d, pm, { withPics = false } = {}) => {
+    const left = {}, miss = (k, n = 1) => { left[k] = (left[k] || 0) + n }, notes = new Map(), told = {}, blocks = [], labels = new Map(d.listLabels(pm).map(l => [l.pos, l])); let pic = 0; const mark = 'picture-' + Keri.b64u(Vault.rand(9)).replace(/\\W/g, 'x') + '-', shown = new Map()
+    const names = s => d.chain(s || (d.normal && d.normal.id)).map(x => x.name.toLowerCase()), styled = (n, re) => names(n.attrs.style).reduce((m, x) => re.exec(x) || m, null)
+    let title = false; pm.descendants(n => { if (n.type === N.paragraph && n.content.size && names(n.attrs.style).at(-1) === 'title') title = true; return !title })
+    const picture = a => {
+      pic++; const ext = a.part.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g, '').replace('jpg', 'jpeg'), key = mark + pic + '.x', whole = withPics && /^(png|jpeg|gif|webp)$/.test(ext) && d.files[a.part]
+      shown.set(key, whole ? \`data:image/\${ext};base64,\` + b64(whole) : 'picture-' + pic + '.' + ext); if (!whole) miss('pics')
+      return { img: key, alt: a.alt || 'Picture ' + pic }
+    }
+    const runs = p => {
+      const out = [], plain = t => out.push({ t, m: new Set(), href: null })
+      p.forEach(c => {
+        if (c.isText) { const k = kinds(c.marks); out.push({ t: c.text.replace(/\\n/g, ' '), ...k }) }
+        else if (c.type === N.br) out.push({ br: true }); else if (c.type === N.image) out.push({ ...picture(c.attrs), href: null })
+        else if (c.type === N.page_break) { if (out.length) out.push({ br: true }) }
+        else if (c.type === N.kept) {
+          const { label, text, look } = c.attrs
+          if (look === 'del') miss('changes'); else if (/^Comment/.test(label)) miss('comments')
+          else if (look === 'note') { const end = /^End/.test(label), id = (end ? 'e' : 'f') + text; if (!notes.has(id)) notes.set(id, { n: notes.size + 1, runs: (told[end ? 'endnotes' : 'footnotes'] ||= d.notes(end ? 'endnotes' : 'footnotes', end ? 'endnote' : 'footnote')).get(text) || [] }); out.push({ note: '[^' + notes.get(id).n + ']' }) }
+          else if (look === 'field' || /^(Equation|Text box)/.test(label)) { if (text) plain(text); if (!/^Text box/.test(label) && look !== 'field') miss('drawings') } else miss('drawings')
+        }
+      })
+      return out
+    }
+    // Notes are not part of the Markdown that is read back, so they stand between pieces that are.
+    const line = (p, where, head) => { const all = runs(p), out = []; let part = []; const flush = first => { if (part.length) { const lead = !first && part[0].t != null && /^\\s/.test(part[0].t) ? ' ' : '', z = part[part.length - 1], tail = z.t != null && /\\s$/.test(z.t) ? ' ' : ''; const s = inline(part, out.length && where === 'p' ? 'x' : where, left); if (s) out.push(lead + s + tail) } part = [] }; for (const r of all) if (r.note) { flush(!out.length); out.push(r.note) } else { if (head && r.m) r.m.delete('b'); part.push(r) } flush(!out.length); return out.join('').trim() }
+    const cellText = (c, pos, head) => { const out = []; const walk = (n, base) => n.forEach((b, o) => { if (b.type === N.paragraph) { const l = labels.get(base + o), t = line(b, 'c', head); if (t) out.push((l ? (l.bullet ? '\u2022 ' : escape(l.label, true) + ' ') : '') + t) } else if (b.type === N.kept_block) out.push(escape(b.attrs.text.replace(/\\s+/g, ' ').trim(), true)); else walk(b, base + o + 1) }); walk(c, pos + 1); return out.join('<br>') }
+    const tableText = (t, pos) => {
+      const cols = Math.max(...Array.from({ length: t.childCount }, (_, i) => { let c = 0; t.child(i).forEach(x => { c += x.attrs.span }); return c })), rows = [], align = Array(cols).fill(null)
+      t.forEach((r, ro, i) => { const row = []; r.forEach((c, co) => { const at = row.length, p = c.firstChild; if (i === (t.childCount > 1 ? 1 : 0) && p && p.type === N.paragraph) align[at] = { center: 'center', right: 'right', end: 'right' }[p.attrs.align] || null; row.push(c.attrs.vm === 'continue' ? '' : cellText(c, pos + ro + co + 2, !i)); for (let k = 1; k < c.attrs.span; k++) row.push('') }); while (row.length < cols) row.push(''); rows.push(row) })
+      const w = align.map((_, i) => Math.min(40, Math.max(3, ...rows.map(r => r[i].length)))), out = r => '| ' + r.map((c, i) => c.padEnd(w[i])).join(' | ') + ' |'
+      return [out(rows[0]), '| ' + align.map((a, i) => (a === 'center' ? ':' : '-') + '-'.repeat(w[i] - 2) + (a ? ':' : '-')).join(' | ') + ' |', ...rows.slice(1).map(out)].join('\\n')
+    }
+    // apart: a list that starts empty or with another number than 1 needs an empty line before it, or it is read as text of the line above. One right after another list gets it to be easy to see.
+    // items: the list items that a line may stand under, outermost first
+    let items = [], code = null
+    const push = (kind, text, pad = '') => blocks.push({ kind, text: text.split('\\n').map(l => l ? pad + l : l).join('\\n') })
+    const under = p => { const last = items[items.length - 1]; if (!last || p.attrs.ind == null || p.attrs.num) return null; let k = null; for (const it of items) if (p.attrs.ind >= it.left - 40) k = it; return k }
+    const para = (p, pos) => {
+      const l = labels.get(pos), rule = styled(p, /^horizontal (rule|line)$/), codey = !l && styled(p, /^(code|html preformatted|preformatted|source|macro|plain text)/)
+      if (rule && !p.content.size) { items = []; code = null; push('b', blocks.length ? '---' : '***'); return }
+      if (codey) {
+        const host = under(p), t = []; let s = ''; p.forEach(c => { if (c.isText) s += c.text; else if (c.type === N.br) { t.push(s); s = '' } }); t.push(s); if (!host) items = []
+        if (code && code.host === host) code.lines.push(...t); else { code = { host, lines: t }; blocks.push({ kind: 'code', code, pad: host ? host.pad : '' }) } return
+      }
+      code = null; if (!p.content.size && !l) return
+      const h = styled(p, /^heading (\\d)$/), name = names(p.attrs.style).at(-1), level = h ? Math.min(6, +h[1] + (title ? 1 : 0)) : name === 'title' ? 1 : 0
+      if (level) { items = []; const t = line(p, 'h'); if (t) push('b', '#'.repeat(level) + ' ' + (l ? escape(l.label, false) + ' ' : '') + t); return }
+      if (l && (l.bullet || l.plain)) {
+        const lvl = d.numOf(p).lvl; while (items.length && items[items.length - 1].lvl > lvl) items.pop(); let was = null; if (items.length && items[items.length - 1].lvl === lvl) was = items.pop()
+        const up = items[items.length - 1], pad = up ? up.pad : '', same = was && was.bullet === l.bullet && (l.bullet || was.at + 1 === l.at), sign = same ? was.sign : was && was.bullet === l.bullet ? { '-': '*', '*': '-', '.': ')', ')': '.' }[was.sign] : l.bullet ? '-' : '.'
+        const mark = l.bullet ? sign : Math.max(0, l.at) + sign, t = line(p, 'p'), box = /^[\u2610\u2611\u2612]\\s?/.exec(t); items.push({ lvl, bullet: l.bullet, at: l.at, sign, left: l.left, pad: pad + ' '.repeat(mark.length + 1) })
+        const body = box ? (box[0][0] === '\u2610' ? '[ ] ' : '[x] ') + t.slice(box[0].length) : t, rows = body.split('\\n'); blocks.push({ kind: 'li', apart: !same && (!!was || !rows[0] || !l.bullet && l.at !== 1), text: pad + mark + (rows[0] ? ' ' + rows[0] : '') + rows.slice(1).map(x => '\\n' + pad + ' '.repeat(mark.length + 1) + x).join('') }); return
+      }
+      const host = under(p); let t = line(p, 'p'); if (!t) return; if (!host) items = []; if (l) t = escape(l.label, true) + ' ' + t
+      if (host) push('b', t, host.pad); else if (styled(p, /quote/)) blocks.push({ kind: 'q', text: t.split('\\n').map(x => '> ' + x).join('\\n') }); else push('b', name === 'subtitle' && /^[^*_\`\\\\[]+$/.test(t) ? '*' + t + '*' : t)
+    }
+    const walk = (parent, base) => parent.forEach((n, off) => {
+      if (n.type === N.paragraph) para(n, base + off)
+      else if (n.type === N.table) { items = []; code = null; push('b', tableText(n, base + off)) }
+      else if (n.type === N.control) walk(n, base + off + 1)
+      else if (n.type === N.kept_block) { items = []; code = null; if (/^Generated/.test(n.attrs.label)) miss('fields'); else { const t = n.attrs.text.split('\\n').filter(x => x.trim()).map(x => inline([{ t: x, m: new Set(), href: null }], 'p', left)).filter(Boolean); if (t.length) push('b', t.join('\\\\\\n')); miss('drawings') } }
+    })
+    walk(pm, 0)
+    for (const b of blocks) if (b.kind === 'code') { const s = b.code.lines.join('\\n'), f = ticks(s, 3); b.text = [f, ...b.code.lines, f].map(l => l ? b.pad + l : l).join('\\n') }
+    let text = ''; blocks.forEach((b, i) => { const p = blocks[i - 1]; text += (!p ? '' : p.kind === 'q' && b.kind === 'q' ? '\\n>\\n' : p.kind === 'li' && b.kind === 'li' && !b.apart ? '\\n' : '\\n\\n') + b.text })
+    if (notes.size) text += (text ? '\\n\\n' : '') + [...notes.values()].map(x => '[^' + x.n + ']: ' + (inline(x.runs, 'p', left).split('\\n').join('\\n    ') || '(empty)')).join('\\n')
+    if (shown.size) text = text.replace(new RegExp(mark + '\\\\d+\\\\.x', 'g'), k => shown.get(k))
+    if (d.kept.headers) miss('headers'); if (d.kept.comments) left.comments = 1
+    return { text: text ? text + '\\n' : '', left }
+  }
+
+  // What did not come along, in words. Empty when everything did.
+  const WHAT = {
+    front: () => 'the settings at its top', html: n => 'some HTML', links: n => plural(n, 'link') + ' to places in or beside the file', pics: n => plural(n, 'picture'),
+    marks: () => 'some formatting', drawings: n => plural(n, 'drawing or equation', 'drawings and equations'), fields: () => 'the contents table', comments: () => 'comments', changes: () => 'deleted text that was tracked', headers: () => 'headers and footers'
+  }
+  const tell = left => { const l = Object.keys(left).filter(k => left[k] && WHAT[k]).map(k => WHAT[k](left[k])); return l.length ? l.length === 1 ? l[0] : l.slice(0, -1).join(', ') + ' and ' + l.at(-1) : '' }
+  return { toDocx, fromDoc, tell, runsOf, inline }
 })()
 
 /* Mail, from here to the end of this function. */
@@ -73537,7 +74037,7 @@ const App = (() => {
     const version = () => fetch('/version').then(r => r.ok ? r.text() : '').catch(() => '')
     const raw = async (op, args = {}) => {
       let r = null; await let_in
-      try { r = await post(op, args, { 'X-DSociety-Key': key(), 'X-DSociety-Page': page }) } catch {}
+      try { r = await post(op, args, { Authorization: 'DSociety ' + key(), 'X-DSociety-Page': page }) } catch {}
       // It says nothing to a browser it does not know. What passes requests on to it, at an address of yours, makes an error of its own out of that.
       if (!r || (r.status >= 502 && r.status <= 504)) throw await lost()
       if (r.ok) { refused = false; return r }
@@ -74414,7 +74914,7 @@ const Shell = (() => {
     const s = Vault.state, a = APPS[app], every = [...s.docs].sort((a, b) => b.updated.localeCompare(a.updated)), docs = every.filter(d => !editors[d.kind] || appOf(d.kind) === app), others = Object.keys(APPS).filter(k => k !== app).map(k => [k, every.filter(d => editors[d.kind] && appOf(d.kind) === k).length]).filter(x => x[1])
     const make = { doc: () => btn('New document', 'file-text', () => createDoc('doc', 'Untitled', editors.doc.blank()).catch(fail)), sheet: () => btn('New sheet', 'file-spreadsheet', () => createDoc('sheet', 'Untitled', editors.sheet.blank()).catch(fail)), text: () => btn('New text', 'file-code', () => createDoc('text', 'Untitled', editors.text.blank(), { ext: 'md' }).catch(fail)) }
     const tryOne = { doc: () => btn('Try a sample charter', 'file-text', () => createDoc('doc', 'Community charter (sample)', editors.doc.sample()).catch(fail)), sheet: () => btn('Try a sample budget', 'file-spreadsheet', () => createDoc('sheet', 'Community budget (sample)', editors.sheet.sample()).catch(fail)), text: () => btn('Try a sample runbook', 'file-code', () => createDoc('text', 'Enrolling a member (sample)', editors.text.sample(), { ext: 'md' }).catch(fail)) }
-    const actions = h('div', { class: 'row' }, btn('Open a file', 'folder-open', openAny, 'go'), a.kinds.map(k => make[k]()))
+    const actions = h('div', { class: 'row' }, btn('Open a file', 'folder-open', openAny, 'go'), a.kinds.map(k => make[k]()), app === 'docs' && btn('Import Markdown', 'import', importMarkdown))
     const bk = every.length > 0 && (!s.backedUp || every.some(d => d.updated > s.backedUp))
     return [title(a.name, a.icon, a.files), actions, oldNotes(),
       !Vault.durable && h('p', { class: 'err' }, 'This browser is not letting the app store anything. Work is kept in memory only and is lost when the page closes.'),
@@ -74469,6 +74969,14 @@ const Shell = (() => {
       const ext = (/\\.([a-z0-9]{1,10})$/i.exec(name) || [])[1], e = ext ? ext.toLowerCase() : '', stem = ext ? name.slice(0, -ext.length - 1) : name
       const kind = isZip(u8) ? whichZip(u8) : /^(csv|tsv|xls|xlsx|xlsm|xlsb|xltx|xltm)$/.test(e) ? 'sheet' : /^(doc|docx|docm|dotx|dotm)$/.test(e) ? 'doc' : 'text'
       await createDoc(kind, stem, !isZip(u8) && /^(csv|tsv)$/.test(e) ? Xlsx.fromCsv(u8) : u8, kind === 'text' ? { ext: e || 'txt' } : undefined)
+    } catch (e) { fail(e) }
+  }
+  // A Markdown file as a new Word document. \u201COpen a file\u201D would open it in Text, as it is.
+  const importMarkdown = async () => {
+    try {
+      const f = await pickFile(); if (!f) return
+      const u8 = await readFile(f); if (isZip(u8) || Sealed.kindOf(u8) || isCard(u8) || Vault.kindOf(u8) || Post.isMine(u8)) throw new Error('\u201C' + f.name + '\u201D is not a Markdown or text file. Use Open a file for it.')
+      const { bytes, left } = await MdDoc.toDocx(u8), not = MdDoc.tell(left); await createDoc('doc', f.name.replace(/\\.[a-z0-9]{1,10}$/i, ''), bytes); toast('Made into a document.' + (not ? ' Left out: ' + not + '.' : ''))
     } catch (e) { fail(e) }
   }
   const whichZip = u8 => {
@@ -74715,7 +75223,7 @@ Shell.register('doc', () => {
   const { $, icon, h, btn, ib, pop, toolRow, field, when, cut, toast, fail, serial, ask, confirmBox, formBox, pickFile, safeName, saveFile, nameOf, leave, sealRec, saveSealed, versionBytes } = Shell
   const { EditorState, Plugin, PluginKey, TextSelection, NodeSelection } = V.pmState
   const { EditorView, Decoration, DecorationSet } = V.pmView
-  const { history, undo, redo, undoDepth, redoDepth } = V.pmHistory
+  const { history, undo, redo, undoDepth, redoDepth, closeHistory } = V.pmHistory
   const { keymap } = V.pmKeymap, { baseKeymap, splitBlockAs, chainCommands } = V.pmCommands
   const S = Docx.schema, N = S.nodes, M = S.marks
   const DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
@@ -74782,14 +75290,16 @@ Shell.register('doc', () => {
   const tableDo = what => (st, dispatch) => {
     const t = tableAt(st); if (!t) return false; if (!dispatch) return true
     const tr = st.tr, into = p => { tr.setSelection(TextSelection.near(tr.doc.resolve(p + 1))) }
-    if (what === 'above' || what === 'below') { const p = what === 'above' ? t.rpos : t.rpos + t.rowNode.nodeSize, cells = []; t.rowNode.forEach(c => cells.push(plain(c))); tr.insert(p, N.row.create(null, cells)); into(p + 1) }
+    if (what === 'above' || what === 'below') { const p = what === 'above' ? t.rpos : t.rpos + t.rowNode.nodeSize, cells = []; t.rowNode.forEach(c => cells.push(plain(c))); tr.insert(p, N.row.create({ h: t.rowNode.attrs.h }, cells)); into(p + 1) }
     else if (what === 'delrow') { if (t.table.childCount === 1) tr.delete(t.tpos, t.tpos + t.table.nodeSize); else { const next = t.row + 1 < t.table.childCount ? t.table.child(t.row + 1) : null; if (next) { let p = t.rpos + t.rowNode.nodeSize + 1; next.forEach((c, o, i) => { const mine = t.rowNode.maybeChild(i); if (mine && mine.attrs.vm === 'restart' && c.attrs.vm === 'continue') tr.setNodeMarkup(p + o, null, { ...c.attrs, vm: 'restart' }) }) } tr.delete(t.rpos, t.rpos + t.rowNode.nodeSize) } }
     else if (what === 'deltable') tr.delete(t.tpos, t.tpos + t.table.nodeSize)
     else {
       if (merged(t.table)) { toast('This table has merged cells, so its columns are fixed here.'); return true }
       if (what === 'delcol' && t.rowNode.childCount === 1) { tr.delete(t.tpos, t.tpos + t.table.nodeSize); dispatch(tr); return true }
       const rows = []; t.table.forEach(r => { const cs = []; r.forEach((c, _, i) => { const fresh = plain(c); if (what === 'left' && i === t.col) cs.push(fresh); if (!(what === 'delcol' && i === t.col)) cs.push(c); if (what === 'right' && i === t.col) cs.push(fresh) }); rows.push(N.row.create(r.attrs, cs.map(c => N.cell.create({ ...c.attrs, w: null }, c.content)))) })
-      tr.replaceWith(t.tpos, t.tpos + t.table.nodeSize, N.table.create(t.table.attrs, rows)); 
+      // A new column is as wide as the one beside it. If that makes the table too wide for the page, all of them give way.
+      let g = Docx.gridOf(t.table); if (g) { const was = Docx.sum(g); g = what === 'delcol' ? g.filter((_, i) => i !== t.col) : g.flatMap((w, i) => i === t.col ? [w, w] : [w]); g = fitGrid(g, Math.max(was, usable())) }
+      tr.replaceWith(t.tpos, t.tpos + t.table.nodeSize, N.table.create({ ...t.table.attrs, grid: g }, rows))
       const now = tr.doc.nodeAt(t.tpos), col = Math.min(what === 'right' ? t.col + 1 : t.col, now.child(t.row).childCount - 1); let q = t.tpos + 1
       for (let i = 0; i < t.row; i++) q += now.child(i).nodeSize
       q++; for (let i = 0; i < col; i++) q += now.child(t.row).child(i).nodeSize
@@ -74797,6 +75307,95 @@ Shell.register('doc', () => {
     }
     dispatch(tr.scrollIntoView()); return true
   }
+  // --- column widths and row heights ---
+  // Sizes are in twentieths of a point, as in the file. People see centimetres.
+  const CM = 1440 / 2.54, NARROW = 340, cm = v => (v / CM).toFixed(2).replace(/0$/, ''), usable = () => Math.round((ed.doc.page.w - ed.doc.page.l - ed.doc.page.r) * 20)
+  const fitGrid = (g, most) => { const t = Docx.sum(g); if (t <= most) return g; const out = g.map(w => Math.max(NARROW, Math.floor(w * most / t))); return Docx.sum(out) <= most ? out : g.map(() => Math.max(100, Math.floor(most / g.length))) }
+  // A table as it is on the screen: where its columns and rows end, in pixels, and the widths that go with that.
+  const measure = pos => {
+    const node = ed.view.state.doc.nodeAt(pos), tw = node && node.type === N.table && ed.view.nodeDOM(pos), el = tw && tw.querySelector && tw.querySelector('table'); if (!el || !el.offsetWidth) return null
+    const cols = Docx.columns(node), box = el.getBoundingClientRect(), xs = Array(cols + 1), rows = [...el.rows].map(r => { const b = r.getBoundingClientRect(); return { el: r, top: b.top, bottom: b.bottom } })
+    if (cols) {
+      xs[0] = box.left; xs[cols] = box.right; [...el.rows].forEach(r => { let c = 0; for (const td of r.cells) { c += td.colSpan; if (c < cols) xs[c] ??= td.getBoundingClientRect().right } })
+      for (let i = 1; i < cols; i++) if (xs[i] === undefined) { let j = i; while (xs[j] === undefined) j++; for (let k = i; k < j; k++) xs[k] = xs[i - 1] + (xs[j] - xs[i - 1]) * (k - i + 1) / (j - i + 1) }
+    }
+    const own = Docx.gridOf(node), page = $('page'), s = getComputedStyle(page), room = page.getBoundingClientRect().width - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight), k = own ? Docx.sum(own) / box.width : usable() / room
+    const ends = xs.map(x => Math.round((x - xs[0]) * k)); return { pos, node, tw, el, cols, box, xs, rows, k, grid: own || (cols ? ends.slice(1).map((x, i) => Math.max(100, x - ends[i])) : null) }
+  }
+  // Every change of size is one step to undo, however quickly another follows.
+  const sized = tr => ed.view.dispatch(closeHistory(tr))
+  const setTable = (pos, attrs) => { const n = ed.view.state.doc.nodeAt(pos); if (n && n.type === N.table) sized(ed.view.state.tr.setNodeMarkup(pos, null, { ...n.attrs, ...attrs })) }
+  const setHeights = (tr, pos, heights) => { const t = tr.doc.nodeAt(pos); t.forEach((r, o, i) => { if (heights.has(i)) tr.setNodeMarkup(pos + 1 + o, null, { ...r.attrs, h: heights.get(i) }) }); return tr }
+  // The height a row has by its content alone.
+  const content = tr => Math.max(0, ...[...tr.cells].map(td => { const last = td.lastElementChild, s = getComputedStyle(td); return last ? last.getBoundingClientRect().bottom - td.getBoundingClientRect().top + parseFloat(s.paddingBottom) + 1 : 0 }))
+
+  // Handles lie over the table that has the cursor, or that the mouse is on: a line at every edge, and for fingers a knob at its end.
+  let hover = null, gripFrame = 0, dragging = null
+  const grips = () => { cancelAnimationFrame(gripFrame); gripFrame = requestAnimationFrame(drawGrips) }
+  const dropGrips = () => { cancelAnimationFrame(gripFrame); const g = $('page').querySelector('.grips'); if (g) g.remove() }
+  const drawGrips = () => {
+    if (!ed || !ed.view || dragging) return; const here = tableAt(ed.view.state), pos = hover ?? (here && here.tpos), m = pos == null ? null : measure(pos); if (!m) return dropGrips()
+    const page = $('page').getBoundingClientRect(), clip = m.tw.getBoundingClientRect(), desk = $('desk').getBoundingClientRect(), out = []
+    const line = (cls, css, down) => out.push(h('div', { class: cls, css, onpointerdown: down }, h('i')))
+    if (m.cols) for (let i = 1; i <= m.cols; i++) if (m.xs[i] >= clip.left - 2 && m.xs[i] <= clip.right + 2) line('gx', { left: m.xs[i] - page.left - 5 + 'px', top: m.box.top - page.top + 'px', height: m.box.height + 'px' }, e => pull(e, m, i, false))
+    m.rows.forEach((r, i) => { if (r.bottom > desk.top - 40 && r.bottom < desk.bottom + 40) line('gy', { left: Math.max(clip.left, m.box.left) - page.left + 'px', top: r.bottom - page.top - 5 + 'px', width: Math.min(clip.width, m.box.width) + 'px' }, e => pull(e, m, i, true)) })
+    dropGrips(); $('page').append(h('div', { class: 'grips' + (here && here.tpos === pos ? ' on' : ''), 'aria-hidden': 'true' }, out))
+  }
+  const pull = (e, m, i, tall) => {
+    if (e.button) return; e.preventDefault(); e.stopPropagation()
+    const grip = e.currentTarget, layer = grip.parentNode, page = $('page').getBoundingClientRect(), x0 = e.clientX, y0 = e.clientY, tag = h('b'), rule = h('div', { class: tall ? 'guide h' : 'guide' }, tag); let moved = false, result
+    const row = tall && m.rows[i], fits = tall && content(row.el), g = !tall && m.grid, most = !tall && Math.max(Docx.sum(g), usable())
+    // The line follows the pointer and says what the size would be. The table changes when it is let go, so that one undo takes it back.
+    const move = v => {
+      if (!moved && Math.hypot(v.clientX - x0, v.clientY - y0) < 3) return
+      if (!moved) { moved = true; layer.append(rule); layer.classList.add('busy') }
+      if (tall) {
+        const px = Math.max(fits, row.bottom - row.top + v.clientY - y0); result = px <= fits + 2 ? null : Math.min(Docx.MAXH, Math.round(px * 15)); tag.textContent = result ? cm(result) + ' cm' : 'Fits the text'
+        Object.assign(rule.style, { top: row.top + px - page.top + 'px', left: grip.style.left, width: grip.style.width })
+      } else {
+        let d = Math.round((v.clientX - x0) * m.k); const a = g[i - 1], b = g[i]          // the column after it gives what this one takes. The last one has the page beside it
+        d = Math.max(Math.min(NARROW, a) - a, Math.min(d, b === undefined ? most - Docx.sum(g) : b - Math.min(NARROW, b)))
+        result = g.map((w, j) => j === i - 1 ? a + d : j === i ? b - d : w); tag.textContent = cm(a + d) + ' cm' + (b === undefined ? '' : '  |  ' + cm(b - d) + ' cm')
+        Object.assign(rule.style, { left: m.xs[i] + d / m.k - page.left + 'px', top: grip.style.top, height: grip.style.height })
+      }
+    }
+    const end = keep => {
+      removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', off); removeEventListener('keydown', esc, true); dragging = null
+      if (!ed) return; if (!keep || !moved) { if (keep) { const p = ed.view.posAtCoords({ left: x0 - (tall ? 0 : 7), top: y0 - (tall ? 7 : 0) }); if (p) { ed.view.dispatch(ed.view.state.tr.setSelection(TextSelection.near(ed.view.state.doc.resolve(p.pos)))); ed.view.focus() } } return grips() }
+      if (tall) sized(setHeights(ed.view.state.tr, m.pos, new Map([[i, result]]))); else setTable(m.pos, { grid: result })
+      grips()
+    }
+    const up = () => end(true), off = () => end(false), esc = k => { if (k.key === 'Escape') { k.preventDefault(); k.stopPropagation(); end(false) } }
+    dragging = off; addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', off); addEventListener('keydown', esc, true)
+  }
+  const overTable = e => {
+    if (!ed || dragging || e.pointerType !== 'mouse' || e.buttons) return; if (e.target.closest('.grips')) return
+    const t = e.target.closest('.tw'); let pos = null; if (t && ed.view.dom.contains(t)) { const d = ed.view.state.doc.resolve(ed.view.posAtDOM(t.querySelector('td'), 0)); for (let k = d.depth; k > 0; k--) if (d.node(k).type === N.table) { pos = d.before(k); break } }
+    if (pos !== hover) { hover = pos; grips() }
+  }
+  // The same with numbers, for keyboards, fingers and exact sizes.
+  const sizeBox = async () => {
+    const t = tableAt(ed.view.state), m = t && measure(t.tpos); if (!m) return
+    let first = 0; for (let i = 0; i < t.col; i++) first += t.rowNode.child(i).attrs.span; const wide = t.cell.attrs.span, now = m.cols && Docx.sum(m.grid.slice(first, first + wide)), most = Math.max(usable(), m.cols ? Docx.sum(m.grid) : 0)
+    const num = (id, v, more) => h('input', { id, type: 'number', step: '0.01', min: '0.1', inputmode: 'decimal', autocomplete: 'off', value: v, ...more }), w = m.cols && num('t-w', cm(now)), y = num('t-h', t.rowNode.attrs.h ? cm(t.rowNode.attrs.h) : '', { max: '55', placeholder: 'Fits the text' })
+    const each = (id, l) => { const c = h('input', { type: 'checkbox', id }); return [c, h('label', { class: 'pick' }, c, l)] }, [allW, pickW] = each('t-allw', 'Every column'), [allH, pickH] = each('t-allh', 'Every row')
+    const v = await formBox('Column width and row height', [w ? h('div', { class: 'two' }, field('Column width, in cm', w), pickW) : h('p', { class: 'muted' }, 'The rows of this table do not line up in columns, so only heights can be set here.'),
+      h('div', { class: 'two' }, field('Row height, in cm', y), pickH), h('p', { class: 'small muted' }, 'The text area is ' + cm(usable()) + ' cm wide. A row grows when its text needs more. Leave the height empty to fit the text.')], 'Set', async () => {
+      const read = (i, what) => { const n = Math.round(+i.value * CM); if (!(n > 0)) throw new Error('Type the ' + what + ' as a number, such as 3.5.'); return n }, out = {}
+      if (w && (w.value !== cm(now) || allW.checked)) {
+        const n = Math.max(NARROW, read(w, 'width')), mine = i => i >= first && i < first + wide; let g = allW.checked ? m.grid.map(() => n) : m.grid.map((x, i) => mine(i) ? Math.max(100, Math.round(x * n / now)) : x)
+        // Without room beside the table, the other columns give way, as long as each stays wide enough to read.
+        const over = Docx.sum(g) - most, rest = allW.checked ? 0 : Docx.sum(g.filter((_, i) => !mine(i))); if (over > 0 && rest > over) { const f = g.map((x, i) => mine(i) ? x : Math.floor(x * (rest - over) / rest)); if (f.every((x, i) => x >= Math.min(NARROW, g[i]))) g = f }
+        if (Docx.sum(g) > most + 8) throw new Error('That would make the table ' + cm(Docx.sum(g)) + ' cm wide. There is room for ' + cm(most) + ' cm.'); out.grid = g
+      }
+      const high = y.value.trim() === '' ? null : Math.min(Docx.MAXH, read(y, 'height')); if (high !== t.rowNode.attrs.h || allH.checked) out.heights = new Map(m.rows.map((_, i) => [i, high]).filter(([i]) => allH.checked || i === t.row))
+      return out
+    })
+    if (!v || !ed || !(v.grid || v.heights)) return
+    const tr = ed.view.state.tr, n = tr.doc.nodeAt(t.tpos); if (!n || n.type !== N.table) return; if (v.grid) tr.setNodeMarkup(t.tpos, null, { ...n.attrs, grid: v.grid }); if (v.heights) setHeights(tr, t.tpos, v.heights); sized(tr); ed.view.focus()
+  }
+  const evenOut = () => { const t = tableAt(ed.view.state), m = t && measure(t.tpos); if (!m) return; if (!m.cols) return toast('The rows of this table do not line up in columns.'); const w = Math.floor(Docx.sum(m.grid) / m.cols); setTable(t.tpos, { grid: m.grid.map(() => w) }); ed.view.focus() }
+
   const tabKey = dir => (st, dispatch, view) => {
     const t = tableAt(st), p = st.selection.$from.parent
     if (t) { const cells = []; t.table.descendants((n, o) => { if (n.type === N.cell) { cells.push(t.tpos + 1 + o); return false } }); const i = cells.indexOf(t.cpos) + dir; if (i >= cells.length) return tableDo('below')(st, dispatch); if (i >= 0 && dispatch) dispatch(st.tr.setSelection(TextSelection.near(st.doc.resolve(cells[i] + 1))).scrollIntoView()); return true }
@@ -74809,7 +75408,7 @@ Shell.register('doc', () => {
   // --- opening and saving ---
   const mount = (rec, bytes) => {
     const doc = new Docx.Doc(bytes)
-    if (ed && ed.view) { ed.view.destroy(); ed.doc.close() }
+    if (ed && ed.view) { ed.view.destroy(); ed.doc.close() } hover = null
     ed = { rec, doc, view: null, timer: 0, gen: 0, saved: 0 }; doc.use(); doc.paint()
     const page = $('page'); page.replaceChildren(); page.style.width = \`min(100%, \${doc.page.w}pt)\`; sizePage()
     ed.view = new EditorView(page, {
@@ -74824,7 +75423,7 @@ Shell.register('doc', () => {
     })
     $('title').value = rec.title; buildTools(); tools(); status()
   }
-  const sizePage = () => { if (!ed) return; const p = ed.doc.page, w = $('desk').clientWidth; $('page').style.padding = w > 760 ? \`\${p.t}pt \${p.r}pt \${p.t}pt \${p.l}pt\` : w > 520 ? '36px 40px' : '22px 18px' }
+  const sizePage = () => { if (!ed) return; grips(); const p = ed.doc.page, w = $('desk').clientWidth; $('page').style.padding = w > 760 ? \`\${p.t}pt \${p.r}pt \${p.t}pt \${p.l}pt\` : w > 520 ? '36px 40px' : '22px 18px' }
   const deskSize = new ResizeObserver(sizePage)
   const flush = () => {
     if (!ed) return Promise.resolve(); clearTimeout(ed.timer); const e = ed
@@ -74844,7 +75443,7 @@ Shell.register('doc', () => {
     if (!ed) return
     const n = (ed.view.state.doc.textBetween(0, ed.view.state.doc.content.size, ' ', ' ').match(/[\\p{L}\\p{N}][\\p{L}\\p{N}'\u2019\\-.]*/gu) || []).length; $('words').textContent = n.toLocaleString() + (n === 1 ? ' word' : ' words')
   }
-  const closeEditor = async drop => { if (!ed) return; if (drop) clearTimeout(ed.timer); else await flush(); ed.view.destroy(); ed.doc.close(); ed = null; $('page').replaceChildren(); $('panel').replaceChildren(); $('title').value = ''; document.adoptedStyleSheets = [] }
+  const closeEditor = async drop => { if (!ed) return; if (dragging) dragging(); if (drop) clearTimeout(ed.timer); else await flush(); cancelAnimationFrame(gripFrame); hover = null; ed.view.destroy(); ed.doc.close(); ed = null; $('page').replaceChildren(); $('panel').replaceChildren(); $('title').value = ''; document.adoptedStyleSheets = [] }
 
   // --- toolbar ---
   let T = {}
@@ -74874,7 +75473,7 @@ Shell.register('doc', () => {
   const setSel = (sel, v, label) => { if (v && ![...sel.options].some(o => o.value === v)) sel.append(h('option', { value: v }, label || v)); sel.value = v }
   const SIZES = [8, 9, 10, 10.5, 11, 12, 14, 16, 18, 20, 24, 28, 36, 48, 72]
   const tools = () => {
-    if (!ed || !T.undo) return; const st = ed.view.state, p = st.selection.$from.parent, isP = p.type === N.paragraph
+    if (!ed || !T.undo) return; if (hover != null && !(ed.view.state.doc.nodeAt(hover) || {}).childCount) hover = null; grips(); const st = ed.view.state, p = st.selection.$from.parent, isP = p.type === N.paragraph
     T.undo.disabled = !undoDepth(st); T.redo.disabled = !redoDepth(st)
     for (const k of ['b', 'i', 'u', 's']) T[k].setAttribute('aria-pressed', String(isOn(st, k)))
     if (!isP) return
@@ -74890,7 +75489,7 @@ Shell.register('doc', () => {
       run((st, d) => { const { $from } = st.selection, at = $from.depth ? $from.after(1) : st.selection.to, empty = $from.depth === 1 && !$from.parent.content.size && $from.parent.type === N.paragraph, tr = st.tr, p = empty ? $from.before(1) : at; tr.insert(p, N.table.create(null, Array.from({ length: v[0] }, row))); tr.setSelection(TextSelection.near(tr.doc.resolve(p + 3))); d(tr.scrollIntoView()); return true })
     })
     let p; const item = (l, ic, w) => h('button', { type: 'button', onclick: () => { p.hidePopover(); run(tableDo(w)) } }, icon(ic), l)
-    p = pop(a, h('div', { class: 'menu' }, item('Row above', 'plus', 'above'), item('Row below', 'plus', 'below'), item('Column left', 'plus', 'left'), item('Column right', 'plus', 'right'), item('Delete row', 'eraser', 'delrow'), item('Delete column', 'eraser', 'delcol'), item('Delete table', 'trash-2', 'deltable')))
+    p = pop(a, h('div', { class: 'menu' }, item('Row above', 'plus', 'above'), item('Row below', 'plus', 'below'), item('Column left', 'plus', 'left'), item('Column right', 'plus', 'right'), h('hr'), h('button', { type: 'button', onclick: () => { p.hidePopover(); sizeBox().catch(fail) } }, icon('ruler'), 'Width and height'), h('button', { type: 'button', onclick: () => { p.hidePopover(); evenOut() } }, icon('columns-3'), 'Even columns'), h('hr'), item('Delete row', 'eraser', 'delrow'), item('Delete column', 'eraser', 'delcol'), item('Delete table', 'trash-2', 'deltable')))
   }
   const linkBox = async () => {
     const st = ed.view.state, { from, to, empty, $from } = st.selection, cur = M.wrap.isInSet(marksHere(st)) || M.wrap.isInSet($from.nodeAfter ? $from.nodeAfter.marks : [])
@@ -74901,14 +75500,12 @@ Shell.register('doc', () => {
     if (!v || !ed) return
     run((s, d) => { const tr = s.tr; if (!v.href) tr.removeMark(a, b, M.wrap); else { const m = M.wrap.create({ kind: 'link', ref: null, href: v.href }); if (a === b) tr.insert(a, S.text(v.text, m.addToSet($from.marks()))); else { tr.removeMark(a, b, M.wrap); tr.addMark(a, b, m) } } d(tr.removeStoredMark(M.wrap)); return true })
   }
-  // The picture is redrawn before it goes in, which drops camera details and location.
   const insertImage = async () => {
     try {
       const f = await pickFile('image/png,image/jpeg,image/webp'); if (!f || !ed) return
-      const bmp = await createImageBitmap(f), k = Math.min(1, 2400 / Math.max(bmp.width, bmp.height)), c = h('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k); c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height)
-      const type = f.type === 'image/png' ? 'image/png' : 'image/jpeg', blob = await new Promise(r => c.toBlob(r, type, .9)), part = ed.doc.addImage(new Uint8Array(await blob.arrayBuffer()), type)
-      const max = (ed.doc.page.w - ed.doc.page.l - ed.doc.page.r) * 4 / 3, w = Math.min(max, bmp.width), alt = await formBox('Describe the picture', [field('Description for people who cannot see it', h('input', { id: 'i-alt', maxlength: 300 }))], 'Insert', async () => ({ t: $('i-alt').value.trim() }))
-      if (alt && ed) run((s, d) => { d(s.tr.replaceSelectionWith(N.image.create({ part, w: Math.round(w), h: Math.round(w * bmp.height / bmp.width), alt: alt.t }), false).scrollIntoView()); return true })
+      const bmp = await UI.redraw(f), part = ed.doc.addImage(bmp.bytes, bmp.type)
+      const max = (ed.doc.page.w - ed.doc.page.l - ed.doc.page.r) * 4 / 3, w = Math.min(max, bmp.w), alt = await formBox('Describe the picture', [field('Description for people who cannot see it', h('input', { id: 'i-alt', maxlength: 300 }))], 'Insert', async () => ({ t: $('i-alt').value.trim() }))
+      if (alt && ed) run((s, d) => { d(s.tr.replaceSelectionWith(N.image.create({ part, w: Math.round(w), h: Math.round(w * bmp.h / bmp.w), alt: alt.t }), false).scrollIntoView()); return true })
     } catch (e) { fail(new Error('That picture could not be read.')) }
   }
   const findBar = on => {
@@ -74927,6 +75524,10 @@ Shell.register('doc', () => {
   // The document as an ordinary Word file. Nothing about the vault or its versions changes.
   const savePlain = async strip => {
     try { const b = ed.doc.build(ed.view.state.doc, { stripPersonal: !!strip }); if (await saveFile(safeName(ed.rec.title) + '.docx', b, DOCX)) toast('Saved as a plain Word file. That copy is not encrypted.') } catch (e) { fail(e) }
+  }
+  // Its text as Markdown. What Markdown has no way to say is left out, and named.
+  const saveMarkdown = async withPics => {
+    try { const { text, left } = MdDoc.fromDoc(ed.doc, ed.view.state.doc, { withPics }), not = MdDoc.tell(left); if (await saveFile(safeName(ed.rec.title) + '.md', Keri.enc.encode(text), 'text/markdown')) toast('Saved as a plain Markdown file, not encrypted.' + (not ? ' Left out: ' + not + '.' : '')) } catch (e) { fail(e) }
   }
   const sealBox = async () => {
     const people = Vault.state.contacts.filter(c => !c.revoked), rec = ed.rec, last = rec.versions[0], note = h('input', { id: 's-note', maxlength: 200, autocomplete: 'off', placeholder: 'What changed' })
@@ -74959,10 +75560,12 @@ Shell.register('doc', () => {
     } catch (e) { fail(e) }
   }
   const sharePane = () => {
-    const strip = h('input', { type: 'checkbox', checked: true, id: 'x-strip' }), r = ed.rec, v = r.versions.find(v => v.d === r.base)
+    const strip = h('input', { type: 'checkbox', checked: true, id: 'x-strip' }), inside = h('input', { type: 'checkbox', id: 'x-pics' }), r = ed.rec, v = r.versions.find(v => v.d === r.base); let pics = 0; ed.view.state.doc.descendants(n => { if (n.type === N.image) pics++ })
     return [h('h3', {}, 'Sealed file'), h('p', { class: 'muted' }, 'Only the people you choose can open it, and they can check it is yours and unaltered. Send it any way you like.'), h('div', { class: 'row' }, btn('Seal for people', 'file-lock-2', () => sealBox().catch(fail), 'go'), v && !r.dirty && btn('Save version ' + v.n, 'download', () => saveSealed(r, v).catch(fail))),
       h('h3', { css: { marginTop: '14px' } }, 'Plain Word file'), h('p', { class: 'muted' }, 'Readable by anyone who gets it. Encryption and signatures do not follow it.'), h('label', { class: 'pick' }, strip, 'Remove author names, edit times and revision IDs'),
-      h('div', { class: 'row' }, btn('Export .docx', 'file-down', () => savePlain(strip.checked), 'warn'))]
+      h('div', { class: 'row' }, btn('Export .docx', 'file-down', () => savePlain(strip.checked), 'warn')),
+      h('h3', { css: { marginTop: '14px' } }, 'Plain Markdown file'), h('p', { class: 'muted' }, 'Headings, lists, tables, links, notes, bold and italics. Fonts, colours and column widths are left out. Readable by anyone who gets it.'), pics > 0 && h('label', { class: 'pick' }, inside, 'Put the ' + (pics === 1 ? 'picture' : pics + ' pictures') + ' inside the file'),
+      h('div', { class: 'row' }, btn('Export .md', 'file-down', () => saveMarkdown(inside.checked), 'warn'))]
   }
   const checksPane = () => {
     const d = ed.doc, k = d.kept, { removed: rm, noted: no } = ed.rec.report || d.report, li = a => h('ul', { class: 'plain' }, a.map(x => h('li', {}, x.what + (x.n > 1 ? ' (' + x.n + ')' : ''))))
@@ -74990,7 +75593,7 @@ Shell.register('doc', () => {
   $('plain').append(icon('file-down'), h('span', { class: 'lab' }, 'Save .docx')); $('plain').onclick = () => savePlain()
   $('seal').append(icon('stamp'), h('span', { class: 'lab2' }, 'Seal')); $('seal').onclick = () => sealBox().catch(fail)
   $('title').onchange = e => { const r = ed.rec, v = e.target.value.trim(); if (!v) { e.target.value = r.title; return } serial(() => Vault.put(r, { title: v, dirty: true })).then(status).catch(fail) }
-  deskSize.observe($('desk'))
+  deskSize.observe($('desk')); $('desk').addEventListener('scroll', grips, { passive: true, capture: true }); $('desk').addEventListener('pointerover', overTable); $('desk').addEventListener('pointerleave', () => { if (hover != null && !dragging) { hover = null; grips() } })
   return {
     open: (rec, bytes) => { side = 'versions'; mount(rec, bytes); panel(false); findBar(false); $('desk').scrollTop = 0 },
     close: closeEditor, flush, clean: cleanCopy, blank: () => Docx.blank(), sample: sampleDoc, panel: k => { side = k; panel(true) }
@@ -75542,7 +76145,7 @@ Shell.start().catch(Shell.fail)
 var app_default2;
 var init_app2 = __esm({
   "build/mail/app.csp"() {
-    app_default2 = "default-src 'none'; script-src 'sha256-4Zt41ID1EMRSqtvbT+jznWEookUCBNWJ1pocGz4t6Xg=' 'sha256-tA3bPXpG/3IA3Zaser1+vUWpz4vFeXC5rSEzE4wxwFk='; style-src 'sha256-mz6mPzABL/fSid5uZNkwr0u2vxPdBkcwK8cDAcUHxjY='; font-src data:; img-src blob: data: 'self'; connect-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types pdoc-xml psheet-xml pmail-inert ProseMirrorClipboard";
+    app_default2 = "default-src 'none'; script-src 'sha256-4Zt41ID1EMRSqtvbT+jznWEookUCBNWJ1pocGz4t6Xg=' 'sha256-+PAwMrfSlmk40eAIByMoo9i7pbgAOtFw1+/8FUCJcIU='; style-src 'sha256-xLY6fQdU8KdefmXqmAhUUtBzEA5LoUkq4kqcYpuRFVQ='; font-src data:; img-src blob: data: 'self'; connect-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types pdoc-xml psheet-xml pmail-inert ProseMirrorClipboard";
   }
 });
 
@@ -75643,7 +76246,7 @@ import os4 from "node:os";
 import path4 from "node:path";
 import zlib3 from "node:zlib";
 import { spawn as spawn2 } from "node:child_process";
-var args, option, PORT, GIVEN, COMMAND, NAME, PLAIN, HOSTS, ORIGIN, FAR, PLACES, IDLE, MAX_MAIL, Refused, need, only, int, text, host, address, why, same, DIR, FILE, SAFARI, SELF, AT4, readKey, newKey, last, key, TEN, STARTED, used, sign2, makePass, redeem, CROCK, codes, blur, makeCode, redeemCode, PARCEL, parcel, late, unpack, boxes, boxOf, drop, touch, live, inbox, ask, ids, OPS, NEAR, BESIDE, HEAD, TAG, PACKED, FARHEAD, body, answer, OPTIONS, server, second, SECOND, OLDER, run2, say, enter, launch, open;
+var args, option, PORT, GIVEN, COMMAND, NAME, PLAIN, HOSTS, ORIGIN, FAR, PLACES, IDLE, MAX_MAIL, Refused, need, only, int, text, host, address, why, same, DIR, FILE, SAFARI, SELF, AT4, readKey, newKey, last, key, TEN, STARTED, used, sign2, makePass, redeem, CROCK, codes, blur, makeCode, redeemCode, PARCEL, parcel, late, unpack, boxes, boxOf, drop, touch, live, inbox, ask, ids, OPS, NEAR, BESIDE, HEAD, TAG, PACKED, FARHEAD, body, shown, answer, OPTIONS, server, second, SECOND, OLDER, run2, say, enter, launch, open;
 var init_bridge = __esm({
   async "src/mail/bridge.mjs"() {
     init_imap_flow();
@@ -76071,6 +76674,7 @@ To use it from other devices, start it with --url and an https address that lead
       req.on("end", () => res(Buffer.concat(parts)));
       req.on("error", rej);
     });
+    shown = (req) => /^DSociety ([\w-]{43})$/.exec(req.headers.authorization)?.[1] || req.headers["x-dsociety-key"];
     answer = async (req, res) => {
       const silence = () => req.socket.destroy();
       const app = req.method === "GET" && /^\/(?:(?:docs|sheets|text|mail)\/?)?$/.test(req.url);
@@ -76104,7 +76708,7 @@ To use it from other devices, start it with --url and an https address that lead
       }
       if (req.method === "GET" && req.url === "/version") {
         res.writeHead(200, { ...HEADS, "Content-Type": "text/plain" });
-        return res.end("2.6.0");
+        return res.end("2.7.0");
       }
       const op = /^\/api\/([a-z]+)$/.exec(req.url)?.[1];
       if (req.method !== "POST" || !op || req.headers.origin !== origin || req.headers["content-type"] !== "application/json") return silence();
@@ -76116,9 +76720,9 @@ To use it from other devices, start it with --url and an https address that lead
         }
         if (!redeem(a?.pass) && !redeemCode(a?.code)) return silence();
         res.writeHead(200, { ...HEADS, "Content-Type": "application/json" });
-        return res.end(JSON.stringify({ key: key(), version: "2.6.0", url: FAR ? FAR.origin : "" }));
+        return res.end(JSON.stringify({ key: key(), version: "2.7.0", url: FAR ? FAR.origin : "" }));
       }
-      if (!Object.hasOwn(OPS, op) || far && NEAR.includes(op) || !same(req.headers["x-dsociety-key"], key())) return silence();
+      if (!Object.hasOwn(OPS, op) || far && NEAR.includes(op) || !same(shown(req), key())) return silence();
       const id2 = req.headers["x-dsociety-page"] || "", b = boxOf(/^[\w-]{22}$/.test(id2) ? id2 : "");
       let out, status2 = 200;
       b.busy++;
@@ -76149,7 +76753,7 @@ To use it from other devices, start it with --url and an https address that lead
     server = http2.createServer(OPTIONS, answer);
     second = http2.createServer(OPTIONS, answer);
     SECOND = "::1";
-    OLDER = (v, url) => `Another version of this program (${v || "older than 2.2"}) is running on port ${PORT}. This file is ${"2.6.0"}. Stop that one, then start this one.
+    OLDER = (v, url) => `Another version of this program (${v || "older than 2.2"}) is running on port ${PORT}. This file is ${"2.7.0"}. Stop that one, then start this one.
 
 If pm2 runs it, find its name with  pm2 list  and then, in this folder:
 
@@ -76174,7 +76778,7 @@ If pm2 runs it, find its name with  pm2 list  and then, in this folder:
       server.on("error", async (e) => {
         if (e.code !== "EADDRINUSE") return stop(e.message);
         const there = await enter(makePass(key())), ours = there && there.key && same(there.key, key());
-        stop(ours && there.version !== "2.6.0" ? OLDER(there.version, FAR?.origin) : `Port ${PORT} is in use. dSociety Node may already be running: try  ${SELF} open${AT4}
+        stop(ours && there.version !== "2.7.0" ? OLDER(there.version, FAR?.origin) : `Port ${PORT} is in use. dSociety Node may already be running: try  ${SELF} open${AT4}
 Your vault belongs to the port it was made on, so close the other program before you try another port.`);
       });
       const far = FAR ? `
@@ -76234,10 +76838,10 @@ To let a browser in, run  ${SELF} open${AT4}${far}`);
       const got = await enter(makePass(k || "none"));
       if (got === null) stop(`dSociety Node is not running on port ${PORT}. Start it with  ${SELF}${AT4}`);
       if (!k || got.key !== k) stop(`Something answers on port ${PORT}, but not to the key in ${FILE}. It may be an older version, or one that another user started. Restart it from this account, then try again.`);
-      if (got.version !== "2.6.0") stop(OLDER(got.version, got.url));
+      if (got.version !== "2.7.0") stop(OLDER(got.version, got.url));
       const url = ORIGIN + "/#" + makePass(k);
       if (show2) {
-        const { code } = await say("code", {}, { "X-DSociety-Key": k });
+        const { code } = await say("code", {}, { Authorization: "DSociety " + k });
         return console.log(`Open this in the browser you want to let in${got.url ? `, on this computer:
 
   ${url}

@@ -1,0 +1,38 @@
+---
+layout: null
+title: dSociety Curiosity courier
+permalink: /curiosity/courier/
+---
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dEr+26AvzYN78iN41D8+KuSjs+TKLArBFNqfx0vvbTE='; connect-src https: http://localhost:* http://*.localhost:* http://127.0.0.1:*; form-action 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>dSociety Curiosity courier</title>
+</head>
+<body>
+<script>
+// The courier for dSociety Curiosity. The page that holds the vault may connect to nothing. This one may connect, and holds nothing:
+// it runs in a frame without the site's identity, so it cannot reach the vault. It carries what it is handed to a Curiosity Node, and brings back the reply.
+'use strict'
+const PLACE = /^(?:\/[\w.~-]+)*\/curiosity\/1\/(info|list|feed|listing|letter|letters|inbox|withdraw)$/, NEAR = /^(localhost|127\.0\.0\.1|([\w-]+\.)+localhost)$/
+let port = null
+const carry = async (url, body) => {
+  const u = new URL(url), m = PLACE.exec(u.pathname)
+  if (!m || u.search || u.hash || u.username || u.password || !(u.protocol === 'https:' || (u.protocol === 'http:' && NEAR.test(u.hostname)))) throw new Error('That is not the address of a Curiosity Node.')
+  const r = await fetch(u, { method: m[1] === 'info' ? 'GET' : 'POST', body: m[1] === 'info' ? undefined : body, headers: m[1] === 'info' ? {} : { 'Content-Type': 'text/plain' }, mode: 'cors', credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer', cache: 'no-store', signal: AbortSignal.timeout(30000) })
+  if (!/^application\/json/.test(r.headers.get('Content-Type') || '')) throw new Error('There is no Curiosity Node at that address.')
+  const from = r.body.getReader(), parts = []; let n = 0
+  for (;;) { const { done, value } = await from.read(); if (done) break; n += value.length; if (n > 6e6) { from.cancel(); throw new Error('The Node sent too much.') } parts.push(value) }
+  return { status: r.status, text: await new Blob(parts).text() }
+}
+addEventListener('message', e => {
+  if (e.source !== parent || port || e.data !== 'dsociety-courier' || !e.ports[0]) return
+  port = e.ports[0]; port.onmessage = async ({ data: { n, url, body } }) => { try { port.postMessage({ n, ...await carry(url, body) }) } catch (x) { port.postMessage({ n, error: x.name === 'TypeError' || x.name === 'TimeoutError' ? 'far' : x.message }) } }
+})
+if (parent !== self) parent.postMessage('dsociety-courier ready', '*')
+</script>
+</body>
+</html>

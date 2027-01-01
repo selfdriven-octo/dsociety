@@ -7,7 +7,7 @@ permalink: /apps/mail/
 <html lang="en-AU" data-app="mail">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4Zt41ID1EMRSqtvbT+jznWEookUCBNWJ1pocGz4t6Xg=' 'sha256-+PAwMrfSlmk40eAIByMoo9i7pbgAOtFw1+/8FUCJcIU='; style-src 'sha256-xLY6fQdU8KdefmXqmAhUUtBzEA5LoUkq4kqcYpuRFVQ='; font-src data:; img-src blob: data: 'self'; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types pdoc-xml psheet-xml pmail-inert ProseMirrorClipboard dsociety-offline">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4Zt41ID1EMRSqtvbT+jznWEookUCBNWJ1pocGz4t6Xg=' 'sha256-tPW3SQSzQFquT0tHSDH/PFQXYaBNQrba+S8SIBXrTW8='; style-src 'sha256-O417QUTy5Hmyg/jzz55Wn9s8HiXFYqRywxeHT1W/uYQ='; font-src data:; img-src blob: data: 'self'; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types pdoc-xml psheet-xml pmail-inert ProseMirrorClipboard dsociety-offline">
 <meta name="referrer" content="no-referrer">
 <title>dSociety Mail</title>
 <meta name="description" content="Email that only people you have checked can read. Every message is sealed before it leaves, and signed with an identity you hold.">
@@ -799,6 +799,291 @@ select {
 .item > .ib {
   color: var(--muted);
 }
+.c0 {
+  --c:var(--raise);
+  --on:var(--ink);
+  --ci:var(--muted);
+  --ct:var(--raise);
+}
+.fs {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.fs.one {
+  grid-template-columns: minmax(0, 1fr);
+}
+.fl {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.tree ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tree ul ul {
+  padding-inline-start: 16px;
+}
+.tree {
+  position: sticky;
+  top: 0;
+  max-height: 100%;
+  overflow: auto;
+  padding: 2px;
+}
+.node {
+  display: flex;
+  align-items: center;
+  border-radius: 12px;
+}
+.tw1 {
+  width: 26px;
+  height: 38px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.tw1 svg.i {
+  width: 16px;
+  height: 16px;
+}
+.to1 {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 4px 12px 4px 8px;
+  border-radius: 12px;
+  text-align: start;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--muted);
+}
+.to1 svg.i {
+  width: 17px;
+  height: 17px;
+  color: var(--ci);
+}
+.to1 span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.to1:hover {
+  color: var(--ink);
+  background: var(--raise);
+}
+.to1[aria-current] {
+  background: var(--ct);
+  color: var(--ink);
+}
+.over {
+  outline: 2px solid var(--c);
+  outline-offset: -2px;
+  background: var(--ct) !important;
+}
+#view.over {
+  background: none !important;
+  outline-offset: -4px;
+}
+.way {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  margin-inline-start: -10px;
+  color: var(--muted);
+}
+.way button {
+  min-height: 38px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-weight: 600;
+  color: var(--ci);
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.way button:hover {
+  background: var(--raise);
+}
+.way svg.i {
+  width: 15px;
+  height: 15px;
+}
+.lp-hero.in {
+  gap: 6px;
+  padding-top: clamp(18px, 3vw, 34px);
+}
+.lp-hero.in h1 {
+  font-size: clamp(28px, 4vw, 44px);
+  overflow-wrap: anywhere;
+}
+.lp-hero.in .cell6 {
+  width: clamp(40px, 4.6vw, 54px);
+}
+.fbar .f input,
+.fbar .f select {
+  min-height: 44px;
+  border-radius: 999px;
+  padding-inline-start: 18px;
+}
+.seek {
+  flex: 1 1 200px;
+}
+.chosen {
+  padding: 8px 10px 8px 20px;
+  border-radius: 999px;
+  background: var(--ct);
+}
+.tick {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  accent-color: var(--s2);
+  margin: 0;
+}
+.item .open:disabled {
+  cursor: default;
+  color: inherit;
+}
+.trees {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  height: min(46vh, 380px);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+  padding: 6px;
+}
+.trees button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: 10px;
+  text-align: start;
+  font-weight: 600;
+  color: var(--ink);
+}
+.trees button svg.i {
+  color: var(--ci);
+  width: 18px;
+  height: 18px;
+}
+.trees button span {
+  overflow-wrap: anywhere;
+}
+.trees button small {
+  margin-inline-start: auto;
+  font-weight: 400;
+  color: var(--muted);
+  flex: none;
+}
+.trees button:hover {
+  background: var(--raise);
+}
+.trees button[aria-checked=true] {
+  background: var(--ct);
+  box-shadow: inset 0 0 0 2px var(--c);
+}
+.trees label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.trees label:hover {
+  background: var(--ct);
+}
+.trees label input {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  accent-color: var(--s2);
+}
+.trees label .cell6 {
+  width: 28px;
+}
+.trees label b,
+.trees label small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.trees label small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.trees > p {
+  padding: 12px 14px;
+}
+.made {
+  flex-wrap: nowrap;
+}
+.seen img {
+  max-width: 100%;
+  max-height: 56vh;
+  margin: auto;
+  border-radius: 12px;
+  background: var(--raise);
+}
+.seen pre {
+  margin: 0;
+  max-height: 50vh;
+  overflow: auto;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font: 13px/1.6 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.seen h2 {
+  overflow-wrap: anywhere;
+}
+.seen .empty {
+  background: var(--bg);
+}
+dialog:has(.seen) {
+  width: min(820px, calc(100vw - 24px));
+}
+@media (max-width: 900px) {
+  .fs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tree {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .acts .b {
+    padding-inline: 14px;
+    gap: 7px;
+  }
+  .acts {
+    gap: 8px;
+  }
+  .fbar .seek {
+    flex-basis: 100%;
+  }
+  .fbar .f:not(.seek) {
+    flex: 1;
+  }
+}
 .empty {
   border: 1px dashed var(--line2);
   border-radius: 22px;
@@ -970,7 +1255,7 @@ ul.plain li::before {
     padding-inline: 13px;
   }
 }
-@media (max-width: 640px) {
+@media (max-width: 720px) {
   .apps {
     gap: 2px;
   }
@@ -1002,6 +1287,19 @@ ul.plain li::before {
     padding-inline: 9px !important;
     font-size: 13px;
     gap: 6px;
+  }
+}
+@media (max-width: 400px) {
+  .apps a:not([aria-current]) {
+    padding-inline: 9px;
+  }
+  .apps a.has[aria-current] svg.i {
+    display: none;
+  }
+}
+@media (max-width: 345px) {
+  .apps a:not([aria-current]) {
+    padding-inline: 7px !important;
   }
 }
 .pick {
@@ -2311,10 +2609,6 @@ dialog .row.end {
 .text .diffs .at {
   font: 13px var(--sans);
 }
-.c0 {
-  --c:var(--raise);
-  --on:var(--ink);
-}
 .apps .un {
   font-size: 11.5px;
   font-weight: 700;
@@ -2907,8 +3201,18 @@ dialog .row.end {
     padding-inline: 10px;
   }
 }
+.link.in {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 32px;
+}
+.link.in svg.i {
+  width: 16px;
+  height: 16px;
+}
 @media (min-width: 821px) {
-  .backb {
+  .backb:not(.via) {
     display: none;
   }
 }
@@ -3003,7 +3307,7 @@ ${i}
 </script>
 <script>
 'use strict';
-const ICONS = {"arrow-down-a-z":[["path",{"d":"m3 16 4 4 4-4"}],["path",{"d":"M7 20V4"}],["path",{"d":"M20 8h-5"}],["path",{"d":"M15 10V6.5a2.5 2.5 0 0 1 5 0V10"}],["path",{"d":"M15 14h5l-5 6h5"}]],"arrow-down-z-a":[["path",{"d":"m3 16 4 4 4-4"}],["path",{"d":"M7 4v16"}],["path",{"d":"M15 4h5l-5 6h5"}],["path",{"d":"M15 20v-3.5a2.5 2.5 0 0 1 5 0V20"}],["path",{"d":"M20 18h-5"}]],"arrow-left":[["path",{"d":"m12 19-7-7 7-7"}],["path",{"d":"M19 12H5"}]],"arrow-right":[["path",{"d":"M5 12h14"}],["path",{"d":"m12 5 7 7-7 7"}]],"baseline":[["path",{"d":"M4 20h16"}],["path",{"d":"m6 16 6-12 6 12"}],["path",{"d":"M8 12h8"}]],"between-horizontal-end":[["rect",{"width":"13","height":"7","x":"3","y":"3","rx":"1"}],["path",{"d":"m22 15-3-3 3-3"}],["rect",{"width":"13","height":"7","x":"3","y":"14","rx":"1"}]],"between-horizontal-start":[["rect",{"width":"13","height":"7","x":"8","y":"3","rx":"1"}],["path",{"d":"m2 9 3 3-3 3"}],["rect",{"width":"13","height":"7","x":"8","y":"14","rx":"1"}]],"between-vertical-end":[["rect",{"width":"7","height":"13","x":"3","y":"3","rx":"1"}],["path",{"d":"m9 22 3-3 3 3"}],["rect",{"width":"7","height":"13","x":"14","y":"3","rx":"1"}]],"between-vertical-start":[["rect",{"width":"7","height":"13","x":"3","y":"8","rx":"1"}],["path",{"d":"m15 2-3 3-3-3"}],["rect",{"width":"7","height":"13","x":"14","y":"8","rx":"1"}]],"bold":[["path",{"d":"M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8"}]],"boxes":[["path",{"d":"M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3z"}],["path",{"d":"m7 16.5-4.74-2.85"}],["path",{"d":"m7 16.5 5-3"}],["path",{"d":"M7 16.5v5.17"}],["path",{"d":"M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z"}],["path",{"d":"m17 16.5-5-3"}],["path",{"d":"m17 16.5 4.74-2.85"}],["path",{"d":"M17 16.5v5.17"}],["path",{"d":"M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0z"}],["path",{"d":"M12 8 7.26 5.15"}],["path",{"d":"m12 8 4.74-2.85"}],["path",{"d":"M12 13.5V8"}]],"check":[["path",{"d":"M20 6 9 17l-5-5"}]],"chevron-down":[["path",{"d":"m6 9 6 6 6-6"}]],"chevron-right":[["path",{"d":"m9 18 6-6-6-6"}]],"chevron-up":[["path",{"d":"m18 15-6-6-6 6"}]],"clipboard-list":[["rect",{"width":"8","height":"4","x":"8","y":"2","rx":"1","ry":"1"}],["path",{"d":"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"}],["path",{"d":"M12 11h4"}],["path",{"d":"M12 16h4"}],["path",{"d":"M8 11h.01"}],["path",{"d":"M8 16h.01"}]],"clipboard-paste":[["path",{"d":"M12 14h8"}],["path",{"d":"M16 4h2a2 2 0 0 1 2 2v2.37"}],["path",{"d":"m17 17 3-3-3-3"}],["path",{"d":"M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37"}],["rect",{"x":"8","y":"2","width":"8","height":"4","rx":"1"}]],"code":[["path",{"d":"m16 18 6-6-6-6"}],["path",{"d":"m8 6-6 6 6 6"}]],"columns":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M12 3v18"}]],"columns-2":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M12 3v18"}]],"columns-3":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M9 3v18"}],["path",{"d":"M15 3v18"}]],"copy":[["rect",{"width":"14","height":"14","x":"8","y":"8","rx":"2","ry":"2"}],["path",{"d":"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"}]],"crosshair":[["circle",{"cx":"12","cy":"12","r":"10"}],["line",{"x1":"22","x2":"18","y1":"12","y2":"12"}],["line",{"x1":"6","x2":"2","y1":"12","y2":"12"}],["line",{"x1":"12","x2":"12","y1":"6","y2":"2"}],["line",{"x1":"12","x2":"12","y1":"22","y2":"18"}]],"decimals-arrow-left":[["path",{"d":"m13 21-3-3 3-3"}],["path",{"d":"M20 18H10"}],["path",{"d":"M3 11h.01"}],["rect",{"x":"6","y":"3","width":"5","height":"8","rx":"2.5"}]],"decimals-arrow-right":[["path",{"d":"M10 18h10"}],["path",{"d":"m17 21 3-3-3-3"}],["path",{"d":"M3 11h.01"}],["rect",{"x":"15","y":"3","width":"5","height":"8","rx":"2.5"}],["rect",{"x":"6","y":"3","width":"5","height":"8","rx":"2.5"}]],"diff":[["path",{"d":"M12 3v14"}],["path",{"d":"M5 10h14"}],["path",{"d":"M5 21h14"}]],"download":[["path",{"d":"M12 15V3"}],["path",{"d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}],["path",{"d":"m7 10 5 5 5-5"}]],"edit":[["path",{"d":"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"}],["path",{"d":"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"}]],"ellipsis":[["circle",{"cx":"12","cy":"12","r":"1"}],["circle",{"cx":"19","cy":"12","r":"1"}],["circle",{"cx":"5","cy":"12","r":"1"}]],"equal":[["line",{"x1":"5","x2":"19","y1":"9","y2":"9"}],["line",{"x1":"5","x2":"19","y1":"15","y2":"15"}]],"eraser":[["path",{"d":"M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21"}],["path",{"d":"m5.082 11.09 8.828 8.828"}]],"eye":[["path",{"d":"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"}],["circle",{"cx":"12","cy":"12","r":"3"}]],"eye-off":[["path",{"d":"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49"}],["path",{"d":"M14.084 14.158a3 3 0 0 1-4.242-4.242"}],["path",{"d":"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"}],["path",{"d":"m2 2 20 20"}]],"fan":[["path",{"d":"M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618z"}],["path",{"d":"M12 12v.01"}]],"fence":[["path",{"d":"M4 3 2 5v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z"}],["path",{"d":"M6 8h4"}],["path",{"d":"M6 18h4"}],["path",{"d":"m12 3-2 2v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z"}],["path",{"d":"M14 8h4"}],["path",{"d":"M14 18h4"}],["path",{"d":"m20 3-2 2v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z"}]],"file":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}]],"file-code":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M10 12.5 8 15l2 2.5"}],["path",{"d":"m14 12.5 2 2.5-2 2.5"}]],"file-down":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M12 18v-6"}],["path",{"d":"m9 15 3 3 3-3"}]],"file-lock-2":[["path",{"d":"M4 9.8V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M9 17v-2a2 2 0 0 0-4 0v2"}],["rect",{"width":"8","height":"5","x":"3","y":"17","rx":"1"}]],"file-pen-line":[["path",{"d":"M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"}],["path",{"d":"M14.487 7.858A1 1 0 0 1 14 7V2"}],["path",{"d":"M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"}],["path",{"d":"M8 18h1"}]],"file-spreadsheet":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M8 13h2"}],["path",{"d":"M14 13h2"}],["path",{"d":"M8 17h2"}],["path",{"d":"M14 17h2"}]],"file-text":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M10 9H8"}],["path",{"d":"M16 13H8"}],["path",{"d":"M16 17H8"}]],"files":[["path",{"d":"M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"}],["path",{"d":"M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"}],["path",{"d":"M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"}]],"fingerprint":[["path",{"d":"M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"}],["path",{"d":"M14 13.12c0 2.38 0 6.38-1 8.88"}],["path",{"d":"M17.29 21.02c.12-.6.43-2.3.5-3.02"}],["path",{"d":"M2 12a10 10 0 0 1 18-6"}],["path",{"d":"M2 16h.01"}],["path",{"d":"M21.8 16c.2-2 .131-5.354 0-6"}],["path",{"d":"M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"}],["path",{"d":"M8.65 22c.21-.66.45-1.32.57-2"}],["path",{"d":"M9 6.8a6 6 0 0 1 9 5.2v2"}]],"focus":[["circle",{"cx":"12","cy":"12","r":"3"}],["path",{"d":"M3 7V5a2 2 0 0 1 2-2h2"}],["path",{"d":"M17 3h2a2 2 0 0 1 2 2v2"}],["path",{"d":"M21 17v2a2 2 0 0 1-2 2h-2"}],["path",{"d":"M7 21H5a2 2 0 0 1-2-2v-2"}]],"folder-open":[["path",{"d":"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"}]],"form":[["path",{"d":"M4 14h6"}],["path",{"d":"M4 2h10"}],["rect",{"x":"4","y":"18","width":"16","height":"4","rx":"1"}],["rect",{"x":"4","y":"6","width":"16","height":"4","rx":"1"}]],"forward":[["path",{"d":"m15 17 5-5-5-5"}],["path",{"d":"M4 18v-2a4 4 0 0 1 4-4h12"}]],"grid":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9h18"}],["path",{"d":"M3 15h18"}],["path",{"d":"M9 3v18"}],["path",{"d":"M15 3v18"}]],"grid-2x2":[["path",{"d":"M12 3v18"}],["path",{"d":"M3 12h18"}],["rect",{"x":"3","y":"3","width":"18","height":"18","rx":"2"}]],"grid-3x3":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9h18"}],["path",{"d":"M3 15h18"}],["path",{"d":"M9 3v18"}],["path",{"d":"M15 3v18"}]],"heading":[["path",{"d":"M18 20V4"}],["path",{"d":"M6 12h12"}],["path",{"d":"M6 20V4"}]],"highlighter":[["path",{"d":"m9 11-6 6v3h9l3-3"}],["path",{"d":"m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"}]],"history":[["path",{"d":"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"}],["path",{"d":"M3 3v5h5"}],["path",{"d":"M12 7v5l4 2"}]],"home":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"}]],"image":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2","ry":"2"}],["circle",{"cx":"9","cy":"9","r":"2"}],["path",{"d":"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"}]],"import":[["path",{"d":"M12 3v12"}],["path",{"d":"m8 11 4 4 4-4"}],["path",{"d":"M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4"}]],"inbox":[["polyline",{"points":"22 12 16 12 14 15 10 15 8 12 2 12"}],["path",{"d":"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"}]],"italic":[["line",{"x1":"19","x2":"10","y1":"4","y2":"4"}],["line",{"x1":"14","x2":"5","y1":"20","y2":"20"}],["line",{"x1":"15","x2":"9","y1":"4","y2":"20"}]],"key-round":[["path",{"d":"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"}],["circle",{"cx":"16.5","cy":"7.5","r":".5","fill":"currentColor"}]],"link":[["path",{"d":"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"}],["path",{"d":"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"}],["path",{"d":"m9 15 6-6"}]],"list":[["path",{"d":"M3 5h.01"}],["path",{"d":"M3 12h.01"}],["path",{"d":"M3 19h.01"}],["path",{"d":"M8 5h13"}],["path",{"d":"M8 12h13"}],["path",{"d":"M8 19h13"}]],"list-checks":[["path",{"d":"M13 5h8"}],["path",{"d":"M13 12h8"}],["path",{"d":"M13 19h8"}],["path",{"d":"m3 17 2 2 4-4"}],["path",{"d":"m3 7 2 2 4-4"}]],"list-indent-decrease":[["path",{"d":"M21 5H11"}],["path",{"d":"M21 12H11"}],["path",{"d":"M21 19H11"}],["path",{"d":"m7 8-4 4 4 4"}]],"list-indent-increase":[["path",{"d":"M21 5H11"}],["path",{"d":"M21 12H11"}],["path",{"d":"M21 19H11"}],["path",{"d":"m3 8 4 4-4 4"}]],"list-ordered":[["path",{"d":"M11 5h10"}],["path",{"d":"M11 12h10"}],["path",{"d":"M11 19h10"}],["path",{"d":"M4 4h1v5"}],["path",{"d":"M4 9h2"}],["path",{"d":"M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02"}]],"lock":[["rect",{"width":"18","height":"11","x":"3","y":"11","rx":"2","ry":"2"}],["path",{"d":"M7 11V7a5 5 0 0 1 10 0v4"}]],"lock-keyhole":[["circle",{"cx":"12","cy":"16","r":"1"}],["rect",{"x":"3","y":"10","width":"18","height":"12","rx":"2"}],["path",{"d":"M7 10V7a5 5 0 0 1 10 0v3"}]],"mail":[["path",{"d":"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"}],["rect",{"x":"2","y":"4","width":"20","height":"16","rx":"2"}]],"mailbox":[["path",{"d":"M22 17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.5C2 7 4 5 6.5 5H18c2.2 0 4 1.8 4 4z"}],["polyline",{"points":"15,9 18,9 18,11"}],["path",{"d":"M6.5 5C9 5 11 7 11 9.5V17a2 2 0 0 1-2 2"}],["line",{"x1":"6","x2":"7","y1":"10","y2":"10"}]],"menu":[["path",{"d":"M4 5h16"}],["path",{"d":"M4 12h16"}],["path",{"d":"M4 19h16"}]],"merge":[["path",{"d":"m8 6 4-4 4 4"}],["path",{"d":"M12 2v10.3a4 4 0 0 1-1.172 2.872L4 22"}],["path",{"d":"m20 22-5-5"}]],"minus":[["path",{"d":"M5 12h14"}]],"mouse":[["rect",{"x":"5","y":"2","width":"14","height":"20","rx":"7"}],["path",{"d":"M12 6v4"}]],"move-horizontal":[["path",{"d":"m18 8 4 4-4 4"}],["path",{"d":"M2 12h20"}],["path",{"d":"m6 8-4 4 4 4"}]],"move-vertical":[["path",{"d":"M12 2v20"}],["path",{"d":"m8 18 4 4 4-4"}],["path",{"d":"m8 6 4-4 4 4"}]],"option":[["path",{"d":"M14 3h7"}],["path",{"d":"M3 3h5.28a1 1 0 0 1 .948.684l5.544 16.632a1 1 0 0 0 .949.684H21"}]],"paint-bucket":[["path",{"d":"M11 7 6 2"}],["path",{"d":"M18.992 12H2.041"}],["path",{"d":"M21.145 18.38A3.34 3.34 0 0 1 20 16.5a3.3 3.3 0 0 1-1.145 1.88c-.575.46-.855 1.02-.855 1.595A2 2 0 0 0 20 22a2 2 0 0 0 2-2.025c0-.58-.285-1.13-.855-1.595"}],["path",{"d":"m8.5 4.5 2.148-2.148a1.205 1.205 0 0 1 1.704 0l7.296 7.296a1.205 1.205 0 0 1 0 1.704l-7.592 7.592a3.615 3.615 0 0 1-5.112 0l-3.888-3.888a3.615 3.615 0 0 1 0-5.112L5.67 7.33"}]],"panel-bottom":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 15h18"}]],"panel-left":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M9 3v18"}]],"panel-right":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M15 3v18"}]],"panel-top":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9h18"}]],"paperclip":[["path",{"d":"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"}]],"pencil":[["path",{"d":"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"}],["path",{"d":"m15 5 4 4"}]],"percent":[["line",{"x1":"19","x2":"5","y1":"5","y2":"19"}],["circle",{"cx":"6.5","cy":"6.5","r":"2.5"}],["circle",{"cx":"17.5","cy":"17.5","r":"2.5"}]],"person":[["path",{"d":"M12 8v6"}],["path",{"d":"m15 21-.578-1.734A26.6 26.6 0 0 0 12 14a26.6 26.6 0 0 0-2.422 5.266L9 21"}],["path",{"d":"M7 13s2.415-5 5-5 5 5 5 5"}],["circle",{"cx":"12","cy":"4","r":"1","fill":"currentColor"}]],"phone":[["path",{"d":"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"}]],"pin":[["path",{"d":"M12 17v5"}],["path",{"d":"M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"}]],"pin-off":[["path",{"d":"M12 17v5"}],["path",{"d":"M15 9.34V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H7.89"}],["path",{"d":"m2 2 20 20"}],["path",{"d":"M9 9v1.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h11"}]],"plane":[["path",{"d":"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2"}]],"plug":[["path",{"d":"M12 22v-5"}],["path",{"d":"M15 8V2"}],["path",{"d":"M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"}],["path",{"d":"M9 8V2"}]],"plus":[["path",{"d":"M5 12h14"}],["path",{"d":"M12 5v14"}]],"quote":[["path",{"d":"M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"}],["path",{"d":"M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"}]],"redo":[["path",{"d":"M21 7v6h-6"}],["path",{"d":"M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"}]],"redo-2":[["path",{"d":"m15 14 5-5-5-5"}],["path",{"d":"M20 9H9.5A5.5 5.5 0 0 0 4 14.5 5.5 5.5 0 0 0 9.5 20H13"}]],"reply":[["path",{"d":"M20 18v-2a4 4 0 0 0-4-4H4"}],["path",{"d":"m9 17-5-5 5-5"}]],"reply-all":[["path",{"d":"m12 17-5-5 5-5"}],["path",{"d":"M22 18v-2a4 4 0 0 0-4-4H7"}],["path",{"d":"m7 17-5-5 5-5"}]],"rotate-cw":[["path",{"d":"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"}],["path",{"d":"M21 3v5h-5"}]],"rows":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 12h18"}]],"rows-3":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M21 9H3"}],["path",{"d":"M21 15H3"}]],"ruler":[["path",{"d":"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"}],["path",{"d":"m14.5 12.5 2-2"}],["path",{"d":"m11.5 9.5 2-2"}],["path",{"d":"m8.5 6.5 2-2"}],["path",{"d":"m17.5 15.5 2-2"}]],"save":[["path",{"d":"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"}],["path",{"d":"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"}],["path",{"d":"M7 3v4a1 1 0 0 0 1 1h7"}]],"scissors":[["circle",{"cx":"6","cy":"6","r":"3"}],["path",{"d":"M8.12 8.12 12 12"}],["path",{"d":"M20 4 8.12 15.88"}],["circle",{"cx":"6","cy":"18","r":"3"}],["path",{"d":"M14.8 14.8 20 20"}]],"scroll":[["path",{"d":"M19 17V5a2 2 0 0 0-2-2H4"}],["path",{"d":"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"}]],"search":[["path",{"d":"m21 21-4.34-4.34"}],["circle",{"cx":"11","cy":"11","r":"8"}]],"section":[["path",{"d":"M16 5a4 3 0 0 0-8 0c0 4 8 3 8 7a4 3 0 0 1-8 0"}],["path",{"d":"M8 19a4 3 0 0 0 8 0c0-4-8-3-8-7a4 3 0 0 1 8 0"}]],"send":[["path",{"d":"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"}],["path",{"d":"M20.7 3.3 9.34 14.66"}]],"separator-horizontal":[["path",{"d":"m16 16-4 4-4-4"}],["path",{"d":"M3 12h18"}],["path",{"d":"m8 8 4-4 4 4"}]],"share":[["path",{"d":"M12 2v13"}],["path",{"d":"m16 6-4-4-4 4"}],["path",{"d":"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"}]],"sheet":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2","ry":"2"}],["line",{"x1":"3","x2":"21","y1":"9","y2":"9"}],["line",{"x1":"3","x2":"21","y1":"15","y2":"15"}],["line",{"x1":"9","x2":"9","y1":"9","y2":"21"}],["line",{"x1":"15","x2":"15","y1":"9","y2":"21"}]],"shield-alert":[["path",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],["path",{"d":"M12 8v4"}],["path",{"d":"M12 16h.01"}]],"shield-check":[["path",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],["path",{"d":"m9 12 2 2 4-4"}]],"sigma":[["path",{"d":"M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2"}]],"smartphone":[["rect",{"x":"6","y":"2","width":"12","height":"20","rx":"2","ry":"2"}],["path",{"d":"M12 18h.01"}]],"split":[["path",{"d":"M16 3h5v5"}],["path",{"d":"M8 3H3v5"}],["path",{"d":"M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"}],["path",{"d":"m15 9 6-6"}]],"square":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}]],"square-code":[["path",{"d":"m10 9-3 3 3 3"}],["path",{"d":"m14 15 3-3-3-3"}],["rect",{"x":"3","y":"3","width":"18","height":"18","rx":"2"}]],"square-pen":[["path",{"d":"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"}],["path",{"d":"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"}]],"stamp":[["path",{"d":"M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13"}],["path",{"d":"M20 15.5a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1z"}],["path",{"d":"M5 22h14"}]],"strikethrough":[["path",{"d":"M16 4H9a3 3 0 0 0-2.83 4"}],["path",{"d":"M14 12a4 4 0 0 1 0 8H6"}],["line",{"x1":"4","x2":"20","y1":"12","y2":"12"}]],"stroke-width":[["path",{"d":"M3.25 3h17.5"}],["rect",{"x":"3","y":"7","width":"18","height":"4","rx":"1"}],["rect",{"x":"3","y":"15","width":"18","height":"6","rx":"1"}]],"summary":[["path",{"d":"M15 4H7"}],["path",{"d":"m18 16 3 3-3 3"}],["path",{"d":"M3 4v13a2 2 0 0 0 2 2h16"}],["path",{"d":"M7 14h7"}],["path",{"d":"M7 9h12"}]],"table":[["path",{"d":"M12 3v18"}],["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9h18"}],["path",{"d":"M3 15h18"}]],"table-cells-merge":[["path",{"d":"M12 21v-6"}],["path",{"d":"M12 9V3"}],["path",{"d":"M3 15h18"}],["path",{"d":"M3 9h18"}],["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}]],"text":[["path",{"d":"M21 5H3"}],["path",{"d":"M15 12H3"}],["path",{"d":"M17 19H3"}]],"text-align-center":[["path",{"d":"M21 5H3"}],["path",{"d":"M17 12H7"}],["path",{"d":"M19 19H5"}]],"text-align-end":[["path",{"d":"M21 5H3"}],["path",{"d":"M21 12H9"}],["path",{"d":"M21 19H7"}]],"text-align-justify":[["path",{"d":"M3 5h18"}],["path",{"d":"M3 12h18"}],["path",{"d":"M3 19h18"}]],"text-align-start":[["path",{"d":"M21 5H3"}],["path",{"d":"M15 12H3"}],["path",{"d":"M17 19H3"}]],"text-quote":[["path",{"d":"M17 5H3"}],["path",{"d":"M21 12H8"}],["path",{"d":"M21 19H8"}],["path",{"d":"M3 12v7"}]],"trash":[["path",{"d":"M10 11v6"}],["path",{"d":"M14 11v6"}],["path",{"d":"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"}],["path",{"d":"M3 6h18"}],["path",{"d":"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"}]],"trash-2":[["path",{"d":"M10 11v6"}],["path",{"d":"M14 11v6"}],["path",{"d":"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"}],["path",{"d":"M3 6h18"}],["path",{"d":"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"}]],"triangle-alert":[["path",{"d":"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"}],["path",{"d":"M12 9v4"}],["path",{"d":"M12 17h.01"}]],"type":[["path",{"d":"M12 4v16"}],["path",{"d":"M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"}],["path",{"d":"M9 20h6"}]],"underline":[["path",{"d":"M6 4v6a6 6 0 0 0 12 0V4"}],["line",{"x1":"4","x2":"20","y1":"20","y2":"20"}]],"undo":[["path",{"d":"M3 7v6h6"}],["path",{"d":"M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"}]],"undo-2":[["path",{"d":"M9 14 4 9l5-5"}],["path",{"d":"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"}]],"upload":[["path",{"d":"M12 3v12"}],["path",{"d":"m17 8-5-5-5 5"}],["path",{"d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}]],"user-x":[["path",{"d":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"}],["circle",{"cx":"9","cy":"7","r":"4"}],["line",{"x1":"17","x2":"22","y1":"8","y2":"13"}],["line",{"x1":"22","x2":"17","y1":"8","y2":"13"}]],"users":[["path",{"d":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"}],["path",{"d":"M16 3.128a4 4 0 0 1 0 7.744"}],["path",{"d":"M22 21v-2a4 4 0 0 0-3-3.87"}],["circle",{"cx":"9","cy":"7","r":"4"}]],"view":[["path",{"d":"M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2"}],["path",{"d":"M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2"}],["circle",{"cx":"12","cy":"12","r":"1"}],["path",{"d":"M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"}]],"wrap-text":[["path",{"d":"m16 16-3 3 3 3"}],["path",{"d":"M3 12h14.5a1 1 0 0 1 0 7H13"}],["path",{"d":"M3 19h6"}],["path",{"d":"M3 5h18"}]],"x":[["path",{"d":"M18 6 6 18"}],["path",{"d":"m6 6 12 12"}]]}
+const ICONS = {"arrow-down-a-z":[["path",{"d":"m3 16 4 4 4-4"}],["path",{"d":"M7 20V4"}],["path",{"d":"M20 8h-5"}],["path",{"d":"M15 10V6.5a2.5 2.5 0 0 1 5 0V10"}],["path",{"d":"M15 14h5l-5 6h5"}]],"arrow-down-z-a":[["path",{"d":"m3 16 4 4 4-4"}],["path",{"d":"M7 4v16"}],["path",{"d":"M15 4h5l-5 6h5"}],["path",{"d":"M15 20v-3.5a2.5 2.5 0 0 1 5 0V20"}],["path",{"d":"M20 18h-5"}]],"arrow-left":[["path",{"d":"m12 19-7-7 7-7"}],["path",{"d":"M19 12H5"}]],"arrow-right":[["path",{"d":"M5 12h14"}],["path",{"d":"m12 5 7 7-7 7"}]],"baseline":[["path",{"d":"M4 20h16"}],["path",{"d":"m6 16 6-12 6 12"}],["path",{"d":"M8 12h8"}]],"between-horizontal-end":[["rect",{"width":"13","height":"7","x":"3","y":"3","rx":"1"}],["path",{"d":"m22 15-3-3 3-3"}],["rect",{"width":"13","height":"7","x":"3","y":"14","rx":"1"}]],"between-horizontal-start":[["rect",{"width":"13","height":"7","x":"8","y":"3","rx":"1"}],["path",{"d":"m2 9 3 3-3 3"}],["rect",{"width":"13","height":"7","x":"8","y":"14","rx":"1"}]],"between-vertical-end":[["rect",{"width":"7","height":"13","x":"3","y":"3","rx":"1"}],["path",{"d":"m9 22 3-3 3 3"}],["rect",{"width":"7","height":"13","x":"14","y":"3","rx":"1"}]],"between-vertical-start":[["rect",{"width":"7","height":"13","x":"3","y":"8","rx":"1"}],["path",{"d":"m15 2-3 3-3-3"}],["rect",{"width":"7","height":"13","x":"14","y":"8","rx":"1"}]],"bold":[["path",{"d":"M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8"}]],"boxes":[["path",{"d":"M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3z"}],["path",{"d":"m7 16.5-4.74-2.85"}],["path",{"d":"m7 16.5 5-3"}],["path",{"d":"M7 16.5v5.17"}],["path",{"d":"M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z"}],["path",{"d":"m17 16.5-5-3"}],["path",{"d":"m17 16.5 4.74-2.85"}],["path",{"d":"M17 16.5v5.17"}],["path",{"d":"M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0z"}],["path",{"d":"M12 8 7.26 5.15"}],["path",{"d":"m12 8 4.74-2.85"}],["path",{"d":"M12 13.5V8"}]],"check":[["path",{"d":"M20 6 9 17l-5-5"}]],"chevron-down":[["path",{"d":"m6 9 6 6 6-6"}]],"chevron-right":[["path",{"d":"m9 18 6-6-6-6"}]],"chevron-up":[["path",{"d":"m18 15-6-6-6 6"}]],"clipboard-list":[["rect",{"width":"8","height":"4","x":"8","y":"2","rx":"1","ry":"1"}],["path",{"d":"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"}],["path",{"d":"M12 11h4"}],["path",{"d":"M12 16h4"}],["path",{"d":"M8 11h.01"}],["path",{"d":"M8 16h.01"}]],"clipboard-paste":[["path",{"d":"M12 14h8"}],["path",{"d":"M16 4h2a2 2 0 0 1 2 2v2.37"}],["path",{"d":"m17 17 3-3-3-3"}],["path",{"d":"M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37"}],["rect",{"x":"8","y":"2","width":"8","height":"4","rx":"1"}]],"code":[["path",{"d":"m16 18 6-6-6-6"}],["path",{"d":"m8 6-6 6 6 6"}]],"columns":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M12 3v18"}]],"columns-2":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M12 3v18"}]],"columns-3":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M9 3v18"}],["path",{"d":"M15 3v18"}]],"copy":[["rect",{"width":"14","height":"14","x":"8","y":"8","rx":"2","ry":"2"}],["path",{"d":"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"}]],"crosshair":[["circle",{"cx":"12","cy":"12","r":"10"}],["line",{"x1":"22","x2":"18","y1":"12","y2":"12"}],["line",{"x1":"6","x2":"2","y1":"12","y2":"12"}],["line",{"x1":"12","x2":"12","y1":"6","y2":"2"}],["line",{"x1":"12","x2":"12","y1":"22","y2":"18"}]],"decimals-arrow-left":[["path",{"d":"m13 21-3-3 3-3"}],["path",{"d":"M20 18H10"}],["path",{"d":"M3 11h.01"}],["rect",{"x":"6","y":"3","width":"5","height":"8","rx":"2.5"}]],"decimals-arrow-right":[["path",{"d":"M10 18h10"}],["path",{"d":"m17 21 3-3-3-3"}],["path",{"d":"M3 11h.01"}],["rect",{"x":"15","y":"3","width":"5","height":"8","rx":"2.5"}],["rect",{"x":"6","y":"3","width":"5","height":"8","rx":"2.5"}]],"diff":[["path",{"d":"M12 3v14"}],["path",{"d":"M5 10h14"}],["path",{"d":"M5 21h14"}]],"download":[["path",{"d":"M12 15V3"}],["path",{"d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}],["path",{"d":"m7 10 5 5 5-5"}]],"edit":[["path",{"d":"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"}],["path",{"d":"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"}]],"ellipsis":[["circle",{"cx":"12","cy":"12","r":"1"}],["circle",{"cx":"19","cy":"12","r":"1"}],["circle",{"cx":"5","cy":"12","r":"1"}]],"ellipsis-vertical":[["circle",{"cx":"12","cy":"12","r":"1"}],["circle",{"cx":"12","cy":"5","r":"1"}],["circle",{"cx":"12","cy":"19","r":"1"}]],"equal":[["line",{"x1":"5","x2":"19","y1":"9","y2":"9"}],["line",{"x1":"5","x2":"19","y1":"15","y2":"15"}]],"eraser":[["path",{"d":"M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21"}],["path",{"d":"m5.082 11.09 8.828 8.828"}]],"eye":[["path",{"d":"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"}],["circle",{"cx":"12","cy":"12","r":"3"}]],"eye-off":[["path",{"d":"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49"}],["path",{"d":"M14.084 14.158a3 3 0 0 1-4.242-4.242"}],["path",{"d":"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"}],["path",{"d":"m2 2 20 20"}]],"fan":[["path",{"d":"M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618z"}],["path",{"d":"M12 12v.01"}]],"fence":[["path",{"d":"M4 3 2 5v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z"}],["path",{"d":"M6 8h4"}],["path",{"d":"M6 18h4"}],["path",{"d":"m12 3-2 2v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z"}],["path",{"d":"M14 8h4"}],["path",{"d":"M14 18h4"}],["path",{"d":"m20 3-2 2v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z"}]],"file":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}]],"file-archive":[["path",{"d":"M13.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v11.5"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M8 12v-1"}],["path",{"d":"M8 18v-2"}],["path",{"d":"M8 7V6"}],["circle",{"cx":"8","cy":"20","r":"2"}]],"file-code":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M10 12.5 8 15l2 2.5"}],["path",{"d":"m14 12.5 2 2.5-2 2.5"}]],"file-down":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M12 18v-6"}],["path",{"d":"m9 15 3 3 3-3"}]],"file-lock-2":[["path",{"d":"M4 9.8V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M9 17v-2a2 2 0 0 0-4 0v2"}],["rect",{"width":"8","height":"5","x":"3","y":"17","rx":"1"}]],"file-music":[["path",{"d":"M11.65 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v10.35"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M8 20v-7l3 1.474"}],["circle",{"cx":"6","cy":"20","r":"2"}]],"file-pen-line":[["path",{"d":"M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"}],["path",{"d":"M14.487 7.858A1 1 0 0 1 14 7V2"}],["path",{"d":"M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"}],["path",{"d":"M8 18h1"}]],"file-plus":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M9 15h6"}],["path",{"d":"M12 18v-6"}]],"file-spreadsheet":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M8 13h2"}],["path",{"d":"M14 13h2"}],["path",{"d":"M8 17h2"}],["path",{"d":"M14 17h2"}]],"file-text":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M10 9H8"}],["path",{"d":"M16 13H8"}],["path",{"d":"M16 17H8"}]],"file-video":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M15.033 13.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56v-4.704a.645.645 0 0 1 .967-.56z"}]],"files":[["path",{"d":"M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"}],["path",{"d":"M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"}],["path",{"d":"M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"}]],"fingerprint":[["path",{"d":"M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"}],["path",{"d":"M14 13.12c0 2.38 0 6.38-1 8.88"}],["path",{"d":"M17.29 21.02c.12-.6.43-2.3.5-3.02"}],["path",{"d":"M2 12a10 10 0 0 1 18-6"}],["path",{"d":"M2 16h.01"}],["path",{"d":"M21.8 16c.2-2 .131-5.354 0-6"}],["path",{"d":"M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"}],["path",{"d":"M8.65 22c.21-.66.45-1.32.57-2"}],["path",{"d":"M9 6.8a6 6 0 0 1 9 5.2v2"}]],"focus":[["circle",{"cx":"12","cy":"12","r":"3"}],["path",{"d":"M3 7V5a2 2 0 0 1 2-2h2"}],["path",{"d":"M17 3h2a2 2 0 0 1 2 2v2"}],["path",{"d":"M21 17v2a2 2 0 0 1-2 2h-2"}],["path",{"d":"M7 21H5a2 2 0 0 1-2-2v-2"}]],"folder":[["path",{"d":"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"}]],"folder-input":[["path",{"d":"M2 13h8"}],["path",{"d":"M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1"}],["path",{"d":"m7 16 3-3-3-3"}]],"folder-open":[["path",{"d":"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"}]],"folder-plus":[["path",{"d":"M12 10v6"}],["path",{"d":"M9 13h6"}],["path",{"d":"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"}]],"folder-tree":[["path",{"d":"M20 10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2.5a1 1 0 0 1-.8-.4l-.9-1.2A1 1 0 0 0 15 3h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"}],["path",{"d":"M20 21a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-2.9a1 1 0 0 1-.88-.55l-.42-.85a1 1 0 0 0-.92-.6H13a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"}],["path",{"d":"M3 5a2 2 0 0 0 2 2h3"}],["path",{"d":"M3 3v13a2 2 0 0 0 2 2h3"}]],"folder-up":[["path",{"d":"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"}],["path",{"d":"M12 10v6"}],["path",{"d":"m9 13 3-3 3 3"}]],"folders":[["path",{"d":"M20 5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2.5a1.5 1.5 0 0 1 1.2.6l.6.8a1.5 1.5 0 0 0 1.2.6z"}],["path",{"d":"M3 8.268a2 2 0 0 0-1 1.738V19a2 2 0 0 0 2 2h11a2 2 0 0 0 1.732-1"}]],"form":[["path",{"d":"M4 14h6"}],["path",{"d":"M4 2h10"}],["rect",{"x":"4","y":"18","width":"16","height":"4","rx":"1"}],["rect",{"x":"4","y":"6","width":"16","height":"4","rx":"1"}]],"forward":[["path",{"d":"m15 17 5-5-5-5"}],["path",{"d":"M4 18v-2a4 4 0 0 1 4-4h12"}]],"grid":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9h18"}],["path",{"d":"M3 15h18"}],["path",{"d":"M9 3v18"}],["path",{"d":"M15 3v18"}]],"grid-2x2":[["path",{"d":"M12 3v18"}],["path",{"d":"M3 12h18"}],["rect",{"x":"3","y":"3","width":"18","height":"18","rx":"2"}]],"grid-3x3":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9h18"}],["path",{"d":"M3 15h18"}],["path",{"d":"M9 3v18"}],["path",{"d":"M15 3v18"}]],"heading":[["path",{"d":"M18 20V4"}],["path",{"d":"M6 12h12"}],["path",{"d":"M6 20V4"}]],"highlighter":[["path",{"d":"m9 11-6 6v3h9l3-3"}],["path",{"d":"m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"}]],"history":[["path",{"d":"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"}],["path",{"d":"M3 3v5h5"}],["path",{"d":"M12 7v5l4 2"}]],"home":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"}]],"image":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2","ry":"2"}],["circle",{"cx":"9","cy":"9","r":"2"}],["path",{"d":"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"}]],"import":[["path",{"d":"M12 3v12"}],["path",{"d":"m8 11 4 4 4-4"}],["path",{"d":"M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4"}]],"inbox":[["polyline",{"points":"22 12 16 12 14 15 10 15 8 12 2 12"}],["path",{"d":"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"}]],"italic":[["line",{"x1":"19","x2":"10","y1":"4","y2":"4"}],["line",{"x1":"14","x2":"5","y1":"20","y2":"20"}],["line",{"x1":"15","x2":"9","y1":"4","y2":"20"}]],"key-round":[["path",{"d":"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"}],["circle",{"cx":"16.5","cy":"7.5","r":".5","fill":"currentColor"}]],"link":[["path",{"d":"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"}],["path",{"d":"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"}],["path",{"d":"m9 15 6-6"}]],"list":[["path",{"d":"M3 5h.01"}],["path",{"d":"M3 12h.01"}],["path",{"d":"M3 19h.01"}],["path",{"d":"M8 5h13"}],["path",{"d":"M8 12h13"}],["path",{"d":"M8 19h13"}]],"list-checks":[["path",{"d":"M13 5h8"}],["path",{"d":"M13 12h8"}],["path",{"d":"M13 19h8"}],["path",{"d":"m3 17 2 2 4-4"}],["path",{"d":"m3 7 2 2 4-4"}]],"list-indent-decrease":[["path",{"d":"M21 5H11"}],["path",{"d":"M21 12H11"}],["path",{"d":"M21 19H11"}],["path",{"d":"m7 8-4 4 4 4"}]],"list-indent-increase":[["path",{"d":"M21 5H11"}],["path",{"d":"M21 12H11"}],["path",{"d":"M21 19H11"}],["path",{"d":"m3 8 4 4-4 4"}]],"list-ordered":[["path",{"d":"M11 5h10"}],["path",{"d":"M11 12h10"}],["path",{"d":"M11 19h10"}],["path",{"d":"M4 4h1v5"}],["path",{"d":"M4 9h2"}],["path",{"d":"M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02"}]],"lock":[["rect",{"width":"18","height":"11","x":"3","y":"11","rx":"2","ry":"2"}],["path",{"d":"M7 11V7a5 5 0 0 1 10 0v4"}]],"lock-keyhole":[["circle",{"cx":"12","cy":"16","r":"1"}],["rect",{"x":"3","y":"10","width":"18","height":"12","rx":"2"}],["path",{"d":"M7 10V7a5 5 0 0 1 10 0v3"}]],"mail":[["path",{"d":"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"}],["rect",{"x":"2","y":"4","width":"20","height":"16","rx":"2"}]],"mailbox":[["path",{"d":"M22 17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.5C2 7 4 5 6.5 5H18c2.2 0 4 1.8 4 4z"}],["polyline",{"points":"15,9 18,9 18,11"}],["path",{"d":"M6.5 5C9 5 11 7 11 9.5V17a2 2 0 0 1-2 2"}],["line",{"x1":"6","x2":"7","y1":"10","y2":"10"}]],"menu":[["path",{"d":"M4 5h16"}],["path",{"d":"M4 12h16"}],["path",{"d":"M4 19h16"}]],"merge":[["path",{"d":"m8 6 4-4 4 4"}],["path",{"d":"M12 2v10.3a4 4 0 0 1-1.172 2.872L4 22"}],["path",{"d":"m20 22-5-5"}]],"minus":[["path",{"d":"M5 12h14"}]],"mouse":[["rect",{"x":"5","y":"2","width":"14","height":"20","rx":"7"}],["path",{"d":"M12 6v4"}]],"move":[["path",{"d":"M12 2v20"}],["path",{"d":"m15 19-3 3-3-3"}],["path",{"d":"m19 9 3 3-3 3"}],["path",{"d":"M2 12h20"}],["path",{"d":"m5 9-3 3 3 3"}],["path",{"d":"m9 5 3-3 3 3"}]],"move-horizontal":[["path",{"d":"m18 8 4 4-4 4"}],["path",{"d":"M2 12h20"}],["path",{"d":"m6 8-4 4 4 4"}]],"move-vertical":[["path",{"d":"M12 2v20"}],["path",{"d":"m8 18 4 4 4-4"}],["path",{"d":"m8 6 4-4 4 4"}]],"option":[["path",{"d":"M14 3h7"}],["path",{"d":"M3 3h5.28a1 1 0 0 1 .948.684l5.544 16.632a1 1 0 0 0 .949.684H21"}]],"paint-bucket":[["path",{"d":"M11 7 6 2"}],["path",{"d":"M18.992 12H2.041"}],["path",{"d":"M21.145 18.38A3.34 3.34 0 0 1 20 16.5a3.3 3.3 0 0 1-1.145 1.88c-.575.46-.855 1.02-.855 1.595A2 2 0 0 0 20 22a2 2 0 0 0 2-2.025c0-.58-.285-1.13-.855-1.595"}],["path",{"d":"m8.5 4.5 2.148-2.148a1.205 1.205 0 0 1 1.704 0l7.296 7.296a1.205 1.205 0 0 1 0 1.704l-7.592 7.592a3.615 3.615 0 0 1-5.112 0l-3.888-3.888a3.615 3.615 0 0 1 0-5.112L5.67 7.33"}]],"panel-bottom":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 15h18"}]],"panel-left":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M9 3v18"}]],"panel-right":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M15 3v18"}]],"panel-top":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9h18"}]],"paperclip":[["path",{"d":"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"}]],"pencil":[["path",{"d":"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"}],["path",{"d":"m15 5 4 4"}]],"percent":[["line",{"x1":"19","x2":"5","y1":"5","y2":"19"}],["circle",{"cx":"6.5","cy":"6.5","r":"2.5"}],["circle",{"cx":"17.5","cy":"17.5","r":"2.5"}]],"person":[["path",{"d":"M12 8v6"}],["path",{"d":"m15 21-.578-1.734A26.6 26.6 0 0 0 12 14a26.6 26.6 0 0 0-2.422 5.266L9 21"}],["path",{"d":"M7 13s2.415-5 5-5 5 5 5 5"}],["circle",{"cx":"12","cy":"4","r":"1","fill":"currentColor"}]],"phone":[["path",{"d":"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"}]],"pin":[["path",{"d":"M12 17v5"}],["path",{"d":"M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"}]],"pin-off":[["path",{"d":"M12 17v5"}],["path",{"d":"M15 9.34V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H7.89"}],["path",{"d":"m2 2 20 20"}],["path",{"d":"M9 9v1.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h11"}]],"plane":[["path",{"d":"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2"}]],"plug":[["path",{"d":"M12 22v-5"}],["path",{"d":"M15 8V2"}],["path",{"d":"M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"}],["path",{"d":"M9 8V2"}]],"plus":[["path",{"d":"M5 12h14"}],["path",{"d":"M12 5v14"}]],"quote":[["path",{"d":"M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"}],["path",{"d":"M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"}]],"radio":[["path",{"d":"M16.247 7.761a6 6 0 0 1 0 8.478"}],["path",{"d":"M19.075 4.933a10 10 0 0 1 0 14.134"}],["path",{"d":"M4.925 19.067a10 10 0 0 1 0-14.134"}],["path",{"d":"M7.753 16.239a6 6 0 0 1 0-8.478"}],["circle",{"cx":"12","cy":"12","r":"2"}]],"redo":[["path",{"d":"M21 7v6h-6"}],["path",{"d":"M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"}]],"redo-2":[["path",{"d":"m15 14 5-5-5-5"}],["path",{"d":"M20 9H9.5A5.5 5.5 0 0 0 4 14.5 5.5 5.5 0 0 0 9.5 20H13"}]],"reply":[["path",{"d":"M20 18v-2a4 4 0 0 0-4-4H4"}],["path",{"d":"m9 17-5-5 5-5"}]],"reply-all":[["path",{"d":"m12 17-5-5 5-5"}],["path",{"d":"M22 18v-2a4 4 0 0 0-4-4H7"}],["path",{"d":"m7 17-5-5 5-5"}]],"rotate-cw":[["path",{"d":"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"}],["path",{"d":"M21 3v5h-5"}]],"rows":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 12h18"}]],"rows-3":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M21 9H3"}],["path",{"d":"M21 15H3"}]],"ruler":[["path",{"d":"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"}],["path",{"d":"m14.5 12.5 2-2"}],["path",{"d":"m11.5 9.5 2-2"}],["path",{"d":"m8.5 6.5 2-2"}],["path",{"d":"m17.5 15.5 2-2"}]],"save":[["path",{"d":"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"}],["path",{"d":"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"}],["path",{"d":"M7 3v4a1 1 0 0 0 1 1h7"}]],"scissors":[["circle",{"cx":"6","cy":"6","r":"3"}],["path",{"d":"M8.12 8.12 12 12"}],["path",{"d":"M20 4 8.12 15.88"}],["circle",{"cx":"6","cy":"18","r":"3"}],["path",{"d":"M14.8 14.8 20 20"}]],"scroll":[["path",{"d":"M19 17V5a2 2 0 0 0-2-2H4"}],["path",{"d":"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"}]],"search":[["path",{"d":"m21 21-4.34-4.34"}],["circle",{"cx":"11","cy":"11","r":"8"}]],"section":[["path",{"d":"M16 5a4 3 0 0 0-8 0c0 4 8 3 8 7a4 3 0 0 1-8 0"}],["path",{"d":"M8 19a4 3 0 0 0 8 0c0-4-8-3-8-7a4 3 0 0 1 8 0"}]],"send":[["path",{"d":"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"}],["path",{"d":"M20.7 3.3 9.34 14.66"}]],"separator-horizontal":[["path",{"d":"m16 16-4 4-4-4"}],["path",{"d":"M3 12h18"}],["path",{"d":"m8 8 4-4 4 4"}]],"share":[["path",{"d":"M12 2v13"}],["path",{"d":"m16 6-4-4-4 4"}],["path",{"d":"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"}]],"sheet":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2","ry":"2"}],["line",{"x1":"3","x2":"21","y1":"9","y2":"9"}],["line",{"x1":"3","x2":"21","y1":"15","y2":"15"}],["line",{"x1":"9","x2":"9","y1":"9","y2":"21"}],["line",{"x1":"15","x2":"15","y1":"9","y2":"21"}]],"shield-alert":[["path",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],["path",{"d":"M12 8v4"}],["path",{"d":"M12 16h.01"}]],"shield-check":[["path",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],["path",{"d":"m9 12 2 2 4-4"}]],"sigma":[["path",{"d":"M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2"}]],"smartphone":[["rect",{"x":"6","y":"2","width":"12","height":"20","rx":"2","ry":"2"}],["path",{"d":"M12 18h.01"}]],"split":[["path",{"d":"M16 3h5v5"}],["path",{"d":"M8 3H3v5"}],["path",{"d":"M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"}],["path",{"d":"m15 9 6-6"}]],"square":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}]],"square-code":[["path",{"d":"m10 9-3 3 3 3"}],["path",{"d":"m14 15 3-3-3-3"}],["rect",{"x":"3","y":"3","width":"18","height":"18","rx":"2"}]],"square-pen":[["path",{"d":"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"}],["path",{"d":"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"}]],"stamp":[["path",{"d":"M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13"}],["path",{"d":"M20 15.5a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1z"}],["path",{"d":"M5 22h14"}]],"strikethrough":[["path",{"d":"M16 4H9a3 3 0 0 0-2.83 4"}],["path",{"d":"M14 12a4 4 0 0 1 0 8H6"}],["line",{"x1":"4","x2":"20","y1":"12","y2":"12"}]],"stroke-width":[["path",{"d":"M3.25 3h17.5"}],["rect",{"x":"3","y":"7","width":"18","height":"4","rx":"1"}],["rect",{"x":"3","y":"15","width":"18","height":"6","rx":"1"}]],"summary":[["path",{"d":"M15 4H7"}],["path",{"d":"m18 16 3 3-3 3"}],["path",{"d":"M3 4v13a2 2 0 0 0 2 2h16"}],["path",{"d":"M7 14h7"}],["path",{"d":"M7 9h12"}]],"table":[["path",{"d":"M12 3v18"}],["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9h18"}],["path",{"d":"M3 15h18"}]],"table-cells-merge":[["path",{"d":"M12 21v-6"}],["path",{"d":"M12 9V3"}],["path",{"d":"M3 15h18"}],["path",{"d":"M3 9h18"}],["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}]],"text":[["path",{"d":"M21 5H3"}],["path",{"d":"M15 12H3"}],["path",{"d":"M17 19H3"}]],"text-align-center":[["path",{"d":"M21 5H3"}],["path",{"d":"M17 12H7"}],["path",{"d":"M19 19H5"}]],"text-align-end":[["path",{"d":"M21 5H3"}],["path",{"d":"M21 12H9"}],["path",{"d":"M21 19H7"}]],"text-align-justify":[["path",{"d":"M3 5h18"}],["path",{"d":"M3 12h18"}],["path",{"d":"M3 19h18"}]],"text-align-start":[["path",{"d":"M21 5H3"}],["path",{"d":"M15 12H3"}],["path",{"d":"M17 19H3"}]],"text-quote":[["path",{"d":"M17 5H3"}],["path",{"d":"M21 12H8"}],["path",{"d":"M21 19H8"}],["path",{"d":"M3 12v7"}]],"trash":[["path",{"d":"M10 11v6"}],["path",{"d":"M14 11v6"}],["path",{"d":"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"}],["path",{"d":"M3 6h18"}],["path",{"d":"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"}]],"trash-2":[["path",{"d":"M10 11v6"}],["path",{"d":"M14 11v6"}],["path",{"d":"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"}],["path",{"d":"M3 6h18"}],["path",{"d":"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"}]],"trees":[["path",{"d":"M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0"}],["path",{"d":"M7 16v6"}],["path",{"d":"M13 19v3"}],["path",{"d":"M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"}]],"triangle-alert":[["path",{"d":"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"}],["path",{"d":"M12 9v4"}],["path",{"d":"M12 17h.01"}]],"type":[["path",{"d":"M12 4v16"}],["path",{"d":"M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"}],["path",{"d":"M9 20h6"}]],"underline":[["path",{"d":"M6 4v6a6 6 0 0 0 12 0V4"}],["line",{"x1":"4","x2":"20","y1":"20","y2":"20"}]],"undo":[["path",{"d":"M3 7v6h6"}],["path",{"d":"M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"}]],"undo-2":[["path",{"d":"M9 14 4 9l5-5"}],["path",{"d":"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"}]],"upload":[["path",{"d":"M12 3v12"}],["path",{"d":"m17 8-5-5-5 5"}],["path",{"d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}]],"user-x":[["path",{"d":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"}],["circle",{"cx":"9","cy":"7","r":"4"}],["line",{"x1":"17","x2":"22","y1":"8","y2":"13"}],["line",{"x1":"22","x2":"17","y1":"8","y2":"13"}]],"users":[["path",{"d":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"}],["path",{"d":"M16 3.128a4 4 0 0 1 0 7.744"}],["path",{"d":"M22 21v-2a4 4 0 0 0-3-3.87"}],["circle",{"cx":"9","cy":"7","r":"4"}]],"view":[["path",{"d":"M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2"}],["path",{"d":"M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2"}],["circle",{"cx":"12","cy":"12","r":"1"}],["path",{"d":"M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"}]],"wrap-text":[["path",{"d":"m16 16-3 3 3 3"}],["path",{"d":"M3 12h14.5a1 1 0 0 1 0 7H13"}],["path",{"d":"M3 19h6"}],["path",{"d":"M3 5h18"}]],"x":[["path",{"d":"M18 6 6 18"}],["path",{"d":"m6 6 12 12"}]]}
 // Keeps a copy of the apps in this browser, so they open without a connection. The work is done by sw.js.
 // The page itself may connect to nothing. This one address is all that the trusted-types policy lets through.
 const Offline = (() => {
@@ -3235,10 +3539,10 @@ const Keri = (() => {
    Each record is bound to its own name, so records cannot be swapped around on disk.
 
      header   the wrapped vault key, and a random name for this vault
-     me       label, key log, people, earlier identities, settings
+     me       label, key log, people, earlier identities, settings, the folders and what is in them
      secrets  signing key, next signing key, decryption keys
-     d:…      one per document or workbook. The name is random and says nothing about it
-     b:…      drafts and sealed files
+     d:…      one per document, workbook, text file or uploaded file. The name is random and says nothing about it
+     b:…      drafts, sealed files and uploaded files
      m:…      Mail: its own identity and keys, its people, its messages. See mail/vault.js
 
    Several tabs may have the vault open. Every write states what it expects to find and is
@@ -3270,7 +3574,24 @@ const Vault = (() => {
   const aesOpen = async (key, name, box) => new Uint8Array(await crypto.subtle.decrypt(
     { name: 'AES-GCM', iv: box.subarray(0, 12), additionalData: enc.encode(name) }, key, box.subarray(12)))
 
+  // --- base64url, from bytes to bytes ---
+  // With uploaded files in it, a backup can be larger than the longest text a browser can hold. So it is never one text.
+  const A64 = enc.encode('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'), R64 = new Uint8Array(256).fill(255); A64.forEach((c, i) => { R64[c] = i })
+  const to64 = u => {
+    const n = u.length, out = new Uint8Array(Math.ceil(n * 4 / 3)); let i = 0, j = 0
+    for (; i + 2 < n; i += 3) { const x = u[i] << 16 | u[i + 1] << 8 | u[i + 2]; out[j++] = A64[x >> 18]; out[j++] = A64[x >> 12 & 63]; out[j++] = A64[x >> 6 & 63]; out[j++] = A64[x & 63] }
+    if (i < n) { const x = u[i] << 16 | (i + 1 < n ? u[i + 1] << 8 : 0); out[j++] = A64[x >> 18]; out[j++] = A64[x >> 12 & 63]; if (i + 1 < n) out[j++] = A64[x >> 6 & 63] }
+    return out
+  }
+  const from64 = a => {
+    const n = a.length, out = new Uint8Array(Math.floor(n * 3 / 4)); let i = 0, j = 0, bad = n % 4 === 1 ? 255 : 0
+    for (; i + 3 < n; i += 4) { const p = R64[a[i]], q = R64[a[i + 1]], r = R64[a[i + 2]], s = R64[a[i + 3]], x = p << 18 | q << 12 | r << 6 | s; bad |= p | q | r | s; out[j++] = x >> 16; out[j++] = x >> 8; out[j++] = x }
+    if (n - i > 1) { const p = R64[a[i]], q = R64[a[i + 1]], r = n - i > 2 ? R64[a[i + 2]] : 0, x = p << 18 | q << 12 | r << 6; bad |= p | q | r; out[j++] = x >> 16; if (n - i > 2) out[j++] = x >> 8 }
+    if (bad > 63) throw new Error('The backup is damaged.'); return out
+  }
+
   // --- storage: IndexedDB, or memory when the browser refuses it ---
+  const failed = e => e && e.name === 'QuotaExceededError' ? new Error('There is no room left for that in this browser. Delete something here, or free some space on this device.') : e || new Error('Storage failed')
   let idb = null, durable = false
   const mem = new Map()
   const openStore = () => new Promise(res => {
@@ -3307,7 +3628,7 @@ const Vault = (() => {
     return new Promise((res, rej) => {
       const t = idb.transaction('r', 'readwrite', { durability: 'strict' }), s = t.objectStore('r'); let left = expect.length, ok = true
       const go = () => { if (ok) { puts.forEach(([k, v]) => s.put(v, k)); dels.forEach(k => s.delete(k)) } }
-      t.oncomplete = () => res(ok); t.onabort = t.onerror = () => rej(t.error || new Error('Storage failed'))
+      t.oncomplete = () => res(ok); t.onabort = t.onerror = () => rej(failed(t.error))
       if (!left) go()
       for (const [k, was] of expect) { const r = s.get(k); r.onsuccess = () => { if (!alike(r.result, was)) ok = false; if (!--left) go() } }
     })
@@ -3365,19 +3686,48 @@ const Vault = (() => {
     vk = key; header = h; state = { ...me, docs }; rows.clear(); for (const [id, r] of seen) rows.set(id, r)
   }
   const pack = (v, all) => { const records = {}; for (const [k, box] of all) if (k !== 'header') records[k] = b64u(box); return enc.encode(JSON.stringify({ v, header: named(all.get('header')), records })) }
+  // This vault as a backup file. Its records are read one at a time, as they stood at one moment, because together they may not fit in memory.
+  const packed = async () => {
+    const parts = []; let head = null
+    const add = (k, box) => { if (k === 'header') head = box; else parts.push(new Blob([(parts.length ? ',' : '') + JSON.stringify(k) + ':"', to64(box), '"'])) }
+    if (idb) await new Promise((res, rej) => { const t = idb.transaction('r'), c = t.objectStore('r').openCursor(); c.onsuccess = () => { const r = c.result; if (r) { add(r.key, r.value); r.continue() } }; t.oncomplete = () => res(); t.onabort = t.onerror = () => rej(failed(t.error)) })
+    else mem.forEach((box, k) => add(k, box))
+    return { head, file: new Blob([`{"v":"${BACKUP}","header":${JSON.stringify(named(head))},"records":{`, ...parts, '}}'], { type: 'application/json' }) }
+  }
   // A backup as its header and records, once its shape has been checked. Nothing in it is believed until it has been decrypted.
-  const unpack = bytes => {
-    let f; try { f = JSON.parse(dec.decode(bytes)) } catch { f = null }
-    if (!f || (f.v !== BACKUP && f.v !== Before.backup) || !f.records || typeof f.records !== 'object' || !f.header || typeof f.header.id !== 'string') throw new Error('That is not a backup this app can read.')
-    const names = Object.keys(f.records); if (names.some(k => !/^(me|secrets|[bd]:[\w-]{22}|m:state|m:secrets|m:b:[\w-]{22})$/.test(k))) throw new Error('The backup holds a record this app did not write.')
+  // It comes as bytes or as a file. A large one is looked through for where each record is, and they are read when they are needed.
+  const BIG = { over: 48e6, piece: 8e6 }
+  const spread = async file => {
+    const MARK = ',"records":{', head = await file.slice(0, 65536).text(), i = head.indexOf(MARK), not = new Error('That is not a backup this app can read.'), hurt = new Error('The backup is damaged, or is not complete.')
+    let f; try { f = JSON.parse(head.slice(0, i) + '}') } catch { f = null } if (i < 0 || !f) throw not
+    const where = new Map(); let from = enc.encode(head.slice(0, i + MARK.length)).length, chunk = new Uint8Array(0), base = from, at = 0
+    const quote = async () => { for (;;) { const n = chunk.indexOf(34, at); if (n >= 0) { at = n + 1; return base + n } base += chunk.length; at = 0; if (base >= file.size) return -1; chunk = new Uint8Array(await file.slice(base, base + BIG.piece).arrayBuffer()) } }
+    for (let end = from - 1;;) {
+      const a = await quote(); if (a < 0) { if (end + 3 !== file.size || await file.slice(end + 1).text() !== '}}') throw hurt; break }
+      const b = await quote(), c = await quote(), d = await quote(); if (d < 0 || c !== b + 2 || b - a > 60 || a !== (where.size ? end + 2 : from)) throw hurt
+      const k = await file.slice(a + 1, b).text(); if (where.has(k)) throw hurt; where.set(k, [c + 1, d]); end = d
+    }
+    return { v: f.v, header: f.header, names: [...where.keys()], box: async k => { const [s, e] = where.get(k); return from64(new Uint8Array(await file.slice(s, e).arrayBuffer())) } }
+  }
+  const unpack = async src => {
+    const size = src.size ?? src.length; let f
+    if (size > BIG.over) f = await spread(src instanceof Blob ? src : new Blob([src]))
+    else {
+      let j; try { j = JSON.parse(dec.decode(src instanceof Blob ? new Uint8Array(await src.arrayBuffer()) : src)) } catch { j = null }
+      if (j && j.records && typeof j.records === 'object') f = { v: j.v, header: j.header, names: Object.keys(j.records), box: async k => unb64u(j.records[k]) }
+    }
+    if (!f || (f.v !== BACKUP && f.v !== Before.backup) || !f.header || typeof f.header.id !== 'string') throw new Error('That is not a backup this app can read.')
+    const names = f.names; if (names.some(k => !/^(me|secrets|[bd]:[\w-]{22}|m:state|m:secrets|m:b:[\w-]{22})$/.test(k))) throw new Error('The backup holds a record this app did not write.')
     if (!names.includes('me') || !names.includes('secrets') || names.includes('m:state') !== names.includes('m:secrets')) throw new Error('The backup is incomplete.')
-    return { header: named(f.header), records: new Map(names.map(k => [k, unb64u(f.records[k])])) }
+    return { header: named(f.header), names, box: f.box, big: size > BIG.over }
   }
   const matches = (kel, secrets) => { const who = Keri.verify(Keri.fromStream(kel)); if (!Object.hasOwn(secrets.kem, who.kem) || Keri.publicOf(unb64u(secrets.sign)) !== who.k) throw new Error('That vault’s keys do not match its key log.'); return who.i }
+  // While a vault is being put here, no other tab may start on another one.
+  const alone = fn => !durable || !navigator.locks ? fn() : navigator.locks.request(DB + ' new', { ifAvailable: true }, l => { if (!l) throw new Error('A vault is being made or restored in another tab.'); return fn() })
   const rowFor = id => rows.get(id) || { key: 'd:' + b64u(rand(16)), box: undefined }
 
   const api = {
-    OLD, get state() { return state }, get open() { return !!vk }, get durable() { return durable },
+    OLD, BIG, get state() { return state }, get open() { return !!vk }, get durable() { return durable },
     on: l => Object.assign(listeners, l), aesKey, rand, init: openStore,
     exists: async () => !!(await grab(['header']))[0],
 
@@ -3390,14 +3740,14 @@ const Vault = (() => {
     },
     async create (pass, label, tick, lockMinutes = 10) { const { kel, secrets } = api.identity(); await api.found(pass, { label, kel, lockMinutes, untold: true, prints: 2 }, secrets, tick) },
     // A new vault around an identity. Refused if a vault is already here.
-    async found (pass, { label, kel, lockMinutes, untold = false, prints }, secrets, tick) {
+    found: (pass, { label, kel, lockMinutes, untold = false, prints }, secrets, tick) => alone(async () => {
       const raw = rand(32), h = await makeHeader(pass, raw, b64u(rand(16)), tick), key = await aesKey(raw); raw.fill(0)
       const me = { v: 1, label, kel, contacts: [], past: [], lockMinutes, backedUp: null, brought: {}, untold, prints }          // untold: nobody has been given this identity's card or a file signed by it. prints: 2 if its fingerprint has never read any other way
-      const puts = [['header', h], await seal('me', me, key), await seal('secrets', secrets, key)]
-      if (!await swap([['header', undefined]], puts)) throw new Error('A vault was made here in another tab. Reload this page to open it.')
+      const puts = [['header', h], await seal('me', me, key), await seal('secrets', secrets, key)], left = (await keysIn()).filter(k => !puts.some(p => p[0] === k))          // left: of a large backup whose restoring was cut off
+      if (!await swap([['header', undefined]], puts, left)) throw new Error('A vault was made here in another tab. Reload this page to open it.')
       await begin(key, h, new Map(puts))
       if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {})
-    },
+    }),
     async unlock (pass, tick) {
       const h = (await grab(['header']))[0], raw = await openHeader(pass, named(h), tick), key = await aesKey(raw); raw.fill(0)
       if (h.v !== HEADER) await swap([['header', h]], [['header', named(h)]])          // if another tab wrote first, it is done next time
@@ -3483,13 +3833,14 @@ const Vault = (() => {
       header = next
     }),
     // A backup is the encrypted records as they are; it opens only with the passphrase.
-    async backup () { const r = await all(); mine(r.get('header')); return pack(BACKUP, r) },
+    async backupFile () { const { head, file } = await packed(); mine(head); return file },
+    async backup () { return new Uint8Array(await (await api.backupFile()).arrayBuffer()) },
     // Every vault in this browser as backups, this one first, whether it is unlocked or not. Other tabs are locked first, so that their drafts are in it.
     async packs () {
       tell('lock'); const busy = async () => { try { return (await navigator.locks.query()).held.some(l => l.name.startsWith(DB)) } catch { return false } }
       for (let i = 0; i < 40; i++) { await new Promise(r => setTimeout(r, 250)); if (i > 2 && !await busy()) break }
       if (await busy()) throw new Error('This vault is still in use in another tab. Close that tab, then try again.')
-      const out = [], r = await all(); if (r.get('header')) out.push(pack(BACKUP, r))
+      const out = [], { head, file } = await packed(); if (head) out.push(new Uint8Array(await file.arrayBuffer()))
       for (const k of Object.keys(OLD)) { const db = await oldDb(k); if (!db) continue; const o = await readAll(db); db.close(); if (o.get('header') && o.get('state')) out.push(pack(OLD[k].backup, o)) }
       return out
     },
@@ -3497,20 +3848,30 @@ const Vault = (() => {
     markOf: bytes => Keri.digest(unb64u(JSON.parse(dec.decode(bytes)).records.state)),
     // What kind of backup a file is: 'own', 'doc', 'sheet' or null.
     kindOf (bytes) { const s = new TextDecoder().decode(bytes.subarray(0, 40)); if ([BACKUP, Before.backup].some(v => s.startsWith('{"v":"' + v + '"'))) return 'own'; return Object.keys(OLD).find(k => s.startsWith('{"v":"' + OLD[k].backup + '"')) || null },
-    async restore (bytes, pass, tick) {
-      const f = unpack(bytes), raw = await openHeader(pass, f.header, tick), key = await aesKey(raw); raw.fill(0)
-      for (const [k, box] of f.records) await aesOpen(key, k, box)       // proves each record is intact before anything is written
-      if (!await swap([['header', undefined]], [['header', f.header], ...f.records])) throw new Error('There is already a vault here. Erase it before restoring another.')
-      await begin(key, f.header, f.records)
-    },
+    // src: bytes, or a file.
+    restore: (src, pass, tick) => alone(async () => {
+      const f = await unpack(src), raw = await openHeader(pass, f.header, f.big ? x => tick(x * .2) : tick), key = await aesKey(raw), few = new Map(), rest = []; raw.fill(0)
+      const taken = new Error('There is already a vault here. Erase it before restoring another.'), free = [['header', undefined]]; if (await api.exists()) throw taken
+      // Proves each record is intact before anything is written. Of a large backup, only what it takes to open the vault stays in memory.
+      let n = 0; for (const k of f.names) { const box = await f.box(k); await aesOpen(key, k, box); if (f.big && /^(m:)?b:/.test(k)) rest.push(k); else few.set(k, box); if (f.big) tick(.2 + .4 * ++n / f.names.length) }
+      const left = (await keysIn()).filter(k => !few.has(k)); n = 0
+      try {
+        if (rest.length) { if (!await swap(free, [], left)) throw taken; for (const k of rest) { if (!await swap(free, [[k, await f.box(k)]])) throw taken; tick(.6 + .4 * ++n / rest.length) } }
+        // There is a vault here only once this is written.
+        if (!await swap(free, [['header', f.header], ...few], rest.length ? [] : left)) throw taken
+      } catch (e) { if (rest.length) await swap(free, [], rest).catch(() => {}); throw e }
+      await begin(key, f.header, few)
+    }),
     // Reads and checks all of another vault, from its backup, so that it can be added to this one. Nothing is written.
-    async readOwn (bytes, pass, tick) {
-      const f = unpack(bytes), raw = await openHeader(pass, f.header, tick), key = await aesKey(raw); raw.fill(0)
-      const me = await open('me', f.records.get('me'), key), secrets = await open('secrets', f.records.get('secrets'), key), docs = [], blobs = new Map(), post = new Map()
-      for (const [k, box] of f.records) if (k.startsWith('d:')) docs.push(await open(k, box, key)); else if (k.startsWith('b:')) blobs.set(k, await aesOpen(key, k, box)); else if (k.startsWith('m:b:')) post.set(k.slice(2), await aesOpen(key, k, box))
+    // Its larger records are opened when they are asked for, and checked then.
+    async readOwn (src, pass, tick) {
+      const f = await unpack(src), raw = await openHeader(pass, f.header, tick), key = await aesKey(raw), names = new Set(f.names); raw.fill(0)
+      const get = async k => aesOpen(key, k, await f.box(k)), read = async k => JSON.parse(dec.decode(await get(k))), blobsOf = p => ({ has: id => names.has(p + id), get: id => get(p + id) })
+      const me = await read('me'), secrets = await read('secrets'), docs = [], blobs = blobsOf(''), post = blobsOf('m:')
+      for (const k of f.names) if (k.startsWith('d:')) docs.push(await read(k))
       for (const d of docs) for (const id of [d.draft, ...d.versions.map(v => v.blob)]) if (!blobs.has(id)) throw new Error('That vault is incomplete.')
       let mail = null
-      if (f.records.has('m:state')) { mail = { state: await open('m:state', f.records.get('m:state'), key), secrets: await open('m:secrets', f.records.get('m:secrets'), key), blobs: post }; matches(mail.state.kel, mail.secrets) }
+      if (names.has('m:state')) { mail = { state: await read('m:state'), secrets: await read('m:secrets'), blobs: post }; matches(mail.state.kel, mail.secrets) }
       return { kind: 'own', aid: matches(me.kel, secrets), state: { ...me, docs }, secrets, blobs, mail }
     },
     async wipe () { const [h] = await grab(['header']); mine(h); const names = await keysIn(); await swap([['header', h]], [], names); forget(); tell('change') },
@@ -3718,7 +4079,7 @@ const Bring = (() => {
       // Already here, or it was here and was deleted.
       if (msgs.some(x => x.id === m.id || (m.d && x.d === m.d) || (m.print && x.print === m.print)) || (m.d && seen.has(m.d)) || (m.print && seen.has(m.print))) continue
       if (!blobs.has(m.body) || m.files.some(f => !blobs.has(f.blob))) { lost++; continue }
-      const at = new Map(); for (const id of new Set([m.body, ...m.files.map(f => f.blob)])) at.set(id, await put('b:' + Keri.b64u(Vault.rand(16)), blobs.get(id)))
+      const at = new Map(); for (const id of new Set([m.body, ...m.files.map(f => f.blob)])) at.set(id, await put('b:' + Keri.b64u(Vault.rand(16)), await blobs.get(id)))
       msgs.push({ ...m, body: at.get(m.body), files: m.files.map(f => ({ ...f, blob: at.get(f.blob) })), ...(m.card ? { card: at.get(m.card) || '' } : {}), uid: box === old ? m.uid : 0 }); if (!m.sample) n.messages++
     }
     if (lost) notes.push(lost === 1 ? 'One message had lost its content, and was left out.' : lost + ' messages had lost their content, and were left out.')
@@ -3738,7 +4099,7 @@ const Bring = (() => {
     }
     const own = old.kind === 'own', o = own ? { name: 'an earlier vault', tag: 'other vault' } : Vault.OLD[old.kind], sort = d => own ? d.kind : old.kind, letters = old.mail && await post(old.mail, await mailHere(), old.mail.blobs), both = old.state.docs.filter(d => Vault.state.docs.some(x => x.id === d.id)), took = [], moved = new Map()
     // Each stored piece is sealed again under this vault's key, once, however often the step below has to run.
-    const move = async id => { if (!moved.has(id)) moved.set(id, await Vault.sealBlob(old.blobs.get(id))); return moved.get(id) }
+    const move = async id => { if (!moved.has(id)) moved.set(id, await Vault.sealBlob(await old.blobs.get(id))); return moved.get(id) }
     try {
       for (const d of both) { if (!await Vault.hold(d.id)) throw new Error('“' + d.title + '” is open in another tab. Close it there first.'); took.push(d.id) }
       return await Vault.update(async (me, getSecrets) => {
@@ -3769,9 +4130,11 @@ const Bring = (() => {
           }
           me.contacts.push({ ...c, label: me.contacts.some(x => x.label === c.label) ? c.label + ' (' + o.tag + ')' : c.label }); n.people++
         }
+        // Its folders are added to the ones here, and a folder of the same name in the same place is the same folder.
+        const place = own ? Folders.join(me, old.state) : () => {}
         const bring = async id => { const [nid, box] = await move(id); if (!puts.some(p => p[0] === nid)) puts.push([nid, box]); return nid }
         for (const d of old.state.docs) {
-          const has = Vault.state.docs.find(x => x.id === d.id)
+          const has = Vault.state.docs.find(x => x.id === d.id); place(d.id)
           if (!has) {
             const versions = []; for (const v of d.versions) versions.push({ ...v, blob: await bring(v.blob) })
             recs.push({ ...d, kind: sort(d), draft: await bring(d.draft), versions, from: d.draft }); n.docs++; continue
@@ -3779,8 +4142,9 @@ const Bring = (() => {
           if (has.kind !== sort(d)) { notes.push('“' + d.title + '” was left out. Its number is already used by something else.'); continue }
           const extra = []; for (const v of d.versions) if (!has.versions.some(x => x.d === v.d)) extra.push({ ...v, blob: await bring(v.blob) })
           if (extra.length) { recs.push({ ...has, versions: [...extra, ...has.versions].sort((a, b) => b.n - a.n || b.dt.localeCompare(a.dt)) }); n.versions += extra.length }
-          if (d.dirty && has.draft !== d.draft && !Vault.state.docs.some(x => x.from === d.draft)) { recs.push({ ...d, id: Keri.b64u(Vault.rand(16)), kind: sort(d), title: (d.title + ' (draft from ' + o.tag + ')').slice(0, 120), draft: await bring(d.draft), base: null, dirty: true, versions: [], from: d.draft }); n.docs++ }
+          if (d.dirty && has.draft !== d.draft && !Vault.state.docs.some(x => x.from === d.draft)) { const id = Keri.b64u(Vault.rand(16)); place(d.id, id); recs.push({ ...d, id, kind: sort(d), title: (d.title + ' (draft from ' + o.tag + ')').slice(0, 120), draft: await bring(d.draft), base: null, dirty: true, versions: [], from: d.draft }); n.docs++ }
         }
+        if (letters) for (const m of old.mail.state.msgs) place('m:' + m.id)
         if (!own) me.brought = { ...me.brought, [old.kind]: old.mark }
         return { puts, recs, dels: letters ? letters.dels : [], secrets, result: { ...n, notes, first } }
       })
@@ -7603,26 +7967,30 @@ const App = (() => {
   }
 
   // ======================= mail view =======================
+  // The folder a message was moved to, or ''. It is in the vault's own record, so it is known while Mail is closed too.
+  const folderOf = m => host.folder('m:' + m.id)
   const BOXES = {
     in: ['Inbox', 'inbox', 'Sealed to you, and signed by someone you enrolled.'],
     outside: ['Outside', 'mail', 'Ordinary email. It was not sealed, and the sender’s name proves nothing.'],
     held: ['Held', 'shield-alert', 'Sealed, but not opened. Each one says why.'],
     draft: ['Drafts', 'file-pen-line', 'Encrypted in this browser. Nothing has left it.'],
-    sent: ['Sent', 'send', 'Your copies, encrypted in this browser.']
+    sent: ['Sent', 'send', 'Your copies, encrypted in this browser.'],
+    filed: ['In folders', 'folder', 'Messages you moved to a folder. Each one says which.']
   }
-  let box = 'in', sel = null, query = '', comp = null, shown = 60
+  const inBox = (m, k) => k === 'filed' ? !!folderOf(m) : m.box === k && !folderOf(m)
+  let box = 'in', sel = null, via = null, query = '', comp = null, shown = 60
   const peopleOf = m => m.box === 'draft' || m.box === 'sent' ? ((m.to || []).concat(m.cc || []).map(p => nameOf(p.i, p.addr)).join(', ') || 'No recipient yet') : m.box === 'outside' ? (m.from.name || m.from.addr || 'Unknown sender') : m.box === 'held' ? (m.aid ? nameOf(m.aid, m.addr) : m.addr || 'Unknown sender') : nameOf(m.aid)
   const draw = {
     all () { if (!S()) return; $('mail').classList.toggle('reading', !!(sel || comp)); draw.boxes(); draw.list(); linkLine(); return draw.pane() },
     boxes () {
-      const ms = S().msgs, un = ms.filter(m => m.unread && m.box === 'in').length; host.unread(un)
-      $('boxes').replaceChildren(...Object.entries(BOXES).map(([k, [name, ic]]) => { const n = k === 'draft' ? ms.filter(m => m.box === k).length : k === 'sent' ? 0 : ms.filter(m => m.box === k && m.unread).length; return h('button', { type: 'button', 'aria-current': String(k === box && !query), onclick: () => pick(k) }, icon(ic), h('span', {}, name), n > 0 && h('b', {}, String(n))) }))
+      const ms = S().msgs, un = ms.filter(m => m.unread && inBox(m, 'in')).length; host.unread(un)
+      $('boxes').replaceChildren(...Object.entries(BOXES).filter(([k]) => k !== 'filed' || box === k || ms.some(folderOf)).map(([k, [name, ic]]) => { const n = k === 'draft' ? ms.filter(m => m.box === k).length : k === 'sent' ? 0 : ms.filter(m => inBox(m, k) && m.unread).length; return h('button', { type: 'button', 'aria-current': String(k === box && !query), onclick: () => pick(k) }, icon(ic), h('span', {}, name), n > 0 && h('b', {}, String(n))) }))
     },
     list () {
       const s = S(); if (!s || !at('mail')) return
-      const q = query.trim().toLowerCase(), all = s.msgs.filter(m => q ? (m.subject + ' ' + (m.snip || '') + ' ' + peopleOf(m) + ' ' + (m.from ? m.from.addr : '') + ' ' + m.files.map(f => f.name).join(' ')).toLowerCase().includes(q) || deep.has(m.id) : m.box === box).sort((a, b) => b.date.localeCompare(a.date)), top = $('list').scrollTop
+      const q = query.trim().toLowerCase(), all = s.msgs.filter(m => q ? (m.subject + ' ' + (m.snip || '') + ' ' + peopleOf(m) + ' ' + (m.from ? m.from.addr : '') + ' ' + m.files.map(f => f.name).join(' ')).toLowerCase().includes(q) || deep.has(m.id) : inBox(m, box)).sort((a, b) => b.date.localeCompare(a.date)), top = $('list').scrollTop
       const rows = all.slice(0, shown).map(m => h('button', { type: 'button', class: 'msg' + (m.unread ? ' new' : ''), 'aria-current': String(sel === m.id), onclick: () => openMsg(m.id).catch(fail) },
-        h('b', {}, peopleOf(m)), h('time', { datetime: m.date }, day(m.date)), h('i', {}, m.subject || 'No subject'), q ? icon(BOXES[m.box][1]) : m.files.length ? icon('paperclip') : h('span'), h('em', {}, m.box === 'held' ? m.why : m.snip || 'No text')))
+        h('b', {}, peopleOf(m)), h('time', { datetime: m.date }, day(m.date)), h('i', {}, m.subject || 'No subject'), q ? icon(folderOf(m) ? 'folder' : BOXES[m.box][1]) : m.files.length ? icon('paperclip') : h('span'), h('em', {}, (folderOf(m) ? folderOf(m).name + ' · ' : '') + (m.box === 'held' ? m.why : m.snip || 'No text'))))
       $('list').replaceChildren(h('p', { class: 'about' }, q ? plural(all.length, 'message') + ' in all folders.' : BOXES[box][2]), ...rows,
         all.length > shown ? h('div', { class: 'empty fill' }, btn('Show more', null, () => { shown += 60; draw.list() })) : (box === 'in' || box === 'outside') && !q && online() && s.sync && s.sync.more ? h('div', { class: 'empty fill' }, btn('Fetch older mail', null, () => sync(true))) : '',
         !all.length && !q ? emptyBox() : '')
@@ -7639,7 +8007,7 @@ const App = (() => {
   }
   const emptyBox = () => {
     const s = S(), none = !s.msgs.length && !s.contacts.length
-    if (box !== 'in') return h('div', { class: 'empty fill' }, hex(BOXES[box][1]), h('p', {}, { outside: 'No ordinary mail.', held: 'Nothing is being held.', draft: 'No drafts.', sent: 'Nothing sent yet.' }[box]))
+    if (box !== 'in') return h('div', { class: 'empty fill' }, hex(BOXES[box][1]), h('p', {}, { outside: 'No ordinary mail.', held: 'Nothing is being held.', draft: 'No drafts.', sent: 'Nothing sent yet.', filed: 'No message is in a folder.' }[box]))
     return h('div', { class: 'empty fill' }, hex('inbox'), h('p', {}, none ? 'Nothing here yet. Start with someone to write to.' : 'Nothing here yet.'), none && btn('Try it with sample mail', 'mail', () => sample().catch(fail), 'go'), none && btn('Enrol someone', 'fingerprint', () => enrol().catch(fail)), btn('Open a sealed file', 'upload', () => host.openAny()))
   }
   // Message text is encrypted record by record, so searching it means opening each one.
@@ -7649,16 +8017,26 @@ const App = (() => {
     for (const m of S().msgs.filter(m => m.box !== 'held')) { if (me !== hunt || !Vault.open) return; const b = await load(m.body).catch(() => null); if (b && (b.text || (b.segs || []).map(x => x.t).join('')).toLowerCase().includes(q)) deep.add(m.id) }
     if (me === hunt && Vault.open) draw.list()
   }
-  const pick = async k => { await closeComp(); box = k; sel = null; query = ''; shown = 60; const f = $('q'); if (f) f.value = ''; draw.all(); $('list').scrollTop = 0 }
+  const pick = async k => { await closeComp(); box = k; sel = via = null; query = ''; shown = 60; const f = $('q'); if (f) f.value = ''; draw.all(); $('list').scrollTop = 0 }
   const openMsg = async id => {
     const m = S().msgs.find(x => x.id === id); if (!m) return
     if (m.box === 'draft') return compose(m)
-    await closeComp(); sel = id
+    await closeComp(); if (sel !== id) via = null; sel = id
     if (m.unread) { m.unread = false; if (m.box !== 'held') later('seen', m); commit().catch(fail); if (online() && m.uid) flushSoon() }
     await draw.all()
   }
   let soon; const flushSoon = () => { clearTimeout(soon); soon = setTimeout(() => { if (Vault.open) sync() }, 1500) }
-  const back = () => h('div', { class: 'row backb' }, btn('Back', 'arrow-left', () => { sel = null; draw.all() }))
+  const back = () => h('div', { class: 'row backb' + (via ? ' via' : '') }, btn(via ? via.label : 'Back', 'arrow-left', () => { const to = via; sel = via = null; draw.all(); if (to) to.go() }))
+  // Where a message is filed, and the way to file it. Then it leaves the list it was in.
+  const inFolder = m => folderOf(m) && h('div', { class: 'row' }, h('button', { type: 'button', class: 'link in', onclick: () => host.openFolder(folderOf(m).id) }, icon('folder'), 'In ' + folderOf(m).name))
+  const fileIt = m => btn(folderOf(m) ? 'Change folder' : 'Move to folder', 'folder-input', () => host.file(['m:' + m.id]).then(ok => { if (ok && sel === m.id) { sel = via = null; draw.all() } }).catch(fail))
+  const show = async (id, from) => { const m = S().msgs.find(x => x.id === id); if (!m) throw new Error('That message was deleted.'); box = folderOf(m) ? 'filed' : m.box; query = ''; const f = $('q'); if (f) f.value = ''; await closeComp(); sel = id; via = from; await openMsg(id) }
+  // What Folders needs to know of the messages, also while Mail is not open here. Drafts and messages that are held stay in Mail.
+  const letters = async () => {
+    let s = S(); if (!s) { const u8 = await Shared.mail.read('state'); if (!u8) return []; s = JSON.parse(dec.decode(u8)) }
+    const me = Keri.verify(Keri.fromStream(s.kel)).i, name = (aid, addr) => aid === me ? 'You' : (s.contacts.find(c => c.aid === aid) || {}).label || addr || 'someone not enrolled'
+    return s.msgs.filter(m => m.box === 'in' || m.box === 'sent' || m.box === 'outside').map(m => ({ id: m.id, subject: m.subject, date: m.date, sealed: m.box !== 'outside', unread: !!m.unread, mine: m.box === 'sent', who: m.box === 'sent' ? (m.to || []).concat(m.cc || []).map(p => name(p.i, p.addr)).join(', ') || 'nobody' : m.box === 'outside' ? m.from.name || m.from.addr || 'an unknown sender' : name(m.aid) }))
+  }
 
   // --- links and attachments ---
   const segments = segs => segs.map(s => s.href ? h('button', { type: 'button', title: s.href, onclick: () => openLink(s.href) }, s.t, Mail.lies(s) && h('small', {}, ' (goes to ' + new URL(s.href).hostname + ')')) : s.t)
@@ -7681,11 +8059,11 @@ const App = (() => {
   const sealedSheet = (m, body) => {
     const mine = m.box === 'sent', others = [...m.to, ...m.cc].filter(p => p.i !== myState().i), c = contact(m.aid)
     return h('article', { class: 'letter lit' }, back(), h('h1', {}, m.subject || 'No subject'),
-      h('div', { class: 'head' }, h('div', {}, h('b', {}, nameOf(m.aid)), h('span', { class: 'small muted' }, when(m.date))), h('div', { class: 'small muted' }, 'To ' + list(m.to) + (m.cc.length ? ', copy to ' + list(m.cc) : ''))),
+      h('div', { class: 'head' }, h('div', {}, h('b', {}, nameOf(m.aid)), h('span', { class: 'small muted' }, when(m.date))), h('div', { class: 'small muted' }, 'To ' + list(m.to) + (m.cc.length ? ', copy to ' + list(m.cc) : ''))), inFolder(m),
       h('div', { class: 'seal' }, hex('lock-keyhole'), h('div', {}, h('p', {}, mine ? 'Sealed to ' + plural(others.length, 'person').replace('persons', 'people') + ' and signed by you.' : 'Signed by ' + nameOf(m.aid) + ' and sealed to you. Nobody in between could read or change it.'), (m.warn || []).map(w => h('p', {}, w)),
         h('details', {}, h('summary', {}, 'Proof'), h('dl', {}, line('Message', h('code', {}, m.d)), line('Signed by', h('code', {}, m.aid)), line('Key event', String(m.sn)), !mine && c && line('Fingerprint', Keri.fingerprint(m.aid)), line('Written', when(m.date) + ', by the sender’s clock'), m.arrived && line('Arrived', when(m.arrived)), line('Cipher', 'AES-256-GCM, key wrapped with HPKE X25519'))))),
       h('div', { class: 'words' }, segments(Mail.fromText(body.text))), fileList(m),
-      h('div', { class: 'row' }, btn('Reply', 'reply', () => reply(m, body, false).catch(fail), 'go'), others.length > (mine ? 1 : 0) && btn('Reply all', 'reply-all', () => reply(m, body, true).catch(fail)), btn('Forward', 'forward', () => forward(m, body.text).catch(fail)), btn('Delete', 'trash-2', () => remove(m).catch(fail))))
+      h('div', { class: 'row' }, btn('Reply', 'reply', () => reply(m, body, false).catch(fail), 'go'), others.length > (mine ? 1 : 0) && btn('Reply all', 'reply-all', () => reply(m, body, true).catch(fail)), btn('Forward', 'forward', () => forward(m, body.text).catch(fail)), fileIt(m), btn('Delete', 'trash-2', () => remove(m).catch(fail))))
   }
   // Worked out when the message is shown, against the people enrolled now.
   const posing = m => {
@@ -7694,11 +8072,11 @@ const App = (() => {
     return c && 'This gives its sender as ' + bare(c) + ', who is enrolled with you. Their real mail arrives sealed, so check with them before you act on this.'
   }
   const outsideSheet = (m, body) => h('article', { class: 'letter dark' }, back(), h('h1', {}, m.subject),
-    h('div', { class: 'head' }, h('div', {}, h('b', {}, m.from.name || m.from.addr || 'Unknown sender'), h('span', { class: 'small muted' }, when(m.date))), h('div', { class: 'small muted' }, m.from.addr || 'No address given')),
+    h('div', { class: 'head' }, h('div', {}, h('b', {}, m.from.name || m.from.addr || 'Unknown sender'), h('span', { class: 'small muted' }, when(m.date))), h('div', { class: 'small muted' }, m.from.addr || 'No address given')), inFolder(m),
     h('div', { class: 'seal' }, hex('triangle-alert', 'c0'), h('div', {}, h('p', {}, 'Not sealed. Anyone could have written this, and mail servers could read it.'), [posing(m), ...m.warn].filter(Boolean).map(w => h('p', {}, w)))),
     m.card && h('div', { class: 'row' }, h('p', { class: 'grow', css: { minWidth: '220px' } }, 'A dSociety Mail card is attached. Enrol the sender and you can write to each other sealed.'), btn('Enrol from this card', 'fingerprint', async () => { try { await enrol(dec.decode(await Vault.readBlob(m.card))) } catch (e) { fail(e) } }, 'go')),
     h('div', { class: 'words' }, segments(body.segs)), fileList(m),
-    h('div', { class: 'row' }, !m.card && Mail.isAddress(m.from.addr) && btn('Invite to seal', 'fingerprint', () => invite(m.from.addr).catch(fail)), btn('Forward sealed', 'forward', () => forward(m, body.segs.map(s => s.t + (s.href && !s.t.includes('//') ? ' <' + s.href + '>' : '')).join('')).catch(fail)), btn('Delete', 'trash-2', () => remove(m).catch(fail))))
+    h('div', { class: 'row' }, !m.card && Mail.isAddress(m.from.addr) && btn('Invite to seal', 'fingerprint', () => invite(m.from.addr).catch(fail)), btn('Forward sealed', 'forward', () => forward(m, body.segs.map(s => s.t + (s.href && !s.t.includes('//') ? ' <' + s.href + '>' : '')).join('')).catch(fail)), fileIt(m), btn('Delete', 'trash-2', () => remove(m).catch(fail))))
   const heldSheet = m => h('article', { class: 'letter dark' }, back(), h('h1', {}, 'Held, not opened'),
     h('div', { class: 'head' }, h('div', {}, h('b', {}, peopleOf(m)), h('span', { class: 'small muted' }, when(m.date))), m.aid && h('div', { class: 'small muted' }, 'Identity ' + m.aid)),
     h('div', { class: 'seal' }, hex('shield-alert', 'c0'), h('p', {}, m.why)), h('p', { class: 'muted' }, 'The message is still encrypted, and the sender was not told anything.'),
@@ -7711,7 +8089,7 @@ const App = (() => {
   const drop = m => { S().msgs = S().msgs.filter(x => x !== m); return blobsOf(m) }
   const remove = async m => {
     if (!await confirmBox('Delete this message?', 'It will be deleted from this browser' + (m.uid && online() ? ', and the copy on your mail server moved to its Trash.' : '.') + ' This cannot be undone here.', 'Delete')) return
-    if (m.print) remember(m.print); later('trash', m); await commit([], drop(m)); sel = null; draw.all(); if (m.uid && online()) flushSoon()
+    if (m.print) remember(m.print); later('trash', m); await commit([], drop(m)); host.unfile(['m:' + m.id]).catch(() => {}); const to = via; sel = via = null; draw.all(); if (to) to.go(); if (m.uid && online()) flushSoon()
   }
 
   // ======================= writing =======================
@@ -7993,7 +8371,7 @@ const App = (() => {
     const addr = h('input', { id: 'd-addr', type: 'email', value: s.addr, autocomplete: 'off', placeholder: 'you@example.com', onchange: async e => { const x = e.target.value.trim(); if (x && !Mail.isAddress(x)) { fail(new Error('That is not an email address.')); return } s.addr = x; await commit().catch(fail); toast('Saved.') } })
     return [title('This device', 'key-round', 'Your mailbox, your Mail identity and your vault. Everything is encrypted in this browser.'), h('div', { class: 'cols' },
       h('section', {}, h('h3', {}, 'Mailbox'), !Bridge.here ? [h('p', { class: 'muted' }, 'A web page cannot speak to a mail server, so here sealed messages travel as files. To send and receive through a mailbox, run dSociety Node on a computer. Your phone can use it from there too. It opens these same apps, with Mail connected. ', h('a', { href: host.howTo('mailbox'), target: '_blank', rel: 'noopener' }, 'How to set it up')),
-          h('p', { class: 'small muted' }, 'It has a vault of its own, for all four apps. To carry on there, save a backup below, restore it there, then erase this vault, so that each identity lives in one place.'), field('Address to put on your card', addr)]
+          h('p', { class: 'small muted' }, 'It has a vault of its own, for all the apps. To carry on there, save a backup below, restore it there, then erase this vault, so that each identity lives in one place.'), field('Address to put on your card', addr)]
         : Bridge.stranger ? [h('p', { class: 'muted' }, 'dSociety Node' + (Bridge.far ? ' at ' + location.host : '') + ' does not know this browser yet. Until you let it in, Mail cannot use a mailbox here.'), h('div', { class: 'row' }, btn('Let this browser in', 'key-round', () => letIn().catch(fail), 'go')), field('Address to put on your card', addr)]
         : s.account && s.account.kind === 'post' ? [h('p', { class: 'mono' }, 'Mail server at ' + s.account.host), h('p', { class: 'small muted' }, (s.account.ready ? 'Connected. It holds sealed mail for you until this app collects it.' : 'Waiting to be let in.') + ' Server fingerprint ' + Join.serverPrint(s.account.key) + '.'), h('div', { class: 'row' }, !s.account.ready && btn('Show my join code', 'key-round', () => joinCode().catch(fail), 'go'), btn('Change address', 'pencil', () => joinServer().catch(fail)), btn('Leave', 'plug', () => leaveServer().catch(fail)))]
         : s.account ? [h('p', { class: 'mono' }, s.account.addr), h('p', { class: 'small muted' }, s.account.imapHost + ' and ' + s.account.smtpHost + ', both over TLS.'), h('div', { class: 'row' }, btn('Change', 'pencil', () => connectBox().catch(fail)), btn('Disconnect', 'plug', () => disconnect().catch(fail)))]
@@ -8021,7 +8399,7 @@ const App = (() => {
     if (!await formBox('Erase Mail from this vault?', [h('p', {}, 'This deletes your Mail identity and every message in this browser. Without a backup, nobody can recover them. Your files stay, and mail on your server is not touched.'), field('Type erase to confirm', t)], 'Erase Mail', async () => { if (t.value.trim().toLowerCase() !== 'erase') throw new Error('Type the word erase.'); return true })) return
     await closeComp(); if (Bridge.here) Bridge.raw('bye').catch(() => {}); await written()
     // An older Mail vault in this browser is no longer copied here, so it must not be offered for erasing.
-    await Shared.update(me => { const { mail, ...rest } = me.brought; me.brought = rest }); await Shared.mail.erase(); forget(); await host.erased()
+    await Shared.update(me => { const { mail, ...rest } = me.brought; me.brought = rest; for (const k of Object.keys(me.filed || {})) if (k.startsWith('m:')) delete me.filed[k] }); await Shared.mail.erase(); forget(); await host.erased()
   }
 
   // ======================= opening and closing =======================
@@ -8041,7 +8419,7 @@ const App = (() => {
     return !!letGo
   }
   const forget = () => {
-    hunt++; clearTimeout(soon); Vault.forget(); sel = comp = null; query = ''; deep = new Set(); net.note = net.at = ''; if (letGo) { letGo(); letGo = null }
+    hunt++; clearTimeout(soon); Vault.forget(); sel = comp = via = null; query = ''; deep = new Set(); net.note = net.at = ''; if (letGo) { letGo(); letGo = null }
     for (const i of ['list', 'pane', 'boxes', 'seek', 'link']) $(i).replaceChildren()
     host.unread(0)
   }
@@ -8056,7 +8434,7 @@ const App = (() => {
   })().finally(() => { opening = null })
   const begin = () => serial(async () => { if (Vault.open) return; if (!await getHold()) throw new Error('Mail is open in another tab. Close it there first.'); await Vault.create(Shared.state.label); ready() })
   const ready = () => {
-    box = 'in'; sel = comp = null; query = ''; shown = 60; net.note = net.at = ''
+    box = 'in'; sel = comp = via = null; query = ''; shown = 60; net.note = net.at = ''
     const q = h('input', { id: 'q', type: 'search', placeholder: 'Search all mail', 'aria-label': 'Search all mail', autocomplete: 'off', oninput: e => { query = e.target.value; clearTimeout(q.t); q.t = setTimeout(() => search().catch(fail), 180) } })
     $('seek').replaceChildren(q, ib('Open a sealed file, card or saved email', 'upload', () => host.openAny())); sync()
   }
@@ -8074,7 +8452,7 @@ const App = (() => {
   // Takes a file that belongs to Mail: a sealed message, a card, or a saved email.
   const isMine = u8 => Card.isMagic(u8) || Sealed.isMagic(u8), isEmail = u8 => /^[\w-]+:[^\n]*\r?\n/.test(new TextDecoder().decode(u8.subarray(0, 400)))
   // inside: for the tests, which forge and tamper.
-  return { inside: { Keri, Vault, Sealed, Card, Join, Mail }, start, open, begin, close, forget, hold: getHold, view: k => k === 'mail' ? draw.all() : k === 'people' ? peopleView() : meView(), go, take, isMine, isEmail, bridged: Bridge.here, program: { far: Bridge.far, raw: Bridge.raw, key: Bridge.key, version: Bridge.version }, get live () { return Vault.open } }
+  return { inside: { Keri, Vault, Sealed, Card, Join, Mail }, start, open, begin, close, forget, hold: getHold, view: k => k === 'mail' ? draw.all() : k === 'people' ? peopleView() : meView(), go, take, letters, show, refile: () => { if (Vault.open && at('mail')) { draw.boxes(); draw.list(); if (!comp && sel) draw.pane() } }, isMine, isEmail, bridged: Bridge.here, program: { far: Bridge.far, raw: Bridge.raw, key: Bridge.key, version: Bridge.version }, get live () { return Vault.open } }
 })()
 return App
 })(Vault)
@@ -8123,6 +8501,278 @@ const Move = (() => {
 })()
 
 /* ---------------------------------------------------------------------------
+   Folders: a tree of folders for everything in the vault, and a place for files of any kind.
+
+   The tree and what is in it are part of the vault's own record of settings (me), so every tab
+   and every backup has them, and no name of a folder is readable on disk:
+
+     folders  [{ id, name, up }], where up is the folder it is in, or '' at the top
+     filed    { key: folder }, where key is the number of a file, or m: and the number of a message
+
+   What is filed is only pointed to. Documents, workbooks, text files and messages stay as they are
+   and where they are, so filing one needs no key, changes no version, and works while it is open.
+   An uploaded file is a record like a document's, with the kind 'file'. It is kept byte for byte.
+--------------------------------------------------------------------------- */
+const Folders = (() => {
+  const { $, icon, h, btn, ib, field, when, plural, toast, fail, serial, ask, confirmBox, formBox, readFile, saveFile, hex, title, progress } = UI
+  const MOST = 5000, DEEP = 32, LONG = 100
+  let host = null
+
+  // ======================= the tree =======================
+  // s is the vault's state, or the copy of it that is being changed.
+  const listOf = s => s.folders || [], filedOf = s => s.filed || {}
+  const inName = (a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' })
+  // The folders by number, and those in each. Worked out once for each list. One whose own folder is gone is at the top.
+  const maps = new WeakMap(), NONE = []
+  const mapOf = s => {
+    const list = s.folders || NONE; let m = maps.get(list); if (m) return m
+    const by = new Map(list.map(f => [f.id, f])), kids = new Map(); for (const f of list) { const up = by.has(f.up) ? f.up : ''; kids.has(up) ? kids.get(up).push(f) : kids.set(up, [f]) }
+    for (const k of kids.values()) k.sort(inName); maps.set(list, m = { by, kids }); return m
+  }
+  const get = (id, s = Vault.state) => mapOf(s).by.get(id), kids = (id, s = Vault.state) => mapOf(s).kids.get(id) || []
+  const path = (id, s = Vault.state) => { const out = []; for (let f = get(id, s); f && !out.includes(f); f = get(f.up, s)) out.unshift(f); return out }
+  const under = (id, s = Vault.state) => { const out = new Set([id]); for (const x of out) for (const f of kids(x, s)) out.add(f.id); return out }
+  const nameOf = id => path(id).map(f => f.name).join(' / ')
+  // Which folder something is in, or '' for none.
+  const placeOf = (key, s = Vault.state) => { const f = Object.hasOwn(filedOf(s), key) ? filedOf(s)[key] : ''; return get(f, s) ? f : '' }
+
+  // Names come from people, and from other people's folders. Signs that nobody sees, or that turn text round, are taken out.
+  const plain = (s, max = LONG) => [...s.normalize('NFC').replace(/[\p{Cc}\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff]/gu, '').replace(/\s+/g, ' ').trim()].slice(0, max).join('').trim()
+  const low = s => s.toLocaleLowerCase()
+  const checked = name => { const n = plain(name); if (!n) throw new Error('Give the folder a name.'); if (/[\\/]/.test(n)) throw new Error('A name cannot have a slash in it.'); if (/^\.+$/.test(n)) throw new Error('A name needs more than dots.'); return n }
+  const LOST = 'That folder was deleted in another tab.'
+  const twin = (s, up, name, not) => kids(up, s).find(f => f.id !== not && low(f.name) === low(name))
+  const add = (s, name, up) => {
+    if (up && !get(up, s)) throw new Error(LOST); if (listOf(s).length >= MOST) throw new Error('There are ' + MOST + ' folders, which is as many as one vault takes.'); if (path(up, s).length >= DEEP) throw new Error('Folders can be ' + DEEP + ' deep, and no more.')
+    const f = { id: Keri.b64u(Vault.rand(12)), name, up }; s.folders = [...listOf(s), f]; return f.id
+  }
+  // Every change is made to the vault's record as it is at that moment, so two tabs cannot undo each other or put a folder inside itself.
+  const change = fn => serial(() => Vault.update(me => { me.folders = [...listOf(me)]; me.filed = { ...filedOf(me) }; return fn(me) }))
+  const make = (name, up) => { const n = checked(name); return change(me => { if (twin(me, up, n)) throw new Error('There is already a folder called “' + n + '” here.'); return { result: add(me, n, up) } }) }
+  const rename = (id, name) => { const n = checked(name); return change(me => { const f = get(id, me); if (!f) throw new Error(LOST); if (twin(me, get(f.up, me) ? f.up : '', n, id)) throw new Error('There is already a folder called “' + n + '” here.'); me.folders = me.folders.map(x => x === f ? { ...f, name: n } : x) }) }
+  // keys: files and messages by their key, folders as f: and their number. to: a folder, or '' for the top.
+  const move = (keys, to) => change(me => {
+    if (to && !get(to, me)) throw new Error(LOST)
+    for (const k of keys) {
+      if (!k.startsWith('f:')) { if (to) me.filed[k] = to; else delete me.filed[k]; continue }
+      const f = get(k.slice(2), me); if (!f || f.up === to) continue
+      const in_it = under(f.id, me); if (in_it.has(to)) throw new Error('A folder cannot go inside itself.')
+      if (twin(me, to, f.name, f.id)) throw new Error('There is already a folder called “' + f.name + '” there.')
+      const deep = Math.max(...[...in_it].map(x => path(x, me).length)) - path(f.id, me).length + 1; if (path(to, me).length + deep > DEEP) throw new Error('Folders can be ' + DEEP + ' deep, and no more.')
+      me.folders = me.folders.map(x => x === f ? { ...f, up: to } : x)
+    }
+  })
+  // Takes a folder away. What was in it goes to the folder it was in, unless it was deleted before.
+  const dissolve = (id, whole) => change(me => {
+    const f = get(id, me); if (!f) return
+    const up = get(f.up, me) ? f.up : '', gone = whole ? under(id, me) : new Set([id])
+    if (!whole) for (const k of kids(id, me)) { let n = k.name; for (let i = 2; twin(me, up, n, id); i++) n = k.name + ' (' + i + ')'; me.folders = me.folders.map(x => x.id === k.id ? { ...x, name: n, up } : x) }
+    me.folders = me.folders.filter(x => !gone.has(x.id)); for (const k of Object.keys(me.filed)) if (gone.has(me.filed[k])) { if (up && !whole) me.filed[k] = up; else delete me.filed[k] }
+  })
+  const forgetKeys = keys => keys.some(k => Object.hasOwn(filedOf(Vault.state), k)) ? change(me => { for (const k of keys) delete me.filed[k] }) : Promise.resolve()
+  // The folders of another vault, added to these while they are being changed. Gives what files something the way it was there.
+  const join = (me, was) => {
+    me.folders = [...listOf(me)]; me.filed = { ...filedOf(me) }; const to = new Map([['', '']])
+    const walk = up => { for (const f of kids(up, was)) { const at = to.get(up), n = plain(String(f.name)) || 'Folder', has = get(f.id, me) || twin(me, at, n); if (has) to.set(f.id, has.id); else { try { const id = add(me, n, at); me.folders = me.folders.map(x => x.id === id ? { ...x, id: f.id } : x); to.set(f.id, f.id) } catch { to.set(f.id, at) } } walk(f.id) } }
+    walk(''); return (key, as = key) => { const f = to.get(placeOf(key, was)); if (f && !Object.hasOwn(me.filed, as)) me.filed[as] = f }
+  }
+
+  // ======================= what is in the vault =======================
+  // What Mail has, without opening it here: another tab may have it.
+  let letters = [], fresh = false, asking = null
+  const look = () => asking ||= Post.letters().then(l => { letters = l }).finally(() => { fresh = true; asking = null })
+  const APP = { doc: 'Docs', sheet: 'Sheets', text: 'Text', file: 'Folders', mail: 'Mail' }, CELL = { doc: 'c2', sheet: 'c5', text: 'c4', mail: 'c3', file: 'c0' }
+  const size = n => n < 1000 ? plural(n, 'byte') : n < 1e6 ? Math.round(n / 1000) + ' KB' : n < 1e9 ? (n / 1e6).toFixed(1) + ' MB' : (n / 1e9).toFixed(1) + ' GB'
+  const extOf = n => ((/\.([a-z0-9]{1,8})$/i.exec(n) || [])[1] || '').toLowerCase()
+  const LOOKS = [[/^(png|jpe?g|gif|webp|avif|heic|heif|bmp|svg|tiff?)$/, 'image'], [/^(zip|7z|rar|tar|gz|tgz|bz2|xz)$/, 'file-archive'], [/^(mp3|m4a|wav|flac|ogg|aac)$/, 'file-music'], [/^(mp4|mov|m4v|avi|mkv|webm)$/, 'file-video'], [/^(docx?|odt|rtf|pdf|pages)$/, 'file-text'], [/^(xlsx?|ods|csv|tsv|numbers)$/, 'file-spreadsheet'], [/^(txt|md|json|ya?ml|xml|html?|js|py|css|log)$/, 'file-code']]
+  const iconOf = t => t.kind === 'doc' ? 'file-text' : t.kind === 'sheet' ? 'file-spreadsheet' : t.kind === 'text' ? 'file-code' : t.kind === 'mail' ? 'mail' : t.kind === 'file' ? (LOOKS.find(l => l[0].test(extOf(t.name))) || [0, 'file'])[1] : 'file-lock-2'
+  const thingOf = d => ({ key: d.id, kind: d.kind, name: d.title, when: d.updated, rec: d }), letterOf = l => ({ key: 'm:' + l.id, kind: 'mail', name: l.subject || 'No subject', when: l.date, letter: l })
+  const files = () => Vault.state.docs.map(thingOf), mail = () => letters.map(letterOf)
+  const says = t => t.kind === 'mail' ? 'Mail ' + (t.letter.mine ? 'to ' : 'from ') + t.letter.who + (t.letter.sealed ? '' : ', not sealed') + (t.letter.unread ? ', unread' : '') : t.kind === 'file' ? (extOf(t.name).toUpperCase() || 'File') + ', ' + size(t.rec.size) : host.told(t.rec)
+  const known = t => t.kind in APP
+
+  // ======================= files from outside =======================
+  const JUNK = /^(\.DS_Store|Thumbs\.db|desktop\.ini|\.localized|Icon\r)$/i
+  const unique = (name, taken) => { const e = extOf(name), stem = e ? name.slice(0, -e.length - 1) : name; let n = name; for (let i = 2; taken.has(low(n)); i++) n = stem + ' (' + i + ')' + (e ? name.slice(-e.length - 1) : ''); taken.add(low(n)); return n }
+  const store = async (name, type, bytes, to) => {
+    const [bid, box] = await Vault.sealBlob(bytes), rec = { id: Keri.b64u(Vault.rand(16)), kind: 'file', title: name, size: bytes.length, type: /^[\w.+-]+\/[\w.+-]+$/.test(type) ? type : '', updated: new Date().toISOString(), draft: bid, base: null, dirty: false, versions: [] }
+    await change(me => { if (to && get(to, me)) me.filed[rec.id] = to; return { puts: [[bid, box]], recs: [rec] } })
+  }
+  // items: [{ file, dirs }], where dirs are the folders it came in. alone: folders that came with nothing in them.
+  const upload = async (items, to, alone = []) => {
+    items = items.filter(x => !JUNK.test(x.file.name)); if (!items.length && !alone.length) return
+    const total = items.reduce((n, x) => n + x.file.size, 0), room = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate().catch(() => null) : null
+    if (room && room.quota && total * 1.02 > room.quota - room.usage) throw new Error('That is ' + size(total) + ', and this browser has room for ' + size(Math.max(0, room.quota - room.usage)) + '.')
+    let stop = false, shown = null, n = 0; const line = h('p', { role: 'status', class: 'muted' }), bar = progress(), left = []
+    const late = setTimeout(() => { ask(done => { shown = done; return h('div', { class: 'stack' }, h('h2', {}, 'Uploading'), line, bar.el, h('div', { class: 'row end' }, btn('Stop', null, () => { stop = true; done(1) }))) }).then(() => { shown = null; if (n < items.length) stop = true }) }, 350)
+    try {
+      // The folders first, all in one step. One that is there already is used.
+      const dirs = new Map([['', to]]), ways = [...items.map(x => x.dirs), ...alone]
+      if (ways.some(d => d.length)) await change(me => { for (const d of ways) { let up = to, k = ''; for (const part of d) { const name = plain(part.replace(/[\\/]/g, '-')).replace(/^\.+$/, '') || 'Folder'; k += '/' + part; if (!dirs.has(k)) { const has = twin(me, up, name); dirs.set(k, has ? has.id : add(me, name, up)) } up = dirs.get(k) } } })
+      const taken = new Map(), here = f => { if (!taken.has(f)) taken.set(f, new Set(files().filter(t => t.kind === 'file' && placeOf(t.key) === f).map(t => low(t.name)))); return taken.get(f) }
+      for (const x of items) {
+        if (stop) break; host.awake(); line.textContent = (n + 1) + ' of ' + items.length + ': ' + x.file.name; bar.set(n / items.length)
+        const at = dirs.get(x.dirs.map(d => '/' + d).join('')) ?? to
+        try { const bytes = await readFile(x.file); await store(unique(plain(x.file.name, 200) || 'File', here(at)), x.file.type, bytes, at); n++ } catch (e) { if (!Vault.open || /no room/.test(e.message)) throw e; left.push(x.file.name + ' (' + (e.message === 'That file is over 100 MB.' ? 'over 100 MB' : 'it could not be read') + ')'); items = items.filter(y => y !== x) }
+      }
+    } finally { clearTimeout(late); if (shown) shown(1); if (Vault.open) host.home(true) }
+    if (left.length) await ask(done => h('div', { class: 'stack' }, h('h2', {}, left.length === 1 ? 'One file was left out' : left.length + ' files were left out'), h('ul', { class: 'plain muted' }, left.slice(0, 40).map(t => h('li', {}, t))), n > 0 && h('p', {}, plural(n, 'file') + ' uploaded.'), h('div', { class: 'row end' }, btn('Done', null, () => done(1), 'go'))))
+    else toast(stop ? 'Stopped. ' + plural(n, 'file') + ' uploaded.' : n ? plural(n, 'file') + ' uploaded' + (to ? ' to ' + get(to).name : '') + ', encrypted here.' : plural(alone.length, 'folder') + ' made.')
+  }
+  const pickFiles = whole => new Promise(res => { const i = h('input', { type: 'file', multiple: true, webkitdirectory: whole || null }); i.onchange = () => res([...i.files]); i.oncancel = () => res([]); i.click() })
+  const uploadHere = async whole => { const fs = await pickFiles(whole); await upload(fs.map(file => ({ file, dirs: whole ? (file.webkitRelativePath || '').split('/').slice(0, -1) : [] })), at) }
+  // What was dropped, with the folders in it. It has to be asked for before the first wait, because the browser lets go of it then.
+  const dropped = dt => {
+    const all = [...dt.items].filter(i => i.kind === 'file').map(i => i.webkitGetAsEntry ? i.webkitGetAsEntry() : null), plainly = [...dt.files]
+    if (!all.some(e => e && e.isDirectory)) return Promise.resolve({ items: plainly.map(file => ({ file, dirs: [] })), alone: [] })
+    const items = [], alone = [], entries = d => new Promise((res, rej) => { const r = d.createReader(), out = [], more = () => r.readEntries(x => { if (!x.length) return res(out); out.push(...x); more() }, rej); more() })
+    const walk = async (e, dirs) => { if (!e) return; if (e.isFile) return items.push({ file: await new Promise((res, rej) => e.file(res, rej)), dirs }); if (dirs.length >= DEEP) return; const inside = await entries(e), to = [...dirs, e.name]; if (!inside.length) alone.push(to); for (const x of inside) await walk(x, to) }
+    return (async () => { for (const e of all) await walk(e, []); return { items, alone } })()
+  }
+
+  // ======================= the screen =======================
+  let at = '', query = '', picked = null, order = 'name'          // at: the folder being looked at. picked: what is ticked, or null when nothing can be
+  const opened = new Set()
+  const go = id => { at = id; query = ''; picked = null; host.home() }
+  const sorts = { name: inName, new: (a, b) => b.when.localeCompare(a.when), size: (a, b) => ((b.rec && b.rec.size) || 0) - ((a.rec && a.rec.size) || 0) || inName(a, b) }
+  const DRAG = 'application/x-dsociety-keys'
+  // A folder, or a step on the way to one, that things can be dropped on.
+  const target = (el, to) => {
+    const wants = e => { const t = e.dataTransfer.types; return t.includes(DRAG) || t.includes('Files') }
+    el.addEventListener('dragover', e => { if (!wants(e)) return; e.preventDefault(); e.stopPropagation(); e.dataTransfer.dropEffect = e.dataTransfer.types.includes(DRAG) ? 'move' : 'copy'; el.classList.add('over') })
+    el.addEventListener('dragleave', e => { if (!el.contains(e.relatedTarget)) el.classList.remove('over') })
+    el.addEventListener('drop', e => { if (!wants(e)) return; e.preventDefault(); e.stopPropagation(); el.classList.remove('over'); const k = e.dataTransfer.getData(DRAG); (k ? carry(JSON.parse(k), to) : dropped(e.dataTransfer).then(d => upload(d.items, to, d.alone))).catch(fail) }); return el
+  }
+  const carry = async (keys, to) => { const n = keys.filter(k => k.startsWith('f:') ? get(k.slice(2)) && get(k.slice(2)).up !== to : placeOf(k) !== to); if (!n.length) return; await move(n, to); picked = null; host.home(true); toast('Moved to ' + (to ? get(to).name : 'the top') + '.') }
+  const drags = (el, key) => { el.draggable = true; el.addEventListener('dragstart', e => { e.dataTransfer.setData(DRAG, JSON.stringify(picked && picked.has(key) ? [...picked] : [key])); e.dataTransfer.effectAllowed = 'move' }); return el }
+
+  const count = () => { const n = new Map(); for (const t of [...files(), ...mail()]) { const p = placeOf(t.key); if (p) n.set(p, (n.get(p) || 0) + 1) } return n }
+  const tree = () => {
+    const way = new Set(path(at).map(f => f.id))
+    const node = f => { const inside = kids(f.id), open = opened.has(f.id) || way.has(f.id) && !opened.has('-' + f.id)
+      return h('li', {}, target(h('div', { class: 'node' }, inside.length ? h('button', { type: 'button', class: 'tw1', 'aria-expanded': String(open), 'aria-label': (open ? 'Close ' : 'Open ') + f.name, onclick: () => { opened.delete(f.id); opened.delete('-' + f.id); opened.add(open ? '-' + f.id : f.id); host.home(true) } }, icon(open ? 'chevron-down' : 'chevron-right')) : h('span', { class: 'tw1' }), drags(h('button', { type: 'button', class: 'to1', 'aria-current': at === f.id ? 'page' : null, onclick: () => go(f.id) }, icon(at === f.id ? 'folder-open' : 'folder'), h('span', {}, f.name)), 'f:' + f.id)), f.id), open && inside.length > 0 && h('ul', {}, inside.map(node))) }
+    return h('nav', { class: 'tree', 'aria-label': 'All folders' }, target(h('div', { class: 'node' }, h('span', { class: 'tw1' }), h('button', { type: 'button', class: 'to1', 'aria-current': at ? null : 'page', onclick: () => go('') }, icon('folder-tree'), h('span', {}, 'All folders'))), ''), h('ul', {}, kids('').map(node)))
+  }
+  const tick = key => picked && h('input', { type: 'checkbox', class: 'tick', 'aria-label': 'Choose', checked: picked.has(key), onchange: e => { e.target.checked ? picked.add(key) : picked.delete(key); host.home(true) } })
+  const menu = (list, e) => { const p = host.pop(e.currentTarget, h('div', { class: 'menu' }, list.filter(Boolean).map(([label, ic, fn]) => h('button', { type: 'button', onclick: () => { p.hidePopover(); Promise.resolve().then(fn).catch(fail) } }, icon(ic), label)))) }
+  const more = (name, list) => h('button', { type: 'button', class: 'ib', 'aria-label': 'More for ' + name, title: 'More', 'aria-haspopup': 'menu', onclick: e => menu(list(), e) }, icon('ellipsis-vertical'))
+  const folderRow = (f, n) => {
+    const k = 'f:' + f.id, sub = kids(f.id).length, things = n.get(f.id) || 0
+    return target(drags(h('div', { class: 'item' }, tick(k), hex('folder', 'c1'), h('button', { type: 'button', class: 'open', onclick: () => go(f.id) }, h('b', {}, f.name), h('span', { class: 'small muted' }, [sub && plural(sub, 'folder'), things && plural(things, 'item')].filter(Boolean).join(', ') || 'Empty')),
+      more(f.name, () => [['Open', 'folder-open', () => go(f.id)], ['Rename', 'pencil', () => renameBox(f)], ['Move', 'folder-input', () => relocate([k])], ['Save as .zip', 'file-archive', () => zip(f)], ['Delete', 'trash-2', () => removeFolder(f)]])), k), f.id)
+  }
+  const row = (t, where) => drags(h('div', { class: 'item' }, tick(t.key), hex(iconOf(t), CELL[t.kind]), h('button', { type: 'button', class: 'open', disabled: !known(t), onclick: () => openThing(t).catch(fail) }, h('b', {}, t.name), h('span', { class: 'small muted' }, known(t) ? says(t) + ' · ' + when(t.when) + (where ? ' · ' + (placeOf(t.key) ? 'in ' + nameOf(placeOf(t.key)) : 'not in a folder') : '') : 'Made by a newer version of this app')),
+    known(t) && more(t.name, () => [['Open', t.kind === 'mail' ? 'mail' : 'folder-open', () => openThing(t)], t.rec && ['Download', 'download', () => take(t)], t.rec && ['Rename', 'pencil', () => renameBox(null, t)], ['Move', 'folder-input', () => relocate([t.key])], t.rec && ['Delete', 'trash-2', () => host.remove(t.rec)]])), t.key)
+  const crumbs = () => h('nav', { class: 'way', 'aria-label': 'Where this folder is' }, target(h('button', { type: 'button', onclick: () => go('') }, 'Folders'), ''), path(at).slice(0, -1).map(f => [icon('chevron-right'), target(h('button', { type: 'button', onclick: () => go(f.id) }, f.name), f.id)]))
+
+  const view = () => {
+    if (at && !get(at)) { at = ''; picked = null }
+    if (!fresh) look().then(() => { if (Vault.open && host.here()) host.home(true) }).catch(fail)
+    const s = Vault.state, here = get(at), all = [...files(), ...mail()]
+    if (picked) { const live = new Set([...all.map(t => t.key), ...listOf(s).map(f => 'f:' + f.id)]); for (const k of picked) if (!live.has(k)) picked.delete(k) }
+    const none = !listOf(s).length && !all.some(t => t.rec), used = s.docs.reduce((a, d) => a + (d.kind === 'file' ? d.size : 0), 0), part = h('div', { class: 'fl' })
+    const fill = () => {
+      const q = low(query.trim()), n = count(), fs = q ? listOf(s).filter(f => low(f.name).includes(q)).sort(inName) : kids(at), ts = (q ? all.filter(t => low(t.name + ' ' + (t.letter ? t.letter.who : '')).includes(q) && (t.kind !== 'mail' || placeOf(t.key))) : all.filter(t => placeOf(t.key) === at && (t.kind !== 'mail' || at))).sort(sorts[order])
+      const chosen = picked && [...picked], recs = chosen && chosen.map(k => s.docs.find(d => d.id === k)).filter(Boolean)
+      const act = picked && picked.size > 0 && h('div', { class: 'row chosen', role: 'status' }, h('b', { class: 'grow' }, picked.size + ' chosen'), btn('Move', 'folder-input', () => relocate(chosen).catch(fail)), recs.length === chosen.length && btn('Delete', 'trash-2', () => host.removeAll(recs).then(ok => { if (ok) { picked = null; host.home(true) } }).catch(fail)))
+      const list = fs.length + ts.length ? h('div', { class: 'list' }, fs.map(f => folderRow(f, n)), ts.slice(0, 500).map(t => row(t, !!q)), ts.length > 500 && h('p', { class: 'item muted' }, 'And ' + (ts.length - 500) + ' more. Find them by name.'))
+        : h('div', { class: 'empty' }, hex(q ? 'search' : 'folder'), h('p', {}, q ? 'Nothing here has that in its name.' : here ? 'This folder is empty. Upload files or drop them here, or add what you have in the other apps.' : 'Nothing here yet. Make a folder, or upload files of any kind. What you make in Docs, Sheets and Text shows up here too.'))
+      part.replaceChildren(...[act, !here && !q && listOf(s).length > 0 && ts.length > 0 && h('p', { class: 'small muted' }, 'Folders, then what is not in one yet.'), list,
+        !here && !q && h('p', { class: 'small muted' }, 'Mail is listed once it is in a folder. Open a message and choose Move to folder, or use Add from your apps in a folder.'), !here && !q && used > 0 && h('p', { class: 'small muted' }, 'Uploaded files take ' + size(used) + ' of this browser’s storage.')].filter(Boolean))
+    }
+    const head = here ? h('header', { class: 'lp-hero in' }, crumbs(), h('div', { class: 'lp-title' }, hex('folder-open'), h('h1', {}, here.name))) : title('Folders', 'folder', 'Any file, encrypted in this browser, next to your documents, workbooks, text files and mail.')
+    const whole = 'webkitdirectory' in HTMLInputElement.prototype && !matchMedia('(pointer: coarse)').matches
+    const bar = h('div', { class: 'row acts' }, btn('Upload files', 'upload', () => uploadHere().catch(fail), 'go'), whole && btn('Upload a folder', 'folder-up', () => uploadHere(true).catch(fail)), btn('New folder', 'folder-plus', () => newFolder()),
+      h('button', { type: 'button', class: 'b', 'aria-haspopup': 'menu', onclick: e => menu([['Document', 'file-text', () => host.create('doc', at)], ['Sheet', 'file-spreadsheet', () => host.create('sheet', at)], ['Text', 'file-code', () => host.create('text', at)]], e) }, icon('file-plus'), h('span', {}, 'New file'), icon('chevron-down')), here && btn('Add from your apps', 'folder-input', () => addBox().catch(fail)))
+    const find = h('input', { id: 'f-q', type: 'search', placeholder: 'Find by name', 'aria-label': 'Find by name', autocomplete: 'off', value: query, oninput: e => { query = e.target.value; fill() } })
+    const tools = !none && h('div', { class: 'row fbar' }, h('div', { class: 'f seek' }, find), h('div', { class: 'f' }, h('select', { id: 'f-order', 'aria-label': 'Order', onchange: e => { order = e.target.value; fill() } }, [['name', 'By name'], ['new', 'Newest first'], ['size', 'Largest first']].map(([k, l]) => h('option', { value: k, selected: k === order }, l)))), btn(picked ? 'Done' : 'Select', picked ? 'x' : 'list-checks', () => { picked = picked ? null : new Set(); host.home(true) }))
+    fill(); return [head, bar, host.notes(), h('div', { class: 'fs' + (listOf(s).length ? '' : ' one') }, listOf(s).length > 0 && tree(), h('div', { class: 'fl' }, tools, part)), host.backup()]
+  }
+
+  // ======================= steps =======================
+  const nameBox = (head, value, submit, run, label = 'Name') => { const i = h('input', { id: 'f-name', required: true, maxlength: 200, value, autocomplete: 'off' }), p = formBox(head, [field(label, i)], submit, async () => { await run(i.value); return true }); i.focus(); i.select(); return p }
+  const newFolder = () => { let id; return nameBox('New folder' + (at ? ' in ' + get(at).name : ''), '', 'Create', async v => { id = await make(v, at) }).then(ok => { if (ok) { query = ''; host.home(true); toast('Folder made.') } }).catch(fail) }
+  const renameBox = (f, t) => {
+    if (f) return nameBox('Rename this folder', f.name, 'Rename', v => rename(f.id, v)).then(ok => { if (ok) host.home(true) })
+    const e = t.kind === 'file' ? extOf(t.name) : ''
+    return nameBox('Rename', t.name, 'Rename', async v => { let n = plain(v, t.kind === 'file' ? 200 : 120); if (!n) throw new Error('Give it a name.'); if (e && !extOf(n)) n += '.' + e; await host.alter(t.rec, { title: n }) }).then(ok => { if (ok) host.home(true) })
+  }
+  // A folder chosen from all of them. Gives its number, '' for none, or null if nothing was chosen.
+  const choose = (head, { now = null, not = new Set(), none = 'No folder', submit = 'Move here' } = {}) => ask(done => {
+    let sel = now; const list = h('div', { class: 'trees', role: 'radiogroup', 'aria-label': 'Folders' }), go = btn(submit, null, () => done(sel), 'go'), err = h('p', { class: 'err', hidden: true, role: 'alert' })
+    const one = (id, name, deep, ic) => h('button', { type: 'button', role: 'radio', 'aria-checked': String(sel === id), css: { paddingInlineStart: 14 + deep * 22 + 'px' }, onclick: () => { sel = id; paint() }, ondblclick: () => { if (sel !== now) done(sel) } }, icon(ic), h('span', {}, name), id === now && h('small', {}, 'It is here'))
+    const paint = () => { const y = list.scrollTop, walk = (up, deep) => kids(up).filter(f => !not.has(f.id)).flatMap(f => [one(f.id, f.name, deep, 'folder'), ...walk(f.id, deep + 1)]); list.replaceChildren(one('', none, 0, 'folder-tree'), ...walk('', 0)); list.scrollTop = y; go.disabled = sel === null || sel === now }
+    const name = h('input', { id: 'f-new', placeholder: 'New folder', 'aria-label': 'Name of a new folder', maxlength: LONG, autocomplete: 'off' })
+    const create = async () => { err.hidden = true; try { sel = await make(name.value, sel || ''); name.value = ''; paint(); const on = list.querySelector('[aria-checked=true]'); if (on) on.scrollIntoView({ block: 'nearest' }) } catch (e) { err.textContent = e.message; err.hidden = false } }
+    paint(); return h('form', { onsubmit: e => { e.preventDefault(); if (name.value.trim()) create() } }, h('h2', {}, head), list, h('div', { class: 'row made' }, h('div', { class: 'f grow' }, name), h('button', { class: 'b' }, icon('folder-plus'), h('span', {}, 'Create'))), err, h('div', { class: 'row end' }, btn('Cancel', null, () => done(null)), go))
+  })
+  // Asks where to, and moves. True if anything was moved.
+  const relocate = async keys => {
+    const not = new Set(); for (const k of keys) if (k.startsWith('f:')) for (const x of under(k.slice(2))) not.add(x)
+    const spots = new Set(keys.map(k => k.startsWith('f:') ? path(k.slice(2)).at(-2)?.id || '' : placeOf(k))), letter = keys.every(k => k.startsWith('m:')), dir = keys.every(k => k.startsWith('f:'))
+    const to = await choose(keys.length === 1 ? 'Move to a folder' : 'Move ' + keys.length + ' to a folder', { now: spots.size === 1 ? [...spots][0] : null, not, none: letter ? 'No folder, back in its place in Mail' : dir ? 'Top level' : 'Not in a folder' }); if (to === null) return false
+    await move(keys, to); picked = null; host.moved(); toast(to ? 'Moved to ' + nameOf(to) + '.' : letter ? 'Back in Mail.' : dir ? 'Moved to the top.' : 'Taken out of the folder.'); return true
+  }
+  const addBox = async () => {
+    await look(); const to = at, all = [...files().filter(known), ...mail()].filter(t => placeOf(t.key) !== to).sort((a, b) => b.when.localeCompare(a.when)), sel = new Set(); if (!all.length) return toast('Everything you have is in this folder already.')
+    const n = await ask(done => {
+      const list = h('div', { class: 'trees picks' }), err = h('p', { class: 'err', hidden: true, role: 'alert' }), go = h('button', { class: 'b go', disabled: true }, 'Add')
+      const q = h('input', { id: 'f-find', type: 'search', placeholder: 'Find by name or sender', 'aria-label': 'Find by name or sender', autocomplete: 'off', oninput: () => paint() }), only = h('select', { id: 'f-kind', 'aria-label': 'From', onchange: () => paint() }, h('option', { value: '' }, 'All apps'), ['doc', 'sheet', 'text', 'mail', 'file'].filter(k => all.some(t => t.kind === k)).map(k => h('option', { value: k }, k === 'file' ? 'Uploads' : APP[k])))
+      const paint = () => { const w = low(q.value.trim()), hits = all.filter(t => (!only.value || t.kind === only.value) && low(t.name + ' ' + (t.letter ? t.letter.who : '')).includes(w)); list.replaceChildren(...hits.slice(0, 200).map(t => h('label', {}, h('input', { type: 'checkbox', checked: sel.has(t.key), onchange: e => { e.target.checked ? sel.add(t.key) : sel.delete(t.key); go.disabled = !sel.size; go.textContent = sel.size ? 'Add ' + sel.size : 'Add' } }), hex(iconOf(t), CELL[t.kind]), h('span', {}, h('b', {}, t.name), h('small', {}, says(t) + (placeOf(t.key) ? ' · in ' + nameOf(placeOf(t.key)) : ''))))), hits.length > 200 ? h('p', { class: 'muted small' }, 'And ' + (hits.length - 200) + ' more. Find them by name.') : !hits.length ? h('p', { class: 'muted' }, 'Nothing matches that.') : '') }
+      paint(); return h('form', { onsubmit: async e => { e.preventDefault(); go.disabled = true; try { await move([...sel], to); done(sel.size) } catch (x) { err.textContent = x.message; err.hidden = false; go.disabled = false } } }, h('h2', {}, 'Add to ' + get(to).name), h('div', { class: 'two' }, h('div', { class: 'f' }, q), h('div', { class: 'f' }, only)), list, err, h('div', { class: 'row end' }, btn('Cancel', null, () => done(null)), go))
+    })
+    if (n) { host.home(true); toast(plural(n, 'item') + ' added.') }
+  }
+  const removeFolder = async f => {
+    const ids = under(f.id), inside = files().filter(t => ids.has(placeOf(t.key))), post = mail().filter(t => ids.has(placeOf(t.key))).length, subs = ids.size - 1, up = path(f.id).at(-2)
+    if (!inside.length && !post && !subs) { if (!await confirmBox('Delete this folder?', '“' + f.name + '” is empty.', 'Delete')) return; await dissolve(f.id) }
+    else {
+      const what = [subs && plural(subs, 'folder'), inside.length && plural(inside.length, 'file'), post && plural(post, 'message')].filter(Boolean).join(', ')
+      const how = await ask(done => h('div', { class: 'stack' }, h('h2', {}, 'Delete “' + f.name + '”?'), h('p', {}, 'In it: ' + what + '.'), h('p', { class: 'muted' }, 'Keep them, and they move to ' + (up ? up.name : 'the top') + '. Delete them, and ' + (inside.length ? 'the files are gone from this browser for good' : 'the folders are gone') + '.' + (post ? ' Messages are never deleted here. They go back to their place in Mail.' : '')),
+        h('div', { class: 'row end' }, btn('Cancel', null, () => done(null)), btn('Delete it all', 'trash-2', () => done('all'), 'warn'), btn('Keep what is in it', null, () => done('keep'), 'go')))); if (!how) return
+      if (how === 'all') await host.dropAll(inside.map(t => t.rec)); await dissolve(f.id, how === 'all')
+    }
+    if (ids.has(at)) at = up ? up.id : ''; host.home(true); toast('Folder deleted.')
+  }
+
+  // ======================= opening and saving =======================
+  // The content decides what it is, and not its name.
+  const PICTURES = [[/^\x89PNG\r\n/, 'image/png'], [/^\xff\xd8\xff/, 'image/jpeg'], [/^GIF8[79]a/, 'image/gif'], [/^RIFF[^]{4}WEBP/, 'image/webp'], [/^[^]{4}ftypavi[fs]/, 'image/avif'], [/^BM[^]{4}\0\0\0\0/, 'image/bmp']]
+  const pictureOf = u8 => (PICTURES.find(p => p[0].test(String.fromCharCode(...u8.subarray(0, 16)))) || [])[1]
+  const wordsOf = u8 => { const cut = u8.subarray(0, 100000); if (!cut.length || cut.includes(0)) return null; try { return new TextDecoder('utf-8', { fatal: true }).decode(cut, { stream: true }) } catch { return null } }
+  // Names on the way out: what no system takes in one is left out, and the ending is kept.
+  const fileName = (s, max = 120) => { const e = extOf(s), n = s.replace(/[\\/:*?"<>|\p{Cc}]+/gu, ' ').replace(/\s+/g, ' ').replace(/^[. ]+|[. ]+$/g, ''); return ([...n].length > max ? [...n.slice(0, e ? -e.length - 1 : undefined)].slice(0, max - e.length - 1).join('').trim() + (e ? '.' + e : '') : n) || 'File' }
+  const outName = d => d.kind === 'file' ? d.title : d.title + '.' + ({ doc: 'docx', sheet: 'xlsx' }[d.kind] || d.ext || 'txt')
+  const take = async t => { const d = t.rec; if (await saveFile(fileName(outName(d)), await Vault.readBlob(d.draft), d.type || 'application/octet-stream')) toast('Saved. The saved copy is not encrypted.') }
+  const openThing = t => t.kind === 'mail' ? host.letter(t.letter.id) : t.kind === 'file' ? openFile(t.rec) : host.open(t.rec.id)
+  const openFile = async d => {
+    const u8 = await Vault.readBlob(d.draft), pic = pictureOf(u8), words = pic ? null : wordsOf(u8), to = pic ? null : host.kindOf(u8, d.title, words !== null), url = pic && URL.createObjectURL(new Blob([u8], { type: pic })), t = thingOf(d)
+    const does = await ask(done => h('div', { class: 'stack seen' }, h('div', { class: 'row' }, h('h2', { class: 'grow' }, d.title), ib('Close', 'x', () => done(null))), h('p', { class: 'small muted' }, says(t) + ' · ' + when(d.updated) + ' · ' + (placeOf(d.id) ? 'in ' + nameOf(placeOf(d.id)) : 'not in a folder')),
+      pic ? h('img', { src: url, alt: d.title, onerror: e => e.target.replaceWith(h('p', { class: 'muted' }, 'This picture cannot be shown here.')) }) : words !== null && to !== 'sealed' && to !== 'backup' ? h('pre', { tabindex: 0 }, words + (u8.length > 100000 ? '\n…' : '')) : h('div', { class: 'empty' }, hex(iconOf(t)), h('p', {}, to === 'sealed' ? 'A sealed file or a card. Open it to check who it is from.' : to === 'backup' ? 'A backup of a vault. Bring it in under This device.' : to ? 'Kept as it was uploaded. Edit a copy of it in ' + APP[to] + ', or download it.' : 'This kind of file cannot be shown here. Download it to open it in another app.')),
+      h('div', { class: 'row end' }, btn('Delete', 'trash-2', () => done('drop')), btn('Move', 'folder-input', () => done('move')), to && to !== 'backup' && btn(to === 'sealed' ? 'Open' : 'Edit a copy in ' + APP[to], to === 'sealed' ? 'lock-keyhole' : iconOf({ kind: to }), () => done('edit')), btn('Download', 'download', () => done('take'), 'go'))))
+    if (url) URL.revokeObjectURL(url)
+    if (does === 'take') await take(t); else if (does === 'move') await relocate([d.id]); else if (does === 'drop') await host.remove(d); else if (does === 'edit') to === 'sealed' ? await host.take(u8, d.title) : await host.copy(to, u8, d.title, placeOf(d.id))
+  }
+  // A whole folder as a .zip. What is in it is read into memory, so there is a limit.
+  const zip = async f => {
+    const ids = under(f.id), inside = files().filter(t => ids.has(placeOf(t.key)) && known(t)), post = mail().filter(t => ids.has(placeOf(t.key))).length, out = {}, names = new Map(), base = path(f.id).length - 1; let total = 0
+    const dirs = new Map(); for (const id of ids) dirs.set(id, path(id).slice(base).map(x => fileName(x.name)).join('/') + '/'); const taken = new Map([...dirs.values()].map(d => [d, new Set()]))
+    for (const d of dirs.values()) out[d] = [new Uint8Array(0), {}]
+    for (const t of inside) { host.awake(); const u8 = await Vault.readBlob(t.rec.draft), d = dirs.get(placeOf(t.key)), n = fileName(outName(t.rec)); if ((total += u8.length) > 500e6) throw new Error('That folder is over 500 MB. Save the folders inside it one at a time.'); out[d + unique(n, taken.get(d))] = [u8, { level: /^(txt|md|csv|tsv|json|ya?ml|xml|html?|js|css|svg|log)$/.test(extOf(n)) ? 6 : 0, mtime: new Date(t.when) }] }
+    if (await saveFile(fileName(f.name) + '.zip', V.zipSync(out), 'application/zip')) toast('Saved, not encrypted.' + (post ? ' ' + plural(post, 'message') + ' left out, because mail stays in Mail.' : ''))
+  }
+
+  // Files dropped anywhere on the list go to the folder that is open.
+  const start = to => {
+    host = to; const v = $('view'), on = e => host.here() && e.dataTransfer && e.dataTransfer.types.includes('Files')
+    v.addEventListener('dragover', e => { if (on(e)) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; v.classList.add('over') } }); v.addEventListener('dragleave', e => { if (!v.contains(e.relatedTarget)) v.classList.remove('over') })
+    v.addEventListener('drop', e => { v.classList.remove('over'); if (on(e)) { e.preventDefault(); dropped(e.dataTransfer).then(d => upload(d.items, at, d.alone)).catch(fail) } })
+    addEventListener('dragend', () => document.querySelectorAll('.over').forEach(x => x.classList.remove('over')))
+  }
+  return { start, view, join, placeOf, nameOf, move, make, relocate, forgetKeys, show: id => { at = get(id) ? id : ''; query = ''; picked = null }, stale: () => { fresh = false }, reset: () => { at = ''; query = ''; picked = null; letters = []; fresh = false; opened.clear() }, get at () { return at } }
+})()
+
+/* ---------------------------------------------------------------------------
    Shell: the first screen, the vault, locking, the list of files, people, this device, and sealing. Shared by all the apps.
    Mail is a part of its own, which this opens and closes. See mail/app.js.
    Text from files and other people only ever becomes text nodes.
@@ -8153,19 +8803,20 @@ const Shell = (() => {
     return { fit, fill: list => { open = false; groups = list.map(([keep, ...k]) => ({ keep, el: h('div', { class: 'g' }, k) })); more = ib('More tools', 'ellipsis', () => { open = !open; fit(true) }); more.setAttribute('aria-controls', tray.id); more.addEventListener('mousedown', e => e.preventDefault()); fit(true) } }
   }
 
-  // ======================= four apps =======================
-  // Docs, Sheets, Text and Mail are four pages of one site, so they share this browser's vault. Each page carries all four, so going from one to another needs no second unlock.
+  // ======================= five apps =======================
+  // Docs, Sheets, Text, Mail and Folders are five pages of one site, so they share this browser's vault. Each page carries all five, so going from one to another needs no second unlock.
   const SHARE = ' Sign them with an identity you hold, and share them with people you have checked.'
   const APPS = {
     docs: { name: 'Docs', icon: 'file-text', sector: 'c2', turn: -60, kinds: ['doc'], what: 'Documents', who: 'their authors', files: 'Word files, encrypted in this browser.', none: 'Open a .docx', lede: 'Edit Word files that stay encrypted in this browser.' + SHARE },
     sheets: { name: 'Sheets', icon: 'file-spreadsheet', sector: 'c5', turn: 120, kinds: ['sheet'], what: 'Spreadsheets', who: 'their makers', files: 'Excel files, encrypted in this browser.', none: 'Open an .xlsx or .csv', lede: 'Edit Excel files that stay encrypted in this browser.' + SHARE },
     text: { name: 'Text', icon: 'file-code', sector: 'c4', turn: 60, kinds: ['text'], what: 'Plain text', who: 'its writers', files: 'Markdown and other plain text files, encrypted in this browser.', none: 'Open a .md, .txt or other plain text file', lede: 'Edit Markdown and other plain text files that stay encrypted in this browser.' + SHARE },
-    mail: { name: 'Mail', icon: 'mail', sector: 'c3', turn: 0, kinds: [], what: 'Email', how: 'read only by', who: 'people you know', files: 'Sealed messages, encrypted in this browser.', lede: 'Every message is sealed before it leaves, and signed with an identity you hold. Mail that arrives is sorted by whether its sender was proven.' }
+    mail: { name: 'Mail', icon: 'mail', sector: 'c3', turn: 0, kinds: [], what: 'Email', how: 'read only by', who: 'people you know', files: 'Sealed messages, encrypted in this browser.', lede: 'Every message is sealed before it leaves, and signed with an identity you hold. Mail that arrives is sorted by whether its sender was proven.' },
+    folders: { name: 'Folders', icon: 'folder', sector: 'c1', turn: 240, kinds: ['file'], what: 'Folders', how: 'that open for', who: 'only you', lede: 'Upload files of any kind, and keep your documents, workbooks, text files and mail in folders with them. Everything stays encrypted in this browser.' }
   }
-  const appOf = kind => Object.keys(APPS).find(k => APPS[k].kinds.includes(kind)), KIND = { doc: 'c2', text: 'c4', sheet: 'c5' }
+  const appOf = kind => Object.keys(APPS).find(k => APPS[k].kinds.includes(kind)), KIND = { doc: 'c2', text: 'c4', sheet: 'c5' }, known = d => d.kind === 'file' || !!editors[d.kind]
   let app = document.documentElement.dataset.app in APPS ? document.documentElement.dataset.app : 'docs', place = 'gate'
   // The address of another app is this one with its folder changed. The program on a computer has Mail at its plain address, where its links lead. Null where the page is served some other way.
-  const PATH = /^(.*\/)(docs|sheets|text|mail)(\/(?:index\.html)?)?$/, atPath = () => (PATH.exec(location.pathname) || [])[2] || (Post.bridged ? 'mail' : undefined)
+  const PATH = /^(.*\/)(docs|sheets|text|mail|folders)(\/(?:index\.html)?)?$/, atPath = () => (PATH.exec(location.pathname) || [])[2] || (Post.bridged ? 'mail' : undefined)
   const urlOf = k => { if (Post.bridged) return k === 'mail' ? '/' : '/' + k + '/'; const m = PATH.exec(location.pathname); return m ? m[1] + k + (m[3] || '') : null }
   const tint = () => { const r = document.documentElement; r.className = place === 'edit' ? KIND[document.body.className] || APPS[app].sector : place === 'home' ? { files: APPS[app].sector, people: 'c3', me: 'c1' }[tab] : APPS[app].sector }
   // A part of the /apps/ page: the one beside this page, or else the one on the site.
@@ -8174,10 +8825,11 @@ const Shell = (() => {
   // How to install it, where that is possible and has not been done.
   const install = () => (beside() || Post.bridged) && !Offline.installed ? howTo('install') : null
   let unread = 0
-  const appLinks = el => el.replaceChildren(...Object.entries(APPS).map(([k, a]) => h('a', { class: a.sector, href: urlOf(k) || '#', 'aria-label': a.name + (k === 'mail' && unread ? ', ' + unread + ' unread' : ''), title: a.name, 'aria-current': k === app ? 'page' : null, onclick: e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); if (place === 'home') { if (k === app && k === 'mail' && tab === 'files' && Post.live) return Post.go('mail').catch(fail); tab = 'files' } goApp(k); if (place === 'home') home() } }, icon(a.icon), h('span', { class: 'n' }, a.name), k === 'mail' && unread > 0 && h('b', { class: 'un', 'aria-hidden': 'true' }, unread > 99 ? '99+' : String(unread)))))
+  const appLinks = el => el.replaceChildren(...Object.entries(APPS).map(([k, a]) => h('a', { class: a.sector + (k === 'mail' && unread ? ' has' : ''), href: urlOf(k) || '#', 'aria-label': a.name + (k === 'mail' && unread ? ', ' + unread + ' unread' : ''), title: a.name, 'aria-current': k === app ? 'page' : null, onclick: e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); if (place === 'home') { if (k === app && k === 'mail' && tab === 'files' && Post.live) return Post.go('mail').catch(fail); tab = 'files' } goApp(k); if (place === 'home') home() } }, icon(a.icon), h('span', { class: 'n' }, a.name), k === 'mail' && unread > 0 && h('b', { class: 'un', 'aria-hidden': 'true' }, unread > 99 ? '99+' : String(unread)))))
   const named = () => { document.title = (app === 'mail' && unread ? '(' + unread + ') ' : '') + 'dSociety ' + APPS[app].name }
   const goApp = k => {
     if (k !== app || !Post.live) door = ''
+    if (k === 'folders' && k !== app) Folders.stale()
     app = k; const a = APPS[k], u = urlOf(k); named()
     if (u && u !== location.pathname) try { history.replaceState(null, '', u) } catch { /* a local file cannot change its address */ }
     $('h-app').textContent = 'dSociety ' + a.name; $('h-what').textContent = a.what; $('h-how').textContent = a.how || 'owned by'; $('h-who').textContent = a.who; $('h-lede').textContent = a.lede
@@ -8238,7 +8890,7 @@ const Shell = (() => {
   const gateCreate = () => {
     const name = h('input', { id: 'g-name', maxlength: 60, required: true, autocomplete: 'off', placeholder: 'Ana, laptop' }), p1 = pass('g-new', 'Passphrase, 14 characters or more', 'new-password'), p2 = pass('g-again', 'Same passphrase again', 'new-password')
     const shown = h('p', { class: 'mono', hidden: true })
-    gateForm('Create your vault', 'This makes one encrypted vault, shared by Docs, Sheets, Text and Mail in this browser. There is no account and no reset, so keep the passphrase.',
+    gateForm('Create your vault', 'This makes one encrypted vault, shared by Docs, Sheets, Text, Mail and Folders in this browser. There is no account and no reset, so keep the passphrase.',
       [navigator.standalone === false && install() && h('p', { class: 'tip' }, 'On an iPhone or iPad, add dSociety to your Home Screen first, and create the vault there. The installed app has a vault of its own, and Safari can delete this one after seven days of use without a visit. ', h('a', { href: install() }, 'How to install')),
         field('Name for this person and device', name), p1, p2,
         link('Suggest a strong one', () => { const s = Keri.suggestPassphrase(); $('g-new').value = $('g-again').value = s; shown.textContent = 'Write this down: ' + s; shown.hidden = false; drawBloom() }), shown],
@@ -8249,20 +8901,22 @@ const Shell = (() => {
         await Vault.create(p, name.value.trim(), tick); enter()
       }, link('Restore a backup', gateRestore))
   }
+  // What kind of backup a file is, from how it starts. A backup of everything can be too large to read whole.
+  const backupKind = async f => Vault.kindOf(new Uint8Array(await f.slice(0, 64).arrayBuffer()))
   const gateRestore = () => {
     const f = h('input', { type: 'file', id: 'g-file', required: true })
     gateForm('Restore a backup', 'Choose a backup saved by any of these apps. If you have more than one, start with the one from Docs, and add the others under This device. Use one copy of an identity at a time, because two copies that both sign look like forgery to other people.',
       [field('Backup file', f), pass('g-pass', 'Its passphrase', 'current-password')], 'Restore', async tick => {
-        const bytes = await readFile(f.files[0]), kind = Vault.kindOf(bytes), p = $('g-pass').value
+        const file = f.files[0], kind = await backupKind(file), p = $('g-pass').value
         if (!kind) throw new Error('That is not a backup this app can read.')
-        if (kind === 'own') { await Vault.restore(bytes, p, tick); return enter() }
-        const got = await Bring.found(await Vault.readOld(kind, bytes, p, x => tick(x / 2)), p, x => tick(.5 + x / 2)); enter(kind); await brought(kind, got, true)
+        if (kind === 'own') { await Vault.restore(file, p, tick); return enter() }
+        const got = await Bring.found(await Vault.readOld(kind, await readFile(file), p, x => tick(x / 2)), p, x => tick(.5 + x / 2)); enter(kind); await brought(kind, got, true)
       }, link('Make a new vault instead', gateCreate))
   }
   // The old app's vault is in this same browser.
   const gateBring = kind => {
     const o = Vault.OLD[kind]
-    gateForm(kind === 'mail' ? 'Bring in your mail' : 'Bring in ' + o.name, kind === 'mail' ? 'All four apps now share one vault. Mail has an older one in this browser. Bring it in to keep its identity, people and messages. The passphrase stays the same, and opens Docs, Sheets and Text too.' : `${o.name} has a vault in this browser. Bring it in to keep its identity, people and files, with the same passphrase. The old vault is not changed.`, [pass('g-pass', kind === 'mail' ? 'Your Mail passphrase' : o.name + ' passphrase', 'current-password')], 'Bring it in', async tick => {
+    gateForm(kind === 'mail' ? 'Bring in your mail' : 'Bring in ' + o.name, kind === 'mail' ? 'All the apps now share one vault. Mail has an older one in this browser. Bring it in to keep its identity, people and messages. The passphrase stays the same, and opens Docs, Sheets and Text too.' : `${o.name} has a vault in this browser. Bring it in to keep its identity, people and files, with the same passphrase. The old vault is not changed.`, [pass('g-pass', kind === 'mail' ? 'Your Mail passphrase' : o.name + ' passphrase', 'current-password')], 'Bring it in', async tick => {
       if (await Vault.oldInUse(kind)) throw new Error(o.name + ' is open in another tab. Close it there first.')
       const p = $('g-pass').value, got = await Bring.found(await Vault.readOld(kind, null, p, x => tick(x / 2)), p, x => tick(.5 + x / 2)); enter(kind); await brought(kind, got)
     }, [link('Start with a new identity instead', gateCreate), link('Restore a backup', gateRestore)])
@@ -8277,13 +8931,13 @@ const Shell = (() => {
   let idle = Date.now()
   const enter = kind => { idle = Date.now(); $('gateform').replaceChildren(); tab = 'files'; door = ''; if (kind === 'mail') goApp('mail'); show('home'); if (Post.bridged && app !== 'mail') mailBehind(); home(); if (Post.bridged) arrivals().catch(fail); Vault.olds().then(o => { olds = o; if (Vault.open && !cur && app !== 'mail') home() }).catch(() => {}) }
   const shut = () => { openDialogs.forEach(f => f()); openDialogs.clear(); document.querySelectorAll('[popover]').forEach(p => p.remove()) }
-  const clear = () => { door = ''; $('view').replaceChildren(); $('toast').hidden = true; $('toast').textContent = ''; show('gate') }
+  const clear = () => { door = ''; Folders.reset(); $('view').replaceChildren(); $('toast').hidden = true; $('toast').textContent = ''; show('gate') }
   const lock = async (msg, everywhere) => { if (!Vault.open) return; shut(); await closeEditor(); await Post.close(); await settled(); Vault.lock(everywhere); clear(); gateUnlock(msg) }
   for (const t of ['pointerdown', 'keydown', 'scroll']) addEventListener(t, () => { idle = Date.now() }, { capture: true, passive: true })
   setInterval(() => { if (Vault.open && Date.now() - idle > Vault.state.lockMinutes * 60000) lock('Locked after ' + Vault.state.lockMinutes + ' minutes without use. Your draft was saved first.').catch(fail) }, 5000)
   document.addEventListener('visibilitychange', () => { if (!Vault.open) return; if (document.hidden) { if (cur) editors[cur.kind].flush().catch(() => {}) } else Vault.refresh().catch(() => {}) })
   Vault.on({
-    change: () => { if (!cur && !opening && !$('home').hidden && app !== 'mail') home(true) },
+    change: () => { if (cur || opening || $('home').hidden) return; if (app !== 'mail') home(true); else Post.refile() },
     lock: () => { lock('Locked from another tab. Your draft was saved first.').catch(fail) },
     gone: () => { shut(); if (cur) { editors[cur.kind].close(true); cur = null } Post.forget(); clear(); gate().then(() => toast('This vault was erased or replaced in another tab.')).catch(fail) },
     // Another tab wants Mail. It gets it if this one is out of sight, or if somebody asked for it there.
@@ -8294,12 +8948,14 @@ const Shell = (() => {
   let tab = 'files', cur = null, opening = false          // cur is the open document
   const TABS = { files: 'Files', people: 'People', me: 'This device' }
   const home = keep => {
-    const v = $('view'), at = v.scrollTop, mail = app === 'mail'
+    const v = $('view'), at = v.scrollTop, mail = app === 'mail', typing = document.activeElement, focus = typing && typing.id && v.contains(typing) ? [typing.id, typing.selectionStart] : null
     $('tabs').replaceChildren(...Object.entries(TABS).map(([k, l]) => h('button', { type: 'button', role: 'tab', 'aria-selected': String(k === tab), onclick: () => { if (mail && Post.live) return Post.go(MAILTAB[k]).catch(fail); tab = k; home() } }, mail && k === 'files' ? 'Messages' : l)))
     $('write').hidden = !(mail && Post.live); $('home').classList.toggle('post', !$('write').hidden); $('mail').hidden = !(mail && Post.live && tab === 'files'); v.hidden = !$('mail').hidden; tint()
     if (!v.hidden && mail) { v.replaceChildren(fan(tab === 'me' ? 240 : 0), h('div', {}, Post.live ? Post.view(MAILTAB[tab]) : tab === 'me' ? meView() : noMail(), foot())); v.scrollTop = 0; if (!Post.live && !door) openMail().catch(fail); return }
     if (mail) { v.replaceChildren(); Post.view('mail').catch(fail); return }
-    v.replaceChildren(fan({ files: APPS[app].turn, people: 0, me: 240 }[tab]), h('div', {}, { files: filesView, people: peopleView, me: meView }[tab](), foot())); v.scrollTop = keep === true ? at : 0
+    const page = h('div', {}, { files: app === 'folders' ? Folders.view : filesView, people: peopleView, me: meView }[tab](), foot()), same = keep === true && v.dataset.on === app + tab && v.children.length === 2          // same: only the list changed, so the honeycomb stays as it is
+    if (same) v.lastElementChild.replaceWith(page); else v.replaceChildren(fan({ files: APPS[app].turn, people: 0, me: 240 }[tab]), page); v.dataset.on = app + tab; v.scrollTop = keep === true ? at : 0
+    if (keep === true && focus && $(focus[0])) { const i = $(focus[0]); i.focus({ preventScroll: true }); if (typeof focus[1] === 'number') i.setSelectionRange(focus[1], focus[1]) }
   }
 
   // --- Mail, within the shell ---
@@ -8329,23 +8985,25 @@ const Shell = (() => {
   const myKel = () => Keri.fromStream(Vault.state.kel), myState = () => Keri.verify(myKel()), myAids = () => [myState().i, ...Vault.state.past.map(p => p.aid)]
   const cameFrom = p => (Object.values(Vault.OLD).find(o => p.from.includes(o.tag)) || { name: p.from }).name      // vaults hold the name as it was when brought in
   const nameOf = aid => { const s = Vault.state; if (aid === myState().i) return s.label + ' (you)'; const p = s.past.find(p => p.aid === aid); if (p) return p.label + ' (you, in ' + cameFrom(p) + ')'; const c = s.contacts.find(c => c.aid === aid); return c ? c.label : 'Not enrolled, ' + cut(aid) }
-  const WORD = { doc: 'document', sheet: 'workbook', text: 'text file' }, ICON = { doc: 'file-text', sheet: 'file-spreadsheet', text: 'file-code' }, START = { doc: 'Document', sheet: 'Workbook', text: 'Text' }
+  const WORD = { doc: 'document', sheet: 'workbook', text: 'text file', file: 'file' }, ICON = { doc: 'file-text', sheet: 'file-spreadsheet', text: 'file-code' }, START = { doc: 'Document', sheet: 'Workbook', text: 'Text' }
   const isMd = rec => /^(md|markdown)$/.test(rec.ext || ''), called = d => d.kind === 'text' && isMd(d) ? 'Markdown' : START[d.kind]
 
+  // What a list says of a file, under its name.
+  const told1 = d => called(d) + ', ' + (d.versions.length ? 'version ' + d.versions[0].n + (d.dirty ? ', edited since' : '') : 'draft, not sealed yet')
+  const backupNote = () => { const s = Vault.state; return s.docs.length > 0 && (!s.backedUp || s.docs.some(d => d.updated > s.backedUp)) && h('div', { class: 'row' }, h('p', { class: 'grow muted small', css: { minWidth: '240px' } }, 'There is no current backup. Browsers can clear stored data, and nobody else has a copy.'), btn('Save a backup', 'download', backup)) }
+  const noStore = () => !Vault.durable && h('p', { class: 'err' }, 'This browser is not letting the app store anything. Work is kept in memory only and is lost when the page closes.')
   const filesView = () => {
-    const s = Vault.state, a = APPS[app], every = [...s.docs].sort((a, b) => b.updated.localeCompare(a.updated)), docs = every.filter(d => !editors[d.kind] || appOf(d.kind) === app), others = Object.keys(APPS).filter(k => k !== app).map(k => [k, every.filter(d => editors[d.kind] && appOf(d.kind) === k).length]).filter(x => x[1])
+    const s = Vault.state, a = APPS[app], every = [...s.docs].sort((a, b) => b.updated.localeCompare(a.updated)), docs = every.filter(d => !known(d) || appOf(d.kind) === app), others = Object.keys(APPS).filter(k => k !== app).map(k => [k, every.filter(d => known(d) && appOf(d.kind) === k).length]).filter(x => x[1])
     const make = { doc: () => btn('New document', 'file-text', () => createDoc('doc', 'Untitled', editors.doc.blank()).catch(fail)), sheet: () => btn('New sheet', 'file-spreadsheet', () => createDoc('sheet', 'Untitled', editors.sheet.blank()).catch(fail)), text: () => btn('New text', 'file-code', () => createDoc('text', 'Untitled', editors.text.blank(), { ext: 'md' }).catch(fail)) }
     const tryOne = { doc: () => btn('Try a sample charter', 'file-text', () => createDoc('doc', 'Community charter (sample)', editors.doc.sample()).catch(fail)), sheet: () => btn('Try a sample budget', 'file-spreadsheet', () => createDoc('sheet', 'Community budget (sample)', editors.sheet.sample()).catch(fail)), text: () => btn('Try a sample runbook', 'file-code', () => createDoc('text', 'Enrolling a member (sample)', editors.text.sample(), { ext: 'md' }).catch(fail)) }
     const actions = h('div', { class: 'row' }, btn('Open a file', 'folder-open', openAny, 'go'), a.kinds.map(k => make[k]()), app === 'docs' && btn('Import Markdown', 'import', importMarkdown))
-    const bk = every.length > 0 && (!s.backedUp || every.some(d => d.updated > s.backedUp))
-    return [title(a.name, a.icon, a.files), actions, oldNotes(),
-      !Vault.durable && h('p', { class: 'err' }, 'This browser is not letting the app store anything. Work is kept in memory only and is lost when the page closes.'),
+    return [title(a.name, a.icon, a.files), actions, oldNotes(), noStore(),
       docs.length ? h('div', { class: 'list' }, docs.map(d => !editors[d.kind] ? h('div', { class: 'item' }, hex('file-lock-2'), h('p', { class: 'grow muted' }, 'A file made by a newer version of this app. Update this copy to open it.')) : h('div', { class: 'item' }, hex(ICON[d.kind], KIND[d.kind]),
-        h('button', { type: 'button', class: 'open', onclick: () => openDoc(d.id).catch(fail) }, h('b', {}, d.title), h('span', { class: 'small muted' }, called(d) + ', ' + (d.versions.length ? 'version ' + d.versions[0].n + (d.dirty ? ', edited since' : '') : 'draft, not sealed yet') + ' · ' + when(d.updated))),
-        ib('Delete ' + d.title, 'trash-2', () => removeDoc(d)))))
+        h('button', { type: 'button', class: 'open', onclick: () => openDoc(d.id).catch(fail) }, h('b', {}, d.title), h('span', { class: 'small muted' }, told1(d) + ' · ' + when(d.updated) + (Folders.placeOf(d.id) ? ' · in ' + Folders.nameOf(Folders.placeOf(d.id)) : ''))),
+        ib('Move ' + d.title + ' to a folder', 'folder-input', () => Folders.relocate([d.id]).catch(fail)), ib('Delete ' + d.title, 'trash-2', () => removeDoc(d)))))
         : h('div', { class: 'empty' }, hex('file-lock-2'), h('p', {}, 'Nothing here yet. ' + a.none + ', or a sealed file someone sent you.'), h('div', { class: 'row', css: { justifyContent: 'center' } }, a.kinds.map(k => tryOne[k]()))),
       others.length > 0 && h('div', { class: 'row' }, others.map(([k, n]) => h('button', { type: 'button', class: 'next ' + APPS[k].sector, onclick: () => { goApp(k); home() } }, hex(APPS[k].icon), h('span', {}, h('b', {}, APPS[k].name), h('small', {}, plural(n, 'file') + ' in the same vault'))))),
-      bk && h('div', { class: 'row' }, h('p', { class: 'grow muted small', css: { minWidth: '240px' } }, 'There is no current backup. Browsers can clear stored data, and nobody else has a copy.'), btn('Save a backup', 'download', backup))]
+      backupNote()]
   }
 
   // Opens a stored document in its editor. Another tab may have it, in which case this one leaves it alone.
@@ -8358,40 +9016,55 @@ const Shell = (() => {
       try {
         const now = Vault.state.docs.find(d => d.id === id); if (!now) throw new Error('That file was deleted in another tab.')
         const bytes = await Vault.readBlob(now.draft)
-        stage(now.kind); show('edit'); cur = { id, kind: now.kind }; goApp(appOf(now.kind)); editors[now.kind].open(now, bytes); if (after) after(editors[now.kind])
+        const from = app; stage(now.kind); show('edit'); cur = { id, kind: now.kind, from }; goApp(appOf(now.kind)); editors[now.kind].open(now, bytes); if (after) after(editors[now.kind])
       } catch (e) { if (cur) { editors[cur.kind].close(true); cur = null } Vault.release(id); show('home'); home(); throw e }
     } finally { opening = false }
   }
   // drop: the vault is gone, so there is nowhere to save to.
   const closeEditor = async () => { if (!cur) return; const { id, kind } = cur; await editors[kind].close(); cur = null; Vault.release(id) }
-  const leave = () => closeEditor().then(() => { show('home'); home() }).catch(fail)
+  // Back to the list it was opened from.
+  const leave = () => { const from = cur && cur.from; return closeEditor().then(() => { if (from === 'folders') goApp(from); show('home'); home() }).catch(fail) }
 
-  const createDoc = async (kind, name, raw, more) => {
+  const createDoc = async (kind, name, raw, more, folder) => {
     const { bytes, report } = editors[kind].clean(raw)          // what is stored is always the cleaned package, never the file as it arrived
     const [bid, box] = await Vault.sealBlob(bytes), rec = { id: Keri.b64u(Vault.rand(16)), kind, title: name.slice(0, 120) || 'Untitled', updated: new Date().toISOString(), draft: bid, base: null, dirty: true, versions: [], report, ...more }
-    await serial(() => Vault.put(rec, {}, [[bid, box]]))
+    await serial(() => Vault.put(rec, {}, [[bid, box]])); if (folder) await Folders.move([rec.id], folder)
     await openDoc(rec.id, e => { if (report.removed.length) { toast('Active content was removed. See Checks.'); e.panel('checks') } })
   }
   const removeDoc = async d => {
-    if (!await confirmBox('Delete this ' + WORD[d.kind] + '?', `“${d.title}” and its ${d.versions.length} sealed version${d.versions.length === 1 ? '' : 's'} will be deleted from this browser. This cannot be undone. Files you already sent are not affected.`, 'Delete')) return
-    try { if (!await Vault.hold(d.id)) throw new Error('“' + d.title + '” is open in another tab. Close it there first.'); try { await serial(() => Vault.drop(d)) } finally { Vault.release(d.id) } } catch (e) { fail(e) } home()
+    if (!await confirmBox('Delete this ' + WORD[d.kind] + '?', d.kind === 'file' ? `“${d.title}” will be deleted from this browser. This cannot be undone.` : `“${d.title}” and its ${d.versions.length} sealed version${d.versions.length === 1 ? '' : 's'} will be deleted from this browser. This cannot be undone. Files you already sent are not affected.`, 'Delete')) return
+    try { await dropAll([d]) } catch (e) { fail(e) } home(true)
   }
+  // Several files at once, or none of them: if one is open in another tab, nothing is deleted.
+  const dropAll = async list => {
+    const mine = []
+    try {
+      for (const d of list) { if (!await Vault.hold(d.id)) throw new Error('“' + d.title + '” is open in another tab. Close it there first.'); mine.push(d.id) }
+      for (const d of list) await serial(() => Vault.drop(d)); await Folders.forgetKeys(mine)
+    } finally { mine.forEach(Vault.release) }
+  }
+  const removeAll = async list => { if (!await confirmBox('Delete ' + plural(list.length, 'file') + '?', 'They will be deleted from this browser, with their sealed versions. This cannot be undone. Files you already sent are not affected.', 'Delete')) return false; await dropAll(list); return true }
   const MAILCARD = 'That is a Mail card. Files are sealed to another identity, so ask for their card from Docs, Sheets or Text.'
   const CARDS = [Names.card, 'pdoc-card/1', 'psheet-card/1'], isCard = u8 => CARDS.includes(Names.of(u8))
   const isZip = u8 => u8[0] === 0x50 && u8[1] === 0x4B
   const openAny = async () => {
     try {
       const f = await pickFile(); if (!f) return
-      const u8 = await readFile(f), name = f.name
+      await takeFile(await readFile(f), f.name)
+    } catch (e) { fail(e) }
+  }
+  // The content decides what plain text is not. The name settles what it is for.
+  const kindOf = (u8, name) => { const e = ((/\.([a-z0-9]{1,10})$/i.exec(name) || [])[1] || '').toLowerCase(); return isZip(u8) ? whichZip(u8) : /^(csv|tsv|xls|xlsx|xlsm|xlsb|xltx|xltm)$/.test(e) ? 'sheet' : /^(doc|docx|docm|dotx|dotm)$/.test(e) ? 'doc' : 'text' }
+  const asFile = async (kind, u8, name, folder) => {
+    const ext = (/\.([a-z0-9]{1,10})$/i.exec(name) || [])[1], e = ext ? ext.toLowerCase() : '', stem = ext ? name.slice(0, -ext.length - 1) : name
+    await createDoc(kind, stem, !isZip(u8) && /^(csv|tsv)$/.test(e) ? Xlsx.fromCsv(u8) : u8, kind === 'text' ? { ext: e || 'txt' } : undefined, folder)
+  }
+  const takeFile = async (u8, name) => {
       if (Post.isMine(u8) || (app === 'mail' && Post.isEmail(u8) && !Sealed.kindOf(u8))) { if (await toMail()) await Post.take(u8, name); return }
-      if (Sealed.kindOf(u8) || isCard(u8)) { if (app === 'mail') { goApp(isCard(u8) ? 'docs' : appOf(Sealed.kindOf(u8))); tab = isCard(u8) ? 'people' : 'files'; home() } return isCard(u8) ? await enrol(new TextDecoder().decode(u8)) : await receive(u8) }
+      if (Sealed.kindOf(u8) || isCard(u8)) { if (app === 'mail' || app === 'folders') { goApp(isCard(u8) ? 'docs' : appOf(Sealed.kindOf(u8))); tab = isCard(u8) ? 'people' : 'files'; home() } return isCard(u8) ? await enrol(new TextDecoder().decode(u8)) : await receive(u8) }
       if (Vault.kindOf(u8)) throw new Error('That is a backup. Bring it in under This device.')
       if (app === 'mail') throw new Error('“' + name + '” is not a sealed message, a card or a saved email.')
-      // The content decides. The name settles only what plain text is for.
-      const ext = (/\.([a-z0-9]{1,10})$/i.exec(name) || [])[1], e = ext ? ext.toLowerCase() : '', stem = ext ? name.slice(0, -ext.length - 1) : name
-      const kind = isZip(u8) ? whichZip(u8) : /^(csv|tsv|xls|xlsx|xlsm|xlsb|xltx|xltm)$/.test(e) ? 'sheet' : /^(doc|docx|docm|dotx|dotm)$/.test(e) ? 'doc' : 'text'
-      await createDoc(kind, stem, !isZip(u8) && /^(csv|tsv)$/.test(e) ? Xlsx.fromCsv(u8) : u8, kind === 'text' ? { ext: e || 'txt' } : undefined)
-    } catch (e) { fail(e) }
+      await asFile(kindOf(u8, name), u8, name)
   }
   // A Markdown file as a new Word document. “Open a file” would open it in Text, as it is.
   const importMarkdown = async () => {
@@ -8514,7 +9187,7 @@ const Shell = (() => {
   }
 
   // ======================= this device =======================
-  const backup = async () => { try { const b = await serial(() => Vault.backup()); if (await saveFile('dSociety backup.json', b)) { await serial(() => Vault.update(me => { me.backedUp = new Date().toISOString() })); home() } } catch (e) { fail(e) } }
+  const backup = async () => { try { const b = await serial(() => Vault.backupFile()); if (await saveFile('dSociety backup.json', b)) { await serial(() => Vault.update(me => { me.backedUp = new Date().toISOString() })); home() } } catch (e) { fail(e) } }
   const rotate = async () => {
     if (!await confirmBox('Rotate your keys?', 'Your next signing key was committed to in advance, so only you can do this. New files use the new keys. Older files still open here. Send your card again afterwards.', 'Rotate')) return
     try {
@@ -8547,7 +9220,7 @@ const Shell = (() => {
     const o = kind && Vault.OLD[kind], f = !kind && h('input', { type: 'file', id: 'b-file', required: true }), p = pass('b-pass', o ? o.name + ' passphrase' : 'Its passphrase', 'current-password'), bar = progress()
     const r = await formBox(given ? 'Bring in the vault from ' + Move.plain : o ? 'Bring in ' + o.name : 'Bring in another vault', [h('p', { class: 'muted' }, given && !o ? 'It is still encrypted. What is in it is added to the vault at this address.' : kind === 'mail' ? 'Its identity, people and messages are copied into this vault. The old one is not changed.' : o ? 'Its files and people are copied into this vault. The old one is not changed.' : 'Choose a backup of a vault from another browser or device, or one saved by an earlier, separate version of Docs, Sheets or Mail. What is in it is added to this vault.'), f && field('Backup file', f), p, bar.el], 'Bring it in', async () => {
       let bytes = given || null, k = kind
-      if (given) { /* it is already here */ } else if (f) { bytes = await readFile(f.files[0]); k = Vault.kindOf(bytes); if (!k) throw new Error('That is not a backup this app can read.') }
+      if (given) { /* it is already here */ } else if (f) { k = await backupKind(f.files[0]); if (!k) throw new Error('That is not a backup this app can read.'); bytes = k === 'own' ? f.files[0] : await readFile(f.files[0]) }
       else if (await Vault.oldInUse(k)) throw new Error(o.name + ' is open in another tab. Close it there first.')
       const old = k === 'own' ? await Vault.readOwn(bytes, $('b-pass').value, bar.set) : await Vault.readOld(k, bytes, $('b-pass').value, bar.set), post = k === 'mail' || !!old.mail
       // Mail is closed here while its records change, and must not be open anywhere else.
@@ -8576,7 +9249,7 @@ const Shell = (() => {
   // The same for every app: how the vault locks, its backup, its passphrase.
   const vaultPart = more => {
     const s = Vault.state, mins = h('select', { id: 'd-lock', onchange: async e => { const v = +e.target.value; await serial(() => Vault.update(me => { me.lockMinutes = v })).catch(fail) } }, [2, 5, 10, 30, 60].map(m => h('option', { value: m, selected: m === s.lockMinutes }, m + ' minutes')))
-    return h('section', {}, h('h3', {}, 'Vault'), h('p', { class: 'muted' }, 'Docs, Sheets, Text and Mail share this vault. One passphrase opens it, and one backup holds all of it.'), field('Lock after', mins),
+    return h('section', {}, h('h3', {}, 'Vault'), h('p', { class: 'muted' }, 'Docs, Sheets, Text, Mail and Folders share this vault. One passphrase opens it, and one backup holds all of it.'), field('Lock after', mins),
       h('div', { class: 'row' }, btn('Save a backup', 'download', backup), btn('Change passphrase', 'key-round', changePass)), h('p', { class: 'small muted' }, s.backedUp ? 'Last backup ' + when(s.backedUp) + '.' : 'No backup yet. Browsers can clear stored data, and nobody else has a copy.'),
       install() && h('p', { class: 'small muted' }, 'dSociety can be installed, to open from its own icon' + (Post.bridged ? '. ' : ' and without a connection. '), h('a', { href: install(), target: '_blank', rel: 'noopener' }, 'How to install')),
       h('div', { class: 'row' }, btn('Bring in another vault', 'folder-open', () => bringIn().catch(fail)), btn('Erase this vault', 'trash-2', wipe, 'warn')), more)
@@ -8615,6 +9288,19 @@ const Shell = (() => {
     if (await formBox('Erase this vault?', [h('p', {}, 'This deletes your identities, every file and every message in this browser. Without a backup, nobody can recover them. Mail on a server is not touched.'), field('Type erase to confirm', t)], 'Erase everything', async () => { if (t.value.trim().toLowerCase() !== 'erase') throw new Error('Type the word erase.'); if (Post.live) await Post.close(); await serial(() => Vault.wipe()); Post.forget(); return true })) { clear(); await gate() }
   }
 
+  // --- Folders ---
+  const startFolders = () => Folders.start({
+    home, pop, here: () => app === 'folders' && place === 'home' && tab === 'files', awake: () => { idle = Date.now() }, told: told1, backup: backupNote, notes: () => [oldNotes(), noStore()],
+    open: id => openDoc(id), remove: removeDoc, removeAll, dropAll, take: takeFile, copy: asFile,
+    create: (kind, folder) => createDoc(kind, 'Untitled', editors[kind].blank(), kind === 'text' ? { ext: 'md' } : undefined, folder),
+    // After something was moved: the list that is on screen, whichever it is.
+    moved: () => { if (place !== 'home') return; if (app === 'mail') Post.refile(); else home(true) },
+    // Which app can make something of a file: an editor, 'sealed' for a sealed file or a card, 'backup', or null.
+    kindOf: (u8, name, words) => { if (Post.isMine(u8) || Sealed.kindOf(u8) || isCard(u8)) return 'sealed'; if (Vault.kindOf(u8)) return 'backup'; if (!isZip(u8)) return words ? kindOf(u8, name) : null; try { return kindOf(u8, name) } catch { return null } },
+    alter: async (d, fields) => { if (!await Vault.hold(d.id)) throw new Error('“' + d.title + '” is open in another tab. Close it there first.'); try { await serial(() => Vault.put(d, fields)) } finally { Vault.release(d.id) } },
+    letter: async id => { const from = Folders.at; if (await toMail()) await Post.show(id, { label: from ? 'Back to the folder' : 'Back to Folders', go: () => { goApp('folders'); tab = 'files'; home() } }) }
+  })
+
   // The page stays as it was when the program is replaced, so it looks now and then whether that has happened.
   const newer = async () => {
     if ($('newer')) return; const v = await Post.program.version(); if (!v || v === document.documentElement.dataset.version || $('newer')) return
@@ -8626,7 +9312,8 @@ const Shell = (() => {
     $('lock').append(icon('lock')); $('lock').onclick = () => lock(undefined, true).catch(fail)
     Offline.start(); UI.leave($('toapps'), () => Post.close())
     if (atPath()) app = atPath()
-    Post.start({ tab: () => app === 'mail' && place === 'home' ? MAILTAB[tab] : null, home, howTo, vault: vaultPart, openAny, unread: n => { if (n === unread) return; unread = n; named(); appLinks($('apps')) }, go: k => { if (app !== 'mail') goApp('mail'); tab = Object.keys(MAILTAB).find(x => MAILTAB[x] === k); home() }, erased: async () => { goApp('docs'); tab = 'files'; olds = await Vault.olds(); home(); toast('Mail is erased from this vault.') } })
+    startFolders()
+    Post.start({ folder: id => { const f = Folders.placeOf(id); return f && { id: f, name: Folders.nameOf(f) } }, file: Folders.relocate, unfile: Folders.forgetKeys, openFolder: id => { goApp('folders'); tab = 'files'; Folders.show(id); home() }, tab: () => app === 'mail' && place === 'home' ? MAILTAB[tab] : null, home, howTo, vault: vaultPart, openAny, unread: n => { if (n === unread) return; unread = n; named(); appLinks($('apps')) }, go: k => { if (app !== 'mail') goApp('mail'); tab = Object.keys(MAILTAB).find(x => MAILTAB[x] === k); home() }, erased: async () => { goApp('docs'); tab = 'files'; olds = await Vault.olds(); home(); toast('Mail is erased from this vault.') } })
     goApp(app); show('gate'); $('bloom').classList.add('go'); gateSize.observe($('gate')); gateSize.observe($('door')); document.fonts && document.fonts.ready.then(drawBloom); setTimeout(() => $('bloom').classList.remove('go'), 1800)
     addEventListener('popstate', () => { const k = atPath(); if (k && place !== 'edit') { goApp(k); if (place === 'home') home() } })
     addEventListener('dragover', e => e.preventDefault()); addEventListener('drop', e => { if (!e.target.closest || !e.target.closest('.ProseMirror')) e.preventDefault() })

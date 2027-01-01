@@ -7,7 +7,7 @@ permalink: /curiosity/
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AFmdpw0l0ImWoY/9VUu6GveXB+yck7dfZOcHe4rMXeY=' 'sha256-8sbHxrX2GJKyYPZUGmrc53QL5mIT4qINu4wJSIKqfVY='; style-src 'sha256-WmvsfMNhOeu12AsD2kBxHzma2tLlCPIxKMWsdgJjqA8='; style-src-attr 'none'; font-src data:; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; frame-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types dsociety-curiosity">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AFmdpw0l0ImWoY/9VUu6GveXB+yck7dfZOcHe4rMXeY=' 'sha256-eS/bsy1jEyIvF/0We/aNjjEOYQVmdzsq4/rV6AMTMsQ='; style-src 'sha256-e2uxCy1bRuZ7eu3WJa8pSVPKmQYnkjXqRyiOE10L9qo='; style-src-attr 'none'; font-src data:; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; frame-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types dsociety-curiosity">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>dSociety Curiosity</title>
 <meta name="description" content="Describe yourself, a group or any other being in pairs, such as value: honesty. The pairs stay in your browser, and you can still find out who shares them.">
@@ -188,10 +188,12 @@ code{font:.88em var(--mono);background:var(--raise);color:var(--ink);padding:.2e
 .c6{--c:var(--s6);--on:#1d1528;--ci:var(--i6);--ct:var(--t6)}
 .cq-cols{align-items:start}@media(min-width:1000px){.cq-cols{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)}}.cq-stack{display:grid;gap:22px}.cq-how{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}.cq-how h3{font:600 22px/1.2 var(--serif)}
 textarea.t{width:100%;min-height:46px;padding:9px 14px;font-size:16px;background:var(--surface);border:1px solid var(--line2);border-radius:12px}textarea.t:focus{outline:none;border-color:var(--c);box-shadow:0 0 0 3px var(--ct),0 0 0 1px var(--c)}
-.cq-rows{display:grid;gap:10px}.cq-row{display:grid;grid-template-columns:minmax(0,.76fr) minmax(0,1fr) 36px 36px;gap:8px;align-items:start}.cq-row textarea{resize:none;overflow:hidden;line-height:1.6;display:block}.cq-row .ib{width:36px;height:46px;color:var(--muted)}.cq-row input:first-child{font-weight:600;color:var(--ink);background:var(--ct)}
+.cq-rows{display:grid;gap:10px}.cq-row{display:grid;grid-template-columns:minmax(0,.76fr) minmax(0,1fr) 36px 36px;gap:8px;align-items:start}.cq-row textarea{resize:none;overflow:hidden;line-height:1.6;display:block}.cq-row .ib{width:36px;height:46px;color:var(--muted)}.cq-row>input:first-child{font-weight:600;color:var(--ink);background:var(--ct)}.cq-want{grid-column:1/3;display:grid;grid-template-columns:minmax(0,.76fr) minmax(0,1fr);gap:8px;align-items:center;font-size:14px;color:var(--muted)}.cq-want span{text-align:end;padding-inline-end:6px}
 .cq-count{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;min-height:28px}
+.cq-wrong{color:var(--i3);font-weight:600}
 .cq-strip{display:inline-flex;gap:3px;flex-wrap:wrap}.cq-strip i{width:15px;aspect-ratio:.866;-webkit-clip-path:var(--hex);clip-path:var(--hex);background:var(--line2)}.cq-strip i.on{background:var(--c)}
 section details,.cq-left,.cq-review details{border-top:1px solid var(--line);padding-top:10px}.cq-cols summary,.cq-left summary,.cq-review summary{cursor:pointer;font-weight:600;color:var(--ci);min-height:32px;display:list-item}
+.cq-cols details p{margin-top:8px}
 .cq-as{list-style:none;margin:10px 0 0;padding:0;font:13px/1.7 var(--mono);color:var(--ink);overflow-wrap:anywhere}
 .cq-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:12px}
 .cq-choice{display:grid;gap:10px}.cq-choice button{display:flex;gap:12px;align-items:flex-start;text-align:start;padding:12px 16px;border-radius:14px;border:1px solid var(--line2);background:var(--surface)}.cq-choice button svg.i{margin-top:3px;color:var(--ci)}.cq-choice small{display:block;font-size:13.5px;line-height:1.5;color:var(--muted)}.cq-choice button[aria-checked=true]{border-color:var(--c);background:var(--ct);box-shadow:inset 0 0 0 1px var(--c)}
@@ -206,7 +208,8 @@ section details,.cq-left,.cq-review details{border-top:1px solid var(--line);pad
 .cq-talk{list-style:none;margin:0;padding:4px 2px;display:grid;gap:12px;max-height:44vh;overflow:auto}.cq-talk li{justify-self:start;max-width:88%;padding:10px 16px;border-radius:4px 18px 18px 18px;background:var(--raise)}.cq-talk li.me{justify-self:end;border-radius:18px 4px 18px 18px;background:var(--ct)}.cq-talk p{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}.cq-talk small{color:var(--muted);font-size:12.5px}.cq-talk .none{background:none;color:var(--muted);padding-inline:0}.cq-say{display:grid;gap:12px}
 .cq-review{display:grid;gap:16px}.cq-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}.cq-two section{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--bg)}.cq-two h3{display:flex;gap:10px;align-items:center;margin-bottom:8px}.cq-two h3 svg.i{color:var(--ci)}.cq-two li{overflow-wrap:anywhere;font-size:15px}.cq-review pre{margin:10px 0 0;max-height:220px;overflow:auto;padding:14px;border-radius:12px;background:var(--raise);color:var(--ink);font:12.5px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
 dialog:has(.cq-review){width:min(720px,calc(100vw - 24px))}
-@media(max-width:560px){.cq-row{grid-template-columns:minmax(0,1fr) 40px 40px;padding-bottom:8px}.cq-row .ib{width:40px}.cq-row input:first-child{grid-column:1/-1}.cq-pair{grid-template-columns:minmax(0,1fr)}.cq-do{width:100%;justify-content:flex-end}.cq-left li{grid-template-columns:minmax(0,1fr) auto}.cq-left time{grid-column:1/-1}}
+@media(max-width:560px){.cq-row{grid-template-columns:minmax(0,1fr) 40px 40px;padding-bottom:8px}.cq-row .ib{width:40px}.cq-row>input:first-child{grid-column:1/-1}.cq-want{grid-column:1/-1;grid-template-columns:auto minmax(0,1fr)}.cq-pair{grid-template-columns:minmax(0,1fr)}.cq-do{width:100%;justify-content:flex-end}.cq-left li{grid-template-columns:minmax(0,1fr) auto}.cq-left time{grid-column:1/-1}}
+@media(max-width:360px){.cq-want{grid-template-columns:minmax(0,1fr)}.cq-want span{text-align:start}}
 </style>
 </head>
 <body class="c6">
@@ -220,19 +223,19 @@ dialog:has(.cq-review){width:min(720px,calc(100vw - 24px))}
 <section id="how"><h2>One listing, seen three ways</h2>
 <p class="lead">A Curiosity Node is a noticeboard for listings. It helps two beings find out that they share something, and never learns what.</p>
 <div class="views">
-<article><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>You</h3><p>You write pairs. They are encrypted in your browser, with the name you give them.</p><ul class="cq-chips"><li><small>value</small>honesty</li><li><small>value</small>curiosity</li><li><small>interest</small>beekeeping</li><li><small>looking for</small>chess partner</li></ul></article>
-<article><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>The Node</h3><p>It gets 66 blinded numbers, as it does for everyone. It cannot turn them back, or test a guess against them.</p><div class="blind" aria-hidden="true">Jhu2aFFDGSFnW8PEdSeJ_nXsMmVSQtXz-yB0hdOvaX0<br>0rXdB24EJKIKekvvLPP7LR9Yd2q4BbbVM2LBDtfnk14<br>bL0iwQ9Q8Y5PXRUT4rpQRvjQ0_37qjrcuK-vRt-2nSw<br>5oqRKhdMoZHrzZJyvIUw5A0rdKbNp1VefD7grPjci0M<br>uB44ziX4XOMj26k6yUGnCae6fSRMJN8HAtP39lF1iGk<br>xLHoYzhRJP4O1FK0zTVMqNVX5NQ-J1_Q6EqAY2bFfWU<br>FsedWHP5pw6G9LnPY2XngCWEett1vyrcXzygJ0eFVW4<br>bnGmCdFrYtxP0fKG8SwNBYX7fh5Q_9Daf68T2e7mORM</div></article>
-<article><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10.065 12.493-6.18 1.318a.934.934 0 0 1-1.108-.702l-.537-2.15a1.07 1.07 0 0 1 .691-1.265l13.504-4.44"/><path d="m13.56 11.747 4.332-.924"/><path d="m16 21-3.105-6.21"/><path d="M16.485 5.94a2 2 0 0 1 1.455-2.425l1.09-.272a1 1 0 0 1 1.212.727l1.515 6.06a1 1 0 0 1-.727 1.213l-1.09.272a2 2 0 0 1-2.425-1.455z"/><path d="m6.158 8.633 1.114 4.456"/><path d="m8 21 3.105-6.21"/><circle cx="12" cy="13" r="2"/></svg>Someone who shares three</h3><p>They see how many, and you see the same. Once you are both curious, you both see which, and can write to each other.</p><div class="both"><div class="seen"><span class="cq-n">3</span><div><b>A person</b><span>3 pairs in common</span></div></div><ul class="cq-chips"><li><small>value</small>honesty</li><li><small>value</small>curiosity</li><li><small>interest</small>beekeeping</li></ul></div></article>
+<article><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>You</h3><p>You write pairs. They are encrypted in your browser, with the name you give them.</p><ul class="cq-chips"><li><small>value</small>honesty</li><li><small>value</small>curiosity</li><li><small>age</small>43, looking for 40 to 50</li><li><small>looking for</small>chess partner</li></ul></article>
+<article><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>The Node</h3><p>It gets 385 blinded numbers, as it does for everyone. It cannot turn them back, or test a guess against them.</p><div class="blind" aria-hidden="true">Jhu2aFFDGSFnW8PEdSeJ_nXsMmVSQtXz-yB0hdOvaX0<br>0rXdB24EJKIKekvvLPP7LR9Yd2q4BbbVM2LBDtfnk14<br>bL0iwQ9Q8Y5PXRUT4rpQRvjQ0_37qjrcuK-vRt-2nSw<br>5oqRKhdMoZHrzZJyvIUw5A0rdKbNp1VefD7grPjci0M<br>uB44ziX4XOMj26k6yUGnCae6fSRMJN8HAtP39lF1iGk<br>xLHoYzhRJP4O1FK0zTVMqNVX5NQ-J1_Q6EqAY2bFfWU<br>FsedWHP5pw6G9LnPY2XngCWEett1vyrcXzygJ0eFVW4<br>bnGmCdFrYtxP0fKG8SwNBYX7fh5Q_9Daf68T2e7mORM</div></article>
+<article><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10.065 12.493-6.18 1.318a.934.934 0 0 1-1.108-.702l-.537-2.15a1.07 1.07 0 0 1 .691-1.265l13.504-4.44"/><path d="m13.56 11.747 4.332-.924"/><path d="m16 21-3.105-6.21"/><path d="M16.485 5.94a2 2 0 0 1 1.455-2.425l1.09-.272a1 1 0 0 1 1.212.727l1.515 6.06a1 1 0 0 1-.727 1.213l-1.09.272a2 2 0 0 1-2.425-1.455z"/><path d="m6.158 8.633 1.114 4.456"/><path d="m8 21 3.105-6.21"/><circle cx="12" cy="13" r="2"/></svg>Someone who shares three</h3><p>They see how many, and you see the same. Once you are both curious, you both see which, and can write to each other.</p><div class="both"><div class="seen"><span class="cq-n">3</span><div><b>A person</b><span>3 pairs in common</span></div></div><ul class="cq-chips"><li><small>value</small>honesty</li><li><small>value</small>curiosity</li><li><small>age</small>fits 45, looking for 40 to 48</li></ul></div></article>
 </div>
-<p class="muted">Two beings must share at least two pairs, unless a Node says otherwise. With fewer, neither learns anything, not even that. A person is always listed this way. A group, a place or another being that is not a person can choose an open listing, which anyone can read.</p>
+<p class="muted">Two beings must share at least two pairs, unless a Node says otherwise. With fewer, neither learns anything, not even that. An age can say what it looks for: 43, looking for 40 to 50, matches 45, looking for 40 to 48, because each is what the other looks for. Each side sees only its own. A person is always listed this way. A group, a place or another being that is not a person can choose an open listing, which anyone can read.</p>
 </section>
 <section class="lab" id="node"><h2>Run a Curiosity Node</h2>
 <p>Run one for a community, a town or an event, and give people its address. It is one file. Apart from open listings, it stores nothing that it can read.</p>
 <ol class="steps"><li>Install <a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js</a>, version 20 or later.</li><li>Download the Node. <a class="b go" href="dsociety-curiosity-node.mjs" download><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span>dsociety-curiosity-node.mjs</span></a></li><li>In the folder you saved it in, run <code>node dsociety-curiosity-node.mjs --name "Our town"</code></li><li>Open <code>http://localhost:8026</code> to try it on your own computer.</li><li>For others to reach it, put an https address in front of it, as below, and give them that address.</li></ol>
 <div class="more">
 <details><summary>What the Node sees<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p><b>It sees</b> which listings there are, by a random number, and when they come by. It sees that two listings both chose to meet, and when they write. While someone is connected it sees their internet address, so it can tell that two listings may come from one place. It does not write addresses down.</p><p><b>It does not see</b> names, pairs, how many pairs a listing has, what two listings have in common, or what they write. An open listing is readable by anyone.</p></details>
-<details><summary>How the matching works<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Every two of your pairs, taken together, are turned into a point on a curve and multiplied by a secret that never leaves your browser. The other side multiplies your points by its secret, and you multiply theirs by yours. Where both had the same two pairs, the results are equal. Everything else stays a number that means nothing.</p><p>First both see how many pairs they share. Which ones, they see only once both have said they are curious, with a proof that the other side did not make it up.</p><p>The method is private set intersection over ristretto255. The code has not had an independent audit.</p></details>
-<details><summary>What it does not protect against<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Someone can list guesses of their own and learn how many of them you share, as anybody who takes part can. They cannot learn a pair they did not guess, or whose it is. Ask for a code with <code>--code</code> to decide who can list, or ask for three pairs in common with <code>--need 3</code>.</p><p>A match shows that two listings chose the same words. It does not show who is behind them.</p><p>A Node that keeps copies could read them if somebody builds a quantum computer large enough to break elliptic curves.</p></details>
+<details><summary>How the matching works<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Every two of your pairs, taken together, are turned into a point on a curve and multiplied by a secret that never leaves your browser. The other side multiplies your points by its secret, and you multiply theirs by yours. Where both had the same two pairs, the results are equal. Everything else stays a number that means nothing.</p><p>A range is cut into blocks of 1 to 32 numbers, and the blocks are blinded like the rest. A number is in the range when it is in one of them. Your number is compared with the range that the other one looks for, and theirs with yours.</p><p>First both see how many pairs they share. Which ones, they see only once both have said they are curious, with a proof that the other side did not make it up.</p><p>The method is private set intersection over ristretto255. The code has not had an independent audit.</p></details>
+<details><summary>What it does not protect against<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Someone can list guesses of their own and learn how many of them you share, as anybody who takes part can. They cannot learn a pair they did not guess, or whose it is. Someone who shares a pair with you and lists several times with different numbers can narrow down yours, and what you look for. Ask for a code with <code>--code</code> to decide who can list, or ask for three pairs in common with <code>--need 3</code>.</p><p>A match shows that two listings chose the same words. It does not show who is behind them.</p><p>A Node that keeps copies could read them if somebody builds a quantum computer large enough to break elliptic curves.</p></details>
 <details><summary>Give it an https address<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>The Node answers only the computer it runs on until you put something in front of it. Start it with <code>--proxy</code> then, so that it can tell visitors apart.</p><p><b>On a server,</b> with <a href="https://caddyserver.com/" target="_blank" rel="noopener">Caddy</a> holding the certificate:</p><pre tabindex="0">caddy reverse-proxy --from curiosity.example.org --to 127.0.0.1:8026
 node dsociety-curiosity-node.mjs --name "Our town" --proxy</pre><p><b>From your own computer,</b> with <a href="https://tailscale.com/" target="_blank" rel="noopener">Tailscale</a>, open to everyone:</p><pre tabindex="0">tailscale funnel --bg 8026</pre></details>
 <details><summary>Keep it running<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>With <a href="https://pm2.keymetrics.io/" target="_blank" rel="noopener">pm2</a>:</p><pre tabindex="0">pm2 start dsociety-curiosity-node.mjs --name curiosity -- --name "Our town" --proxy
@@ -469,26 +472,73 @@ const Vault = (() => {
 /* ---------------------------------------------------------------------------
    Pairs: a key and a value, such as "value: honesty", in one spelling, so that two people who
    mean the same thing write the same thing. What is compared is this spelling and nothing else.
+   A value can also be a range of whole numbers, such as "age: 40 to 50", which matches any other that overlaps it,
+   or go both ways, such as "age: 43 looking for 40 to 50", which matches when each is what the other looks for.
 --------------------------------------------------------------------------- */
 const Pairs = (() => {
-  const LIMIT = 12
+  const LIMIT = 12, WIDEST = 100
   // A plural and its singular count as one word. Only for words long enough that dropping an s is safe.
   const one = w => /^[a-z]{4,}$/.test(w) ? (/[^aeiou]ies$/.test(w) && w.length > 5 ? w.slice(0, -3) + 'y' : /(ss|us|is)$/.test(w) ? w : w.replace(/s$/, '')) : w
   // Case, spaces, punctuation and the accents of Latin letters do not count. + and # do, because C, C++ and C# are different things.
   const words = s => String(s).normalize('NFKC').toLowerCase().normalize('NFD').replace(/(\p{Script=Latin})[\u0300-\u036f]+/gu, '$1').normalize('NFC').split(/[^\p{L}\p{N}\p{M}+#]+/u).filter(Boolean).map(one)
   const plain = s => words(s).join('')
   const tidy = (s, n) => String(s).replace(/\s+/g, ' ').trim().slice(0, n)
-  // Rows are { k, v }, where v may name several things with commas between them. Each becomes a pair of its own, once.
+
+  // A number on its own is compared as a number only under these keys. Elsewhere, as in "postcode: 2204", it is a word like any other.
+  // The rule looks at nothing but the pair itself, so both sides always read the same pair the same way.
+  const MEASURES = new Set(['age', 'height', 'weight', 'distance', 'experience', 'hours', 'size', 'budget', 'price', 'capacity'].map(plain))
+  const N = '(\\d{1,9})', U = '([\\p{L}%°]{0,12})', form = s => new RegExp('^' + s.replaceAll('N', N).replaceAll('U', U).replaceAll(' ', '\\s*') + '$', 'u')
+  const BOTH = [form('(?:from )?N U (?:-|to) N U'), form('between N U and N U')], UP = form('N U (?:\\+|or (?:more|over|older|above))'), UP2 = form('N \\+ U'), FROM = form('(?:at least|from) N U'), OVER = form('(?:over|above|older than|more than) N U'), TO = form('(?:up to|at most) N U'), UNDER = form('(?:under|below|younger than|less than) N U'), ONE = form('N U')
+  // What a value says as a number. null: nothing. { wide }: a range, but too wide to compare as one. one: a single number, which may still be meant as a word.
+  const read = value => {
+    const s = String(value).normalize('NFKC').toLowerCase().replace(/[\u2010-\u2015\u2212]/g, '-').replace(/(\d\s*)(?:years?|yrs?|yo)(?: old)?(?![\p{L}])/gu, '$1').replace(/\+\s*(?:years?|yrs?)(?: old)?$/, '+').replace(/\s+/g, ' ').trim()
+    let m, lo, hi, unit = '', one = false
+    if ((m = BOTH[0].exec(s) || BOTH[1].exec(s))) { lo = +m[1]; hi = +m[3]; if (m[2] && m[4] && plain(m[2]) !== plain(m[4])) return null; unit = m[4] || m[2] }
+    else if ((m = UP.exec(s) || UP2.exec(s) || FROM.exec(s))) { lo = +m[1]; hi = lo + WIDEST - 1; unit = m[2] }
+    else if ((m = OVER.exec(s))) { lo = +m[1] + 1; hi = lo + WIDEST - 1; unit = m[2] }
+    else if ((m = TO.exec(s) || UNDER.exec(s))) { hi = +m[1] - (UNDER.test(s) ? 1 : 0); lo = Math.max(0, hi - WIDEST + 1); unit = m[2] }
+    else if ((m = ONE.exec(s))) { lo = hi = +m[1]; unit = m[2]; one = true }
+    else return null
+    return lo > hi ? null : hi - lo >= WIDEST ? { wide: true } : { unit, lo, hi, one }
+  }
+  // "43 looking for 40 to 50": a number of one's own, and the range that the other's must be in. It fits another like it only if each is what the other looks for.
+  const BOTHWAYS = /^(.+?)\s*(?:looking for|seeking|wanting|wants?)\s+(.+)$/i
+  // null: these are words. { wide } as above. Otherwise { name, unit, lo, hi }, with the key and the unit as the name, and `is` where there is a number of one's own.
+  const range = (key, value) => {
+    const named = (g, unit, is) => ({ name: plain(key) + (unit ? ' ' + plain(unit) : ''), unit, lo: g.lo, hi: g.hi, ...(is === undefined ? {} : { is }) }), m = BOTHWAYS.exec(tidy(value, 120))
+    if (m) { const a = read(m[1]), b = read(m[2]); if (!a || !b || !a.one || b.wide || (a.unit && b.unit && plain(a.unit) !== plain(b.unit))) return null; return named(b, a.unit || b.unit, a.lo) }
+    const g = read(value); return !g || g.wide ? g : g.one && !MEASURES.has(plain(key)) ? null : named(g, g.unit)
+  }
+  // Two that go both ways must each be what the other looks for. Otherwise it is enough that they overlap: for one that goes both ways, what it looks for.
+  const inside = (n, g) => n >= g.lo && n <= g.hi, bothWays = g => g.is !== undefined
+  const fits = (a, b) => a.name === b.name && (bothWays(a) && bothWays(b) ? inside(a.is, b) && inside(b.is, a) : a.lo <= b.hi && b.lo <= a.hi)
+  // Whether a row has something to count, and whether to ask what it looks for: under age and the like, until it says so itself.
+  const counts = (k, v) => !!plain(k || '') && (MEASURES.has(plain(k)) || !!range(k, v || ''))
+  const asks = r => { const v = String(r.v || ''), g = read(v); return counts(r.k, v) && !bothWays(range(r.k, v) || {}) && (!!r.w || !v.trim() || !!(g && g.one)) }
+
+  // Rows are { k, v, w }, where v may name several things with commas between them. Each becomes a pair of its own, once. w is what a number looks for.
   const of = rows => {
     const out = [], seen = new Set()
-    for (const r of rows || []) for (const v of String(r.v || '').split(/[,;\n]/)) {
-      const key = tidy(r.k || '', 40), value = tidy(v, 80), id = plain(key) + '=' + plain(value)
-      if (id.startsWith('=') || id.endsWith('=') || seen.has(id)) continue
-      seen.add(id); out.push({ id, key, value })
+    for (const r of rows || []) {
+      const key = tidy(r.k || '', 40), all = String(r.v || '').replace(/,\s*(?=(?:looking for|seeking|wanting|wants?)\s)/gi, ' '), w = tidy(r.w || '', 24), want = w && !/^any(one|thing)?$/i.test(w) && counts(key, all) && !bothWays(range(key, all) || {})
+      for (const v of want ? [tidy(all, 40) + ' looking for ' + w] : all.split(/[,;\n]/)) {
+        const value = tidy(v, 80), g = plain(key) && range(key, value), id = g && !g.wide ? `${g.name}~${bothWays(g) ? g.is + '>' : ''}${g.lo}..${g.hi}` : plain(key) + '=' + plain(value)
+        if (id.startsWith('=') || id.endsWith('=') || seen.has(id)) continue
+        seen.add(id); out.push({ id, key, value: value.trim(), ...(want && !(g && bothWays(g)) ? { wrong: true } : {}), ...(g ? (g.wide ? { wide: true } : { range: g }) : {}) })
+      }
     }
     return out
   }
-  return { LIMIT, of, plain, tidy }
+  // How a pair is compared, for people to read.
+  const span = g => g.lo === g.hi ? 'the number ' + g.lo : g.lo + ' to ' + g.hi
+  const says = p => p.range ? p.range.name.replace(' ', ', in ') + ' = ' + (bothWays(p.range) ? `${p.range.is}, looking for ${span(p.range)}` : span(p.range) + (p.range.lo === p.range.hi ? '' : ', or any part of it')) : p.id.replace('=', ' = ') + (p.wide ? ' (as words, because a range can span ' + WIDEST + ' at most)' : '')
+  // A shared pair, as its owner sees it. Nobody is shown the other side's numbers.
+  const label = p => p.range ? (bothWays(p.range) || p.range.lo === p.range.hi ? 'fits ' : 'overlaps ') + p.value : p.value
+  // What keeps these from being listed, or null.
+  const problem = list => { const g = list.filter(p => p.range), bad = list.find(p => p.wrong); return bad ? `To look for a range of ${bad.key}, write one whole number of your own, such as 43, and then the range, such as 40 to 50.` : list.length > LIMIT ? `A listing holds up to ${LIMIT} pairs. This has ${list.length}.` : g.length > 1 ? `A listing holds one number or range. This has ${g.length}: ${g.map(p => p.key + ' ' + p.value).join(', ')}.` : null }
+  // Which of these another list has too.
+  const shared = (mine, theirs) => { const ids = new Set(theirs.filter(p => !p.range).map(p => p.id)); return mine.filter(p => p.range ? theirs.some(q => q.range && fits(p.range, q.range)) : ids.has(p.id)) }
+  return { LIMIT, WIDEST, of, plain, tidy, says, label, problem, shared, fits, asks }
 })()
 
 /* ---------------------------------------------------------------------------
@@ -497,28 +547,49 @@ const Pairs = (() => {
    Franklin and Hogg 1999) over ristretto255.
 
      listing    a·H(x)     each x is a group of `need` pairs, and a is a secret made for this listing alone
-     answer     b·a·H(x)   the other side multiplies again by its own secret, and sends the first 8 bytes of each, sorted
+     answer     b·a·H(x)   the other side multiplies again by its own secret, and sends the first 6 bytes of each, sorted
      compare    a·b·H(y)   the same number if x and y are the same, and otherwise just a number
 
    Every x is a group of pairs and not one pair, so two lists with fewer than `need` pairs in common
-   have nothing in common here. All listings have the same number of points, whatever they describe:
-   the rest are random. Nobody without a can test a guess against a·H(x), the Node included.
+   have nothing in common here. Nobody without a can test a guess against a·H(x), the Node included.
 
-   The step that shows which pairs are shared carries a proof (RFC 9497, verifiable mode) that the
-   answer was made with the secret behind the listing.
+   Numbers. They are cut into blocks of 1, 2, 4, 8, 16 and 32. A number is in six of them, one of each size: its starts.
+   A range is filled exactly by a few of them, 11 at most for a range of up to 100: its blocks. A number is in a range
+   exactly when one of its starts is one of the range's blocks, and then only one is. A listing holds these, each
+   grouped with need - 1 ordinary pairs, so that a number alone shows nothing:
+
+                 "40 to 50"                          "43 looking for 40 to 50"
+     own         nothing                             the starts of 43, as WANTED
+     starts      the starts of 40, as SAID           the starts of 40, as SAID
+                 and as WANTED
+     blocks      the blocks of 40 to 50, as SAID     the blocks of 40 to 50, as WANTED
+
+   Each side's own and starts are compared with the other's blocks. SAID and WANTED are part of what is hashed, and say
+   what kind of range the blocks belong to, so that only these meet:
+     two plain ranges              one starts inside the other, which is when they overlap
+     a plain one and a both-ways   the same, with the range that is looked for. Whoever only says an age accepts anyone
+     two both-ways                 own among blocks. This must be so in both directions, so it is kept apart from starts
+   The blocks are blinded with a secret of their own, because a range always has one block that is also one of its starts.
+
+   All listings have the same number of points, whatever they describe and whether or not they have a number: the rest are random.
+   The step that shows which pairs are shared carries proofs (RFC 9497, verifiable mode) that the answer was made with the secrets behind the listing.
 --------------------------------------------------------------------------- */
 const Blind = (() => {
-  const TAG = 8, P = V.ristretto255.Point, VO = V.ristretto255_oprf.voprf, enc = new TextEncoder(), DST = 'dsociety-curiosity/1 pairs'
+  const TAG = 6, LEVELS = 6, FILL = 11, P = V.ristretto255.Point, VO = V.ristretto255_oprf.voprf, enc = new TextEncoder(), DST = 'dsociety-curiosity/3 pairs'
   const pause = () => new Promise(r => setTimeout(r)), PIECE = 11
   const choose = (n, k) => { let r = 1; for (let i = 0; i < k; i++) r = r * (n - i) / (i + 1); return n < k ? 0 : Math.round(r) }
-  const size = need => choose(Pairs.LIMIT, need)
+  // How many points there are of each kind. With three pairs needed there would be too many for ranges, so there are none.
+  const ranged = need => need < 3, shape = need => { const g = ranged(need) ? choose(Pairs.LIMIT - 1, need - 1) : 0; return { words: choose(Pairs.LIMIT, need), own: g * LEVELS, starts: g * LEVELS * 2, blocks: g * FILL } }
+  const size = need => Object.values(shape(need)).reduce((a, b) => a + b)
+  const cut = (list, need) => { let at = 0; return Object.fromEntries(Object.entries(shape(need)).map(([k, n]) => [k, list.slice(at, at += n)])) }
   // The groups of `need` out of n, always in the same order.
   const groups = (n, need) => { const out = [], go = (from, g) => { if (g.length === need) { out.push(g); return } for (let i = from; i < n; i++) go(i + 1, [...g, i]) }; go(0, []); return out }
-  // How many pairs are shared, from how many groups are. -1 if no number of pairs gives that.
-  const pairsFor = (hits, need) => { if (!hits) return 0; for (let s = need; s <= Pairs.LIMIT; s++) if (choose(s, need) === hits) return s; return -1 }
 
-  const hash = (ids, need) => V.ristretto255_hasher.hashToCurve(enc.encode(JSON.stringify([need, ...[...ids].sort()])), { DST })
-  const random = n => crypto.getRandomValues(new Uint8Array(n))
+  const starts = lo => Array.from({ length: LEVELS }, (_, l) => [l, Math.floor(lo / 2 ** l)])
+  const blocks = (lo, hi) => { const out = []; while (lo <= hi) { let l = 0; while (l < LEVELS - 1 && lo % 2 ** (l + 1) === 0 && lo + 2 ** (l + 1) - 1 <= hi) l++; out.push([l, lo / 2 ** l]); lo += 2 ** l } return out }
+
+  const hash = x => V.ristretto255_hasher.hashToCurve(enc.encode(JSON.stringify(x)), { DST })
+  const random = n => crypto.getRandomValues(new Uint8Array(n)), filler = () => V.ristretto255_hasher.hashToCurve(random(64), { DST: DST + ' filler' })
   // Evenly spread whole numbers below n, for the shuffle.
   const below = n => { const top = Math.floor(65536 / n) * n; for (;;) { const x = new DataView(random(2).buffer).getUint16(0); if (x < top) return x % n } }
   const join = (list, n = 32) => { const out = new Uint8Array(list.length * n); list.forEach((p, i) => out.set(p, i * n)); return out }
@@ -531,35 +602,63 @@ const Blind = (() => {
     for (let i = 0; i < u8.length; i += 32) { const b = u8.slice(i, i + 32), h = hex(b); if (seen.has(h)) throw new Error('That listing repeats a point.'); seen.add(h); list.push(b) }
     return list
   }
-  const tag = p => hex(p.subarray(0, TAG))
-  // An answer: enough of each point to compare it by, in an order that says nothing.
-  const tagsOf = list => join(list.map(p => p.slice(0, TAG)).sort((a, b) => { for (let i = 0; i < TAG; i++) if (a[i] !== b[i]) return a[i] - b[i]; return 0 }), TAG)
-  const readTags = (u8, need) => { const out = new Set(); if (u8.length === size(need) * TAG) for (let i = 0; i < u8.length; i += TAG) out.add(hex(u8.subarray(i, i + TAG))); if (out.size !== size(need)) throw new Error('That answer has the wrong number of points.'); return out }
+  const tag = p => hex(p.subarray(0, TAG)), less = (a, b) => { for (let i = 0; i < TAG; i++) if (a[i] !== b[i]) return a[i] - b[i]; return 0 }
+  // An answer: enough of each point to compare it by. Each kind is sorted by itself, which is an order that says nothing.
+  const tagsOf = (list, need) => join(Object.values(cut(list, need)).flatMap(part => part.map(p => p.slice(0, TAG)).sort(less)), TAG)
+  const readTags = (u8, need) => { const all = []; if (u8.length === size(need) * TAG) for (let i = 0; i < u8.length; i += TAG) all.push(hex(u8.subarray(i, i + TAG))); if (new Set(all).size !== size(need)) throw new Error('That answer has the wrong number of points.'); return Object.fromEntries(Object.entries(cut(all, need)).map(([k, l]) => [k, new Set(l)])) }
   const point = b => { let p; try { p = P.fromBytes(b) } catch { p = null } if (!p || p.equals(P.ZERO)) throw new Error('That listing has a point that is not one.'); return p }
   const times = async (points, a) => { const s = P.Fn.fromBytes(a), out = []; for (let i = 0; i < points.length; i++) { out.push(points[i].multiply(s).toBytes()); if (i % PIECE === PIECE - 1) await pause() } return out }
 
+  // What matched, by kind. mine: one side's points. has: whether a point is among the other side's of a kind.
+  const KINDS = [['words', 'words'], ['own', 'blocks'], ['blocks', 'own'], ['starts', 'blocks'], ['blocks', 'starts']]
+  // Two that go both ways must match both ways. For any others, once is enough.
+  const fit = ([, own, wanted, starts, blocks]) => !!(starts || blocks || (own && wanted))
+  // How many pairs that is. -1 if no two honest lists give it.
+  const pairsFor = (h, need) => {
+    const [words, ...rest] = h, any = rest.some(Boolean); let s = 0
+    if (words) { s = need; while (s <= Pairs.LIMIT && choose(s, need) !== words) s++; if (s > Pairs.LIMIT) return -1 } else if (any) s = need - 1
+    if (rest.some(x => x && x !== choose(s, need - 1)) || ((h[1] || h[2]) && (h[3] || h[4]))) return -1
+    return fit(h) ? s + 1 : words ? s : 0
+  }
+
   return {
-    size, pairsFor, choose, hex, join, parse, tag, tagsOf, readTags,
-    // A new secret, and the pairs hidden under it. order says which group each point stands for, and never leaves this browser.
-    async list (ids, need) {
-      if (ids.length < need) throw new Error('Add at least ' + need + ' pairs first.'); if (ids.length > Pairs.LIMIT) throw new Error('A listing holds up to ' + Pairs.LIMIT + ' pairs.')
-      const { secretKey: a, publicKey: k } = VO.generateKeyPair(), of = groups(ids.length, need), all = of.map((g, i) => ({ i, p: () => hash(g.map(x => ids[x]), need) }))
-      while (all.length < size(need)) all.push({ i: -1, p: () => V.ristretto255_hasher.hashToCurve(random(64), { DST: DST + ' filler' }) })
-      for (let i = all.length - 1; i > 0; i--) { const j = below(i + 1); [all[i], all[j]] = [all[j], all[i]] }
-      const points = []; for (const x of all) { points.push(x.p()); if (points.length % PIECE === 0) await pause() }
-      return { a, k, pts: join(await times(points, a)), order: all.map(x => x.i) }
+    size, pairsFor, choose, hex, join, parse, tagsOf, readTags, ranged, cut, starts, blocks,
+    // Two new secrets, and the pairs hidden under them. ids: the ordinary pairs. range: { name, lo, hi, is } or null, where is, the number of one's own, can be missing.
+    // order says which group each point stands for, and never leaves this browser.
+    async list (ids, need, range = null) {
+      if (ids.length + (range ? 1 : 0) < need) throw new Error('Add at least ' + need + ' pairs first.'); if (ids.length + (range ? 1 : 0) > Pairs.LIMIT) throw new Error('A listing holds up to ' + Pairs.LIMIT + ' pairs.'); if (range && !ranged(need)) throw new Error('That Node does not compare numbers.')
+      const one = VO.generateKeyPair(), two = VO.generateKeyPair(), want = shape(need), order = [], pts = [], name = g => g.map(x => ids[x]).sort()
+      const near = range ? groups(ids.length, need - 1) : [], put = (kind, list) => near.flatMap((g, i) => list.map(([l, n]) => ({ i, x: [kind, range.name, l, n, ...name(g)] }))), both = !!range && range.is !== undefined
+      const kinds = [[groups(ids.length, need).map((g, i) => ({ i, x: [need, ...name(g)] })), want.words, one], 
+        [both ? put('wanted', starts(range.is)) : [], want.own, one], [range ? [...put('said', starts(range.lo)), ...(both ? [] : put('wanted', starts(range.lo)))] : [], want.starts, one], [range ? put(both ? 'wanted' : 'said', blocks(range.lo, range.hi)) : [], want.blocks, two]]
+      for (const [all, n, key] of kinds) {
+        while (all.length < n) all.push({ i: -1 }); for (let i = all.length - 1; i > 0; i--) { const j = below(i + 1); [all[i], all[j]] = [all[j], all[i]] }
+        // A random point is as random without the secret as with it.
+        const s = P.Fn.fromBytes(key.secretKey); for (const x of all) { pts.push((x.i < 0 ? filler() : hash(x.x).multiply(s)).toBytes()); order.push(x.i); if (pts.length % PIECE === 0) await pause() }
+      }
+      return { a: one.secretKey, k: one.publicKey, a2: two.secretKey, k2: two.publicKey, pts: join(pts), order }
     },
-    // The other side's points times this side's secret, in their order.
-    double: async (a, pts, need) => times(parse(pts, need).map(point), a),
-    // The same, with a proof that a is the secret behind k.
-    prove: async (a, k, pts, need) => { const list = parse(pts, need); list.forEach(point); await pause(); const { evaluated, proof } = VO.blindEvaluateBatch(a, k, list); return { list: evaluated, proof } },
-    // True if `list` is `pts` times the secret behind k.
-    async proven (k, pts, need, list, proof) {
-      const mine = parse(pts, need), one = P.Fn.toBytes(1n); await pause()
-      try { VO.finalizeBatch(mine.map((b, i) => ({ input: b, blind: one, evaluated: list[i], blinded: b })), k, proof); return true } catch { return false }
+    // The other side's points times this side's secrets, in their order. Their own and starts meet this side's blocks, so they get the secret of those, and the other way round.
+    async double (a, a2, pts, need) { const c = cut(parse(pts, need).map(point), need); return [...await times(c.words, a), ...await times([...c.own, ...c.starts], a2), ...await times(c.blocks, a)] },
+    // The same, with proofs that a and a2 are the secrets behind k and k2.
+    async prove (a, k, a2, k2, pts, need) {
+      const list = parse(pts, need); list.forEach(point); const c = cut(list, need); await pause(); const x = VO.blindEvaluateBatch(a, k, [...c.words, ...c.blocks]); await pause(); const s = [...c.own, ...c.starts], y = s.length ? VO.blindEvaluateBatch(a2, k2, s) : { evaluated: [], proof: new Uint8Array(64) }
+      return { list: [...x.evaluated.slice(0, c.words.length), ...y.evaluated, ...x.evaluated.slice(c.words.length)], proof: join([x.proof, y.proof], 64) }
     },
-    // Which pairs the matching groups are made of. at: the places in this side's own listing that matched.
-    named (at, order, count, need) { const of = groups(count, need), out = new Set(); for (const p of at) { if (order[p] < 0) return null; of[order[p]].forEach(x => out.add(x)) } return [...out].sort((a, b) => a - b) }
+    // True if `list` is `pts` times the secrets behind k and k2.
+    async proven (k, k2, pts, need, list, proof) {
+      const one = P.Fn.toBytes(1n), c = cut(parse(pts, need), need), d = cut(list, need), ok = (k, a, b, p) => VO.finalizeBatch(a.map((x, i) => ({ input: x, blind: one, evaluated: b[i], blinded: x })), k, p)
+      try { if (proof.length !== 128) return false; await pause(); ok(k, [...c.words, ...c.blocks], [...d.words, ...d.blocks], proof.slice(0, 64)); await pause(); if (c.starts.length) ok(k2, [...c.own, ...c.starts], [...d.own, ...d.starts], proof.slice(64)); return true } catch { return false }
+    },
+    // How many pairs are shared. mine: what double() gave. tags: what readTags() gave of theirs.
+    count (mine, tags, need) { const m = cut(mine, need); return pairsFor(KINDS.map(([a, b]) => m[a].filter(p => tags[b].has(tag(p))).length), need) },
+    // Which ordinary pairs are shared, and whether the numbers fit. list: this side's own points times their secrets, in this side's order. null if that points at filler.
+    named (list, mine, order, count, need) {
+      const m = cut(mine, need), has = Object.fromEntries(Object.entries(m).map(([k, l]) => [k, new Set(l.map(hex))])), l = cut(list, need), o = cut(order, need), at = KINDS.map(([a, b]) => l[a].flatMap((p, i) => has[b].has(hex(p)) ? [o[a][i]] : []))
+      if (at.flat().some(i => i < 0)) return null
+      const range = fit(at.map(x => x.length)), all = groups(count, need), near = groups(count, need - 1), out = new Set(at[0].flatMap(i => all[i])); if (range) at.slice(1).flat().forEach(i => near[i].forEach(x => out.add(x)))
+      return { pairs: [...out].sort((a, b) => a - b), range }
+    }
   }
 })()
 
@@ -573,8 +672,8 @@ const Blind = (() => {
    - A message is taken only between two that have both been curious.
 --------------------------------------------------------------------------- */
 const CuriosityNode = ({ store, verify, now = () => Date.now(), settings = {} }) => {
-  const V1 = 'dsociety-curiosity/1', S = { name: 'Curiosity Node', about: '', need: 2, days: 30, max: 500, code: '', sealedOnly: false, ...settings }, DAY = 864e5
-  const LIMIT = 12, SIZE = { 1: 12, 2: 66, 3: 220 }[S.need], KINDS = ['person', 'group', 'place', 'animal', 'agent', 'other']
+  const V1 = 'dsociety-curiosity/3', S = { name: 'Curiosity Node', about: '', need: 2, days: 30, max: 500, code: '', sealedOnly: false, ...settings }, DAY = 864e5
+  const LIMIT = 12, SIZE = { 1: 41, 2: 385, 3: 220 }[S.need], LONG = Math.ceil(SIZE * 32 * 4 / 3), KINDS = ['person', 'group', 'place', 'animal', 'agent', 'other']
   class Refused extends Error { constructor (code, msg) { super(msg); this.code = code } }
   const no = (code, msg) => { throw new Refused(code, msg) }, str = (x, n) => typeof x === 'string' && x.length <= n, key = x => typeof x === 'string' && /^[\w-]{43}$/.test(x), nat = x => Number.isSafeInteger(x) && x >= 0
   const only = (o, keys) => { if (!o || typeof o !== 'object' || Array.isArray(o) || Object.keys(o).some(k => !keys.includes(k))) no('bad', 'That request is not one this Node knows.'); return o }
@@ -592,7 +691,7 @@ const CuriosityNode = ({ store, verify, now = () => Date.now(), settings = {} })
   const clear = (id, which) => { const b = boxes.get(id) || [], left = b.filter(l => !which(l)); if (left.length === b.length) return; for (const l of b) if (which(l)) store.put('letter', nameOf(l)); if (left.length) boxes.set(id, left); else boxes.delete(id) }
 
   const forms = {
-    listing: l => V1 + ' listing\n' + JSON.stringify([l.id, l.kem, l.k, l.need, l.rev, l.until, l.pts, l.card]),
+    listing: l => V1 + ' listing\n' + JSON.stringify([l.id, l.kem, l.k, l.k2, l.need, l.rev, l.until, l.pts, l.card]),
     letter: l => V1 + ' letter\n' + JSON.stringify([l.t, l.from, l.to, l.revs, l.box]),
     ask: (op, a) => V1 + ' ' + op + '\n' + JSON.stringify([a.id, a.at, a.after ?? 0])
   }
@@ -607,6 +706,8 @@ const CuriosityNode = ({ store, verify, now = () => Date.now(), settings = {} })
     for (const k of [...pairs.keys()]) if (k.includes(id)) keep('pair', pairs, k)
     if (tell) keep('gone', gone, id, { seq: ++seq, at: now() })
   }
+  // Listings made for an earlier version, or for another number of pairs, cannot be compared any more. Their owners list again, by themselves, when they next come by.
+  for (const [id, { l }] of [...listings]) if (l.need !== S.need || l.pts.length !== LONG || !key(l.k2)) remove(id, false)
   const sweep = () => { const t = now(); for (const [id, x] of listings) if (Date.parse(x.l.until) < t) remove(id); for (const [id, g] of gone) if (t - g.at > (S.days + 2) * DAY) keep('gone', gone, id) }
 
   const ops = {
@@ -614,8 +715,8 @@ const CuriosityNode = ({ store, verify, now = () => Date.now(), settings = {} })
 
     list (a) {
       const { l, code } = only(a, ['l', 'code'])
-      only(l, ['id', 'kem', 'k', 'need', 'rev', 'until', 'pts', 'card', 'sig'])
-      if (!key(l.id) || !key(l.kem) || !key(l.k) || l.need !== S.need || !nat(l.rev) || l.rev < 1 || !str(l.until, 30) || !(Date.parse(l.until) > now()) || Date.parse(l.until) > now() + (S.days + 1) * DAY || !str(l.pts, 1e5) || l.pts.length !== Math.ceil(SIZE * 32 * 4 / 3) || !/^[\w-]+$/.test(l.pts) || !cardOk(l.card)) no('bad', 'That listing is not one this Node can take.')
+      only(l, ['id', 'kem', 'k', 'k2', 'need', 'rev', 'until', 'pts', 'card', 'sig'])
+      if (!key(l.id) || !key(l.kem) || !key(l.k) || !key(l.k2) || l.need !== S.need || !nat(l.rev) || l.rev < 1 || !str(l.until, 30) || !(Date.parse(l.until) > now()) || Date.parse(l.until) > now() + (S.days + 1) * DAY || !str(l.pts, 1e5) || l.pts.length !== LONG || !/^[\w-]+$/.test(l.pts) || !cardOk(l.card)) no('bad', 'That listing is not one this Node can take.')
       if (l.card && S.sealedOnly) no('sealed', 'This Node takes sealed listings only.')
       signed(l.sig, forms.listing(l), l.id)
       const was = listings.get(l.id)
@@ -624,7 +725,7 @@ const CuriosityNode = ({ store, verify, now = () => Date.now(), settings = {} })
         if (gone.has(l.id)) no('gone', 'That listing was withdrawn.')
         if (listings.size >= S.max) no('full', 'This Node is full.')
       } else if (l.rev < was.l.rev) no('stale', 'There is a newer version of that listing.')
-      else if (l.rev === was.l.rev) { if (l.pts !== was.l.pts || l.k !== was.l.k) no('stale', 'There is already another listing with that number.'); keep('listing', listings, l.id, { seq: was.seq, l }); return { ok: true } }
+      else if (l.rev === was.l.rev) { if (l.pts !== was.l.pts || l.k !== was.l.k || l.k2 !== was.l.k2) no('stale', 'There is already another listing with that number.'); keep('listing', listings, l.id, { seq: was.seq, l }); return { ok: true } }
       // New pairs: what was worked out with the old ones no longer counts. Two that have met stay met.
       for (const [k, p] of [...pairs]) if (k.includes(l.id)) keep('pair', pairs, k, p.met ? { met: true, wait: {}, done: '' } : undefined)
       for (const id of [...boxes.keys()]) clear(id, x => x.t === 'answer' && (id === l.id || x.from === l.id))
@@ -674,7 +775,7 @@ const CuriosityNode = ({ store, verify, now = () => Date.now(), settings = {} })
    call(op, body) speaks to the Node. save(fn) changes the stored being and gives back what it now is.
 --------------------------------------------------------------------------- */
 const Seek = (() => {
-  const { enc, dec, b64u, unb64u } = Bytes, { ed25519, x25519 } = V, V1 = 'dsociety-curiosity/1', MOST = 1000, TALK = 2000
+  const { enc, dec, b64u, unb64u } = Bytes, { ed25519, x25519 } = V, V1 = 'dsociety-curiosity/3', FORM = 3, MOST = 1000, TALK = 2000
   const rand = n => crypto.getRandomValues(new Uint8Array(n)), hpke = new V.CipherSuite({ kem: new V.DhkemX25519HkdfSha256(), kdf: new V.HkdfSha256(), aead: new V.Aes256Gcm() })
   const buf = u => u.buffer.slice(u.byteOffset, u.byteOffset + u.byteLength), INFO = buf(enc.encode(V1 + ' letter'))
   const verify = (sig, text, id) => { try { return ed25519.verify(unb64u(sig), enc.encode(text), unb64u(id), { zip215: false }) } catch { return false } }
@@ -684,7 +785,7 @@ const Seek = (() => {
 
   // --- letters ---
   // Filled up to a round size, so that its length does not say what is in it.
-  const pack = o => { const j = enc.encode(JSON.stringify(o)), out = new Uint8Array(Math.ceil((j.length + 4) / 1024) * 1024); new DataView(out.buffer).setUint32(0, j.length); out.set(j, 4); return out }
+  const pack = o => { const j = enc.encode(JSON.stringify(o)), step = o.t === 'answer' ? 256 : 1024, out = new Uint8Array(Math.ceil((j.length + 4) / step) * step); new DataView(out.buffer).setUint32(0, j.length); out.set(j, 4); return out }
   const unpack = u => { const n = new DataView(u.buffer, u.byteOffset, u.length).getUint32(0); if (n + 4 > u.length) throw new Error('malformed'); return JSON.parse(dec.decode(u.subarray(4, 4 + n))) }
   const bind = (t, from, to, revs) => buf(enc.encode(JSON.stringify([V1, t, from, to, revs])))
   const write = async (L, t, to, body) => {
@@ -702,28 +803,31 @@ const Seek = (() => {
   const ask = (L, op, after) => { const a = { id: L.id, at: Date.now(), after }; a.sig = sign(L, forms.ask(op, a)); return a }
 
   // --- listings ---
-  const publicOf = L => { const l = { id: L.id, kem: L.kem, k: L.k, need: L.need, rev: L.rev, until: L.until, pts: L.pts, card: L.card }; l.sig = sign(L, forms.listing(l)); return l }
+  const publicOf = L => { const l = { id: L.id, kem: L.kem, k: L.k, k2: L.k2, need: L.need, rev: L.rev, until: L.until, pts: L.pts, card: L.card }; l.sig = sign(L, forms.listing(l)); return l }
   // A listing from the Node is believed only if it signed itself. Its points are checked when they are used.
   const sound = (l, need) => !!l && l.need === need && typeof l.pts === 'string' && Number.isSafeInteger(l.rev) && verify(l.sig, forms.listing(l), l.id)
   const cardOf = b => b.open && b.kind !== 'person' ? { name: Pairs.tidy(b.name, 60), kind: b.kind, about: Pairs.tidy(b.about || '', 280), link: /^https:\/\/\S+$/.test(b.link || '') ? b.link.slice(0, 200) : '', pairs: Pairs.of(b.rows).slice(0, Pairs.LIMIT).map(p => [p.key, p.value]) } : null
   const until = days => new Date(Date.now() + days * 864e5).toISOString()
-  // The pairs as they are now, under a new secret. The number it goes by, and whom it has met, stay if it was listed before.
+  const wordsOf = ids => ids.filter(p => !p.range).map(p => p.id)          // the ordinary pairs, in the order that Blind counts them in
+  // The pairs as they are now, under new secrets. The number it goes by, and whom it has met, stay if it was listed before.
   // Once it has run out, or was withdrawn, it is a new one, and those it had met can only be read about.
   const prepare = async (being, node, info) => {
-    const old = being.listing, was = old && old.node === node && !old.over && Date.parse(old.until) > Date.now() ? old : null, met = old && !was ? Object.fromEntries(Object.entries(old.peers).filter(([, p]) => p.met).map(([id, p]) => [id, { ...p, gone: true }])) : {}, ids = Pairs.of(being.rows), { a, k, pts, order } = await Blind.list(ids.map(p => p.id), info.need), sg = was ? null : rand(32), km = was ? null : rand(32)
-    const L = { ...(was || { node, id: b64u(ed25519.getPublicKey(sg)), sign: b64u(sg), kem: b64u(x25519.getPublicKey(km)), kemSeed: b64u(km), rev: 0, made: new Date().toISOString(), got: 0, peers: met }), name: info.name, need: info.need, days: info.days, a: b64u(a), k: b64u(k), pts: b64u(pts), order, ids, fed: 0, until: until(info.days), card: cardOf(being), at: null }
+    const old = being.listing, was = old && old.node === node && !old.over && Date.parse(old.until) > Date.now() ? old : null, met = old && !was ? Object.fromEntries(Object.entries(old.peers).filter(([, p]) => p.met).map(([id, p]) => [id, { ...p, gone: true }])) : {}, ids = Pairs.of(being.rows), wrong = Pairs.problem(ids); if (wrong) throw new Error(wrong)
+    const { a, k, a2, k2, pts, order } = await Blind.list(wordsOf(ids), info.need, (ids.find(p => p.range) || {}).range)
+    const sg = was ? null : rand(32), km = was ? null : rand(32)
+    const L = { ...(was || { node, id: b64u(ed25519.getPublicKey(sg)), sign: b64u(sg), kem: b64u(x25519.getPublicKey(km)), kemSeed: b64u(km), rev: 0, made: new Date().toISOString(), got: 0, peers: met }), name: info.name, need: info.need, days: info.days, form: FORM, a: b64u(a), k: b64u(k), a2: b64u(a2), k2: b64u(k2), pts: b64u(pts), order, ids, fed: 0, until: until(info.days), card: cardOf(being), at: null }
     L.rev++; L.peers = Object.fromEntries(Object.entries(L.peers).filter(([, p]) => p.met).map(([id, p]) => [id, p.gone ? p : { ...p, rev: 0 }])); return L
   }
   const put = (L, call, code) => call('list', { l: publicOf(L), ...(code ? { code } : {}) })
 
   // Which of these pairs an open card has too.
-  const sharedWith = (ids, card) => { const theirs = new Set(card.pairs.map(p => Pairs.plain(p[0]) + '=' + Pairs.plain(p[1]))); return ids.filter(p => theirs.has(p.id)).map(p => p.id) }
+  const sharedWith = (ids, card) => Pairs.shared(ids, Pairs.of(card.pairs.map(([k, v]) => ({ k, v })))).map(p => p.id)
 
   // --- the exchange ---
   const tags = new Map()          // the other sides' points times this side's secret, for as long as the page is open
   const theirs = async (L, l) => {
     const k = L.id + L.rev + ' ' + l.id + l.rev; let t = tags.get(k)
-    if (!t) { t = (await Blind.double(unb64u(L.a), unb64u(l.pts), L.need)); if (tags.size > 400) tags.clear(); tags.set(k, t) }
+    if (!t) { t = (await Blind.double(unb64u(L.a), unb64u(L.a2), unb64u(l.pts), L.need)); if (tags.size > 400) tags.clear(); tags.set(k, t) }
     return t
   }
   const fetchListing = async (L, call, id) => { const { l } = await call('listing', { id }); if (!sound(l, L.need) || l.id !== id) throw new Error('That listing is not signed as it should be.'); return l }
@@ -741,7 +845,7 @@ const Seek = (() => {
         const p = L.peers[l.id]; if ((p && p.rev === l.rev && !p.gone) || (!p && Object.keys(L.peers).length + found.length >= MOST) || !sound(l, L.need)) continue
         tick('Comparing with ' + ++seen)
         let mine; try { mine = await theirs(L, l) } catch { continue }          // points that are not points
-        mail.push(await write(L, 'answer', l, { t: 'answer', kind: get().kind, tags: b64u(Blind.tagsOf(mine)) }))
+        mail.push(await write(L, 'answer', l, { t: 'answer', kind: get().kind, tags: b64u(Blind.tagsOf(mine, L.need)) }))
         found.push([l.id, { rev: l.rev, card: l.card, shared: l.card ? sharedWith(L.ids, l.card) : undefined }])
       }
       if (mail.length) {
@@ -769,7 +873,7 @@ const Seek = (() => {
   const take = async (L, m, o, call) => {
     if (m.t === 'answer') {
       const p = L.peers[m.from]; if (!p || m.revs[1] !== L.rev || m.revs[0] !== p.rev) return null
-      let n = -1; try { const got = Blind.readTags(unb64u(o.tags), L.need), t = await theirs(L, await fetchListing(L, call, m.from)); n = Blind.pairsFor(t.filter(x => got.has(Blind.tag(x))).length, L.need) } catch (e) { if (quiet(e)) throw e }
+      let n = -1; try { const got = Blind.readTags(unb64u(o.tags), L.need), t = await theirs(L, await fetchListing(L, call, m.from)); n = Blind.count(t, got, L.need) } catch (e) { if (quiet(e)) throw e }
       const kind = ['person', 'group', 'place', 'animal', 'agent', 'other'].includes(o.kind) ? o.kind : 'other'
       return p => { p.n = n; p.kind = kind }
     }
@@ -778,18 +882,18 @@ const Seek = (() => {
       if (m.revs[1] === L.rev) {
         const l = await fetchListing(L, call, m.from).catch(e => { if (quiet(e)) return null; throw e })
         if (l && l.rev === m.revs[0]) try {
-          const list = Blind.parse(unb64u(o.pts), L.need); bad = !await Blind.proven(unb64u(l.k), unb64u(L.pts), L.need, list, unb64u(o.proof))
-          if (!bad) { const t = new Set((await theirs(L, l)).map(Blind.hex)), at = list.map((x, i) => t.has(Blind.hex(x)) ? i : -1).filter(i => i >= 0), names = Blind.named(at, L.order, L.ids.length, L.need); if (names) shared = names.map(i => L.ids[i].id); else bad = true }
+          const list = Blind.parse(unb64u(o.pts), L.need); bad = !await Blind.proven(unb64u(l.k), unb64u(l.k2), unb64u(L.pts), L.need, list, unb64u(o.proof))
+          if (!bad) { const w = wordsOf(L.ids), names = Blind.named(list, await theirs(L, l), L.order, w.length, L.need); if (names) shared = [...names.pairs.map(i => w[i]), ...(names.range ? [L.ids.find(p => p.range).id] : [])]; else bad = true }
         } catch { bad = true }
       }
-      return p => { if (bad) { p.bad = true; return } p.met = p.met || new Date().toISOString(); p.kind = p.kind || 'other'; if (shared) { p.shared = shared; p.words = L.ids.filter(x => shared.includes(x.id)).map(x => [x.key, x.value]) } p.talk = p.talk || []; p.fresh = (p.fresh || 0) + 1 }
+      return p => { if (bad) { p.bad = true; return } p.met = p.met || new Date().toISOString(); p.kind = p.kind || 'other'; if (shared) { p.shared = shared; p.words = L.ids.filter(x => shared.includes(x.id)).map(x => [x.key, Pairs.label(x)]) } p.talk = p.talk || []; p.fresh = (p.fresh || 0) + 1 }
     }
     if (m.t === 'say' && typeof o.text === 'string') return p => { if (!p.met || p.bad || (p.last || 0) >= m.seq) return; p.last = m.seq; (p.talk = p.talk || []).push({ text: o.text.slice(0, TALK), at: new Date().toISOString() }); p.fresh = (p.fresh || 0) + 1 }
     return null
   }
   // Tells the Node that this being is curious about that one, with what the other side needs to see which pairs are shared. The Node holds it until they are curious too.
   const curious = async ({ get, save, call, sent = () => {} }, id) => {
-    const L = get().listing, l = await fetchListing(L, call, id), { list, proof } = await Blind.prove(unb64u(L.a), unb64u(L.k), unb64u(l.pts), L.need)
+    const L = get().listing, l = await fetchListing(L, call, id), { list, proof } = await Blind.prove(unb64u(L.a), unb64u(L.k), unb64u(L.a2), unb64u(L.k2), unb64u(l.pts), L.need)
     const m = await write(L, 'curious', l, { t: 'curious', pts: b64u(Blind.join(list)), proof: b64u(proof) }), r = await call('letter', m); sent('curious', m)
     await save(b => { const p = b.listing.peers[id]; if (p) p.asked = new Date().toISOString() }); return r.passed
   }
@@ -805,7 +909,7 @@ const Seek = (() => {
     await save(b => { const p = b.listing.peers[id]; if (p) (p.talk = p.talk || []).push({ me: true, text, at: new Date().toISOString() }) })
   }
   const withdraw = async (L, call) => { try { await call('withdraw', ask(L, 'withdraw', 0)) } catch (e) { if (e.code !== 'unlisted') throw e } }
-  return { prepare, put, publicOf, cardOf, sync, curious, say, withdraw, restore, sharedWith, verify, Stop, TALK }
+  return { prepare, put, publicOf, cardOf, sync, curious, say, withdraw, restore, sharedWith, verify, Stop, TALK, FORM, NAME: V1 }
 })()
 
 /* ---------------------------------------------------------------------------
@@ -822,13 +926,15 @@ const Practice = (() => {
     { kind: 'person', take: 1, warm: true, rows: [['value', 'loyalty'], ['interest', 'painting'], ['language', 'Portuguese']] },
     { kind: 'person', take: 0, warm: true, rows: [['value', 'freedom'], ['music', 'jazz, blues'], ['interest', 'travel']] }
   ]
+  // A number or range of their own that fits the reader's: 42 to 45 for 40 to 50, and 43 looking for 39 to 48 for 44 looking for 40 to 50.
+  const near = (g, person) => { const w = g.hi - g.lo; if (g.is !== undefined && person) return `${Math.floor(g.lo + w * .3)} ${g.unit} looking for ${Math.max(0, g.is - 5)} to ${g.is + 4} ${g.unit}`; return (w ? Math.floor(g.lo + w * .2) + ' to ' + Math.floor(g.lo + w * .5) : Math.max(0, g.lo - 3) + ' to ' + (g.lo + 2)) + ' ' + g.unit }
   let node = null, crowd = []
   const call = async (op, body) => { if (!node) throw Object.assign(new Error('Practice ended when the page closed.'), { code: 'unlisted' }); await new Promise(r => setTimeout(r)); return JSON.parse(JSON.stringify(node.ops[op](JSON.parse(JSON.stringify(body ?? {}))))) }
   const start = async pairs => {
     node = CuriosityNode({ store: { all: () => [], put: () => {} }, verify: Seek.verify, settings: { name: 'Practice Node' } }); crowd = []
     for (const c of CROWD) {
       const n = c.take < 1 ? Math.max(2, Math.round(pairs.length * c.take)) * (c.take > 0) : c.take, from = c.open ? pairs.slice(-n) : pairs.slice(0, n)
-      let b = { ...c, name: c.name || '', link: '', rows: [...from.map(p => ({ k: p.key, v: p.value })), ...c.rows.map(([k, v]) => ({ k, v }))], listing: null }
+      let b = { ...c, name: c.name || '', link: '', rows: [...from.map(p => ({ k: p.key, v: p.range ? near(p.range, !c.open) : p.value })), ...c.rows.map(([k, v]) => ({ k, v }))], listing: null }
       const x = { warm: c.warm, get: () => b, save: async fn => { b = structuredClone(b); fn(b); return b }, call, skip: id => crowd.some(y => y.get().listing.id === id) }
       const L = await Seek.prepare(b, 'practice', node.ops.info()); await Seek.put(L, call); b = { ...b, listing: L }; crowd.push(x)
     }
@@ -885,7 +991,7 @@ const Curiosity = (() => {
     skill: ['teaching', 'carpentry', 'first aid', 'sewing', 'programming', 'writing', 'repairs', 'design', 'facilitation', 'translation'],
     music: ['jazz', 'folk', 'classical', 'blues', 'electronic', 'choral', 'hip hop', 'rock'],
     cause: ['climate', 'housing', 'literacy', 'animal welfare', 'accessibility', 'open source', 'food security', 'repair'],
-    language: [], place: []
+    language: [], place: [], age: []
   }
   const START = { person: ['value', 'interest', 'looking for'], group: ['value', 'interest', 'place'], place: ['place', 'interest'], animal: ['value', 'place'], agent: ['value', 'skill', 'curious about'], other: ['value', 'interest'] }
   let host = null, at = null, who = null, hint = null          // at: the being that is open. who: the one it is talking with. hint: a Node's address that came with a link
@@ -900,6 +1006,13 @@ const Curiosity = (() => {
     if (node === 'practice') return Practice.call(op, body)
     const src = host.courier(); if (!src) throw new Error('This preview cannot connect to a Node. Open www.dsociety.io/curiosity, or use the practice Node.')
     return Courier.send(src, node + '/curiosity/1/' + op, body === undefined ? '' : JSON.stringify(body))
+  }
+  // Asks a Node what it is, and goes no further with one that speaks another version.
+  const meet = async node => {
+    const info = await call(node)('info'); if (!info || !/^dsociety-curiosity\/\d+$/.test(info.v)) throw new Error('There is no Curiosity Node at that address.')
+    if (info.v !== Seek.NAME) throw new Error(+info.v.split('/')[1] < Seek.FORM ? 'That Node runs an older version of Curiosity. Whoever runs it can download the new one from www.dsociety.io/curiosity.' : 'That Node runs a newer version of Curiosity than this page. Reload the page.')
+    if (![1, 2, 3].includes(info.need) || info.pairs !== Pairs.LIMIT || !(info.days >= 1 && info.days <= 30)) throw new Error('That Node has settings this page does not know.')
+    info.name = Pairs.tidy(String(info.name), 60) || 'Curiosity Node'; return info
   }
   const address = s => {
     s = s.trim().replace(/\/+$/, ''); if (!s) throw new Error('Enter the address of a Curiosity Node, or use the practice Node.')
@@ -920,6 +1033,7 @@ const Curiosity = (() => {
     try {
       await alone(id, async () => {
         const x = side(id)
+        if (being(id).listing.form !== Seek.FORM) { await meet(being(id).listing.node); await Seek.restore(x) }          // listed with an earlier version, by this page
         try { await Seek.sync(x) } catch (e) { if (e.code !== 'unlisted') throw e; await Seek.restore(x); await Seek.sync(x) }
         if (being(id).listing.node === 'practice') { await Practice.tend(x.tick); await Seek.sync(x) }
       })
@@ -946,13 +1060,13 @@ const Curiosity = (() => {
 
   // --- listing ---
   const list = async (id, node) => {
-    await store(id); const b = structuredClone(being(id)), pairs = Pairs.of(b.rows)
-    if (pairs.length > Pairs.LIMIT) throw new Error('A listing holds up to ' + Pairs.LIMIT + ' pairs. This has ' + pairs.length + '.')
+    await store(id); paint(); const b = structuredClone(being(id)), pairs = Pairs.of(b.rows)
+    const wrong = Pairs.problem(pairs); if (wrong) throw new Error(wrong)
     if (busy.has(id)) return; busy.set(id, 'Asking the Node'); paint()
     try {
       if (node === 'practice') { await Practice.start(pairs); await change(id, b => { b.listing = null; b.log = [] }); b.listing = null }
-      const info = await call(node)('info'); if (!info || info.v !== 'dsociety-curiosity/1' || ![1, 2, 3].includes(info.need) || info.pairs !== Pairs.LIMIT || !(info.days >= 1 && info.days <= 30)) throw new Error('There is no Curiosity Node at that address, or it is of another version.')
-      info.name = Pairs.tidy(String(info.name), 60) || 'Curiosity Node'
+      const info = await meet(node), number = pairs.find(p => p.range)
+      if (number && !Blind.ranged(info.need)) throw new Error('That Node asks for three pairs, and does not compare numbers then. Take out ' + number.key + ' ' + number.value + ' to list there.')
       if (pairs.length < info.need) throw new Error('Two beings must share ' + info.need + ' pairs there, so add at least ' + info.need + '.')
       if (b.open && !info.open) throw new Error('That Node takes sealed listings only. Choose Sealed.')
       if (b.open && b.kind !== 'person' && !b.name.trim()) throw new Error('Give it a name first. People see it on an open listing.')
@@ -972,7 +1086,7 @@ const Curiosity = (() => {
       h('div', { class: 'cq-two' },
         h('section', {}, h('h3', {}, icon('lock'), 'Stays in this browser'), h('ul', { class: 'plain' }, (open ? ['Which of your pairs others share, until you are both curious'] : ['The name “' + (b.name || 'no name') + '”', ...L.ids.map(p => p.key + ': ' + p.value)]).map(t => h('li', {}, t)))),
         h('section', {}, h('h3', {}, icon('send'), L.node === 'practice' ? 'Goes to the practice Node, in this page' : 'Leaves this browser'), h('ul', { class: 'plain' }, [open && 'Readable by anyone: its name, description, link and ' + plural(open.pairs.length, 'pair'), Blind.size(L.need) + ' blinded numbers. Every listing has as many, so they do not say how many pairs there are', 'A random number to go by, made for this listing alone', 'The day it runs out, ' + day(l.until), !open && 'Later, sealed to each listing it is compared with: that it is ' + KINDS[b.kind][2].toLowerCase().replace(' ai ', ' AI '), L.node !== 'practice' && 'Your internet address, as with any website'].filter(Boolean).map(t => h('li', {}, t))))),
-      open ? h('p', { class: 'err' }, 'This is an open listing. If any of it says something about a person, go back and choose Person instead.') : h('p', { class: 'muted small' }, 'The Node cannot turn a blinded number back into a pair, or test a guess against one. Someone who lists the same ' + info.need + ' pairs learns that you share them.'),
+      open ? h('p', { class: 'err' }, 'This is an open listing. If any of it says something about a person, go back and choose Person instead.') : h('p', { class: 'muted small' }, 'The Node cannot turn a blinded number back into a pair, or test a guess against one. Someone who lists the same ' + info.need + ' pairs learns that you share them.' + (L.ids.some(p => p.range) ? ' Of a number or range, they learn that it fits theirs.' : '')),
       h('details', {}, h('summary', {}, 'See exactly what is sent'), h('pre', { tabindex: 0 }, JSON.stringify({ ...l, pts: l.pts.slice(0, 172) + '… ' + (l.pts.length - 172) + ' more characters' }, null, 1))),
       code && field('This Node asks for a code', code), err, h('div', { class: 'row end' }, btn('Cancel', null, () => done(null)), h('button', { class: 'b go' }, h('span', {}, 'List it'))))
   })
@@ -990,7 +1104,7 @@ const Curiosity = (() => {
   const count = p => p.met && p.words ? p.words.length : p.card && p.shared ? p.shared.length : p.n || 0, nameOf = p => p.card ? p.card.name : (KINDS[p.kind] || KINDS.other)[2]
   const worth = (p, L) => !p.hidden && !p.bad && (p.met || count(p) >= L.need)
   const words = (b, i, el) => {
-    const row = now(b).rows[i], all = WORDS[Object.keys(WORDS).find(k => Pairs.plain(k) === Pairs.plain(row.k))] || []; if (!all.length) return toast('There are no suggestions for that key. Write your own.')
+    const row = now(b).rows[i], all = WORDS[Object.keys(WORDS).find(k => Pairs.plain(k) === Pairs.plain(row.k))] || []; if (!all.length) return toast(Pairs.plain(row.k) === 'age' ? 'Write a number, such as 43. What you look for, such as 40 to 50, goes below it.' : 'There are no suggestions for that key. Write your own.')
     const has = v => now(b).rows[i].v.split(/[,;]/).some(x => Pairs.plain(x) === Pairs.plain(v))
     host.pop(el, h('div', { class: 'cq-words' }, all.map(v => { const c = h('button', { type: 'button', 'aria-pressed': String(has(v)), onclick: () => {
       const rows = structuredClone(now(b).rows), list = rows[i].v.split(/[,;]/).map(x => x.trim()).filter(Boolean); rows[i].v = (has(v) ? list.filter(x => Pairs.plain(x) !== Pairs.plain(v)) : [...list, v]).join(', '); edit(b.id, { rows }); c.setAttribute('aria-pressed', String(has(v))); const f = $('cq-v' + i); if (f) { f.value = rows[i].v; grow(f) } tally(b.id) } }, v); return c })))
@@ -998,10 +1112,10 @@ const Curiosity = (() => {
   // The parts that follow what is typed, without drawing the fields again.
   const tally = id => {
     const b = being(id); if (!b || at !== id) return; const p = Pairs.of(now(b).rows), t = $('cq-count'); if (!t) return
-    t.replaceChildren(strip(Math.min(p.length, Pairs.LIMIT), Pairs.LIMIT, p.length + ' of ' + Pairs.LIMIT + ' pairs'), h('b', {}, plural(p.length, 'pair')), h('span', { class: 'muted' }, p.length > Pairs.LIMIT ? 'A listing holds 12 at most.' : 'of ' + Pairs.LIMIT))
-    const w = $('cq-as'); if (w) w.replaceChildren(...p.map(x => h('li', {}, x.id.replace('=', ' = ')))); const c = $('cq-changed'); if (c) c.hidden = !changed(now(b))
+    t.replaceChildren(strip(Math.min(p.length, Pairs.LIMIT), Pairs.LIMIT, p.length + ' of ' + Pairs.LIMIT + ' pairs'), h('b', {}, plural(p.length, 'pair')), h('span', { class: Pairs.problem(p) ? 'cq-wrong' : 'muted' }, Pairs.problem(p) || 'of ' + Pairs.LIMIT))
+    now(b).rows.forEach((r, i) => { const l = $('cq-l' + i); if (l) l.hidden = !Pairs.asks(r) }); const w = $('cq-as'); if (w) w.replaceChildren(...p.map(x => h('li', {}, Pairs.says(x)))); const c = $('cq-changed'); if (c) c.hidden = !changed(now(b))
   }
-  const changed = b => on(b) && (b.listing.ids.map(p => p.id).sort().join('\n') !== Pairs.of(b.rows).map(p => p.id).sort().join('\n') || JSON.stringify(b.listing.card) !== JSON.stringify(Seek.cardOf(b)))
+  const changed = b => on(b) && b.listing.form === Seek.FORM && (b.listing.ids.map(p => p.id).sort().join('\n') !== Pairs.of(b.rows).map(p => p.id).sort().join('\n') || JSON.stringify(b.listing.card) !== JSON.stringify(Seek.cardOf(b)))
 
   // --- screens ---
   const listView = () => {
@@ -1011,7 +1125,7 @@ const Curiosity = (() => {
       all.length ? h('div', { class: 'list' }, all.map(b => h('div', { class: 'item' }, hex(KINDS[b.kind][1]), h('button', { type: 'button', class: 'open', onclick: () => go(b.id) }, h('b', {}, b.name || 'No name yet'), h('span', { class: 'small muted' }, says(b))), news(b) > 0 && h('b', { class: 'cq-new' }, news(b) + ' new'), ib('Delete ' + (b.name || 'this being'), 'trash-2', () => remove(b).catch(fail)))))
         : h('div', { class: 'empty' }, hex('telescope'), h('p', {}, 'Nothing here yet. Describe yourself, a group or an idea. Or see how it works first, with a sample and a practice Node that runs inside this page.'), h('div', { class: 'row', css: { justifyContent: 'center' } }, btn('Try it with a sample', 'shapes', () => sample().catch(fail))))]
   }
-  const sample = async () => { const id = await make('person', { name: 'Sample person', rows: [{ k: 'value', v: 'honesty, curiosity, humour' }, { k: 'interest', v: 'beekeeping, astronomy' }, { k: 'looking for', v: 'chess partner' }, { k: 'curious about', v: 'self-sovereign identity' }] }); await list(id, 'practice') }
+  const sample = async () => { const id = await make('person', { name: 'Sample person', rows: [{ k: 'value', v: 'honesty, curiosity, humour' }, { k: 'interest', v: 'beekeeping, astronomy' }, { k: 'age', v: '43', w: '40 to 50' }, { k: 'looking for', v: 'chess partner' }, { k: 'curious about', v: 'self-sovereign identity' }] }); await list(id, 'practice') }
 
   // A value takes the lines it needs.
   const grow = t => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px' }
@@ -1020,11 +1134,12 @@ const Curiosity = (() => {
     h('datalist', { id: 'cq-keys' }, Object.keys(WORDS).map(k => h('option', { value: k }))),
     h('div', { class: 'cq-rows' }, b.rows.map((r, i) => h('div', { class: 'cq-row' },
       h('input', { class: 't', id: 'cq-k' + i, 'aria-label': 'Key ' + (i + 1), list: 'cq-keys', placeholder: 'key', maxlength: 40, autocomplete: 'off', value: r.k, oninput: e => { const rows = structuredClone(now(being(b.id)).rows); rows[i].k = e.target.value; edit(b.id, { rows }); tally(b.id) } }),
-      h('textarea', { class: 't', id: 'cq-v' + i, 'aria-label': 'Value ' + (i + 1), placeholder: r.k ? 'what goes with ' + r.k : 'value', maxlength: 400, rows: 1, autocomplete: 'off', value: r.v, onkeydown: e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); more(b.id) } }, oninput: e => { grow(e.target); const rows = structuredClone(now(being(b.id)).rows); rows[i].v = e.target.value; edit(b.id, { rows }); tally(b.id) } }),
-      ib('Suggestions for ' + (r.k || 'this key'), 'list-plus', e => words(being(b.id), i, e.currentTarget)), ib('Remove ' + (r.k || 'this pair'), 'x', () => { edit(b.id, { rows: now(being(b.id)).rows.filter((_, j) => j !== i) }); store(b.id).then(() => host.home(true)).catch(fail) })))),
+      h('textarea', { class: 't', id: 'cq-v' + i, 'aria-label': 'Value ' + (i + 1), placeholder: Pairs.plain(r.k) === 'age' ? '43, or 40 to 50' : r.k ? 'what goes with ' + r.k : 'value', maxlength: 400, rows: 1, autocomplete: 'off', value: r.v, onkeydown: e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); more(b.id) } }, oninput: e => { grow(e.target); const rows = structuredClone(now(being(b.id)).rows); rows[i].v = e.target.value; edit(b.id, { rows }); tally(b.id) } }),
+      ib('Suggestions for ' + (r.k || 'this key'), 'list-plus', e => words(being(b.id), i, e.currentTarget)), ib('Remove ' + (r.k || 'this pair'), 'x', () => { edit(b.id, { rows: now(being(b.id)).rows.filter((_, j) => j !== i) }); store(b.id).then(() => host.home(true)).catch(fail) }),
+      h('label', { class: 'cq-want', id: 'cq-l' + i, hidden: !Pairs.asks(r) }, h('span', {}, 'Looking for'), h('input', { class: 't', id: 'cq-w' + i, placeholder: Pairs.plain(r.k) === 'age' ? 'any, or 40 to 50' : 'any, or a range', maxlength: 24, autocomplete: 'off', value: r.w || '', onkeydown: e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); more(b.id) } }, oninput: e => { const rows = structuredClone(now(being(b.id)).rows); rows[i].w = e.target.value; edit(b.id, { rows }); tally(b.id) } }))))),
     h('div', { class: 'row' }, btn('Add a pair', 'plus', () => more(b.id))),
     h('p', { class: 'cq-count', id: 'cq-count' }),
-    h('details', {}, h('summary', {}, 'How they are compared'), h('p', { class: 'small muted' }, 'Capitals, spaces, accents and plurals do not count. Different words for the same thing do, so use the suggestions where they fit.'), h('ul', { class: 'cq-as', id: 'cq-as' })))
+    h('details', {}, h('summary', {}, 'How they are compared'), h('p', { class: 'small muted' }, 'Capitals, spaces, accents and plurals do not count. Different words for the same thing do, so use the suggestions where they fit.'), h('p', { class: 'small muted' }, 'A number under age, height, weight, distance, experience, hours, size, budget, price or capacity can also say what it looks for, such as 43, looking for 40 to 50. Two that do match only if each is what the other looks for. One that does not say is open to any.'), h('p', { class: 'small muted' }, 'A range on its own, such as 40 to 50, 40+ or under 50, matches any other that overlaps it, and any number in it. A listing holds one number or range, with or without what it looks for, and that counts as one pair.'), h('ul', { class: 'cq-as', id: 'cq-as' })))
 
   const aboutPart = b => h('section', {}, h('h3', {}, 'Who or what'), h('div', { class: 'cq-pair' }, field(b.kind === 'person' ? 'Name, which only you see' : b.open ? 'Name, which anyone can read' : 'Name, which only you see', h('input', { id: 'cq-name', maxlength: 60, autocomplete: 'off', value: b.name, placeholder: b.kind === 'person' ? 'Me' : '', oninput: e => edit(b.id, { name: e.target.value }) })),
     field('Kind', h('select', { id: 'cq-kind', onchange: e => { edit(b.id, { kind: e.target.value, ...(e.target.value === 'person' ? { open: false } : {}) }); store(b.id).then(() => host.home(true)).catch(fail) } }, Object.entries(KINDS).map(([k, x]) => h('option', { value: k, selected: k === b.kind }, x[0]))))),
@@ -1048,7 +1163,7 @@ const Curiosity = (() => {
   const row = (b, id, p) => {
     const L = b.listing, n = count(p), can = !p.gone && on(b)
     return h('div', { class: 'item cq-item' }, h('span', { class: 'cq-n' + (p.met ? ' met' : '') }, String(n)), h('div', { class: 'grow cq-who' }, h('b', {}, nameOf(p)), h('span', { class: 'small muted' }, p.met ? (p.gone ? 'No longer listed. What you said is still here.' : 'You are both curious.' + (p.talk && p.talk.length ? ' ' + plural(p.talk.length, 'message') + '.' : '')) : p.asked ? 'You are curious. They are told only if they are too.' : (n === 1 ? '1 pair' : n + ' pairs') + ' in common' + (p.card ? '' : '. You both see which once you are both curious') + '.'),
-      p.card && p.shared && chips(L.ids.filter(x => p.shared.includes(x.id)).map(x => [x.key, x.value])), p.card && p.card.about && h('span', { class: 'small' }, p.card.about), p.card && p.card.link && h('a', { class: 'small', href: p.card.link, target: '_blank', rel: 'noopener noreferrer nofollow' }, p.card.link.replace(/^https:\/\//, ''))),
+      p.card && p.shared && chips(L.ids.filter(x => p.shared.includes(x.id)).map(x => [x.key, Pairs.label(x)])), p.card && p.card.about && h('span', { class: 'small' }, p.card.about), p.card && p.card.link && h('a', { class: 'small', href: p.card.link, target: '_blank', rel: 'noopener noreferrer nofollow' }, p.card.link.replace(/^https:\/\//, ''))),
       h('div', { class: 'cq-do' }, p.fresh > 0 && h('b', { class: 'cq-new' }, 'new'), p.met ? btn('Open', 'message-circle', () => go(b.id, id), 'go') : can && !p.asked && btn('I’m curious', 'telescope', () => curious(b, id).catch(fail)), ib('Hide ' + nameOf(p), 'eye-off', () => change(b.id, b => { b.listing.peers[id].hidden = true }).then(paint).catch(fail))))
   }
   const matches = b => {
@@ -1066,12 +1181,12 @@ const Curiosity = (() => {
   }
   const unsent = new Map()          // messages being written
   const talkView = (b, id) => {
-    const p = b.listing.peers[id], can = !p.gone && on(b), n = count(p), k = b.id + id
+    const L = b.listing, p = L.peers[id], can = !p.gone && on(b), n = count(p), k = b.id + id
     const send = async e => { e.preventDefault(); const t = unsent.get(k) || ''; if (!t.trim()) return; const go = e.submitter; if (go) go.disabled = true; try { await Seek.say(side(b.id), id, t); unsent.delete(k); typed.at = 0; host.home(true); const l = $('cq-talk'); if (l) l.scrollTop = l.scrollHeight; if (b.listing.node === 'practice') look(b.id, true) } catch (x) { if (go) go.disabled = false; if (x.code === 'early') { await Seek.curious(side(b.id), id); throw new Error('The Node had lost track of you two, and has been told again. Try once more when they have been back.') } throw x } }
     queueMicrotask(() => { const l = $('cq-talk'); if (l) l.scrollTop = l.scrollHeight }); if (p.fresh) change(b.id, b => { b.listing.peers[id].fresh = 0 }).catch(() => {})
     return [h('nav', { class: 'way', 'aria-label': 'Where you are' }, h('button', { type: 'button', onclick: () => { at = who = null; host.home() } }, 'Beings'), icon('chevron-right'), h('button', { type: 'button', onclick: () => go(b.id) }, b.name || 'No name yet'), icon('chevron-right')),
       h('header', { class: 'lp-hero in' }, h('div', { class: 'lp-title' }, hex((KINDS[p.kind] || KINDS.other)[1]), h('h1', {}, nameOf(p)))),
-      h('div', { class: 'cols cq-cols' }, h('section', {}, h('h3', {}, n === 1 ? '1 pair in common' : n + ' pairs in common'), strip(n, Pairs.LIMIT, n + ' in common'), p.words ? chips(p.words) : h('p', { class: 'muted' }, 'One of you changed their pairs before you met, so which ones is not known.'), h('p', { class: 'small muted' }, 'They see the same ones, and nothing else you listed. A match shows that you chose the same words. It does not show who they are.'),
+      h('div', { class: 'cols cq-cols' }, h('section', {}, h('h3', {}, n === 1 ? '1 pair in common' : n + ' pairs in common'), strip(n, Pairs.LIMIT, n + ' in common'), p.words ? chips(p.words) : h('p', { class: 'muted' }, 'One of you changed their pairs before you met, so which ones is not known.'), h('p', { class: 'small muted' }, 'They see the same ones, and nothing else you listed.' + (L.ids.some(x => x.range && (p.shared || []).includes(x.id)) ? ' Of a range, each of you sees your own, and that the other’s overlaps.' : '') + ' A match shows that you chose the same words. It does not show who they are.'),
         h('div', { class: 'row' }, btn('Hide them', 'eye-off', () => change(b.id, b => { b.listing.peers[id].hidden = true }).then(() => go(b.id)).catch(fail)))),
         h('section', {}, h('h3', {}, 'Between you two'), h('ul', { class: 'cq-talk', id: 'cq-talk', tabindex: 0, 'aria-label': 'Messages' }, (p.talk || []).length ? p.talk.map(m => h('li', { class: m.me ? 'me' : null }, h('p', {}, m.text), h('small', {}, (m.me ? 'You, ' : '') + when(m.at)))) : h('li', { class: 'none' }, 'Nothing said yet.')),
           can ? h('form', { class: 'cq-say', onsubmit: e => send(e).catch(fail) }, field('Write to them', h('textarea', { id: 'cq-text', rows: 3, maxlength: Seek.TALK, oninput: e => { typed.at = Date.now(); unsent.set(k, e.target.value) } }, unsent.get(k) || '')), h('div', { class: 'row' }, h('button', { class: 'b go' }, icon('send'), h('span', {}, 'Send sealed'))), h('p', { class: 'small muted' }, 'What you write does leave this browser, sealed so that only they can read it. Say only what you want them to know.'))

@@ -7,7 +7,7 @@ permalink: /apps/text/
 <html lang="en-AU" data-app="text">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4Zt41ID1EMRSqtvbT+jznWEookUCBNWJ1pocGz4t6Xg=' 'sha256-QKiX28MfonHar2Ga6ED95dDMhVXC11BipCqS7xb9t8M='; style-src 'sha256-q185whS4YL6qF/4XUUEVNDzfsQkeQmyGRlT4HUXm6x0='; font-src data:; img-src blob: data: 'self'; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types pdoc-xml psheet-xml pmail-inert ProseMirrorClipboard dsociety-offline">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4Zt41ID1EMRSqtvbT+jznWEookUCBNWJ1pocGz4t6Xg=' 'sha256-3nNjTON+IxIWoVp2VvcYHe+TF0rFoAiRwa2FE8CW1kA='; style-src 'sha256-zObvEWukcxgiC98xujXE23tAOTuV81aOxngZNplKO5I='; font-src data:; img-src blob: data: 'self'; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types pdoc-xml psheet-xml pmail-inert ProseMirrorClipboard dsociety-offline">
 <meta name="referrer" content="no-referrer">
 <title>dSociety Text</title>
 <meta name="description" content="Edit Markdown and other plain text files that stay encrypted in your browser. Sign them with an identity you hold, and share them with people you have checked.">
@@ -1605,6 +1605,79 @@ dialog .row.end {
     padding-inline: 2px;
   }
 }
+:is(.doc, .text, .sheet) #path {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 50%;
+  min-height: 28px;
+  margin-inline-start: -8px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--ink);
+  text-align: start;
+}
+:is(.doc, .text, .sheet) #path:hover {
+  background: var(--raise);
+}
+:is(.doc, .text, .sheet) #path.none {
+  flex: none;
+  color: var(--muted);
+}
+:is(.doc, .text, .sheet) #path svg.i {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--ci);
+}
+:is(.doc, .text, .sheet) #path i {
+  font-style: normal;
+  color: var(--muted);
+  flex: none;
+}
+:is(.doc, .text, .sheet) #path span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+:is(.doc, .text, .sheet) #path .ups {
+  flex: 0 1000 auto;
+  min-width: 0;
+  color: var(--muted);
+}
+:is(.doc, .text, .sheet) #path .last {
+  min-width: 0;
+  font-weight: 600;
+}
+:is(.doc, .text, .sheet) #path .ups ~ .last {
+  flex: none;
+  max-width: 70%;
+}
+:is(.doc, .text, .sheet) #path:focus-visible {
+  outline-offset: -2px;
+}
+@media (max-width: 560px) {
+  :is(.doc, .text, .sheet) footer#foot {
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-block: 6px max(6px, env(safe-area-inset-bottom, 0px));
+  }
+  :is(.doc, .text, .sheet) #saved {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  :is(.doc, .text, .sheet) #path {
+    flex: 1 0 100%;
+    max-width: calc(100% + 16px);
+    min-height: 32px;
+  }
+  :is(.doc, .text, .sheet) #path.none {
+    display: none;
+  }
+}
 :is(.doc, .text) #edit {
   height: 100%;
   display: grid;
@@ -1633,6 +1706,10 @@ dialog .row.end {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+:is(.doc, .text) #words {
+  margin-inline-start: auto;
+  flex: none;
 }
 @media (max-width: 640px) {
   :is(.doc, .text) .lab {
@@ -3354,7 +3431,7 @@ dialog .row.end {
 <header class="top"><button class="ib" id="back" aria-label="All files" title="All files"></button><input id="title" aria-label="Document title" autocomplete="off" spellcheck="false" maxlength="120"><button class="ib" id="side" aria-label="Versions, sharing and checks" title="Versions, sharing and checks"></button><button class="b" id="plain" aria-label="Save as .docx, not encrypted" title="Save as .docx, not encrypted"></button><button class="b go" id="seal" aria-label="Seal this version" title="Seal this version"></button></header>
 <div><div id="tools" role="toolbar" aria-label="Formatting"></div><div id="more" role="toolbar" aria-label="More formatting" hidden></div><div id="find" hidden></div></div>
 <div id="stage"><div id="desk"><div class="page" id="page"></div></div><aside id="panel" hidden></aside></div>
-<footer id="foot"><span id="saved" role="status"></span><span id="words"></span></footer>
+<footer id="foot"><button id="path" type="button"></button><span id="saved" role="status"></span><span id="words"></span></footer>
 </main></template>
 <template id="t-sheet"><main id="edit" hidden>
 <header class="top"><button class="ib" id="back" aria-label="All files" title="All files"></button><input id="title" aria-label="Workbook title" autocomplete="off" spellcheck="false" maxlength="120"><button class="ib" id="side" aria-label="Versions, sharing and checks" title="Versions, sharing and checks"></button><button class="b go" id="seal"></button></header>
@@ -3363,13 +3440,13 @@ dialog .row.end {
 <div id="find" hidden></div></div>
 <div id="stage"><div id="desk"><div id="scroll" tabindex="-1"><div id="plane"><canvas id="grid"></canvas></div></div><textarea id="cell" rows="1" aria-label="Cell" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"></textarea><div class="knob" id="k1" hidden></div><div class="knob" id="k2" hidden></div><button id="drop" type="button" aria-label="Choose from the list" hidden></button><div id="tip" hidden></div><div id="hint" hidden></div></div><aside id="panel" hidden></aside></div>
 <div id="sheets"><div id="stabs" class="scroll" role="tablist" aria-label="Sheets"></div><button class="ib" id="addsheet" aria-label="Add a sheet" title="Add a sheet"></button></div>
-<footer id="foot"><span id="saved" role="status"></span><span id="sum"></span><span id="zoom"></span></footer>
+<footer id="foot"><button id="path" type="button"></button><span id="saved" role="status"></span><span id="sum"></span><span id="zoom"></span></footer>
 </main></template>
 <template id="t-text"><main id="edit" hidden>
 <header class="top"><button class="ib" id="back" aria-label="All files" title="All files"></button><input id="title" aria-label="Name of the file" autocomplete="off" spellcheck="false" maxlength="120"><button class="ib" id="side" aria-label="Versions, sharing and checks" title="Versions, sharing and checks"></button><button class="b" id="plain"></button><button class="b go" id="seal" aria-label="Seal this version" title="Seal this version"></button></header>
 <div><div id="tools" role="toolbar" aria-label="Formatting"></div><div id="more" role="toolbar" aria-label="More formatting" hidden></div><div id="find" hidden></div></div>
 <div id="stage"><div id="desk"><div id="src"></div><div id="pv" tabindex="0" role="region" aria-label="Preview"></div></div><aside id="panel" hidden></aside></div>
-<footer id="foot"><span id="saved" role="status"></span><span id="words"></span></footer>
+<footer id="foot"><button id="path" type="button"></button><span id="saved" role="status"></span><span id="words"></span></footer>
 </main></template>
 <div id="toast" role="status" hidden></div>
 <script>
@@ -8994,7 +9071,7 @@ const Folders = (() => {
     v.addEventListener('drop', e => { v.classList.remove('over'); if (on(e)) { e.preventDefault(); dropped(e.dataTransfer).then(d => upload(d.items, at, d.alone)).catch(fail) } })
     addEventListener('dragend', () => document.querySelectorAll('.over').forEach(x => x.classList.remove('over')))
   }
-  return { start, view, join, placeOf, nameOf, move, make, relocate, forgetKeys, show: id => { at = get(id) ? id : ''; query = ''; picked = null }, stale: () => { fresh = false }, reset: () => { at = ''; query = ''; picked = null; letters = []; fresh = false; opened.clear() }, get at () { return at } }
+  return { start, view, join, placeOf, nameOf, trail: id => path(id).map(f => f.name), move, make, relocate, forgetKeys, show: id => { at = get(id) ? id : ''; query = ''; picked = null }, stale: () => { fresh = false }, reset: () => { at = ''; query = ''; picked = null; letters = []; fresh = false; opened.clear() }, get at () { return at } }
 })()
 
 /* ---------------------------------------------------------------------------
@@ -9006,7 +9083,7 @@ const Shell = (() => {
   const { $, icon, h, btn, ib, field, when, cut, plural, toast, fail, serial, settled, ask, openDialogs, confirmBox, formBox, pickFile, readFile, safeName, saveFile, drawBloom, gateSize, fan, progress, pass, gateForm, link, weak, hex, title, foot } = UI
 
   // --- toolbars ---
-  const pop = (anchor, content) => { document.querySelectorAll('[popover]').forEach(p => p.remove()); const p = h('div', { popover: 'auto' }, content); p.addEventListener('toggle', e => { if (e.newState === 'closed') p.remove() }); document.body.append(p); p.showPopover(); const r = anchor.getBoundingClientRect(); p.style.left = Math.max(8, Math.min(r.left, innerWidth - p.offsetWidth - 8)) + 'px'; p.style.top = Math.min(r.bottom + 6, innerHeight - p.offsetHeight - 8) + 'px'; return p }
+  const pop = (anchor, content) => { document.querySelectorAll('[popover]').forEach(p => p.remove()); const p = h('div', { popover: 'auto' }, content); p.addEventListener('toggle', e => { if (e.newState === 'closed') p.remove() }); document.body.append(p); p.showPopover(); const r = anchor.getBoundingClientRect(); p.style.left = Math.max(8, Math.min(r.left, innerWidth - p.offsetWidth - 8)) + 'px'; const tall = p.offsetHeight; p.style.top = (r.bottom + tall + 14 > innerHeight && r.top > tall + 14 ? r.top - tall - 6 : Math.min(r.bottom + 6, innerHeight - tall - 8)) + 'px'; return p }
   // One row of grouped tools. What does not fit moves to a second row, opened with the More button.
   // Groups come in the order they are shown, each as [keep, ...tools]. The higher keep is, the longer it stays as the window narrows.
   const toolRow = (bar, tray) => {
@@ -9162,9 +9239,9 @@ const Shell = (() => {
   setInterval(() => { if (Vault.open && Date.now() - idle > Vault.state.lockMinutes * 60000) lock('Locked after ' + Vault.state.lockMinutes + ' minutes without use. Your draft was saved first.').catch(fail) }, 5000)
   document.addEventListener('visibilitychange', () => { if (!Vault.open) return; if (document.hidden) { if (cur) editors[cur.kind].flush().catch(() => {}) } else Vault.refresh().catch(() => {}) })
   Vault.on({
-    change: () => { if (cur || opening || $('home').hidden) return; if (app !== 'mail') home(true); else Post.refile() },
+    change: () => { if (cur) where(); if (cur || opening || $('home').hidden) return; if (app !== 'mail') home(true); else Post.refile() },
     lock: () => { lock('Locked from another tab. Your draft was saved first.').catch(fail) },
-    gone: () => { shut(); if (cur) { editors[cur.kind].close(true); cur = null } Post.forget(); clear(); gate().then(() => toast('This vault was erased or replaced in another tab.')).catch(fail) },
+    gone: () => { shut(); if (cur) { editors[cur.kind].close(true); cur = null; where() } Post.forget(); clear(); gate().then(() => toast('This vault was erased or replaced in another tab.')).catch(fail) },
     // Another tab wants Mail. It gets it if this one is out of sight, or if somebody asked for it there.
     mail: async now => { if (!Post.live || !(now || document.hidden)) return; if (app === 'mail') shut(); await Post.close().catch(fail); if (Post.live) return; door = 'elsewhere'; if (app === 'mail' && place === 'home') home() }
   })
@@ -9241,12 +9318,21 @@ const Shell = (() => {
       try {
         const now = Vault.state.docs.find(d => d.id === id); if (!now) throw new Error('That file was deleted in another tab.')
         const bytes = await Vault.readBlob(now.draft)
-        const from = app; stage(now.kind); show('edit'); cur = { id, kind: now.kind, from }; goApp(appOf(now.kind)); editors[now.kind].open(now, bytes); if (after) after(editors[now.kind])
-      } catch (e) { if (cur) { editors[cur.kind].close(true); cur = null } Vault.release(id); show('home'); home(); throw e }
+        const from = app; stage(now.kind); show('edit'); cur = { id, kind: now.kind, from }; goApp(appOf(now.kind)); where(); editors[now.kind].open(now, bytes); if (after) after(editors[now.kind])
+      } catch (e) { if (cur) { editors[cur.kind].close(true); cur = null; where() } Vault.release(id); show('home'); home(); throw e }
     } finally { opening = false }
   }
   // drop: the vault is gone, so there is nowhere to save to.
-  const closeEditor = async () => { if (!cur) return; const { id, kind } = cur; await editors[kind].close(); cur = null; Vault.release(id) }
+  const closeEditor = async () => { if (!cur) return; const { id, kind } = cur; await editors[kind].close(); cur = null; where(); Vault.release(id) }
+  // At the foot of the window: the folders the open file is in. Where there is no room, the last one keeps its name longest. Nothing stays there once the file is closed.
+  const where = () => {
+    const b = $('path'); if (!b) return; if (!cur) { b.replaceChildren(); b.title = ''; b.removeAttribute('aria-label'); return }
+    const key = cur.id, at = Folders.placeOf(key), names = at ? Folders.trail(at) : [], all = names.join(' / '), ups = names.slice(0, -1).join(' / '), move = () => Folders.relocate([key]).catch(fail)
+    b.className = at ? '' : 'none'; b.replaceChildren(icon('folder'), ...(at ? [ups && h('span', { class: 'ups' }, ups), ups && h('i', {}, '/'), h('span', { class: 'last' }, names.at(-1))].filter(Boolean) : [h('span', {}, 'Not in a folder')]))
+    b.title = at ? 'In ' + all : 'Move to a folder'; b.setAttribute('aria-label', at ? 'In the folder ' + all : 'Not in a folder. Move to a folder'); at ? b.setAttribute('aria-haspopup', 'true') : b.removeAttribute('aria-haspopup')
+    b.onclick = at ? () => { const item = (l, ic, fn) => h('button', { type: 'button', onclick: () => { p.hidePopover(); fn() } }, icon(ic), l), p = pop(b, h('div', { class: 'menu' }, item('Open this folder', 'folder-open', () => toFolder(Folders.placeOf(key)).catch(fail)), item('Move to another folder', 'folder-input', move))) } : move
+  }
+  const toFolder = async id => { await closeEditor(); goApp('folders'); tab = 'files'; Folders.show(id); show('home'); home() }
   // Back to the list it was opened from.
   const leave = () => { const from = cur && cur.from; return closeEditor().then(() => { if (from === 'folders') goApp(from); show('home'); home() }).catch(fail) }
 
@@ -9519,7 +9605,7 @@ const Shell = (() => {
     open: id => openDoc(id), remove: removeDoc, removeAll, dropAll, take: takeFile, copy: asFile,
     create: (kind, folder) => createDoc(kind, 'Untitled', editors[kind].blank(), kind === 'text' ? { ext: 'md' } : undefined, folder),
     // After something was moved: the list that is on screen, whichever it is.
-    moved: () => { if (place !== 'home') return; if (app === 'mail') Post.refile(); else home(true) },
+    moved: () => { where(); if (place !== 'home') return; if (app === 'mail') Post.refile(); else home(true) },
     // Which app can make something of a file: an editor, 'sealed' for a sealed file or a card, 'backup', or null.
     kindOf: (u8, name, words) => { if (Post.isMine(u8) || Sealed.kindOf(u8) || isCard(u8)) return 'sealed'; if (Vault.kindOf(u8)) return 'backup'; if (!isZip(u8)) return words ? kindOf(u8, name) : null; try { return kindOf(u8, name) } catch { return null } },
     alter: async (d, fields) => { if (!await Vault.hold(d.id)) throw new Error('“' + d.title + '” is open in another tab. Close it there first.'); try { await serial(() => Vault.put(d, fields)) } finally { Vault.release(d.id) } },
